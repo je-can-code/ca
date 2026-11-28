@@ -1241,6 +1241,23 @@ var Window_ClassParameters = class Window_ClassParameters extends Window_Base {
 };
 
 //#endregion
+//#region src/plugins/class/core/windows/Window_ClassActorRibbon.js
+/**
+* The class scene's ribbon: the face of whoever's classes are listed, and their name beside it, the way the other
+* actor scenes name whoever they show.
+*/
+var Window_ClassActorRibbon = class extends Window_ActorRibbon {
+	/**
+	* Extends {@link Window_ActorRibbon#drawContent}.<br/>
+	* Also names the actor beside their face.
+	*/
+	drawContent() {
+		super.drawContent();
+		this.drawActorName();
+	}
+};
+
+//#endregion
 //#region src/plugins/class/core/scenes/Scene_Classes.js
 /**
 * The class scene: an actor's classes down the left, and everything about the highlighted one beside them,
@@ -1564,6 +1581,17 @@ var Scene_Classes = class extends Scene_ActorFacetBase {
 		const height = Math.floor(detailBody.height / count);
 		const y = detailBody.y + index * height;
 		return new Rectangle(x, y, width, height);
+	}
+	/**
+	* Overrides {@link Scene_ActorFacetBase.buildActorRibbonWindow}.<br/>
+	* Supplies the class scene's ribbon, which names the actor beside their face.
+	*
+	* Only the contents differ from the default ribbon; the base decides where it sits and how wide it is.
+	* @param {Rectangle} rectangle The rectangle to build the window within.
+	* @returns {Window_ClassActorRibbon}
+	*/
+	buildActorRibbonWindow(rectangle) {
+		return new Window_ClassActorRibbon(rectangle);
 	}
 	/**
 	* Overrides {@link Scene_MenuFacetBase.hasHelpWindow}.<br/>

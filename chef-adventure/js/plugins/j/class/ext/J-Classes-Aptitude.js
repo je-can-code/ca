@@ -200,18 +200,19 @@ var ClassAptitudeManager = class {
 	* What a class's row in the class list shows at its right edge.
 	*
 	* Once classes sell their skills, that is the AP the class has banked, padded the way every amount of AP is.
-	* The list then reads like a job list, every class's bank in view at once. Until then it is how far along the
-	* actor is with learning the class. Either way a class still to unlock, or one that teaches nothing, shows
-	* nothing at all.
+	* The list then reads like a job list, every class's bank in view at once. A mastered class reads MASTERED
+	* instead, since it banks nothing more and has nothing left to spend on. Until classes sell their skills it is
+	* how far along the actor is with learning the class. Either way a class still to unlock, or one that teaches
+	* nothing, shows nothing at all.
 	* @param {Game_Actor} actor The actor whose classes are listed.
 	* @param {number} classId The id of the class the row names.
 	* @returns {string}
 	*/
 	static listRightText(actor, classId) {
 		if (this.isBuyingClassSkills() === false) return this.progressText(actor, classId);
+		if (this.isBankedApShown(actor, classId) === true) return this.formatAp(actor.classAp(classId));
 		if (ClassManager.isClassRevealed(actor, classId) === false) return String.empty;
-		if ($dataClasses[classId].aptitudeTeachings.length === 0) return String.empty;
-		return this.formatAp(actor.classAp(classId));
+		return this.masteryText(actor, classId);
 	}
 	/**
 	* An amount of AP as it is drawn: padded with zeros to the width every amount shares.
@@ -222,9 +223,24 @@ var ClassAptitudeManager = class {
 		return ap.padZero(this.AP_DIGITS);
 	}
 	/**
-	* What the class's title in the class scene says beside its name: MASTERED once everything it teaches is
-	* learned, and nothing before then. Mastering a class is never something the game asks of a player, so it is
-	* only ever marked, never counted toward.
+	* Determines whether a class's row in the class list shows the AP it has banked: once classes sell their skills,
+	* for a class that is showing and still has something left to sell. That is the same rule that decides whether
+	* the class banks at all, so a bank is in view exactly while it can still grow and still be spent. A class with
+	* nothing left to sell reads MASTERED in its place, or nothing, if it teaches nothing.
+	* @param {Game_Actor} actor The actor whose classes are listed.
+	* @param {number} classId The id of the class the row names.
+	* @returns {boolean}
+	*/
+	static isBankedApShown(actor, classId) {
+		if (this.isBuyingClassSkills() === false) return false;
+		if (ClassManager.isClassRevealed(actor, classId) === false) return false;
+		return this.hasSkillsToBuy(actor, classId);
+	}
+	/**
+	* What the class's title in the class scene says beside its name, and what its row in the class list says once
+	* classes sell their skills and it has nothing left to sell: MASTERED once the class is mastered, and nothing
+	* before then. Mastering a class is never something the game asks of a player, so it is only ever marked, never
+	* counted toward.
 	* @param {Game_Actor} actor The actor being shown.
 	* @param {number} classId The id of the class being shown.
 	* @returns {string}
@@ -365,6 +381,11 @@ var ClassAptitudeManager = class {
 	/**
 	* An actor's standing with one skill a class sells: learned from it already, known some other way, or still
 	* for sale- and if so, whether the class has banked enough to pay for it.
+	*
+	* A skill the class lends while worn, through `<unslottedSkills>`, is for sale like any other. The lend lasts
+	* only as long as the class is worn, so buying the skill is what keeps it once the class is set aside- the very
+	* reason a class teaches a skill it already lends. A lend never counts as knowing a skill for good, so it never
+	* reads as KNOWN either.
 	* @param {Game_Actor} actor The actor whose standing is read.
 	* @param {number} classId The id of the class selling the skill.
 	* @param {AptitudeTeachable} teachable The skill on the class's ladder.
@@ -624,8 +645,8 @@ Window_AptitudeSourceDetails.prototype.drawTeachableProgress = function(teachabl
 };
 /**
 * Extends {@link #drawSkillsTitle}.<br/>
-* Titles the ladder of a class bought from as a shop: what is for sale on the left, what it costs on the right,
-* and a rule beneath them across the ladder's whole width.
+* Titles the ladder of a class bought from as a shop: what is for sale on the left, what it costs on the right
+* beside AP's own icon, and a rule beneath them across the ladder's whole width.
 *
 * The rule is drawn three pixels tall, as the parameters beside the class scene's ladder rule off their own
 * title, which is what leaves room for its line inside the frame drawn around it.
@@ -643,6 +664,8 @@ Window_AptitudeSourceDetails.prototype.drawSkillsTitle = function(sourceKey, y) 
 	this.changeTextColor(ColorManager.systemColor());
 	this.drawText("Skill", left, y, right - left, Window_Base.TextAlignments.Left);
 	this.drawText("Cost", 0, y, right, Window_Base.TextAlignments.Right);
+	const iconX = right - this.textWidth("Cost") - ImageManager.iconWidth - 4;
+	this.drawIcon(IconManager.apPoints(), iconX, y + 2);
 	const ruleY = y + this.lineHeight() - 3;
 	this.drawHorizontalLine(left, ruleY, right - left, 3);
 };
@@ -666,8 +689,10 @@ Window_AptitudeSourceDetails.prototype.purchaseStatusRight = function() {
 * kept per source whether or not that source is worn, which is what lets a class the actor has set aside
 * still show how far along they got.
 *
-* Once classes sell their skills, the ladder is a shop. The class's bank heads it, every row carries its price,
-* and the scene can move the player across into it to pick a skill to buy.
+* Once classes sell their skills, the ladder is a shop. Every skill the class teaches carries its price, even one
+* it already keeps known while worn, since buying is what keeps a skill once the class is set aside. The scene can
+* move the player across into it to pick a skill to buy, and what the class has banked to spend shows beside its
+* name in the class list.
 */
 var Window_ClassLearnings = class extends Window_AptitudeSourceDetails {
 	/**
@@ -690,6 +715,20 @@ var Window_ClassLearnings = class extends Window_AptitudeSourceDetails {
 			return;
 		}
 		this.setSource(dataClass);
+	}
+	/**
+	* Extends {@link Window_AptitudeSourceDetails#itemRect}.<br/>
+	* Trims the cursor to the ladder's own columns, so it spans what the rule above the rows spans, with a little air
+	* either side.
+	* @param {number} index The index of the row.
+	* @returns {Rectangle}
+	*/
+	itemRect(index) {
+		const rect = super.itemRect(index);
+		const air = Math.floor(this.itemPadding() / 2);
+		rect.x = this.contentLeft() - air;
+		rect.width = this.purchaseStatusRight() + air - rect.x;
+		return rect;
 	}
 	/**
 	* Overrides {@link Window_Selectable#isCurrentItemEnabled}.<br/>
@@ -834,7 +873,7 @@ Window_ClassList.prototype.classRightColorIndex = function(dataClass) {
 /**
 * Extends {@link #drawCommandRightText}.<br/>
 * Draws a class's banked AP the way the SDP draws its points, once classes sell their skills: padded to a fixed
-* width, its padding's zeros dimmed so the amount itself stands out, in the row's own right color.
+* width, its padding's zeros dimmed so the amount itself stands out.
 * @param {number} index The index of the command whose right text is drawn.
 * @param {string} rightText The right text to draw.
 * @param {number} x The x the right text starts at.
@@ -843,12 +882,12 @@ Window_ClassList.prototype.classRightColorIndex = function(dataClass) {
 */
 J.CLASS.EXT.APT.Aliased.Window_ClassList.set("drawCommandRightText", Window_ClassList.prototype.drawCommandRightText);
 Window_ClassList.prototype.drawCommandRightText = function(index, rightText, x, y, width) {
-	if (ClassAptitudeManager.isBuyingClassSkills() === false) {
+	const { ext: dataClass } = this.commandEntryAt(index);
+	if (ClassAptitudeManager.isBankedApShown(this.actor(), dataClass.id) === false) {
 		J.CLASS.EXT.APT.Aliased.Window_ClassList.get("drawCommandRightText").call(this, index, rightText, x, y, width);
 		return;
 	}
-	const colorIndex = this.commandRightColorIndex(index);
-	this.drawStyledPaddedValue(x, y, rightText, width, 8, colorIndex);
+	this.drawStyledPaddedValue(x, y, rightText, width, 8, 0);
 };
 
 //#endregion
