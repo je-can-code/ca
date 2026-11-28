@@ -99,7 +99,7 @@ var $plugins =
 {"name":"j/passive/ext/J-Passive-Difficulty","status":true,"description":"[v2.2.2 PASSIVE-DIFFICULTY] Difficulty layers as passive states for everyone.","parameters":{"difficultyConfigs":"","initialPoints":"10","defaultDifficulty":"000_default"}},
 {"name":"--------------------------","status":false,"description":"----------------------------------------------------------------","parameters":{}},
 {"name":"j/class/J-Classes","status":true,"description":"[v1.0.0 CLASS] Unlockable classes, and a scene to review and change them.","parameters":{"parentConfig":"","menu-switch":"107","menu-change-switch":"0","command-name":"Class","command-icon":"2694","class-icon":"2694"}},
-{"name":"j/class/ext/J-Classes-Aptitude","status":true,"description":"[v1.0.0 CLASS-APT] Shows each class's aptitude learnings in the class scene.","parameters":{}},
+{"name":"j/class/ext/J-Classes-Aptitude","status":true,"description":"[v1.0.0 CLASS-APT] Shows each class's aptitude learnings in the class scene.","parameters":{"parentConfig":"","buy-class-skills":"true"}},
 {"name":"j/class/ext/J-Classes-Natural","status":true,"description":"[v1.0.0 CLASS-NATURAL] Shows each class's natural growths in the class scene.","parameters":{}},
 {"name":"--------------------------","status":false,"description":"----------------------------------------------------------------","parameters":{}},
 {"name":"j/sks/J-SkillSlots","status":true,"description":"[v1.5.1 SKS] A plugin enabling actors to equip skills into dedicated skill slots.","parameters":{"parentConfig":"","menu-switch":"109","equippable-skill-type-ids":"[\"1\",\"3\",\"4\",\"8\"]","default-max-slots":"4","default-max-slot-points":"4","enable-exclusive-mode":"true","slots-only":"true"}},

@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v4.10.1 SDP] Enables the SDP system, aka Stat Distribution Panels.
+ * [v4.10.2 SDP] Enables the SDP system, aka Stat Distribution Panels.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -3484,7 +3484,7 @@ J.SDP = {};
 /**
 * The metadata associated with this plugin.
 */
-J.SDP.Metadata = new J_SdpPluginMetadata("J-SDP", "4.10.1");
+J.SDP.Metadata = new J_SdpPluginMetadata("J-SDP", "4.10.2");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -5897,7 +5897,7 @@ var Window_SdpConfirmation = class extends Window_Command {
 			drawLabeledAmountRow(J.SDP.Metadata.sdpIconIndex, "Current Amount", summary.wallet);
 			drawLabeledAmountRow(0, "Cost to pay", summary.totalCost, 18);
 			y -= 8;
-			this.drawHorizontalLine(padX, y, w);
+			this.drawDivider(padX, y, w);
 			y += 10;
 			drawLabeledAmountRow(0, `Remaining ${J.SDP.Metadata.sdpPointsDisplayName}`, summary.remaining);
 		} else {
@@ -5912,11 +5912,25 @@ var Window_SdpConfirmation = class extends Window_Command {
 			drawLabeledAmountRow(J.SDP.Metadata.sdpIconIndex, "Current Amount", summary.wallet);
 			drawLabeledAmountRow(0, "Cost to pay", summary.cost, 18);
 			y -= 8;
-			this.drawHorizontalLine(padX, y, w);
+			this.drawDivider(padX, y, w);
 			y += 10;
 			drawLabeledAmountRow(0, `Remaining ${J.SDP.Metadata.sdpPointsDisplayName}`, summary.remaining);
 		}
 		this.resetFontSettings();
+	}
+	/**
+	* Draws the rule between the cost and what is left after paying it: three pixels tall, so the line inside the
+	* frame drawn around it shows, in the color every section's title is drawn in.
+	*
+	* At the default two pixels, the frame is all that fits, and it is dark enough to vanish on a dark window. The
+	* color is set on purpose because the cost drawn just above leaves the text color on its own red.
+	* @param {number} x The rule's left edge.
+	* @param {number} y The rule's y coordinate.
+	* @param {number} width The rule's width.
+	*/
+	drawDivider(x, y, width) {
+		this.changeTextColor(ColorManager.systemColor());
+		this.drawHorizontalLine(x, y, width, 3);
 	}
 	/**
 	* Overwrites {@link #makeCommandList}.<br/>

@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v2.1.1 MESSAGE] Gives access to more message window functionality.
+ * [v2.1.2 MESSAGE] Gives access to more message window functionality.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -374,7 +374,7 @@ J.MESSAGE = {};
 /**
 * The `metadata` associated with this plugin, such as version.
 */
-J.MESSAGE.Metadata = new J_MessagePluginMetadata("J-Message", "2.1.1");
+J.MESSAGE.Metadata = new J_MessagePluginMetadata("J-Message", "2.1.2");
 /**
 * A collection of all base aliases.
 */
@@ -1246,7 +1246,7 @@ Window_Base.prototype.translateSkillTypeTextCode = function(text) {
 	return text.replace(/\\skillType\[(\d+)]/gi, (_, p1) => {
 		const skillTypeId = parseInt(p1) ?? -1;
 		const iconIndex = IconManager.skillType(skillTypeId);
-		const colorId = ColorManager.skillType(skillTypeId);
+		const colorId = ColorManager.skillTypeColorIndex(skillTypeId);
 		const name = TextManager.skillType(skillTypeId);
 		return `\\I[${iconIndex}]\\C[${colorId}]${name}\\C[0]`;
 	});
@@ -1260,7 +1260,7 @@ Window_Base.prototype.translateWeaponTypeTextCode = function(text) {
 	return text.replace(/\\weaponType\[(\d+)]/gi, (_, p1) => {
 		const weaponTypeId = parseInt(p1) ?? -1;
 		const iconIndex = IconManager.weaponType(weaponTypeId);
-		const colorId = ColorManager.weaponType(weaponTypeId);
+		const colorId = ColorManager.weaponTypeColorIndex(weaponTypeId);
 		const name = TextManager.weaponType(weaponTypeId);
 		return `\\I[${iconIndex}]\\C[${colorId}]${name}\\C[0]`;
 	});
@@ -1274,7 +1274,7 @@ Window_Base.prototype.translateArmorTypeTextCode = function(text) {
 	return text.replace(/\\armorType\[(\d+)]/gi, (_, p1) => {
 		const armorTypeId = parseInt(p1) ?? -1;
 		const iconIndex = IconManager.armorType(armorTypeId);
-		const colorId = ColorManager.armorType(armorTypeId);
+		const colorId = ColorManager.armorTypeColorIndex(armorTypeId);
 		const name = TextManager.armorType(armorTypeId);
 		return `\\I[${iconIndex}]\\C[${colorId}]${name}\\C[0]`;
 	});
@@ -1288,7 +1288,7 @@ Window_Base.prototype.translateEquipTypeTextCode = function(text) {
 	return text.replace(/\\equipType\[(\d+)]/gi, (_, p1) => {
 		const equipTypeId = parseInt(p1) ?? -1;
 		const iconIndex = IconManager.equipType(equipTypeId);
-		const colorId = ColorManager.equipType(equipTypeId);
+		const colorId = ColorManager.equipTypeColorIndex(equipTypeId);
 		const name = TextManager.equipType(equipTypeId);
 		return `\\I[${iconIndex}]\\C[${colorId}]${name}\\C[0]`;
 	});

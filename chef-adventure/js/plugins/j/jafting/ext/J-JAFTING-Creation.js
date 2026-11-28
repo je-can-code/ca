@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.3.2 JAFTING-CREATE] An extension for JAFTING to enable recipe creation.
+ * [v1.3.3 JAFTING-CREATE] An extension for JAFTING to enable recipe creation.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -1653,7 +1653,7 @@ J.JAFTING.EXT.CREATE = {};
 /**
 * The metadata associated with this plugin.
 */
-J.JAFTING.EXT.CREATE.Metadata = new J_CraftingCreatePluginMetadata("J-JAFTING-Creation", "1.3.2");
+J.JAFTING.EXT.CREATE.Metadata = new J_CraftingCreatePluginMetadata("J-JAFTING-Creation", "1.3.3");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -3667,7 +3667,8 @@ var Window_CraftConfirmation = class Window_CraftConfirmation extends Window_Com
 		const width = this.innerWidth - padX * 2;
 		const halfGap = Window_CraftConfirmation.DividerGap / 2;
 		const dividerY = this.itemHeight() * 2 + halfGap;
-		this.drawHorizontalLine(padX, dividerY, width);
+		this.changeTextColor(ColorManager.systemColor());
+		this.drawHorizontalLine(padX, dividerY, width, 3);
 		this.resetFontSettings();
 		const amountY = dividerY + halfGap;
 		this.changeTextColor(ColorManager.systemColor());
