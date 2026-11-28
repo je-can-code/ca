@@ -2271,8 +2271,7 @@ var Window_AptitudeSourceDetails = class extends Window_Selectable {
 	drawSourceDetails() {
 		const sourceKey = ApManager.deriveKey(this.source());
 		const baseY = this.nextY();
-		this.drawTextEx(`\\I[79]\\C[16]Skills\\C[0]`, this.contentLeft(), baseY, this.contentsWidth());
-		this.drawSkillsExtensionData(sourceKey, baseY);
+		this.drawSkillsTitle(sourceKey, baseY);
 		const updatedY = baseY + this.lineHeight();
 		this.setNextY(updatedY);
 		this.setLadderY(updatedY);
@@ -2363,11 +2362,16 @@ var Window_AptitudeSourceDetails = class extends Window_Selectable {
 	*/
 	drawExtensionData(teachable, sourceKey, x, y) {}
 	/**
-	* Extension hook for drawing additional information on the line titling the ladder, beside the word Skills.
-	* @param {string} sourceKey - The stable key for the source currently displayed.
-	* @param {number} y - The title line's y coordinate.
+	* Draws the line titling the ladder: the word Skills, beside its icon.
+	*
+	* This is how a source that is earned is titled. An extension whose acquisition method reads differently
+	* extends this for the sources it claims- a shop titling its columns, say.
+	* @param {string} sourceKey The stable key of the source being displayed.
+	* @param {number} y The title line's y coordinate.
 	*/
-	drawSkillsExtensionData(sourceKey, y) {}
+	drawSkillsTitle(sourceKey, y) {
+		this.drawTextEx(`\\I[79]\\C[16]Skills\\C[0]`, this.contentLeft(), y, this.contentsWidth());
+	}
 	/**
 	* The x the details' section headers and rows start at.
 	*

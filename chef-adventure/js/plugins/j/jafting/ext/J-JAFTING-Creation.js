@@ -3667,7 +3667,8 @@ var Window_CraftConfirmation = class Window_CraftConfirmation extends Window_Com
 		const width = this.innerWidth - padX * 2;
 		const halfGap = Window_CraftConfirmation.DividerGap / 2;
 		const dividerY = this.itemHeight() * 2 + halfGap;
-		this.drawHorizontalLine(padX, dividerY, width);
+		this.changeTextColor(ColorManager.systemColor());
+		this.drawHorizontalLine(padX, dividerY, width, 3);
 		this.resetFontSettings();
 		const amountY = dividerY + halfGap;
 		this.changeTextColor(ColorManager.systemColor());
