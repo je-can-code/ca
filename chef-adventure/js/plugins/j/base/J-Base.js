@@ -7034,12 +7034,30 @@ ColorManager.elementColorIndex = function(elementId) {
 	}
 };
 /**
+* Gets the windowskin text palette index for the given skill type: the number a `\C[n]` text code takes.
+* {@link ColorManager.skillType} is the color itself, for anything drawing it directly.
+* @param {number} skillTypeId The id to get the color index for.
+* @returns {number} The palette index of the given skill type's color.
+*/
+ColorManager.skillTypeColorIndex = function(skillTypeId) {
+	return 1;
+};
+/**
 * Gets the windowskin text palette color for the given skill type.
 * @param {number} skillTypeId The id to get the color for.
 * @returns {string} Hex color string from the windowskin palette.
 */
 ColorManager.skillType = function(skillTypeId) {
-	return this.textColor(1);
+	return this.textColor(this.skillTypeColorIndex(skillTypeId));
+};
+/**
+* Gets the windowskin text palette index for the given weapon type: the number a `\C[n]` text code takes.
+* {@link ColorManager.weaponType} is the color itself, for anything drawing it directly.
+* @param {number} weaponTypeId The id to get the color index for.
+* @returns {number} The palette index of the given weapon type's color.
+*/
+ColorManager.weaponTypeColorIndex = function(weaponTypeId) {
+	return 2;
 };
 /**
 * Gets the windowskin text palette color for the given weapon type.
@@ -7047,7 +7065,16 @@ ColorManager.skillType = function(skillTypeId) {
 * @returns {string} Hex color string from the windowskin palette.
 */
 ColorManager.weaponType = function(weaponTypeId) {
-	return this.textColor(2);
+	return this.textColor(this.weaponTypeColorIndex(weaponTypeId));
+};
+/**
+* Gets the windowskin text palette index for the given armor type: the number a `\C[n]` text code takes.
+* {@link ColorManager.armorType} is the color itself, for anything drawing it directly.
+* @param {number} armorTypeId The id to get the color index for.
+* @returns {number} The palette index of the given armor type's color.
+*/
+ColorManager.armorTypeColorIndex = function(armorTypeId) {
+	return 3;
 };
 /**
 * Gets the windowskin text palette color for the given armor type.
@@ -7055,7 +7082,16 @@ ColorManager.weaponType = function(weaponTypeId) {
 * @returns {string} Hex color string from the windowskin palette.
 */
 ColorManager.armorType = function(armorTypeId) {
-	return this.textColor(3);
+	return this.textColor(this.armorTypeColorIndex(armorTypeId));
+};
+/**
+* Gets the windowskin text palette index for the given equip type: the number a `\C[n]` text code takes.
+* {@link ColorManager.equipType} is the color itself, for anything drawing it directly.
+* @param {number} equipTypeId The id to get the color index for.
+* @returns {number} The palette index of the given equip type's color.
+*/
+ColorManager.equipTypeColorIndex = function(equipTypeId) {
+	return 4;
 };
 /**
 * Gets the windowskin text palette color for the given equip type.
@@ -7063,7 +7099,7 @@ ColorManager.armorType = function(armorTypeId) {
 * @returns {string} Hex color string from the windowskin palette.
 */
 ColorManager.equipType = function(equipTypeId) {
-	return this.textColor(4);
+	return this.textColor(this.equipTypeColorIndex(equipTypeId));
 };
 /**
 * Gets the windowskin text palette color for the given SDP rarity band.
