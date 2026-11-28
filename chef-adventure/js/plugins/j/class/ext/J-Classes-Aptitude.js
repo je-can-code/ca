@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.0.0 CLASS-APT] Shows each class's aptitude learnings in the class scene.
+ * [v1.1.0 CLASS-APT] Shows each class's aptitude learnings in the class scene, and can sell them.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -74,7 +74,7 @@ var J_ClassAptPluginMetadata = class extends PluginMetadata {
 */
 globalThis.J ||= {};
 (() => {
-	const requiredBaseVersion = "4.0.0";
+	const requiredBaseVersion = "4.5.0";
 	const hasBaseRequirement = J.BASE.Helpers.satisfies(J.BASE.Metadata.Version, requiredBaseVersion);
 	if (hasBaseRequirement === false) {
 		throw new Error(`Either missing J-Base or has a lower version than the required: ${requiredBaseVersion}`);
@@ -84,7 +84,7 @@ globalThis.J ||= {};
 	if (hasClassesRequirement === false) {
 		throw new Error(`Either missing J-Classes or has a lower version than the required: ${requiredClassesVersion}`);
 	}
-	const requiredAptitudeVersion = "1.5.0";
+	const requiredAptitudeVersion = "2.2.0";
 	const hasAptitudeRequirement = J.BASE.Helpers.satisfies(J.APT.Metadata.version.version(), requiredAptitudeVersion);
 	if (hasAptitudeRequirement === false) {
 		throw new Error(`Either missing J-Aptitude or has a lower version than the required: ${requiredAptitudeVersion}`);
@@ -97,7 +97,7 @@ J.CLASS.EXT.APT = {};
 /**
 * The metadata associated with this plugin.
 */
-J.CLASS.EXT.APT.Metadata = new J_ClassAptPluginMetadata("J-Classes-Aptitude", "1.0.0");
+J.CLASS.EXT.APT.Metadata = new J_ClassAptPluginMetadata("J-Classes-Aptitude", "1.1.0");
 /**
 * A collection of all aliased methods for this plugin.
 */

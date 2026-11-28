@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.0.0 CLASS] Unlockable classes, and a scene to review and change them.
+ * [v1.0.1 CLASS] Unlockable classes, and a scene to review and change them.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -143,7 +143,7 @@ var J_ClassPluginMetadata = class extends PluginMetadata {
 */
 globalThis.J ||= {};
 (() => {
-	const requiredBaseVersion = "4.0.0";
+	const requiredBaseVersion = "4.5.0";
 	const hasBaseRequirement = J.BASE.Helpers.satisfies(J.BASE.Metadata.Version, requiredBaseVersion);
 	if (hasBaseRequirement === false) {
 		throw new Error(`Either missing J-Base or has a lower version than the required: ${requiredBaseVersion}`);
@@ -165,7 +165,7 @@ J.CLASS.EXT ||= {};
 /**
 * The metadata associated with this plugin.
 */
-J.CLASS.Metadata = new J_ClassPluginMetadata("J-Classes", "1.0.0");
+J.CLASS.Metadata = new J_ClassPluginMetadata("J-Classes", "1.0.1");
 /**
 * A collection of all aliased methods for this plugin.
 */

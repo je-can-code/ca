@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v2.1.1 MESSAGE] Gives access to more message window functionality.
+ * [v2.1.2 MESSAGE] Gives access to more message window functionality.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -374,7 +374,7 @@ J.MESSAGE = {};
 /**
 * The `metadata` associated with this plugin, such as version.
 */
-J.MESSAGE.Metadata = new J_MessagePluginMetadata("J-Message", "2.1.1");
+J.MESSAGE.Metadata = new J_MessagePluginMetadata("J-Message", "2.1.2");
 /**
 * A collection of all base aliases.
 */

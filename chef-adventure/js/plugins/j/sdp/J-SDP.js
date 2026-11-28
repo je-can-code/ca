@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v4.10.1 SDP] Enables the SDP system, aka Stat Distribution Panels.
+ * [v4.10.2 SDP] Enables the SDP system, aka Stat Distribution Panels.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -3484,7 +3484,7 @@ J.SDP = {};
 /**
 * The metadata associated with this plugin.
 */
-J.SDP.Metadata = new J_SdpPluginMetadata("J-SDP", "4.10.1");
+J.SDP.Metadata = new J_SdpPluginMetadata("J-SDP", "4.10.2");
 /**
 * A collection of all aliased methods for this plugin.
 */
