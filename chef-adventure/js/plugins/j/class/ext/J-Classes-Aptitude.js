@@ -765,6 +765,11 @@ var Window_ClassSkillPurchase = class Window_ClassSkillPurchase extends Window_C
 	*/
 	static PRICE_COLOR_INDEX = 18;
 	/**
+	* The color the rule under the arithmetic is drawn in: the same gray the amounts' leading zeros are dimmed to.
+	* @type {number}
+	*/
+	static RULE_COLOR_INDEX = 8;
+	/**
 	* Constructor.
 	* @param {Rectangle} rect The rectangle to draw the window in.
 	*/
@@ -874,9 +879,22 @@ var Window_ClassSkillPurchase = class Window_ClassSkillPurchase extends Window_C
 		y += this.lineHeight();
 		this.drawSummaryAmount("Cost", price, priceColor, x, y, width);
 		y += this.lineHeight();
-		this.drawHorizontalLine(x, y - 4, width);
+		this.drawReceiptRule(x, y - 4, width);
 		this.drawSummaryAmount(`Remaining ${apName}`, remaining, labelColor, x, y, width);
 		this.resetFontSettings();
+	}
+	/**
+	* Draws the rule under the summary's arithmetic: a thin gray line, the way a receipt rules off its total.
+	*
+	* Filled directly rather than through the engine's own rectangle, which paints its outline color first. At
+	* two pixels tall that outline is all it draws, and the outline is dark enough to vanish on a dark window.
+	* @param {number} x The rule's left edge.
+	* @param {number} y The rule's y coordinate.
+	* @param {number} width The rule's width.
+	*/
+	drawReceiptRule(x, y, width) {
+		const ruleColor = ColorManager.textColor(Window_ClassSkillPurchase.RULE_COLOR_INDEX);
+		this.contents.fillRect(x, y, width, 2, ruleColor);
 	}
 	/**
 	* Draws one line of the summary: its label on the left, and its amount right-aligned and padded, so the three
