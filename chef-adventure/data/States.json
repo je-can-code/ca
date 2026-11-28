@@ -2211,7 +2211,7 @@
   {
     "id": 72,
     "name": "Null Acid",
-    "note": "\u003cstackMax:25\u003e\n\u003chpFormula:[a.hp*0.02]\u003e\n\u003cstateDuration:60\u003e\n\u003ctype:poison\u003e\n\u003cstackOnExpire\u003e",
+    "note": "<type:negative>\n\u003cstackMax:25\u003e\n\u003chpFormula:[a.hp*0.02]\u003e\n\u003cstateDuration:60\u003e\n\u003ctype:poison\u003e\n\u003cstackOnExpire\u003e",
     "description": "",
     "iconIndex": 3819,
     "traits": [],
@@ -2237,7 +2237,7 @@
   {
     "id": 73,
     "name": "Creeping Tendrils",
-    "note": "\u003cstackMax:25\u003e\n\u003cindefiniteState\u003e\n\u003cspeedBoost:-3\u003e\n\u003ctype:poison\u003e",
+    "note": "<type:negative>\n\u003cstackMax:25\u003e\n\u003cindefiniteState\u003e\n\u003cspeedBoost:-3\u003e\n\u003ctype:poison\u003e",
     "description": "",
     "iconIndex": 3823,
     "traits": [],
@@ -2263,7 +2263,7 @@
   {
     "id": 74,
     "name": "Corroding Resistance",
-    "note": "\u003cstackMax:50\u003e\n\u003cindefiniteState\u003e\n\u003ctype:poison\u003e",
+    "note": "<type:negative>\n\u003cstackMax:50\u003e\n\u003cindefiniteState\u003e\n\u003ctype:poison\u003e",
     "description": "",
     "iconIndex": 3820,
     "traits": [
