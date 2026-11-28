@@ -166,7 +166,8 @@ flagged at a lower level, as notes.
   `[74, 72, 100]` and `<thisBonusDamageIfState:[72, 300]>` (+300%, so x4), and both descriptions say so.
   - **Live, 20 trials each through `Game_Action#apply` on the Parry Floor dummy:** the first hit left 72 alone 20/20
     and the second added the gated state 20/20, for both skills. Crashdown's median damage went 148 -> 592 (x4.00).
-  - **Still open:** whether 72-74 should also carry `<type:negative>`.
+  - **Settled 2026-11-28, his call:** they're debuffs, so 72-74 carry `<type:negative>` beside `<type:poison>`, and
+    luck and curses treat them as harm.
 
 **State refresh diminishing returns never engage (J-ABS).**
 - **What it should do:** CA's J-ABS settings cut each repeat refresh of a state by 120 frames
