@@ -541,6 +541,10 @@ ApManager.gainAp = function(actor, amount, cause = "victory") {
 };
 /**
 * Awards typed AP to the given actor for teachables matching the `domain` and `id`.
+*
+* Typed AP only ever fills the typed skills of a source that is earned. A source claimed by another acquisition
+* method collects plain AP alone: whatever that method does with AP, AP meant for one kind of skill has no part
+* in it.
 * @param {Game_Actor} actor The actor gaining AP.
 * @param {number} amount The amount of AP awarded.
 * @param {string} domain The domain key ('element' | 'weaponType' | 'skillType').
@@ -552,6 +556,7 @@ ApManager.gainTypedAp = function(actor, amount, domain, id, cause = "typed") {
 	const dom = String(domain).trim().toLowerCase();
 	const sources = this.activeTeachables(actor);
 	sources.forEach(({ key, teachables }) => {
+		if (this.isEarnedSource(actor, key) === false) return;
 		const matches = teachables.filter((teachable) => {
 			if (teachable.isTyped() === false) return false;
 			const apTypeKey = teachable.apTypeKey();
@@ -565,12 +570,17 @@ ApManager.gainTypedAp = function(actor, amount, domain, id, cause = "typed") {
 };
 /**
 * Routes untyped AP to only untyped teachables (those lacking `apType`).
+*
+* The award is scaled by the actor's aptitude rate first, exactly as J-Aptitude's own award is- this is what
+* that award becomes once typed AP is installed, so it has to honor everything the original did.
 * @param {Game_Actor} actor The actor gaining AP.
 * @param {number} amount The amount of AP awarded.
 * @param {string} cause A short label describing the cause.
 */
 ApManager.gainApUntypedOnly = function(actor, amount, cause = "victory") {
 	if (this.canGainAp(actor, amount) === false) return;
+	const scaledAmount = this.scaledAp(actor, amount);
+	if (scaledAmount === 0) return;
 	const sources = this.activeTeachables(actor);
 	sources.forEach(({ key, teachables }) => {
 		const untypedTeachables = teachables.filter((teachable) => {
@@ -578,7 +588,7 @@ ApManager.gainApUntypedOnly = function(actor, amount, cause = "victory") {
 			return true;
 		});
 		if (untypedTeachables.length === 0) return;
-		this.applyApToSource(actor, key, untypedTeachables, amount, cause);
+		this.applyApToSource(actor, key, untypedTeachables, scaledAmount, cause);
 	});
 };
 /**

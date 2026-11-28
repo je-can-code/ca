@@ -246,11 +246,14 @@ var AptitudeSkill = class {
 	}
 	/**
 	* Learns the skill.
-	* @param {AptitudeProgress} learnedFrom The aptitude from which this skill was learned.
+	*
+	* Only the source's key is kept, rather than anything the source has counted toward the skill. A source
+	* taught some way other than earning may never have counted AP toward it at all.
+	* @param {string} learnedFrom The key of the aptitude source this skill was learned from.
 	*/
 	learnSkill(learnedFrom) {
 		this.learned = true;
-		this._learnedFrom = learnedFrom.key;
+		this._learnedFrom = learnedFrom;
 	}
 	/**
 	* Forgets the skill.
@@ -953,8 +956,7 @@ Game_Actor.prototype.learnAptitudeSkill = function(skillId, sourceKey) {
 		this.setAptitudeSkill(skillId, newAptitudeSkill);
 	}
 	const aptitudeSkill = this.getAptitudeSkill(skillId);
-	const aptitudeProgress = this.getAptitudeProgress(sourceKey);
-	aptitudeSkill.learnSkill(aptitudeProgress);
+	aptitudeSkill.learnSkill(sourceKey);
 };
 /**
 * Creates a new aptitude skill for the given skill id.
@@ -996,6 +998,13 @@ Game_Troop.prototype.aptitudeApTotal = function() {
 //#region src/plugins/apt/core/managers/ApManager.js
 var ApManager = class ApManager {
 	/**
+	* The acquisition method every source teaches by, unless an extension claims it for one of its own: earned.
+	* Each skill an earned source teaches fills from all the AP the source collects, and is learned the moment
+	* its own requirement is met.
+	* @type {string}
+	*/
+	static EARN_METHOD = "earn";
+	/**
 	* Awards AP to the given actor, distributing to all active APT sources
 	* and resolving any skill learns that cross their thresholds.
 	* @param {Game_Actor} actor The actor gaining AP.
@@ -1004,10 +1013,7 @@ var ApManager = class ApManager {
 	*/
 	static gainAp(actor, amount, cause = "victory") {
 		if (this.canGainAp(actor, amount) === false) return;
-		let scaledAmount = amount;
-		if (actor.apr !== 1) {
-			scaledAmount = Math.round(amount * actor.apr);
-		}
+		const scaledAmount = this.scaledAp(actor, amount);
 		if (scaledAmount === 0) return;
 		const teachableSources = this.activeTeachables(actor);
 		teachableSources.forEach((source) => {
@@ -1027,6 +1033,45 @@ var ApManager = class ApManager {
 		return true;
 	}
 	/**
+	* The AP an award comes to once the actor's aptitude rate has been applied to it.
+	*
+	* An identity rate is skipped, so the award passes through at exactly its authored value. A rate of zero,
+	* however, is an actor who has been tagged into earning nothing, and scales the award away entirely.
+	* @param {Game_Actor} actor The actor whose aptitude rate applies.
+	* @param {number} amount The AP awarded, as authored.
+	* @returns {number}
+	*/
+	static scaledAp(actor, amount) {
+		const { apr } = actor;
+		if (apr === 1) return amount;
+		return Math.round(amount * apr);
+	}
+	/**
+	* How a source teaches its skills to an actor: its acquisition method.<br/>
+	* Every source is earned unless an extension says otherwise. Each skill it teaches fills from all the AP it
+	* collects, and is learned the moment its own requirement is met.
+	*
+	* An extension aliases this to claim sources for an acquisition method of its own, and handles the AP those
+	* sources collect itself. This manager only ever hands AP straight to the skills of a source that is earned,
+	* so a source claimed by a method nothing handles simply collects nothing.
+	* @param {Game_Actor} actor The actor the source teaches.
+	* @param {string} sourceKey The stable key of the source being asked about.
+	* @returns {string}
+	*/
+	static acquisitionMethod(actor, sourceKey) {
+		return this.EARN_METHOD;
+	}
+	/**
+	* Determines whether a source teaches as AP is earned: the one acquisition method this manager hands AP to
+	* directly.
+	* @param {Game_Actor} actor The actor the source teaches.
+	* @param {string} sourceKey The stable key of the source being asked about.
+	* @returns {boolean}
+	*/
+	static isEarnedSource(actor, sourceKey) {
+		return this.acquisitionMethod(actor, sourceKey) === this.EARN_METHOD;
+	}
+	/**
 	* Determines whether an actor knows a skill for good: learned, rather than lent. This is what a teachable
 	* marks KNOWN, since there is nothing left for any source to teach.
 	*
@@ -1041,7 +1086,7 @@ var ApManager = class ApManager {
 		return actor.isLearnedSkill(skillId);
 	}
 	/**
-	* The teachings a source offers, cheapest first: the order its ladder of skills is drawn in.
+	* The teachings a source offers, cheapest first: the order an earned source's ladder of skills is drawn in.
 	*
 	* Teachables fed the same AP gather it at the same pace, so among them cheapest first is also soonest first-
 	* the skills already learned settle at the top, and the next one to learn sits just beneath them. Teachings
@@ -1055,6 +1100,22 @@ var ApManager = class ApManager {
 	static teachingsByCost(source) {
 		const teachables = [...source.aptitudeTeachings];
 		return teachables.sort((left, right) => left.requiredAp - right.requiredAp);
+	}
+	/**
+	* The teachings a source offers, in the order its ladder of skills is drawn: cheapest first for a source
+	* that is earned, and as written for one taught any other way.
+	*
+	* Cheapest first only means soonest first while every skill fills from the same AP at once. A source taught
+	* any other way says nothing about which of its skills comes next, so it keeps the order its author wrote
+	* them in- the tags are the path through the ladder they meant it to be read in.
+	* @param {Game_Actor} actor The actor the source teaches.
+	* @param {RPG_Base} source The aptitude source whose teachings are listed.
+	* @returns {AptitudeTeachable[]}
+	*/
+	static teachingsInDrawOrder(actor, source) {
+		const sourceKey = this.deriveKey(source);
+		if (this.isEarnedSource(actor, sourceKey) === true) return this.teachingsByCost(source);
+		return [...source.aptitudeTeachings];
 	}
 	/**
 	* Derives a stable key for a source.
@@ -1218,6 +1279,10 @@ var ApManager = class ApManager {
 	}
 	/**
 	* Applies AP to all relevant skill tracks for a single source, then resolves learns.
+	*
+	* Only a source that is earned fills its skills this way. One claimed by any other acquisition method is
+	* left untouched here, for the extension that claimed it to handle- which it does by extending this, the one
+	* place every AP award reaches a source.
 	* @param {Game_Actor} actor The actor gaining AP.
 	* @param {string} sourceKey The stable key for this source.
 	* @param {AptitudeTeachable[]} teachables The skills this source teaches.
@@ -1225,6 +1290,7 @@ var ApManager = class ApManager {
 	* @param {string} cause The cause string for debugging/toasts.
 	*/
 	static applyApToSource(actor, sourceKey, teachables, amount, cause) {
+		if (this.isEarnedSource(actor, sourceKey) === false) return;
 		teachables.forEach((teachable) => {
 			const { skillId, requiredAp } = teachable;
 			if (actor.hasLearnedAptitudeSkill(skillId)) return;
@@ -1270,6 +1336,23 @@ var ApManager = class ApManager {
 		});
 	}
 	/**
+	* Teaches an actor a skill for good on behalf of one of their aptitude sources. The aptitude record notes
+	* which source taught it, and the engine learns the skill if the actor did not already know it.
+	*
+	* Every acquisition method ends here, however the skill was paid for. A skill bought from a class is learned
+	* exactly the way one earned from a sword is, so mastery- and anything else watching for learned skills-
+	* cannot tell the two apart.
+	* @param {Game_Actor} actor The actor learning the skill.
+	* @param {string} sourceKey The stable key of the source teaching it.
+	* @param {number} skillId The id of the skill being learned.
+	*/
+	static learnFromSource(actor, sourceKey, skillId) {
+		actor.learnAptitudeSkill(skillId, sourceKey);
+		if (actor.isLearnedSkill(skillId) === false) {
+			actor.learnSkill(skillId);
+		}
+	}
+	/**
 	* Resolves learning the skill permanently and emits any feedback.
 	* @param {Game_Actor} actor The actor learning a skill.
 	* @param {string} sourceKey The source that triggered the learn.
@@ -1277,10 +1360,7 @@ var ApManager = class ApManager {
 	* @param {string} cause A short label describing why this occurred.
 	*/
 	static #resolveLearn(actor, sourceKey, skillId, cause) {
-		actor.learnAptitudeSkill(skillId, sourceKey);
-		if (actor.isLearnedSkill(skillId) === false) {
-			actor.learnSkill(skillId);
-		}
+		this.learnFromSource(actor, sourceKey, skillId);
 		this.#handleSkillLearnedLog(actor, sourceKey, skillId);
 	}
 	/**
@@ -1980,9 +2060,14 @@ var Window_AptitudeAggregateDetails = class extends Window_Base {
 //#endregion
 //#region src/plugins/apt/core/windows/Window_AptitudeSourceDetails.js
 /**
-* A window displaying details about a specific aptitude source.
+* A window displaying details about a specific aptitude source: a header naming it, then the ladder of skills
+* it teaches.
+*
+* The page is drawn whole, in one pass, but the ladder's rows can also be selected. The window is only ever
+* read in the aptitude scene, which never activates it. A scene that lets the player pick a skill off the
+* ladder activates it, and gets a cursor over the rows exactly where they were drawn.
 */
-var Window_AptitudeSourceDetails = class extends Window_Base {
+var Window_AptitudeSourceDetails = class extends Window_Selectable {
 	/**
 	* The actor bound to this window.
 	* @type {Game_Actor|null}
@@ -1999,6 +2084,11 @@ var Window_AptitudeSourceDetails = class extends Window_Base {
 	*/
 	_nextY = 0;
 	/**
+	* The y position the ladder's first row was drawn at, which is where the cursor finds it too.
+	* @type {number}
+	*/
+	_ladderY = 0;
+	/**
 	* Constructor.
 	* @param {Rectangle} rect The rectangle to draw the window in.
 	*/
@@ -2014,6 +2104,7 @@ var Window_AptitudeSourceDetails = class extends Window_Base {
 		this._actor = null;
 		this._source = null;
 		this._nextY = 0;
+		this._ladderY = 0;
 	}
 	/**
 	* Gets the actor that is bound to this window.
@@ -2058,6 +2149,78 @@ var Window_AptitudeSourceDetails = class extends Window_Base {
 	*/
 	setNextY(y) {
 		this._nextY = y;
+	}
+	/**
+	* The y position the ladder's first row was drawn at.
+	* @returns {number}
+	*/
+	ladderY() {
+		return this._ladderY;
+	}
+	/**
+	* Sets the y position the ladder's first row was drawn at.
+	* @param {number} y The y position to set.
+	*/
+	setLadderY(y) {
+		this._ladderY = y;
+	}
+	/**
+	* Every teachable on the ladder, in the order it is drawn- or none at all, while the window has no source to
+	* show or nobody it would teach.
+	* @returns {AptitudeTeachable[]}
+	*/
+	teachables() {
+		if (!this.source() || !this.actor()) return [];
+		return ApManager.teachingsInDrawOrder(this.actor(), this.source());
+	}
+	/**
+	* The teachable the cursor is on.
+	* @returns {AptitudeTeachable|null} The highlighted teachable, or null while the cursor is on none.
+	*/
+	currentTeachable() {
+		return this.teachables()[this.index()] ?? null;
+	}
+	/**
+	* Overrides {@link Window_Selectable#maxItems}.<br/>
+	* Every row on the ladder is an item the cursor can rest on.
+	* @returns {number}
+	*/
+	maxItems() {
+		return this.teachables().length;
+	}
+	/**
+	* Overrides {@link Window_Selectable#itemHeight}.<br/>
+	* One ladder row tall, the same height the rows are drawn at.
+	* @returns {number}
+	*/
+	itemHeight() {
+		return this.lineHeight();
+	}
+	/**
+	* Overrides {@link Window_Selectable#itemRect}.<br/>
+	* Places each row beneath everything drawn above the ladder.
+	*
+	* The header and the section title share the page with the rows, so a row's place is only known once the
+	* page above it is drawn. {@link #drawSourceDetails} records where the first row went.
+	* @param {number} index The index of the row.
+	* @returns {Rectangle}
+	*/
+	itemRect(index) {
+		const rect = super.itemRect(index);
+		rect.y += this.ladderY();
+		return rect;
+	}
+	/**
+	* Overrides {@link Window_Selectable#paint}.<br/>
+	* Draws the whole page in one pass, rather than item by item.
+	*
+	* The rows are only part of what this window draws, since the header and the section title sit above them.
+	* So the selectable machinery is borrowed for its cursor and its input alone, and the page is drawn by
+	* {@link #drawContent} as it always was.
+	*/
+	paint() {
+		this.clearContent();
+		this.drawContent();
 	}
 	/**
 	* Implements {@link #drawContent}.<br/>
@@ -2106,12 +2269,14 @@ var Window_AptitudeSourceDetails = class extends Window_Base {
 	* This includes the learnable skills and their progress.
 	*/
 	drawSourceDetails() {
-		const source = this.source();
+		const sourceKey = ApManager.deriveKey(this.source());
 		const baseY = this.nextY();
 		this.drawTextEx(`\\I[79]\\C[16]Skills\\C[0]`, this.contentLeft(), baseY, this.contentsWidth());
+		this.drawSkillsExtensionData(sourceKey, baseY);
 		const updatedY = baseY + this.lineHeight();
 		this.setNextY(updatedY);
-		const teachables = ApManager.teachingsByCost(source);
+		this.setLadderY(updatedY);
+		const teachables = this.teachables();
 		if (teachables.length === 0) {
 			this.resetTextColor();
 			this.drawText("No teachable skills available.", this.contentLeft(), this.nextY(), this.contentsWidth());
@@ -2124,17 +2289,32 @@ var Window_AptitudeSourceDetails = class extends Window_Base {
 	* @param {AptitudeTeachable} teachable The teachable to render.
 	*/
 	drawTeachable(teachable) {
-		const actor = this.actor();
 		const sourceKey = ApManager.deriveKey(this.source());
 		const x = this.contentLeft();
 		const nextY = this.nextY();
 		const leftW = Math.floor(this.contentsWidth() * .6);
-		const { requiredAp, skillId } = teachable;
-		const skill = actor.skill(skillId);
-		const learning = actor.getAptitudeLearning(sourceKey, skillId);
-		const hasLearning = learning !== null;
+		const skill = this.actor().skill(teachable.skillId);
 		this.drawTextEx(`\\I[${skill.iconIndex}]${skill.name}`, x, nextY, leftW);
 		this.drawExtensionData(teachable, sourceKey, x + leftW, nextY);
+		this.drawTeachableProgress(teachable, sourceKey);
+		this.setNextY(nextY + this.lineHeight());
+	}
+	/**
+	* Draws how far along the actor is with a teachable, at the right of its row. That is DONE once it is
+	* learned from this source and KNOWN once it is known for good some other way. Otherwise it is the AP
+	* gathered toward it over the AP it needs, beside a gauge of the same.
+	*
+	* This is how a source that is earned reads. An extension whose acquisition method reads differently
+	* extends this for the sources it claims.
+	* @param {AptitudeTeachable} teachable The teachable whose progress is drawn.
+	* @param {string} sourceKey The stable key of the source being displayed.
+	*/
+	drawTeachableProgress(teachable, sourceKey) {
+		const actor = this.actor();
+		const nextY = this.nextY();
+		const { requiredAp, skillId } = teachable;
+		const learning = actor.getAptitudeLearning(sourceKey, skillId);
+		const hasLearning = learning !== null;
 		const currentAp = hasLearning ? learning.currentAp : 0;
 		const learned = hasLearning && learning.isLearned() === true;
 		const knownElsewhere = learned === false && ApManager.isSkillKnownForGood(actor, skillId);
@@ -2159,7 +2339,6 @@ var Window_AptitudeSourceDetails = class extends Window_Base {
 		if (shouldDrawGauge === true) {
 			this.drawTeachableGauge(currentAp, requiredAp);
 		}
-		this.setNextY(nextY + this.lineHeight());
 	}
 	/**
 	* Draws a gauge for a teachable skill.
@@ -2183,6 +2362,12 @@ var Window_AptitudeSourceDetails = class extends Window_Base {
 	* @param {number} y - The row's y coordinate.
 	*/
 	drawExtensionData(teachable, sourceKey, x, y) {}
+	/**
+	* Extension hook for drawing additional information on the line titling the ladder, beside the word Skills.
+	* @param {string} sourceKey - The stable key for the source currently displayed.
+	* @param {number} y - The title line's y coordinate.
+	*/
+	drawSkillsExtensionData(sourceKey, y) {}
 	/**
 	* The x the details' section headers and rows start at.
 	*

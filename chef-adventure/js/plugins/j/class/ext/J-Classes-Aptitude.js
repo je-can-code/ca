@@ -18,12 +18,24 @@
  * Please refer to J-Classes-Aptitude's book for more details:
  * https://github.com/je-can-code/rmmz-plugins/blob/main/docs/plugins/class/ext/apt/index.md
  * ============================================================================
+ *
+ * @param parentConfig
+ * @text SETUP
+ *
+ * @param buy-class-skills
+ * @parent parentConfig
+ * @type boolean
+ * @text Buy Class Skills
+ * @desc When ON, classes sell their skills for the AP earned while wearing them, instead of teaching each one as AP fills it.
+ * @on Buy
+ * @off Earn
+ * @default false
  */
 //endregion annotations
 
 //#region src/plugins/class/ext/apt/_metadata/_pluginMetadata.js
 /**
-* The metadata for J-Classes-Aptitude, which has nothing to configure.
+* The metadata for J-Classes-Aptitude: whether classes sell their skills, rather than teach them as AP is earned.
 */
 var J_ClassAptPluginMetadata = class extends PluginMetadata {
 	/**
@@ -33,6 +45,25 @@ var J_ClassAptPluginMetadata = class extends PluginMetadata {
 	*/
 	constructor(name, version) {
 		super(name, version);
+	}
+	/**
+	* Extends {@link #postInitialize}.<br>
+	* Includes translation of plugin parameters.
+	*/
+	postInitialize() {
+		super.postInitialize();
+		this.initializeMetadata();
+	}
+	/**
+	* Initializes the metadata associated with this plugin.
+	*/
+	initializeMetadata() {
+		/**
+		* Whether classes sell their skills for the AP banked with them, rather than teaching each one as AP fills it.
+		* Off unless the game turns it on, which leaves classes teaching the way every other aptitude source does.
+		* @type {boolean}
+		*/
+		this.buyClassSkills = this.parsedPluginParameters["buy-class-skills"] === "true";
 	}
 };
 
@@ -71,14 +102,18 @@ J.CLASS.EXT.APT.Metadata = new J_ClassAptPluginMetadata("J-Classes-Aptitude", "1
 * A collection of all aliased methods for this plugin.
 */
 J.CLASS.EXT.APT.Aliased = {};
+J.CLASS.EXT.APT.Aliased.ApManager = new Map();
+J.CLASS.EXT.APT.Aliased.Game_Actor = new Map();
 J.CLASS.EXT.APT.Aliased.Scene_Classes = new Map();
+J.CLASS.EXT.APT.Aliased.Window_AptitudeSourceDetails = new Map();
 J.CLASS.EXT.APT.Aliased.Window_ClassList = new Map();
 
 //#endregion
 //#region src/plugins/class/ext/apt/managers/ClassAptitudeManager.js
 /**
-* Answers what the class scene asks about a class's aptitude learnings: how many an actor has learned, and
-* whether they have learned them all.
+* Answers what the class scene asks about a class's aptitude learnings: how many an actor has learned, whether
+* they have learned them all and, once classes sell their skills, what each one costs and whether it can be
+* bought.
 *
 * Progress is read per skill rather than per source, the same way J-Aptitude grants it. A skill learned
 * from one class counts for every other class that teaches it too, which is also why a class stops handing
@@ -91,6 +126,37 @@ var ClassAptitudeManager = class {
 	* @type {number}
 	*/
 	static MASTERED_COLOR_INDEX = 11;
+	/**
+	* The color something that cannot be picked is drawn in: a skill known some other way, and a skill the class
+	* has yet to bank enough AP to pay for.
+	* @type {number}
+	*/
+	static DIMMED_COLOR_INDEX = 7;
+	/**
+	* The color a skill the class can afford is drawn in: the menus' own normal color.
+	* @type {number}
+	*/
+	static AFFORDABLE_COLOR_INDEX = 0;
+	/**
+	* The acquisition method every class teaches by once classes sell their skills: bought. The AP a class
+	* collects while worn is banked with it, and spent on whichever of its skills the actor chooses.
+	* @type {string}
+	*/
+	static BUY_METHOD = "buy";
+	/**
+	* The standings an actor can have with a skill a class sells, each read off at the right of its row.
+	* - Learned: learned from this class already, however it was paid for.
+	* - Known: learned from another source, or known for good some other way, leaving nothing to buy.
+	* - Affordable: still for sale, and the class has the AP banked to pay for it.
+	* - Unaffordable: still for sale, but the class has yet to bank enough to pay for it.
+	* @type {{Learned: string, Known: string, Affordable: string, Unaffordable: string}}
+	*/
+	static PurchaseStatus = {
+		Learned: "learned",
+		Known: "known",
+		Affordable: "affordable",
+		Unaffordable: "unaffordable"
+	};
 	/**
 	* The constructor is not designed to be called.
 	* This is a static class.
@@ -155,10 +221,297 @@ var ClassAptitudeManager = class {
 		const skillIds = new Set(skillIdArrays.flat());
 		return [...skillIds].sort((left, right) => left - right);
 	}
+	/**
+	* Determines whether classes sell their skills, rather than teaching each one as AP fills it.
+	* @returns {boolean}
+	*/
+	static isBuyingClassSkills() {
+		return J.CLASS.EXT.APT.Metadata.buyClassSkills;
+	}
+	/**
+	* Determines whether an aptitude source's key names a class.
+	* @param {string} sourceKey The stable key of an aptitude source.
+	* @returns {boolean}
+	*/
+	static isClassSourceKey(sourceKey) {
+		const { types } = ApManager.parseKey(sourceKey);
+		return types[types.length - 1] === "class";
+	}
+	/**
+	* Determines whether this plugin claims an aptitude source for buying- which, once classes sell their skills,
+	* is every class, and nothing else.
+	* @param {string} sourceKey The stable key of an aptitude source.
+	* @returns {boolean}
+	*/
+	static isClaimedForBuying(sourceKey) {
+		if (this.isBuyingClassSkills() === false) return false;
+		return this.isClassSourceKey(sourceKey);
+	}
+	/**
+	* Determines whether an aptitude source is a class the actor buys from: a class whose acquisition method, once
+	* every extension has had its say, is buying.
+	*
+	* This is what banking and drawing go by, rather than the claim alone. An extension that claims a class for some
+	* method of its own after this one is respected, and a source another extension sells has no class bank to pay
+	* into.
+	* @param {Game_Actor} actor The actor the source teaches.
+	* @param {string} sourceKey The stable key of an aptitude source.
+	* @returns {boolean}
+	*/
+	static isBoughtClassSource(actor, sourceKey) {
+		if (this.isClassSourceKey(sourceKey) === false) return false;
+		return ApManager.acquisitionMethod(actor, sourceKey) === this.BUY_METHOD;
+	}
+	/**
+	* The stable key J-Aptitude knows a class by, as an aptitude source.
+	* @param {number} classId The id of the class.
+	* @returns {string}
+	*/
+	static classSourceKey(classId) {
+		return ApManager.deriveKey($dataClasses[classId]);
+	}
+	/**
+	* Determines whether the player can move across into a class's ladder to buy from it. That takes a class
+	* whose details are showing at all, and one that teaches something to rest the cursor on.
+	* @param {Game_Actor} actor The actor whose classes are shown.
+	* @param {number} classId The id of the highlighted class.
+	* @returns {boolean}
+	*/
+	static canBrowseSkills(actor, classId) {
+		if (ClassManager.isClassRevealed(actor, classId) === false) return false;
+		return $dataClasses[classId].aptitudeTeachings.length > 0;
+	}
+	/**
+	* Determines whether an actor still has a skill to learn: one they have neither learned through any aptitude
+	* nor come to know for good some other way.
+	* @param {Game_Actor} actor The actor being asked about.
+	* @param {number} skillId The id of the skill being asked about.
+	* @returns {boolean}
+	*/
+	static isStillToLearn(actor, skillId) {
+		if (actor.hasLearnedAptitudeSkill(skillId) === true) return false;
+		return ApManager.isSkillKnownForGood(actor, skillId) === false;
+	}
+	/**
+	* Determines whether a class still has anything to sell an actor. A class with nothing left stops banking AP,
+	* the same way an earned source stops collecting once its whole ladder is learned.
+	*
+	* Always read from everything the class teaches, never from whatever subset an award happened to be handed-
+	* typed AP's own routing hands a source only the skills of one kind.
+	* @param {Game_Actor} actor The actor whose standing is read.
+	* @param {number} classId The id of the class being asked about.
+	* @returns {boolean}
+	*/
+	static hasSkillsToBuy(actor, classId) {
+		return $dataClasses[classId].aptitudeTeachings.some((teachable) => this.isStillToLearn(actor, teachable.skillId));
+	}
+	/**
+	* Determines whether an actor learned a skill from this very class- bought from it, or earned in it before
+	* classes sold their skills.
+	* @param {Game_Actor} actor The actor being asked about.
+	* @param {number} classId The id of the class being asked about.
+	* @param {number} skillId The id of the skill being asked about.
+	* @returns {boolean}
+	*/
+	static isLearnedFromClass(actor, classId, skillId) {
+		if (actor.hasLearnedAptitudeSkill(skillId) === false) return false;
+		const learnedFrom = actor.getAptitudeSkill(skillId).learnedFrom();
+		return learnedFrom === this.classSourceKey(classId);
+	}
+	/**
+	* An actor's standing with one skill a class sells: learned from it already, known some other way, or still
+	* for sale- and if so, whether the class has banked enough to pay for it.
+	* @param {Game_Actor} actor The actor whose standing is read.
+	* @param {number} classId The id of the class selling the skill.
+	* @param {AptitudeTeachable} teachable The skill on the class's ladder.
+	* @returns {string} One of {@link ClassAptitudeManager.PurchaseStatus}.
+	*/
+	static purchaseStatus(actor, classId, teachable) {
+		const { skillId, requiredAp } = teachable;
+		if (this.isLearnedFromClass(actor, classId, skillId) === true) return this.PurchaseStatus.Learned;
+		if (this.isStillToLearn(actor, skillId) === false) return this.PurchaseStatus.Known;
+		if (actor.classAp(classId) >= requiredAp) return this.PurchaseStatus.Affordable;
+		return this.PurchaseStatus.Unaffordable;
+	}
+	/**
+	* What a skill's row reads at its right edge in a class that sells its skills: DONE once it was learned there,
+	* KNOWN once it is known some other way, and otherwise its price.
+	*
+	* The price is a bare number. The AP the class has banked heads the ladder once, in the same units, which is
+	* all the rows beneath it need.
+	* @param {string} status The actor's standing with the skill, one of {@link ClassAptitudeManager.PurchaseStatus}.
+	* @param {AptitudeTeachable} teachable The skill on the class's ladder.
+	* @returns {string}
+	*/
+	static purchaseStatusText(status, teachable) {
+		switch (status) {
+			case this.PurchaseStatus.Learned: return "DONE";
+			case this.PurchaseStatus.Known: return "KNOWN";
+			default: return `${teachable.requiredAp}`;
+		}
+	}
+	/**
+	* The color a skill's row reads in at its right edge: green once it was learned there, the normal color while
+	* the class can afford it, and dimmed while it cannot be picked at all.
+	* @param {string} status The actor's standing with the skill, one of {@link ClassAptitudeManager.PurchaseStatus}.
+	* @returns {number}
+	*/
+	static purchaseStatusColorIndex(status) {
+		switch (status) {
+			case this.PurchaseStatus.Learned: return this.MASTERED_COLOR_INDEX;
+			case this.PurchaseStatus.Affordable: return this.AFFORDABLE_COLOR_INDEX;
+			default: return this.DIMMED_COLOR_INDEX;
+		}
+	}
+	/**
+	* The AP a class has banked for an actor, as it heads the class's ladder.
+	* @param {Game_Actor} actor The actor whose bank is read.
+	* @param {number} classId The id of the class whose bank is read.
+	* @returns {string}
+	*/
+	static bankedApText(actor, classId) {
+		return `${actor.classAp(classId)} ${TextManager.apPoints()}`;
+	}
+	/**
+	* Determines whether an actor can buy a skill from a class right now. The class has to be bought from, the
+	* skill has to still be for sale, and the class has to have banked enough to pay for it.
+	* @param {Game_Actor} actor The actor buying.
+	* @param {number} classId The id of the class selling the skill.
+	* @param {AptitudeTeachable} teachable The skill on the class's ladder.
+	* @returns {boolean}
+	*/
+	static canBuyTeachable(actor, classId, teachable) {
+		const sourceKey = this.classSourceKey(classId);
+		if (this.isBoughtClassSource(actor, sourceKey) === false) return false;
+		return this.purchaseStatus(actor, classId, teachable) === this.PurchaseStatus.Affordable;
+	}
+	/**
+	* What the purchase confirmation lays out for a skill: the class and the skill, the AP the class has banked,
+	* the skill's price, and what the bank is left with once it is paid.
+	* @param {Game_Actor} actor The actor buying.
+	* @param {number} classId The id of the class selling the skill.
+	* @param {AptitudeTeachable} teachable The skill on the class's ladder.
+	* @returns {{className: string, skill: RPG_Skill, balance: number, price: number, remaining: number}}
+	*/
+	static purchaseSummary(actor, classId, teachable) {
+		const balance = actor.classAp(classId);
+		const price = teachable.requiredAp;
+		return {
+			className: $dataClasses[classId].name,
+			skill: actor.skill(teachable.skillId),
+			balance,
+			price,
+			remaining: balance - price
+		};
+	}
+	/**
+	* Buys a skill from a class: the class's bank pays its price, and the actor learns it for good.
+	*
+	* A purchase the actor cannot make right now simply does not happen, so a bank can never be spent below
+	* zero. Once paid for, the skill is learned through the very same call an earned skill is, so the class
+	* counts toward mastery and anything watching for learned skills hears about it.
+	* @param {Game_Actor} actor The actor buying.
+	* @param {number} classId The id of the class selling the skill.
+	* @param {AptitudeTeachable} teachable The skill on the class's ladder.
+	*/
+	static buyTeachable(actor, classId, teachable) {
+		if (this.canBuyTeachable(actor, classId, teachable) === false) return;
+		const balance = actor.classAp(classId) - teachable.requiredAp;
+		actor.setClassAp(classId, balance);
+		const sourceKey = this.classSourceKey(classId);
+		ApManager.learnFromSource(actor, sourceKey, teachable.skillId);
+	}
+	/**
+	* Banks AP a class collected while worn, toward buying its skills.
+	*
+	* A class with nothing left to sell banks nothing more, the way an earned source stops collecting once its
+	* ladder is learned. AP taken away, through a plugin command removing AP, can empty a bank but never leave it
+	* owing.
+	* @param {Game_Actor} actor The actor wearing the class.
+	* @param {string} sourceKey The stable key of the class, as an aptitude source.
+	* @param {number} amount The AP collected, or taken away when negative.
+	*/
+	static bankAp(actor, sourceKey, amount) {
+		const { id: classId } = ApManager.parseKey(sourceKey);
+		if (this.hasSkillsToBuy(actor, classId) === false) return;
+		const balance = Math.max(0, actor.classAp(classId) + amount);
+		actor.setClassAp(classId, balance);
+	}
+};
+
+//#endregion
+//#region src/plugins/class/ext/apt/managers/ApManager.js
+/**
+* Extends {@link ApManager.acquisitionMethod}.<br/>
+* Claims every class for buying, once classes sell their skills.
+* @param {Game_Actor} actor The actor the source teaches.
+* @param {string} sourceKey The stable key of the source being asked about.
+* @returns {string}
+*/
+J.CLASS.EXT.APT.Aliased.ApManager.set("acquisitionMethod", ApManager.acquisitionMethod);
+ApManager.acquisitionMethod = function(actor, sourceKey) {
+	const method = J.CLASS.EXT.APT.Aliased.ApManager.get("acquisitionMethod").call(this, actor, sourceKey);
+	if (ClassAptitudeManager.isClaimedForBuying(sourceKey) === true) return ClassAptitudeManager.BUY_METHOD;
+	return method;
+};
+/**
+* Extends {@link ApManager.applyApToSource}.<br/>
+* Also banks the AP a class selling its skills collects, toward buying them.
+*
+* J-Aptitude leaves a bought source untouched, since it only fills the skills of a source that is earned. This
+* is the one place every award reaches a source, plain AP and typed AP's untyped share alike, so it is where a
+* class's bank is paid into.
+* @param {Game_Actor} actor The actor gaining AP.
+* @param {string} sourceKey The stable key for this source.
+* @param {AptitudeTeachable[]} teachables The skills this source teaches.
+* @param {number} amount The AP awarded for this tick.
+* @param {string} cause The cause string for debugging/toasts.
+*/
+J.CLASS.EXT.APT.Aliased.ApManager.set("applyApToSource", ApManager.applyApToSource);
+ApManager.applyApToSource = function(actor, sourceKey, teachables, amount, cause) {
+	J.CLASS.EXT.APT.Aliased.ApManager.get("applyApToSource").call(this, actor, sourceKey, teachables, amount, cause);
+	if (ClassAptitudeManager.isBoughtClassSource(actor, sourceKey) === false) return;
+	ClassAptitudeManager.bankAp(actor, sourceKey, amount);
 };
 
 //#endregion
 //#region src/plugins/class/ext/apt/objects/Game_Actor.js
+/**
+* Extends {@link #initClassMembers}.<br/>
+* Also initializes the AP each class banks toward buying its skills.
+*/
+J.CLASS.EXT.APT.Aliased.Game_Actor.set("initClassMembers", Game_Actor.prototype.initClassMembers);
+Game_Actor.prototype.initClassMembers = function() {
+	J.CLASS.EXT.APT.Aliased.Game_Actor.get("initClassMembers").call(this);
+	/**
+	* The AP each class has banked for this actor toward buying its skills, keyed by class id.
+	*
+	* Only ever filled while classes sell their skills. A class banks the AP the actor earns while wearing it, so
+	* each balance is time spent in that class, waiting to be spent on what it teaches. A class with nothing
+	* banked yet has no entry at all.
+	* @type {Record<number, number>}
+	*/
+	this._j._class._classAp = {};
+};
+/**
+* Gets the AP the given class has banked for this actor.
+*
+* Here for events to ask by script too- a trainer can check `$gameActors.actor(1).classAp(4) >= 500` in a
+* conditional branch before offering something.
+* @param {number} classId The id of the class whose AP is read.
+* @returns {number}
+*/
+Game_Actor.prototype.classAp = function(classId) {
+	return this._j._class._classAp[classId] ?? 0;
+};
+/**
+* Sets the AP the given class has banked for this actor.
+* @param {number} classId The id of the class whose AP is set.
+* @param {number} ap The AP the class now has banked.
+*/
+Game_Actor.prototype.setClassAp = function(classId, ap) {
+	this._j._class._classAp[classId] = ap;
+};
 /**
 * Determines whether this actor has learned everything the given class teaches.
 *
@@ -172,6 +525,56 @@ Game_Actor.prototype.isClassMastered = function(classId) {
 };
 
 //#endregion
+//#region src/plugins/class/ext/apt/windows/Window_AptitudeSourceDetails.js
+/**
+* Extends {@link #drawTeachableProgress}.<br/>
+* Draws a skill on the ladder of a class bought from as something to buy: DONE, KNOWN or its price. There is no
+* gauge, since nothing fills toward a skill paid for outright.
+*
+* Extended on J-Aptitude's own window rather than the class scene's, so the aptitude scene reads a class bought
+* from the same way the class scene does.
+* @param {AptitudeTeachable} teachable The teachable whose progress is drawn.
+* @param {string} sourceKey The stable key of the source being displayed.
+*/
+J.CLASS.EXT.APT.Aliased.Window_AptitudeSourceDetails.set("drawTeachableProgress", Window_AptitudeSourceDetails.prototype.drawTeachableProgress);
+Window_AptitudeSourceDetails.prototype.drawTeachableProgress = function(teachable, sourceKey) {
+	if (ClassAptitudeManager.isBoughtClassSource(this.actor(), sourceKey) === false) {
+		J.CLASS.EXT.APT.Aliased.Window_AptitudeSourceDetails.get("drawTeachableProgress").call(this, teachable, sourceKey);
+		return;
+	}
+	const { id: classId } = ApManager.parseKey(sourceKey);
+	const status = ClassAptitudeManager.purchaseStatus(this.actor(), classId, teachable);
+	const text = ClassAptitudeManager.purchaseStatusText(status, teachable);
+	const colorIndex = ClassAptitudeManager.purchaseStatusColorIndex(status);
+	this.changeTextColor(ColorManager.textColor(colorIndex));
+	this.drawText(text, 0, this.nextY(), this.purchaseStatusRight(), Window_Base.TextAlignments.Right);
+};
+/**
+* Extends {@link #drawSkillsExtensionData}.<br/>
+* Also heads the ladder of a class bought from with the AP it has banked, once, at the right of the line titling
+* its skills.
+* @param {string} sourceKey The stable key for the source currently displayed.
+* @param {number} y The title line's y coordinate.
+*/
+J.CLASS.EXT.APT.Aliased.Window_AptitudeSourceDetails.set("drawSkillsExtensionData", Window_AptitudeSourceDetails.prototype.drawSkillsExtensionData);
+Window_AptitudeSourceDetails.prototype.drawSkillsExtensionData = function(sourceKey, y) {
+	J.CLASS.EXT.APT.Aliased.Window_AptitudeSourceDetails.get("drawSkillsExtensionData").call(this, sourceKey, y);
+	if (ClassAptitudeManager.isBoughtClassSource(this.actor(), sourceKey) === false) return;
+	const { id: classId } = ApManager.parseKey(sourceKey);
+	const text = ClassAptitudeManager.bankedApText(this.actor(), classId);
+	this.resetTextColor();
+	this.drawText(text, 0, y, this.purchaseStatusRight(), Window_Base.TextAlignments.Right);
+};
+/**
+* The x a class's bank and its skills' prices end at, right-aligned against it. That is where the earned
+* ladder's gauges end, since a skill paid for outright has no gauge of its own.
+* @returns {number}
+*/
+Window_AptitudeSourceDetails.prototype.purchaseStatusRight = function() {
+	return this.teachableGaugeX() + this.gaugeWidth();
+};
+
+//#endregion
 //#region src/plugins/class/ext/apt/windows/Window_ClassLearnings.js
 /**
 * The window beside the class's parameters: what the highlighted class keeps known while it is worn, then
@@ -181,6 +584,9 @@ Game_Actor.prototype.isClassMastered = function(classId) {
 * the progress gauges and the typed-AP badge all read exactly as they do in the aptitude scene. Progress is
 * kept per source whether or not that source is worn, which is what lets a class the actor has set aside
 * still show how far along they got.
+*
+* Once classes sell their skills, the ladder is a shop. The class's bank heads it, every row carries its price,
+* and the scene can move the player across into it to pick a skill to buy.
 */
 var Window_ClassLearnings = class extends Window_AptitudeSourceDetails {
 	/**
@@ -203,6 +609,16 @@ var Window_ClassLearnings = class extends Window_AptitudeSourceDetails {
 			return;
 		}
 		this.setSource(dataClass);
+	}
+	/**
+	* Overrides {@link Window_Selectable#isCurrentItemEnabled}.<br/>
+	* Lets a skill be confirmed only when the class can sell it right now, so anything else buzzes.
+	* @returns {boolean}
+	*/
+	isCurrentItemEnabled() {
+		const { id: classId } = this.source();
+		const teachable = this.currentTeachable();
+		return ClassAptitudeManager.canBuyTeachable(this.actor(), classId, teachable);
 	}
 	/**
 	* Overrides {@link Window_AptitudeSourceDetails#drawHeader}.<br/>
@@ -313,7 +729,219 @@ Window_ClassList.prototype.classRightColorIndex = function(dataClass) {
 };
 
 //#endregion
+//#region src/plugins/class/ext/apt/windows/Window_ClassSkillPurchase.js
+/**
+* The window asking whether to buy a skill from a class. It lays out what the skill is, what the class has
+* banked, what the skill costs and what the bank is left with, above the choice to learn it or not.
+*
+* Laid out like the SDP's own confirmation, so buying from a class reads the way spending SDP points does. The
+* skill's name is drawn above the commands rather than as one of them. A command's label is drawn through text
+* codes inside a single row, where a long name would wrap and stack over itself.
+*/
+var Window_ClassSkillPurchase = class Window_ClassSkillPurchase extends Window_Command {
+	/**
+	* The symbol the command confirming a purchase carries, which the scene answers by buying the skill.
+	* @type {string}
+	*/
+	static LEARN_SYMBOL = "learn";
+	/**
+	* The icon the command confirming a purchase wears: the same one the SDP's confirmation upgrades a panel with.
+	* @type {number}
+	*/
+	static LEARN_ICON_INDEX = 91;
+	/**
+	* The icon the command declining a purchase wears: the same one the SDP's confirmation cancels with.
+	* @type {number}
+	*/
+	static CANCEL_ICON_INDEX = 90;
+	/**
+	* The digits every amount in the summary is padded to, so the three line up as one sum.
+	* @type {number}
+	*/
+	static AMOUNT_DIGITS = 5;
+	/**
+	* The color the price is drawn in, as the SDP's confirmation draws a cost: the amount being taken away.
+	* @type {number}
+	*/
+	static PRICE_COLOR_INDEX = 18;
+	/**
+	* Constructor.
+	* @param {Rectangle} rect The rectangle to draw the window in.
+	*/
+	constructor(rect) {
+		super(rect);
+		this.opacity = 255;
+		this.contentsBack.opacity = 255;
+		this.contents.opacity = 255;
+	}
+	/**
+	* Initializes all members of this window.
+	*/
+	initMembers() {
+		/**
+		* What the purchase being confirmed comes to, or null before any purchase has been asked about.
+		* @type {{className: string, skill: RPG_Skill, balance: number, price: number, remaining: number}|null}
+		*/
+		this._summary = null;
+	}
+	/**
+	* Gets what the purchase being confirmed comes to.
+	* @returns {{className: string, skill: RPG_Skill, balance: number, price: number, remaining: number}|null} The
+	* purchase, or null before any purchase has been asked about.
+	*/
+	summary() {
+		return this._summary;
+	}
+	/**
+	* Sets what the purchase being confirmed comes to, and redraws the window to lay it out.
+	* @param {{className: string, skill: RPG_Skill, balance: number, price: number, remaining: number}} summary The
+	* purchase to confirm.
+	*/
+	setSummary(summary) {
+		this._summary = summary;
+		this.refresh();
+	}
+	/**
+	* Overrides {@link Window_Base#updateBackOpacity}.<br/>
+	* Keeps the background solid, the same as the window drawn over it.
+	*/
+	updateBackOpacity() {
+		this.backOpacity = 255;
+	}
+	/**
+	* Overrides {@link Window_Selectable#maxCols}.<br/>
+	* Lays the two commands side by side: learn on the left, cancel on the right.
+	* @returns {number}
+	*/
+	maxCols() {
+		return 2;
+	}
+	/**
+	* Overrides {@link Window_Selectable#colSpacing}.<br/>
+	* Keeps the two choices apart without wasting the row on air.
+	* @returns {number}
+	*/
+	colSpacing() {
+		return 12;
+	}
+	/**
+	* The space the summary takes above the commands: four lines, with the window's padding above them and a
+	* little air beneath. It has to stay in step with {@link #drawSummary}.
+	* @returns {number}
+	*/
+	summaryHeight() {
+		return this.itemPadding() + this.lineHeight() * 4 + 8;
+	}
+	/**
+	* Overrides {@link Window_Selectable#itemRect}.<br/>
+	* Places the commands beneath the summary, so the cursor finds them where they are drawn.
+	* @param {number} index The index of the command.
+	* @returns {Rectangle}
+	*/
+	itemRect(index) {
+		const rect = super.itemRect(index);
+		rect.y += this.summaryHeight();
+		return rect;
+	}
+	/**
+	* Overrides {@link Window_Selectable#paint}.<br/>
+	* Draws the summary first, then the commands beneath it.
+	*/
+	paint() {
+		this.clearContent();
+		this.drawSummary();
+		this.drawAllItems();
+	}
+	/**
+	* Draws what the purchase comes to: the skill, the class's bank, the price and what the bank is left with,
+	* with a line drawn under the arithmetic the way a receipt does.
+	*/
+	drawSummary() {
+		const summary = this.summary();
+		if (summary === null) return;
+		const { className, skill, balance, price, remaining } = summary;
+		const x = this.itemPadding();
+		const width = this.innerWidth - x * 2;
+		let y = this.itemPadding();
+		const apName = TextManager.apPoints();
+		const labelColor = ColorManager.normalColor();
+		const priceColor = ColorManager.textColor(Window_ClassSkillPurchase.PRICE_COLOR_INDEX);
+		this.resetFontSettings();
+		const skillName = this.boldenText(skill.name);
+		this.drawTextEx(`Learn \\I[${skill.iconIndex}]${skillName}?`, x, y, width);
+		y += this.lineHeight();
+		this.drawSummaryAmount(`${className} ${apName}`, balance, labelColor, x, y, width);
+		y += this.lineHeight();
+		this.drawSummaryAmount("Cost", price, priceColor, x, y, width);
+		y += this.lineHeight();
+		this.drawHorizontalLine(x, y - 4, width);
+		this.drawSummaryAmount(`Remaining ${apName}`, remaining, labelColor, x, y, width);
+		this.resetFontSettings();
+	}
+	/**
+	* Draws one line of the summary: its label on the left, and its amount right-aligned and padded, so the three
+	* amounts line up as one sum.
+	* @param {string} label The line's label.
+	* @param {number} amount The line's amount.
+	* @param {string} labelColor The color the label is drawn in.
+	* @param {number} x The line's left edge.
+	* @param {number} y The line's y coordinate.
+	* @param {number} width The line's width.
+	*/
+	drawSummaryAmount(label, amount, labelColor, x, y, width) {
+		this.changeTextColor(labelColor);
+		this.drawText(label, x, y, width, Window_Base.TextAlignments.Left);
+		this.drawStyledZeroPaddedNumber(x, y, amount, width, Window_ClassSkillPurchase.AMOUNT_DIGITS);
+	}
+	/**
+	* Implements {@link Window_Command#makeCommandList}.<br/>
+	* Offers to learn the skill, or to leave it.
+	*/
+	makeCommandList() {
+		const learn = new WindowCommandBuilder("Learn").setSymbol(Window_ClassSkillPurchase.LEARN_SYMBOL).setIconIndex(Window_ClassSkillPurchase.LEARN_ICON_INDEX).build();
+		this.addBuiltCommand(learn);
+		const cancel = new WindowCommandBuilder("Cancel").setSymbol("cancel").setIconIndex(Window_ClassSkillPurchase.CANCEL_ICON_INDEX).build();
+		this.addBuiltCommand(cancel);
+	}
+	/**
+	* Overrides {@link Window_Selectable#playOkSound}.<br/>
+	* Keeps confirming a purchase quiet, since the scene rings it up with the shop's own sound instead.
+	*/
+	playOkSound() {
+		if (this.currentSymbol() === Window_ClassSkillPurchase.LEARN_SYMBOL) return;
+		super.playOkSound();
+	}
+};
+
+//#endregion
 //#region src/plugins/class/ext/apt/scenes/Scene_Classes.js
+/**
+* Extends {@link #initMembers}.<br/>
+* Also initializes what buying from a class takes: the ladder the player moves into, the confirmation, and
+* which side of the screen holds the input.
+*/
+J.CLASS.EXT.APT.Aliased.Scene_Classes.set("initMembers", Scene_Classes.prototype.initMembers);
+Scene_Classes.prototype.initMembers = function() {
+	J.CLASS.EXT.APT.Aliased.Scene_Classes.get("initMembers").call(this);
+	/**
+	* The window listing what the highlighted class teaches, which the player moves into to buy from.
+	* @type {Window_ClassLearnings|null}
+	*/
+	this._j._class._learningsWindow = null;
+	/**
+	* The window confirming a skill's purchase.
+	* @type {Window_ClassSkillPurchase|null}
+	*/
+	this._j._class._purchaseWindow = null;
+	/**
+	* Whether the player is picking a skill off the ladder, rather than a class off the list.
+	*
+	* Kept as a field of its own rather than read off the windows, since the control legend asks about it before
+	* any window exists.
+	* @type {boolean}
+	*/
+	this._j._class._isBrowsingSkills = false;
+};
 /**
 * Extends {@link #sideWindowDefinitions}.<br/>
 * Also places the highlighted class's learnings beside the parameters, after any window placed before it.
@@ -322,8 +950,260 @@ Window_ClassList.prototype.classRightColorIndex = function(dataClass) {
 J.CLASS.EXT.APT.Aliased.Scene_Classes.set("sideWindowDefinitions", Scene_Classes.prototype.sideWindowDefinitions);
 Scene_Classes.prototype.sideWindowDefinitions = function() {
 	const definitions = J.CLASS.EXT.APT.Aliased.Scene_Classes.get("sideWindowDefinitions").call(this);
-	definitions.push({ createWindow: (rectangle) => new Window_ClassLearnings(rectangle) });
+	definitions.push({ createWindow: (rectangle) => this.buildLearningsWindow(rectangle) });
 	return definitions;
+};
+/**
+* Gets the window listing what the highlighted class teaches.
+* @returns {Window_ClassLearnings|null}
+*/
+Scene_Classes.prototype.learningsWindow = function() {
+	return this._j._class._learningsWindow;
+};
+/**
+* Sets the window listing what the highlighted class teaches.
+* @param {Window_ClassLearnings} window The learnings window to track.
+*/
+Scene_Classes.prototype.setLearningsWindow = function(window) {
+	this._j._class._learningsWindow = window;
+};
+/**
+* Gets the window confirming a skill's purchase.
+* @returns {Window_ClassSkillPurchase|null}
+*/
+Scene_Classes.prototype.purchaseWindow = function() {
+	return this._j._class._purchaseWindow;
+};
+/**
+* Sets the window confirming a skill's purchase.
+* @param {Window_ClassSkillPurchase} window The purchase window to track.
+*/
+Scene_Classes.prototype.setPurchaseWindow = function(window) {
+	this._j._class._purchaseWindow = window;
+};
+/**
+* Gets whether the player is picking a skill off the ladder, rather than a class off the list.
+* @returns {boolean}
+*/
+Scene_Classes.prototype.isBrowsingSkills = function() {
+	return this._j._class._isBrowsingSkills;
+};
+/**
+* Sets whether the player is picking a skill off the ladder, rather than a class off the list.
+* @param {boolean} isBrowsingSkills Whether the ladder holds the input.
+*/
+Scene_Classes.prototype.flagBrowsingSkills = function(isBrowsingSkills) {
+	this._j._class._isBrowsingSkills = isBrowsingSkills;
+};
+/**
+* Extends {@link #buildClassListWindow}.<br/>
+* Also lets the D-pad move across from the list into the highlighted class's ladder, once classes sell their
+* skills.
+* @returns {Window_ClassList}
+*/
+J.CLASS.EXT.APT.Aliased.Scene_Classes.set("buildClassListWindow", Scene_Classes.prototype.buildClassListWindow);
+Scene_Classes.prototype.buildClassListWindow = function() {
+	const window = J.CLASS.EXT.APT.Aliased.Scene_Classes.get("buildClassListWindow").call(this);
+	if (ClassAptitudeManager.isBuyingClassSkills() === true) {
+		window.setHandler("focus-next", this.onClassListFocusNext.bind(this));
+	}
+	return window;
+};
+/**
+* Builds the window listing what the highlighted class teaches, wires it for buying from, and tracks it.
+*
+* Its handlers only ever matter once classes sell their skills. Until then nothing moves the player into it,
+* so it never holds the input to answer them.
+* @param {Rectangle} rectangle The space the scene gives the window.
+* @returns {Window_ClassLearnings}
+*/
+Scene_Classes.prototype.buildLearningsWindow = function(rectangle) {
+	const window = new Window_ClassLearnings(rectangle);
+	window.setHandler("ok", this.onLearningOk.bind(this));
+	window.setHandler("cancel", this.onLearningsCancel.bind(this));
+	window.setHandler("focus-prev", this.onLearningsCancel.bind(this));
+	window.onIndexChange = this.onLearningHighlighted.bind(this);
+	this.setLearningsWindow(window);
+	return window;
+};
+/**
+* Extends {@link #createAllWindows}.<br/>
+* Also creates the purchase confirmation, last, so it sits above everything it asks about.
+*/
+J.CLASS.EXT.APT.Aliased.Scene_Classes.set("createAllWindows", Scene_Classes.prototype.createAllWindows);
+Scene_Classes.prototype.createAllWindows = function() {
+	J.CLASS.EXT.APT.Aliased.Scene_Classes.get("createAllWindows").call(this);
+	this.createPurchaseWindow();
+};
+/**
+* Creates the purchase confirmation and adds it to tracking.
+*/
+Scene_Classes.prototype.createPurchaseWindow = function() {
+	const window = this.buildPurchaseWindow();
+	this.setPurchaseWindow(window);
+	this.addWindow(window);
+};
+/**
+* Builds and wires the purchase confirmation, put away until a skill is picked.
+* @returns {Window_ClassSkillPurchase}
+*/
+Scene_Classes.prototype.buildPurchaseWindow = function() {
+	const rectangle = this.purchaseWindowRect();
+	const window = new Window_ClassSkillPurchase(rectangle);
+	window.setHandler(Window_ClassSkillPurchase.LEARN_SYMBOL, this.onPurchaseConfirm.bind(this));
+	window.setHandler("cancel", this.onPurchaseCancel.bind(this));
+	window.deactivate();
+	window.hide();
+	return window;
+};
+/**
+* Builds the rectangle for the purchase confirmation, centered on the screen.
+*
+* Five rows tall: the four lines of the summary, and the row of commands beneath them. As wide as the SDP's
+* own confirmation allows for a long name, while leaving a margin on narrow screens.
+* @returns {Rectangle}
+*/
+Scene_Classes.prototype.purchaseWindowRect = function() {
+	const width = Math.min(Graphics.boxWidth - 48, 600);
+	const height = this.calcWindowHeight(5, true);
+	const x = (Graphics.boxWidth - width) / 2;
+	const y = (Graphics.boxHeight - height) / 2;
+	return new Rectangle(x, y, width, height);
+};
+/**
+* Extends {@link #controlLegendEntries}.<br/>
+* Also teaches how to buy from a class, once classes sell their skills: moving across into the ladder from the
+* list, then learning a skill or backing out once there.
+* @returns {{semantic: (string|string[]), label: string}[]}
+*/
+J.CLASS.EXT.APT.Aliased.Scene_Classes.set("controlLegendEntries", Scene_Classes.prototype.controlLegendEntries);
+Scene_Classes.prototype.controlLegendEntries = function() {
+	const entries = J.CLASS.EXT.APT.Aliased.Scene_Classes.get("controlLegendEntries").call(this);
+	if (ClassAptitudeManager.isBuyingClassSkills() === false) return entries;
+	if (this.isBrowsingSkills() === true) return this.skillLegendEntries();
+	const confirming = entries.filter((entry) => entry.semantic === "ok");
+	const shared = entries.filter((entry) => entry.semantic !== "ok");
+	const browsing = {
+		semantic: "focus-next",
+		label: "learn skills"
+	};
+	return [
+		...confirming,
+		browsing,
+		...shared
+	];
+};
+/**
+* The controls picking a skill off a class's ladder answers to: learning it, and backing out to the list.
+* @returns {{semantic: (string|string[]), label: string}[]}
+*/
+Scene_Classes.prototype.skillLegendEntries = function() {
+	return [{
+		semantic: "ok",
+		label: "learn skill"
+	}, {
+		semantic: ["focus-prev", "cancel"],
+		label: "back"
+	}];
+};
+/**
+* Moves the player across from the list into the highlighted class's ladder, to pick a skill to buy.
+*
+* A "???" class shows no ladder, and a class that teaches nothing has no rows on it. Either way the list keeps
+* the input, since handing it to a window with nothing to rest on would leave nothing able to answer the player.
+*/
+Scene_Classes.prototype.onClassListFocusNext = function() {
+	const { id: classId } = this.highlightedClass();
+	if (ClassAptitudeManager.canBrowseSkills(this.actor(), classId) === false) return;
+	this.flagBrowsingSkills(true);
+	this.classListWindow().deactivate();
+	const learningsWindow = this.learningsWindow();
+	learningsWindow.activate();
+	learningsWindow.select(0);
+	this.showHighlightedSkill();
+	this.refreshControlLegend();
+};
+/**
+* Moves the player back from the ladder to the list.
+*/
+Scene_Classes.prototype.onLearningsCancel = function() {
+	this.flagBrowsingSkills(false);
+	const learningsWindow = this.learningsWindow();
+	learningsWindow.deselect();
+	learningsWindow.deactivate();
+	this.classListWindow().activate();
+	this.refreshDetails();
+	this.refreshControlLegend();
+};
+/**
+* Keeps the description on whichever skill the ladder's cursor moves to, while the player is picking one.
+*/
+Scene_Classes.prototype.onLearningHighlighted = function() {
+	if (this.isBrowsingSkills() === false) return;
+	this.showHighlightedSkill();
+};
+/**
+* Shows the highlighted skill's description in the strip across the top, where the class's own sits otherwise.
+*/
+Scene_Classes.prototype.showHighlightedSkill = function() {
+	const { skillId } = this.learningsWindow().currentTeachable();
+	const skill = this.actor().skill(skillId);
+	this.descriptionWindow().setText(skill.description);
+};
+/**
+* Asks whether to buy the skill the player confirmed on the ladder.
+*
+* The ladder only calls this once it has agreed the skill can be bought, so everything here is laying the
+* purchase out.
+*/
+Scene_Classes.prototype.onLearningOk = function() {
+	const { id: classId } = this.highlightedClass();
+	const teachable = this.learningsWindow().currentTeachable();
+	const summary = ClassAptitudeManager.purchaseSummary(this.actor(), classId, teachable);
+	const purchaseWindow = this.purchaseWindow();
+	purchaseWindow.setSummary(summary);
+	purchaseWindow.select(0);
+	purchaseWindow.show();
+	purchaseWindow.open();
+	purchaseWindow.activate();
+	this.showModalDimmer(Scene_Base.MODAL_DIMMER_CONTENTS_OPACITY_DEFAULT, purchaseWindow);
+};
+/**
+* Buys the skill the player confirmed, and brings the screen up to date with it.
+*/
+Scene_Classes.prototype.onPurchaseConfirm = function() {
+	const { id: classId } = this.highlightedClass();
+	const teachable = this.learningsWindow().currentTeachable();
+	ClassAptitudeManager.buyTeachable(this.actor(), classId, teachable);
+	SoundManager.playShop();
+	this.closePurchaseWindow();
+	this.classListWindow().refresh();
+	this.refreshDetails();
+	this.showHighlightedSkill();
+};
+/**
+* Leaves the skill unbought.
+*/
+Scene_Classes.prototype.onPurchaseCancel = function() {
+	this.closePurchaseWindow();
+};
+/**
+* Puts the purchase confirmation away, and hands the ladder back its input.
+*/
+Scene_Classes.prototype.closePurchaseWindow = function() {
+	this.hideModalDimmer();
+	const purchaseWindow = this.purchaseWindow();
+	purchaseWindow.deactivate();
+	purchaseWindow.close();
+	purchaseWindow.hide();
+	this.learningsWindow().activate();
+};
+/**
+* Redraws the control legend for wherever the input is now.
+*/
+Scene_Classes.prototype.refreshControlLegend = function() {
+	const entries = this.controlLegendEntries();
+	this.getControlLegendWindow().setEntries(entries);
 };
 
 //#endregion
