@@ -329,7 +329,6 @@ JABS_Battler.prototype.pullToCaster = function(action, caster) {
 	const pullMagnitude = action.getBaseSkill().jabsPullForward;
 	if (pullMagnitude === null) return;
 	const resist = $jabsEngine.resolveKnockbackResist(this);
-	if (resist >= JABS_Engine.FullKnockbackResist) return;
 	const effectiveMagnitude = pullMagnitude * ((100 - resist) / 100);
 	const { unitX, unitY, maxPullDistance } = this.resolvePullVector(caster);
 	const distance = Math.min(effectiveMagnitude, maxPullDistance);
