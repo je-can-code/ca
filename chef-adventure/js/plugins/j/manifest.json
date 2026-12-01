@@ -28,7 +28,7 @@
     "apt/J-Aptitude.js": "bb766a790d4aa75c331a4065d8f42b52d58b5d632228a6d12b65c6f937c98b02",
     "base/J-Base.js": "02a5aa03112b454f4fbc980abfd841c55aa747a3d611ecef142b6abff346c116",
     "base/ext/J-Base-Save.js": "d4547c431b0d5c7c1db87100035a74ef40c8819548b55d783c16d86ad0dcae62",
-    "ca-mods/J-CA-Mods.js": "53cab17fd03fa1d8f710383f7135a0e8bbf694d8663f484e825ce947fc497996",
+    "ca-mods/J-CA-Mods.js": "4ed6b537ce256f7d800cac83258ffba4217b89cc76f9cd89cad7ae02425f1c81",
     "class/J-Classes.js": "7a93b7825387dcc72f72dd4579d3f6b3369641867d6631341e9673efe43d243a",
     "class/ext/J-Classes-Aptitude.js": "c9d48e171e4b2115c649b3001ed1d16f0582d4adb381ddeb196d89b9bfbf7bbf",
     "class/ext/J-Classes-Natural.js": "1bf280439630ded235ba7d7818ec33182684d741b6c375fb5c2efb43482caa2a",
@@ -59,7 +59,7 @@
     "level/ext/J-Level-Sync.js": "c388da2b3d89ce1c295a121427e16dd4daa910e3ae35371a165da9b9171d0ee5",
     "lighting/J-Lighting.js": "7b09a21ea1270c358f21917b08f014d9d915daa4c756fb1294c5ec9055fe401b",
     "lighting/ext/J-Lighting-Time.js": "530b39b7fb7a7cd1c2ac58d5c447b6cf37194cfc7d9a1d439b19858cd2fe7818",
-    "log/J-Log.js": "8be64c9b6b74baf8cb6dde0fa74b4e3dd1404b9bc6a73bc0aee56428f1ec35d6",
+    "log/J-Log.js": "af3d823d866667b5b961ef2af985ec41e27b91864bcca3ba85b40a4ebfecd6a3",
     "map/J-Map.js": "51976c683da6ca8792b43f43571741228e57594d85d5240b44f9dc024abeb44b",
     "message/J-Message.js": "0b69ef12ff2526c4add3302512ca833c9b9bf965bc7745bdf965e7ee3405aee2",
     "message/ext/J-Message-Bubbles.js": "93d187dd6fcbc31c44bb5c5f7f1c785c3f46cc41ee07fae33f443710f10bdb86",
@@ -70,10 +70,10 @@
     "natural/J-NaturalGrowth.js": "666ccfe5adbaf9fc7f635b0d98f0f8a950715b7a4b25afdaa18f78f9d90694da",
     "omni/J-Omnipedia.js": "72ac8fefe0d1ed2d684dc64531104e39cc1817e32e171224566f172828d24ed8",
     "omni/ext/J-OMNI-Monsters.js": "a8459f7f97aac05feb46a8bd3b40c32c9e67ff55cd70a8c5b36503b711149631",
-    "omni/ext/J-OMNI-Quests.js": "a89e846328644f33c3a5383dcd0ff1ba3d4fb99d034662fce785a98614d87f8f",
+    "omni/ext/J-OMNI-Quests.js": "ad2767628880a4720d878facf77fe806dbe96737303f55ab997cffb047792f5f",
     "omni/ext/J-OMNI-Stats.js": "7d662c477589720c1e43b310b40bc6c7f3e3de6ef3099c29c1c084ad805b8c85",
     "passive/J-Passive.js": "8d1fc0c896254f336df48b23a8640bacb47763827cd6839305641938115a2c22",
-    "passive/ext/J-Passive-Affix.js": "946ac81bd0fd9fbeedfc8eb9c8c6e95174ca161d864705f025ca5d612bf08cef",
+    "passive/ext/J-Passive-Affix.js": "08d0c886edf911bc4e2cd18f5684bf72e99c0902e4eb2ef3fa99970e9e90ac94",
     "passive/ext/J-Passive-Conditional.js": "fff6bab5279df352ad53faa9a0c76c0bf61dcabd68da52148a1779fc910c43b2",
     "passive/ext/J-Passive-Difficulty.js": "89ce77176a89177994060186349e0f8b8f594215e09c220d5d29778153cbae64",
     "passive/ext/J-Passive-OTIB.js": "1fbe9f82c33ea75b8cde14a231d90f3b430c2842261f8acbe2a0b99cd896cd94",
@@ -3191,6 +3191,14 @@
       "flags": "i"
     },
     {
+      "label": "J.CAMods.RegExp.NamedLure",
+      "names": [
+        "namedLure"
+      ],
+      "pattern": "<namedLure>",
+      "flags": "i"
+    },
+    {
       "label": "J.CLASS.RegExp.UnlockableForActors",
       "names": [
         "unlockableForActors"
@@ -5239,6 +5247,22 @@
         "affix-tier"
       ],
       "pattern": "<affix-tier:([1-9]\\d*)>",
+      "flags": "i"
+    },
+    {
+      "label": "J.PASSIVE.EXT.AFFIX.RegExp.MutantDamage",
+      "names": [
+        "mutantDamage"
+      ],
+      "pattern": "<mutantDamage: ?([-.\\d]+)>",
+      "flags": "i"
+    },
+    {
+      "label": "J.PASSIVE.EXT.AFFIX.RegExp.Named",
+      "names": [
+        "named"
+      ],
+      "pattern": "<named>",
       "flags": "i"
     },
     {

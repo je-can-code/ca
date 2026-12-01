@@ -53,7 +53,9 @@ Staging, mapped onto the room as built:
   circle, jiggles, melts, and the pentagram lights as the ascent point. The room is dark because it is
   heaven's antechamber, and the light only arrives when the door opens. The existing darkness event and
   torch radii are the tech; it needs the trigger. The ascent itself is a screen tint to white and a
-  transfer to the arrival island (Jeremy, 2026-09-10).
+  transfer to the arrival island (Jeremy, 2026-09-10). **One gelatin is enough** (Jeremy, 2026-11-30:
+  "only one is required, it stays open"): once Pride has eaten one, the pentagram lifts the duo whenever
+  they stand on it, and the way out to Peak Rest opens again, so climbing back down never traps anyone.
 - **The urns hold a spare Droopy Gelatin** `LOCKED (2026-09-10)`. A player who arrives without one
   cannot be stuck at the gate, and the cheapest offering in the game turning up in the trash when you
   go looking is the joke. Rupert's loop already comments on the urns; the check pays off after the
@@ -100,6 +102,10 @@ sequential, but the gist runs: arrival island, three or four island maps with wa
 the palace approach with its rest map, then the palace. Roughly a dozen outdoor maps plus the palace,
 about Peaks scale.
 
+**No treasure for now** (Jeremy, 2026-11-30): "there is PLENTY of other nodes and loot to be had. The gold jars are
+basically ultimate loot." The pockets stay scenery; the one real waterfall pocket, Approach Rest's left island
+across the snakerope, is a quiet spot rather than a payout.
+
 Waterfalls pour off the islands into the sky below. A link to the Deluge Plains was floated and
 **rejected**: Nimbus is western Erocia and Deluge is the far east.
 
@@ -109,7 +115,7 @@ Four scenery types, four rosters, which is how a biome stays legible:
 |---|---|
 | Outdoor islands | Beaks tier, the Nimbus slime (see open item) |
 | Waterfall pockets | Sovereign (Pegasus line) with Beaks |
-| Guard structures | Runebound tier around lv88, a light or gale hazard around lv87 |
+| Guard structures | Runebound tier around lv88, and the hazards the family already has (no new light or gale hazard: see the palace) |
 | The palace | slimes, orbs, hazards, and Gloria |
 
 Family homes in the database: Beaks `372-380` under Garuda, Sovereign `571-580` in the Deity family
@@ -119,23 +125,48 @@ the base.
 
 **The named bird `LOCKED`:** a `!`-named rare with a fixed nest map, not an RNG spawn, so the Leo
 journal quest stays completable. It drops Leo's rucksack and **one** journal page only. The lore already
-says the bird scattered the pages across the continent, so the rest stay where they are.
+says the bird scattered the pages across the continent, so the rest stay where they are. **Built 2026-11-30:**
+`!Huginn` (enemy 380) on the Aerie (`Map369`), 4:00-8:00. The rucksack is switch 328 rather than an item, and the
+page rides inside it: Leo gets the rucksack back on the duo's next visit and hands the page over (see
+[alchemy-pages.md](../unlockables/alchemy-pages.md)).
 
 ---
 
-## The split `LOCKED (2026-08-31)`
+## The split `SHIPPED (2026-11-30)`
 
-The canon's two-switch seed, ratified. Two ornate gatehouses flank the palace approach and each must be
-cleared to open the palace gate, so the split is unskippable and has a reason. Control is forfeited to
-events for the duration: "first Jerald goes, then Rupert goes," nothing fancy, kept entirely comic.
-Orbs and hazards inside; these can simply be the guard structures from the roster table.
+Two ornate gatehouses flank The Approach (`Map371`), and each has a big sigil painted on its floor: the west
+one (`Map372`) at (12-15, 11-14), the east one (`Map373`) at (25-28, 11-14). The palace gate opens only with
+one man standing on each, so the split is unskippable and has a reason. Jeremy simplified it on 2026-11-30,
+replacing "control forfeited to events": it is a two-map errand, not a journey, and it never goes dark the way
+the Fortress does. It is "bro I'm right here, get over to the other sigil so we can be done with this."
+
+- **Either order.** Whichever sigil the duo reaches first gets Jerald's shrug ("Huh, what a fancy sigil. Prolly
+  does something useful, or whatever."), and its side goes into variable 46 (1 west, 2 east). At the other one
+  Rupert works it out ("Another? How peculiar... WAIT A SECOND!"), Jerald says he can see the other gatehouse
+  through the walls, across the other map, "Go over there," and stays put on the sigil. The party is Rupert alone.
+- **Cycling is not permitted.** A party of one has nobody to cycle to.
+- **Dying alone is a game over** (Jeremy, 2026-11-30): the duo are the whole party, so Rupert going down on the
+  walk ends the run like any wipe.
+- **No backtracking.** While split, Rupert only goes between the two gatehouses and The Approach. The Approach's
+  ways down to the Gilded Causeway and Approach Rest refuse, and so does Providence.
+- **The reunion.** Rupert stepping onto the first sigil holds both: the screen flashes and shakes, and both men
+  land in front of the palace gate. They rejoin with Jerald leading, the gold gate swings open, and Jerald: "Well
+  that was weird, even if we were only apart for like 5 earth minutes." Rupert: "I know, Jerald."
+- **Switches:** 227 `nimbus: first sigil found`, 228 `nimbus: split` (on only while they are apart, like
+  `fortress: split`), 229 `nimbus: both sigils held`, 230 `nimbus: palace gate open`.
+- **Events:** each gatehouse has its sigil (`<areaEvent:[4,3]>` over the circle's lower three rows, since an orb
+  sits on its top row) and Jerald's stand-in. The Approach has the gate (`!$SF_Gate3`, the gold one) at (25,2),
+  resting on its open frame (facing right) once open, since the sheet's fourth row is empty. Under it, the doorway
+  needs a body on every column, because under pixel movement an `<areaEvent>` never widens a body: the gate holds
+  the middle, a blocker at (24,2) the left (its `<areaEvent:[3,1]>` only carries "Locked." across all three), a post
+  at (26,2) the right. Then Jerald's stand-in at the gate, and the reunion.
 
 Nobody says it out loud, but Pride's gate requires two people. The domain of the sin of self-sufficiency
 cannot be entered alone. That converts the "why two switches in separate buildings" game logic into
 load-bearing architecture for free.
 
-Why it has to stay painless: it exists to train the reflex the Frozen Fortress takes away. In Nimbus
-they are in two places but both present, and cycling works. In the Fortress the button is gone. Full
+Why it stays painless: it seeds the split the Frozen Fortress makes real. In Nimbus it is two map lengths and a
+joke; in the Fortress it is the whole dungeon, the button is gone for all of it, and nobody makes the joke. Full
 drafting under the canon's [THE SPLIT](../story-canon.md#the-split--the-duo-runs-the-fortress-alone-proposed-2026-08-06).
 
 ---
@@ -143,9 +174,10 @@ drafting under the canon's [THE SPLIT](../story-canon.md#the-split--the-duo-runs
 ## The palace, six maps `LOCKED`
 
 1. **Grand entry hall.**
-2. **Pillared hall** with gilded nonsense. The pillars are hazard cover: beam hazards plus
-   sightline-breaking pillars are the palace's combat identity. The intro cave taught guard-the-fireball;
-   this is the graduate course.
+2. **Pillared hall** with gilded nonsense. The beam hazards drafted here are **dropped** (Jeremy, 2026-11-30):
+   "there are already hazards around the palace. No need for more. Plus it ruins the whole 'five enemy tiers
+   and a named' thing." The hall holds what he populated it with. (Every J-ABS action event is `through`, so
+   pillars would only have blocked a beam given its own action event that stops at walls.)
 3. **Stairs up.**
 4. **Save map.** Enemy-free by convention, as every rest map is (corrected 2026-09-17: JABS enemies
    respawn on their own timers, not on map re-entry, so this is not an engine rule). Save sigil plus
@@ -269,7 +301,8 @@ drop-sources.md for the block layout rather than guessing positions.
   does not gate Nimbus: the palace switch can point at the hub before its door art exists, which is the
   current state of the fortress and subterranean doors.
 - **Whisper network ships with Nimbus, not with the Subterranean.** Canon says whisper density about the
-  shaft rises after Nimbus, so those Raevula and miner events are part of this milestone.
+  shaft rises after Nimbus, so those Raevula and miner events are part of this milestone. Jeremy builds it
+  himself as he playtests (2026-11-30).
 
 ---
 
@@ -282,7 +315,8 @@ drop-sources.md for the block layout rather than guessing positions.
 - [ ] Enemy rows: Beaks tier, Sovereign tier, Runebound tier, light hazard, the `!` bird, Gloria at 583,
       Prideful Homunculi in `531-540`, plus their Armors material blocks.
 - [ ] Destructibles: Grass of Purity placements and the state 386 drop tag, gold urn row, Heartwood.
-- [ ] The scripted split at the gatehouses (party-cycle disable window, per-protagonist control).
+- [x] The split at the gatehouses: a sigil in each, Jerald staying on one while Rupert walks to the other, the gold
+      gate and the reunion in front of it (2026-11-30; see [The split](#the-split-shipped-2026-11-30)).
 - [x] Save map with sigil and teleportal switch: the Hall of Repose (`Map378`), with the teleportal switch and portal at
       (8,7) and (9,7) on switch 173 `tp-nimbus-active`, into `Map381` "Nimbus Teleportal" under the hub, and a Save
       Platform across the hall from them at (20,7) (2026-10-27). Its hub door waits on the reckoning above.

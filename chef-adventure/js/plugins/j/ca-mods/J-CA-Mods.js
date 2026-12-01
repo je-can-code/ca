@@ -2,9 +2,15 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.0.0 CAMODS] JS Mods exclusive to Chef Adventure.
+ * [v1.1.0 CAMODS] JS Mods exclusive to Chef Adventure.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
+ * @base J-Base
+ * @base J-ABS
+ * @orderAfter J-Base
+ * @orderAfter J-ABS
+ * @orderAfter J-Elementalistics
+ * @orderAfter J-HUD-TargetFrame
  * @help
  * ============================================================================
  * Please refer to J-CA-Mods's book for more details:
@@ -38,7 +44,7 @@ J.CAMods = {};
 /**
 * The metadata associated with this plugin, such as name and version.
 */
-J.CAMods.Metadata = new J_CaModsPluginMetadata("J-CA-Mods", "1.0.0");
+J.CAMods.Metadata = new J_CaModsPluginMetadata("J-CA-Mods", "1.1.0");
 /**
 * The actual `plugin parameters` extracted from RMMZ.
 */
@@ -53,6 +59,27 @@ J.CAMods.Aliased.Game_BattlerBase = new Map();
 J.CAMods.Aliased.Game_Map = new Map();
 J.CAMods.Aliased.Game_Party = new Map();
 J.CAMods.Aliased.Scene_Boot = new Map();
+/**
+* All regular expressions used by this plugin.
+*/
+J.CAMods.RegExp = {};
+/**
+* Marks a source that lures the named out. While anyone out on the field with the party carries one, every chance a
+* named has to show up on a map is a sure thing instead.
+*
+* <pre>
+* Structure:
+*  <namedLure>
+*
+* Example:
+*  <namedLure>
+*
+* Translation:
+*  While carried, every named that can show up on a map does.
+* </pre>
+* @type {RegExp}
+*/
+J.CAMods.RegExp.NamedLure = /<namedLure>/i;
 
 //#endregion
 //#region src/plugins/__ca-mods/core/_models/JABS_Battler.js
@@ -136,6 +163,19 @@ Game_Actor.prototype.refreshAutoEquippedSkills = function() {
 };
 
 //#endregion
+//#region src/plugins/__ca-mods/core/objects/Game_Battler.js
+/**
+* Whether or not this battler carries a lure for the named.<br/>
+* Read from every source the battler carries, gear, states, passives and all, so an accessory, a buff or anything
+* else can grant it without any of them needing to know about the others. One source carrying it is enough.
+* @returns {boolean}
+*/
+Game_Battler.prototype.hasNamedLure = function() {
+	const notes = this.getAllNotes();
+	return RPGManager.checkForBooleanFromAllNotesByRegex(notes, J.CAMods.RegExp.NamedLure);
+};
+
+//#endregion
 //#region src/plugins/__ca-mods/core/objects/Game_BattlerBase.js
 /**
 * Extends {@link #recoverAll}.<br/>
@@ -150,14 +190,39 @@ Game_BattlerBase.prototype.recoverAll = function() {
 //#endregion
 //#region src/plugins/__ca-mods/core/objects/Game_Map.js
 /**
+* The variable holding each map's roll for whether the rare and named enemies show up on it.<br/>
+* In CA, every named's chance page waits on this variable reaching its threshold, so the higher the roll, the more of
+* them show up.
+* @type {number}
+*/
+Game_Map.NAMED_SPAWN_ROLL_VARIABLE_ID = 13;
+/**
 * Extends {@link #setup}.<br/>
-* Upon map initialization, assigns a random integer between 1-100 to an arbitrary variable.
-* In CA, this value is used to determine the presence of "rare/named" monsters on the map.
+* Upon map initialization, rolls this map's chance for the rare and named enemies to show up.
 */
 J.CAMods.Aliased.Game_Map.set("setup", Game_Map.prototype.setup);
 Game_Map.prototype.setup = function(mapId) {
 	J.CAMods.Aliased.Game_Map.get("setup").call(this, mapId);
-	$gameVariables.setValue(13, Math.randomInt(100) + 1);
+	this.rollNamedSpawnChance();
+};
+/**
+* Rolls this map's chance for the rare and named enemies to show up, and stores it where their events read it.<br/>
+* Storing it is also what asks the map to refresh, so every named's event re-checks its pages against the new roll.
+*/
+Game_Map.prototype.rollNamedSpawnChance = function() {
+	const roll = this.namedSpawnRoll();
+	$gameVariables.setValue(Game_Map.NAMED_SPAWN_ROLL_VARIABLE_ID, roll);
+};
+/**
+* This map's roll for the rare and named enemies, from 1 to 100.<br/>
+* A party carrying a lure always rolls 100, which clears every threshold a named waits on, so every named that can
+* show up does. Only the roll is a sure thing: a named still waits on anything else its event asks for, like a story
+* switch or the time of day.
+* @returns {number}
+*/
+Game_Map.prototype.namedSpawnRoll = function() {
+	if ($gameParty.hasNamedLure() === true) return 100;
+	return Math.randomInt(100) + 1;
 };
 
 //#endregion
@@ -197,6 +262,15 @@ Game_Party.prototype.elementalJabsBattlers = function() {
 */
 Game_Party.prototype.isLeaderActor = function(actorId) {
 	return this.leader().actorId() === actorId;
+};
+/**
+* Whether or not anyone out on the field with the party carries a lure for the named.<br/>
+* Only battle members count, the ones actually out there with the leader: a lure left on someone sitting in reserve
+* draws nothing out. One member carrying it is enough for the whole party.
+* @returns {boolean}
+*/
+Game_Party.prototype.hasNamedLure = function() {
+	return this.battleMembers().some((member) => member.hasNamedLure());
 };
 
 //#endregion

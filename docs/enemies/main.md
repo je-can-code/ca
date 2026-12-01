@@ -37,6 +37,8 @@
 
 - [41]*Crumbly Wall
 - [42]*Mining Crate
+- [43]*Golden Jar
+- [44]*Gilded Vase
 
 ---
 
@@ -564,3 +566,78 @@ Every sin N shares one number: boss `580 + N`, votaries `590 + N`, panel `SIN_N`
 Listed under their bosses above: respawning helpers with a ~1% drop for their sin's `SIN_*` panel. [600] is an empty
 row: the Passive, Regen and Aggro dummies were deleted 2026-11-24, along with the Teleportal Side Room's (Map283)
 region skill, which had built its caster from the Passive Dummy.
+
+## Named spawns
+
+A subgroup's named (the `!` row at the end of its block) spawns from an `alert: named mob` event on its home map,
+which calls in the named's template from `_FullEnemyMap` (Map361) and announces it through common event 102. The alert
+has three pages, so a named is there for certain until it is first beaten and comes back on a chance after that:
+
+| Page | Condition | Does |
+|---|---|---|
+| 1 | its time window | spawns the named |
+| 2 | `named X defeated` | nothing |
+| 3 | `named X defeated`, the roll in variable 13 at or above its threshold, its time window | spawns the named |
+
+J-CA-Mods rolls variable 13 "named rng" from 1 to 100 on every map load. Most thresholds are 80, so about one visit
+in five. Switches 301-347 are `named X defeated`, one per subgroup in the order above, Ghost to Sovereign, and each
+named's template turns its own on when it dies. A page that carried a story gate keeps it on all three pages:
+Bjarki's alert (Map18) waits for switch 7, cooking. Two nameds are placed rather than called in. The Ghastly Ghosty in the
+tutorial cave (Map6) has the same three pages behind the tutorial boss's switch. The Disastrophe in the Needless
+Hazards (Map420) is part of that room's puzzle, never respawns (`<noRespawn>`) and flips no switch. The alerts on the
+Nimbus maps (Map367, Map368, Map369, Map376) are still on the older single page with the roll.
+
+### Where each named lives
+
+One home each, walked up the map tree to its folders, in the tree's own order. A blank means the map has no folder
+at that level.
+
+| Named | Region | Field | Dungeon | Area | Map |
+|---|---|---|---|---|---|
+| !Puck | Western Erocia | Raevulaen Heartbeat | Pearl Salt Mines | Ground Level | E Side (349) |
+| !Forcman | Western Erocia | Raevulaen Heartbeat | Pearl Salt Mines | Southern Caverns | South Deposit (141) |
+| !Asterion | Western Erocia | Raevulaen Heartbeat | Pearl Salt Mines | Northern Caverns | Maw of Sadness (142) |
+| !Odin's Eye | Western Erocia | Raevulaen Heartbeat | Pearl Salt Mines | Northern Caverns | Overmined Corner (148) |
+| !Spoop Maestro | Western Erocia | Raevulaen Heartbeat | Pearl Salt Mines | Western Caverns | Secret Darkness (128) |
+| !Yggdrasil | Western Erocia | Raevulaen Heartbeat | Forest of Dreams | Riverside Path | Nature Looms (065) |
+| !Queen of Stone | Western Erocia | Raevulaen Heartbeat | Forest of Dreams | Forest Depths | Dreamy Expanse Core (162) |
+| !Holy Shiitake | Western Erocia | Raevulaen Heartbeat | Forest of Dreams |  | Gluttinous Secret (072) |
+| !Ratatoskr | Western Erocia | Raevulaen Heartbeat | Subterranean Depths | Floor 1 | Rib 1c (391) |
+| !Big Bad | Western Erocia | Raevulaen Heartbeat | Subterranean Depths | Floor 2 | Rib 2b (392) |
+| !Well-diver | Western Erocia | Raevulaen Heartbeat | Subterranean Depths | Floor 2 | Cavern 2d (390) |
+| !Vice Cobra | Western Erocia | Raevulaen Heartbeat | Subterranean Depths | Floor 3 | Snake 3b (394) |
+| !Tesseract | Western Erocia | Raevulaen Heartbeat | Subterranean Depths | Floor 4 | Islands 4b (401) |
+| !Beelzebuck | Western Erocia | Raevulaen Heartbeat | Subterranean Depths | Floor 5 | Dark 5a (404) |
+| !Nidhogg | Western Erocia | Raevulaen Heartbeat | Subterranean Depths | Floor 5 | Dark 5b (405) |
+| !Godless Glaze | Western Erocia | Raevulaen Heartbeat | Subterranean Depths | Floor 5 | Dark 5b (405) |
+| !Bjarki | Western Erocia | Raevulaen Heartbeat |  |  | Bearcat Congregation (018) |
+| !Kapn' Kappa | Western Erocia | Raevulaen Heartbeat |  |  | Preparing to Ascend (026) |
+| !Venus | Western Erocia | Raevulaen Heartbeat |  |  | Tons of Grass (337) |
+| !KILLER | Western Erocia | Negative Peaks | Nimbus |  | Sunlit Terrace (367) |
+| !Nirvana | Western Erocia | Negative Peaks | Nimbus |  | Goldenmist Fall (368) |
+| !Huginn | Western Erocia | Negative Peaks | Nimbus |  | The Aerie (369) |
+| !Failsafe | Western Erocia | Negative Peaks | Nimbus | Castle in the Sky | Pillared Hall (376) |
+| !Buzzkill | Western Erocia | Negative Peaks |  |  | Valley View (311) |
+| !Fafnir | Western Erocia | Negative Peaks |  |  | Field in the Sky (316) |
+| !Blistering Blaze | Western Erocia | Outer Cliffs | Forlorn Basin | Floor 1 | Passage - 2a (096) |
+| !Magi Goo Bat | Western Erocia | Outer Cliffs | Forlorn Basin | Floor 5 | Passage - 11 (189) |
+| !Heqet | Western Erocia | Outer Cliffs | Forlorn Basin | Floor 5 | Passage - 11 (189) |
+| !Octimperatrix | Western Erocia | Seashell Shores |  |  | The Cove (high tide) (454) |
+| !Clawdius | Western Erocia | Seashell Shores |  |  | The Cove (low tide) (455) |
+| !Sharkatana | Western Erocia | Seashell Shores |  |  | Sea Cave 1 (456) |
+| !Ghastly Ghosty | Central Erocia |  | Intro |  | Cave - 3 - skills (006) |
+| !Safeword | Central Erocia |  | Earthen Layer |  | Second Layer (165) |
+| !Mistletoe | Central Erocia | Desolate Graves |  |  | South Graves (464) |
+| !Draugr | Central Erocia | Desolate Graves |  |  | The Heart (458) |
+| !Freeloader | Central Erocia | Desolate Graves |  |  | West Stone (461) |
+| !Segfault | Eastern Erocia | Lakeside Road |  |  | Frozen Fortress (116) |
+| !Wanted Criminal | Eastern Erocia | Lakeside Road | Erocia Isthmus |  | Going Under (215) |
+| !Stheno | Eastern Erocia | Lakeside Road | Crystalline Ravine |  | The Oldest Structure (449) |
+| !Disastrophe | Eastern Erocia | Lakeside Road | Frozen Fortress | Tower | Tower 7: Needless Hazards (420) |
+| !Magnum Opus | Eastern Erocia | Lakeside Road | Frozen Fortress | Floor B2 | Basement 9: The Horde (438) |
+| !Polyphemus | Eastern Erocia | Highwater Way | Volcanis Grotto |  | Fiery End (253) |
+| !Benkei | Eastern Erocia | Highwater Way | Fallen Kingdom | Guard Station | Guard Office (266) |
+| !Jellyviathan | Eastern Erocia | Highwater Way | Fallen Kingdom | Undercity Sewers | Exit to Castle Jail (279) |
+| !Prometheus | Eastern Erocia | Deluge Valley |  |  | Western Valley (229) |
+| !T-Wrecks | Eastern Erocia | Deluge Valley |  |  | Central Valley (230) |
+| !Lizard King | Eastern Erocia | Deluge Valley |  |  | Far Eastern Valley (232) |

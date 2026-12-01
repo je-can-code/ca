@@ -461,11 +461,11 @@ from the woman who builds things. Neither gates anything mandatory.
   really smart"*). Her transformation was real and **internal** — she wears no monster form; the fight is a
   homunculus showcase (see `maps/nimbus.md`). (Geography receipt: the giant bird that scattered Leo's
   journal pages already lives in this airspace — seeded before the sin was assigned.)
-- **The split-party seed lives here** `LOCKED (2026-08-31)` — a short, voluntary, entirely comic two-switch
-  separation, a few screens long, where they *agree* to the gimmick rather than having it inflicted. It exists
-  to train a reflex the Frozen Fortress then takes away. Ratified as twin gatehouses that both must be cleared
-  to open the palace gate, control forfeited to events ("first Jerald goes, then Rupert goes"). Full drafting
-  under [Ch5 → THE SPLIT](#the-split--the-duo-runs-the-fortress-alone-proposed-2026-08-06).
+- **The split-party seed lives here** `SHIPPED (2026-11-30)` — a short, entirely comic separation, two map
+  lengths long, that seeds the split the Frozen Fortress makes real. A sigil in each of the twin gatehouses, one
+  man on each to open the palace gate: Jerald stays put on one and Rupert walks to the other, with no cycling and
+  no way back down until they rejoin (Jeremy simplified it on 2026-11-30; see `maps/nimbus.md`, "The split").
+  Full drafting under [Ch5 → THE SPLIT](#the-split--the-duo-runs-the-fortress-alone-proposed-2026-08-06).
 
 ### Disk 2 — The Subterranean (Sloth) `LOCKED`
 
@@ -642,33 +642,29 @@ halls.
 `$hudManager.canShowAllies()` before drawing the ally row. A one-member party renders as a leader and an
 absence, with no new view code — the second frame simply stops being there.
 
-#### The Ch4 seed — teaching it as a joke `PROPOSED (drafted)`
+#### The Ch4 seed — teaching it as a joke `SHIPPED (2026-11-30)`
 
 The Fortress must not be the first time the player has ever been apart. Seed it in **Nimbus** (see Ch4), where
-it is voluntary, painless, a few screens long, and entirely comedic — they *agree* to the gimmick rather than
-having it inflicted. Two switches, pressed simultaneously, and Jerald talks himself into cooperating out of
-consideration for the dev's map budget.
+it is painless, two map lengths long, and entirely comedic. Built 2026-11-30 as a sigil in each gatehouse: Rupert
+works out that one of them has to stand on each, Jerald stays put and sends him across, and the palace gate opens
+once both are held. The build spec is [maps/nimbus.md](maps/nimbus.md#the-split-shipped-2026-11-30).
 
-> J: the door is locked.
-> R: I wonder what opens it?
-> J: we did see those two switches earlier.
-> R: but they didn't do anything... maybe we have to step on them both at the same time?
-> J: oh please, why would the dev do that to us? we've been a duo since the... ahh fuck.
-> R: 🥺🥺🥺
+The exchange drafted here on 2026-08-06 (the locked door, "why would the dev do that to us?", Jerald playing
+along for the dev's map budget) is **retired**: it assumed the travel had some meat to it, and there is none.
+Jeremy, 2026-11-30: it is literally "I think I can see the other gatehouse through the walls across the other
+map. Go over there."
 
-> R: hey Jerald, why don't you just kick the door in? You did that in the ghost dungeon back on that one planet. 💪
-> J: but the dev put all this effort into these other maps, breaking the door would cheapen the experience.
-> Come on Rupert, at least play along sometimes! 🤠
-> R: yeah i guess we can this time... 🥺
+**The two seeds differ in register, and that is the escalation** (Jeremy, 2026-11-30): cycling is **not
+permitted** during the Nimbus split, which retracts the "cycling works fine" this section used to promise. But
+it never goes dark; it is "bro I'm right here, get over to the other sigil so we can be done with this." In the
+Fortress the split is the whole dungeon and **the button is gone** for all of it. Nimbus therefore does not need
+to be frightening at all. It only needs to happen, so the Fortress has something to take away.
 
-**The two seeds teach different lessons, and that is the escalation** `PROPOSED (principle)`: in Nimbus they
-are in two *places* but both still present — cycling works fine, it is purely a positioning puzzle. In the
-Fortress, **the button is gone.** Nimbus therefore does not need to be frightening at all. It only needs to
-happen, so the reflex is trained and the Fortress has something to take away.
-
-**Unspent, available:** Jerald *volunteered* for the Nimbus split, as a favor, to be nice about level design.
-`PROPOSED`: alone in his lane (the tower, since the 2026-09-16 assignment swap), he gets exactly one line
-about that. Not a joke. Where on the climb it lands is open in `maps/fortress.md`.
+**Unspent, available:** at the Nimbus split Jerald *volunteered* to stay put ("Go over there."), and he is the
+one who found five minutes apart weird. `PROPOSED`: alone in his lane in the Fortress (the tower, since the
+2026-09-16 assignment swap), he gets exactly one line about that. Not a joke. Where on the climb it lands is
+open in `maps/fortress.md`. (2026-11-30: the Nimbus split as built overrules the earlier talk of him playing
+along as a favor; the line stays his because the shipped scene hands it to him.)
 
 **And in the Fortress, nobody makes the joke.** They lampshaded the dev separating them once. The second time,
 the trapdoor opens on a pun and then there is silence. The callback the player is braced for is the one that

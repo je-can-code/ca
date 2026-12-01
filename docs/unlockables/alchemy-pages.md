@@ -16,9 +16,12 @@ The first page is in the possession of a giant named bird monster- an alternativ
 named bird only shows up for four hours in the early morning (4a-8a game time). Defeating it will give the player access
 to its nest and in turn the first page.
 
-No chest: per [nimbus.md](../maps/nimbus.md), the bird is a `!`-named rare with a fixed nest map in Nimbus's airspace,
-and it drops this page along with Leo's rucksack. The 4a-8a window stands. The bird isn't in the database yet, so this
-page has no source until it is.
+No chest: per [nimbus.md](../maps/nimbus.md), the bird is a `!`-named rare with a fixed nest map in Nimbus's airspace:
+`!Huginn` (enemy 380) on the Aerie (`Map369`), 4:00-8:00. The rucksack is not an item (Jeremy, 2026-11-29): Huginn's
+first defeat flips switch 328 "named Beaks defeated", and the page rides inside the rucksack. The next time the duo
+visit Leo (`Map034` ev3, once the journal hunt is on), he gets his rucksack back, finds the page in its side pocket and
+hands it over, and it goes in through his turn-in like the other five. A drop would have paid out a fresh page on every
+one of Huginn's rolled returns.
 
 ## Second page, The Watery View
 

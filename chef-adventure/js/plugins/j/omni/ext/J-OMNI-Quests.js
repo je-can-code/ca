@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v2.0.4 OMNI-QUEST] Extends the Omnipedia with a Questopedia entry.
+ * [v2.1.0 OMNI-QUEST] Extends the Omnipedia with a Questopedia entry.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -13,6 +13,7 @@
  * @orderAfter J-Message
  * @orderAfter J-ABS
  * @orderAfter J-ABS-InputManager
+ * @orderAfter J-Passive-Affix
  * @help
  * ============================================================================
  * Please refer to J-OMNI-Quests's book for more details:
@@ -110,11 +111,34 @@ var FetchData = class {
 //#endregion
 //#region src/plugins/omni/ext/quest/__models/fulfillment/SlayData.js
 /**
-* The data representing the fulfillment requirements for slay-based objectives.
+* The data representing the fulfillment requirements for slay-based objectives.<br/>
+* A slay either names one enemy by its id, or hunts mutants: enemies that are not just regular ones, as
+* J-Passive-Affix decides. A mutant hunt can narrow itself with a minimum stripe tier, a list of affixes, or both, and
+* every narrowing it sets must hold for a kill to count.
 */
 var SlayData = class {
 	id = -1;
 	amount = 0;
+	/**
+	* The lowest stripe tier a slain mutant must wear to count, or 0 when any stripe, or none, will do.
+	* @type {number}
+	*/
+	minTier = 0;
+	/**
+	* Whether or not this slay hunts mutants of any kind, without narrowing them any further.
+	* @type {boolean}
+	*/
+	mutant = false;
+	/**
+	* The affix states a slain mutant must wear at least one of to count, or empty when any affix will do.
+	* @type {number[]}
+	*/
+	stateIds = [];
+	/**
+	* The text naming what a mutant hunt is after, shown where a slay naming an enemy would show its name.
+	* @type {string}
+	*/
+	label = String.empty;
 };
 
 //#endregion
@@ -386,7 +410,7 @@ var OmniObjective = class OmniObjective {
 	*   Indiscriminate: Should be a single string representing what the UI will display for this objective.
 	*   Destination: Should be three elements, a string destination, and the x,y coordinates as numbers.
 	*   Fetch: Should be the number to fetch, and the thing to fetch the number of.
-	*   Slay: Should be the number to defeat, and the enemy to defeat the number of times.
+	*   Slay: Should be the number to defeat, and the text naming what to defeat that many of.
 	*   Quest: Should be the name of the quest or some other clue to fulfill the objective.
 	* </pre>
 	* @param {number} type The type that aligns with one of {@link OmniObjective.Types}.
@@ -398,7 +422,7 @@ var OmniObjective = class OmniObjective {
 			case OmniObjective.Types.Indiscriminate: return templateDetails.at(0);
 			case OmniObjective.Types.Destination: return `Navigate to ${templateDetails.at(0)} at [${templateDetails.at(1)}, ${templateDetails.at(2)}].`;
 			case OmniObjective.Types.Fetch: return `Acquire \\*${templateDetails.at(0)}\\* ${templateDetails.at(1)}.`;
-			case OmniObjective.Types.Slay: return `Defeat \\*${templateDetails.at(0)}\\* \\Enemy[${templateDetails.at(1)}].`;
+			case OmniObjective.Types.Slay: return `Defeat \\*${templateDetails.at(0)}\\* ${templateDetails.at(1)}.`;
 			case OmniObjective.Types.Quest: return `Complete the other quest(s): ${templateDetails.at(0)}.`;
 			default: return "This objective is not defined.";
 		}
@@ -1375,7 +1399,7 @@ var TrackedOmniObjective = class {
 			case OmniObjective.Types.Slay:
 				const slayColor = this.currentEnemyAmount() < this.targetEnemyAmount() ? notEnoughColor : enoughColor;
 				const targetEnemyText = `\\C[${slayColor}]${this.currentEnemyAmount()} / ${this.targetEnemyAmount()}\\C[0]`;
-				return OmniObjective.FulfillmentTemplate(this.type(), [targetEnemyText, this.targetEnemyId()]);
+				return OmniObjective.FulfillmentTemplate(this.type(), [targetEnemyText, this.slayTargetText()]);
 			case OmniObjective.Types.Quest:
 				const questNames = this.targetQuestKeys().map((questKey) => `'\\quest[${questKey}]'`);
 				const questNamesWithCommas = questNames.join(", ");
@@ -1493,13 +1517,6 @@ var TrackedOmniObjective = class {
 		return this.currentItemFetchQuantity() >= this.targetItemFetchQuantity();
 	}
 	/**
-	* The data points associated with slay-related objectives.
-	* @returns {[number,number]}
-	*/
-	slayData() {
-		return [this.targetEnemyId(), this.targetEnemyAmount()];
-	}
-	/**
 	* Increments the counter for how many of the required enemies the player has slain.
 	*/
 	incrementSlayTargetEnemyAmount() {
@@ -1514,6 +1531,36 @@ var TrackedOmniObjective = class {
 	hasSlainEnoughEnemies() {
 		if (this.type() !== OmniObjective.Types.Slay) return false;
 		return this.currentEnemyAmount() >= this.targetEnemyAmount();
+	}
+	/**
+	* Whether or not slaying the given enemy counts toward this objective.<br/>
+	* A slay naming an enemy counts that enemy and nothing else. Any other slay is a mutant hunt, read straight from
+	* this objective's data rather than tracked, since nothing about it changes as the hunt goes on. A mutant hunt only
+	* ever counts mutants, and every narrowing it sets, a minimum stripe tier or a list of affixes, must hold as well.
+	* What a mutant is, and what stripe or affixes an enemy wears, is J-Passive-Affix's to say, so only a game running it
+	* can carry a mutant hunt.
+	* @param {Game_Enemy} enemy The enemy that was slain.
+	* @returns {boolean}
+	*/
+	isSlayTarget(enemy) {
+		if (this.targetEnemyId() > 0) return enemy.enemyId() === this.targetEnemyId();
+		const { minTier, mutant, stateIds } = this.objectiveMetadata().fulfillment.slay;
+		const isMutantHunt = mutant === true || minTier > 0 || stateIds.length > 0;
+		if (isMutantHunt === false) return false;
+		if (enemy.isMutant() === false) return false;
+		if (enemy.stripeTier() < minTier) return false;
+		if (stateIds.length > 0 && enemy.hasAnyAffixState(stateIds) === false) return false;
+		return true;
+	}
+	/**
+	* The text naming what this slay objective is after.<br/>
+	* A slay naming an enemy shows that enemy's name, and a mutant hunt shows the label its data gives it, since there
+	* is no one enemy to name.
+	* @returns {string}
+	*/
+	slayTargetText() {
+		if (this.targetEnemyId() > 0) return `\\Enemy[${this.targetEnemyId()}]`;
+		return this.objectiveMetadata().fulfillment.slay.label;
 	}
 	questCompletionData() {
 		return this.targetQuestKeys();
@@ -2260,7 +2307,7 @@ J.OMNI.EXT.QUEST = {};
 /**
 * The metadata associated with this plugin.
 */
-J.OMNI.EXT.QUEST.Metadata = new J_QUEST_PluginMetadata("J-OMNI-Quests", "2.0.4");
+J.OMNI.EXT.QUEST.Metadata = new J_QUEST_PluginMetadata("J-OMNI-Quests", "2.1.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -3502,8 +3549,7 @@ Game_Enemy.prototype.processSlayQuestsCheck = function() {
 	const activeSlayObjectives = QuestManager.getValidSlayObjectives();
 	if (activeSlayObjectives.length === 0) return;
 	activeSlayObjectives.forEach((objective) => {
-		const [enemyId] = objective.slayData();
-		if (this.enemyId() !== enemyId) return;
+		if (objective.isSlayTarget(this) === false) return;
 		objective.incrementSlayTargetEnemyAmount();
 		if (!objective.hasSlainEnoughEnemies()) return;
 		const questToProgress = QuestManager.quest(objective.questKey);
