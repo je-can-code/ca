@@ -211,6 +211,7 @@ J.PASSIVE.EXT.AFFIX.Metadata = new JPassiveAffix_PluginMetadata("J-Passive-Affix
 * A collection of all aliased methods for this plugin.
 */
 J.PASSIVE.EXT.AFFIX.Aliased = {};
+J.PASSIVE.EXT.AFFIX.Aliased.Game_Action = new Map();
 J.PASSIVE.EXT.AFFIX.Aliased.Game_Enemy = new Map();
 J.PASSIVE.EXT.AFFIX.Aliased.JABS_AiManager = new Map();
 J.PASSIVE.EXT.AFFIX.Aliased.JABS_Battler = new Map();
@@ -230,6 +231,40 @@ J.PASSIVE.EXT.AFFIX.RegExp.AffixTier = /<affix-tier:([1-9]\d*)>/i;
 J.PASSIVE.EXT.AFFIX.RegExp.NoRngPassives = /<no-rng-passives>/i;
 J.PASSIVE.EXT.AFFIX.RegExp.NoRngPassivePrefixes = /<no-rng-passive-prefixes>/i;
 J.PASSIVE.EXT.AFFIX.RegExp.NoRngPassiveSuffixes = /<no-rng-passive-suffixes>/i;
+/**
+* Marks an enemy as a named: a one-of-a-kind enemy that is never just a regular one, whether or not it wears an
+* affix.
+*
+* <pre>
+* Structure:
+*  <named>
+*
+* Example:
+*  <named>
+*
+* Translation:
+*  This enemy is a named, and so always counts as a mutant.
+* </pre>
+* @type {RegExp}
+*/
+J.PASSIVE.EXT.AFFIX.RegExp.Named = /<named>/i;
+/**
+* The bonus damage, as a whole-number percent, that a battler deals to mutants: anything that is not just a regular
+* enemy. Every source a battler carries adds together into one rate, the way {@code <sdpMultiplier>} does.
+*
+* <pre>
+* Structure:
+*  <mutantDamage:PERCENT>
+*
+* Example:
+*  <mutantDamage:100>
+*
+* Translation:
+*  Deals +100% damage to mutants, which is double damage.
+* </pre>
+* @type {RegExp}
+*/
+J.PASSIVE.EXT.AFFIX.RegExp.MutantDamage = /<mutantDamage: ?([-.\d]+)>/i;
 J.PASSIVE.EXT.AFFIX.RegExp.PassiveAffixPrefixChance = /<passive-affix-prefix-chance:[ ]?([+-]?\d+(?:\.\d+)?)>/i;
 J.PASSIVE.EXT.AFFIX.RegExp.PassiveAffixSuffixChance = /<passive-affix-suffix-chance:[ ]?([+-]?\d+(?:\.\d+)?)>/i;
 J.PASSIVE.EXT.AFFIX.RegExp.RewardMultiplier = /<rewardMultiplier:\[[ ]?(exp|gold|sdp|ap|drops),[ ]?(\d+(?:\.\d+)?)[ ]?]>/gi;
@@ -326,6 +361,14 @@ Object.defineProperty(RPG_Enemy.prototype, "noRngSuffixes", { get() {
 */
 Object.defineProperty(RPG_Enemy.prototype, "noRngPassives", { get() {
 	return RPGManager.checkForBooleanFromNoteByRegex(this, J.PASSIVE.EXT.AFFIX.RegExp.NoRngPassives);
+} });
+/**
+* Whether or not this enemy is a named, marked by {@link J.PASSIVE.EXT.AFFIX.RegExp.Named}.<br/>
+* A named is never a regular enemy, so it counts as a mutant even without an affix and even when it is inanimate.
+* @type {boolean}
+*/
+Object.defineProperty(RPG_Enemy.prototype, "isNamed", { get() {
+	return RPGManager.checkForBooleanFromNoteByRegex(this, J.PASSIVE.EXT.AFFIX.RegExp.Named);
 } });
 /**
 * Optional override for the passive prefix affix roll percent ({@code 0}–{@code 100}) from this enemy's note.
@@ -607,6 +650,73 @@ JABS_Engine.prototype.determineApGained = function(defeatedEnemy) {
 };
 
 //#endregion
+//#region src/plugins/passive/ext/affix/objects/Game_Action.js
+/**
+* Extends {@link #makeDamageValue}.<br/>
+* Also applies the subject's bonus damage against mutants, when the target is one. It wraps the finished number, so the
+* bonus scales the whole hit: elemental rates, critical, variance and guard alike.
+*/
+J.PASSIVE.EXT.AFFIX.Aliased.Game_Action.set("makeDamageValue", Game_Action.prototype.makeDamageValue);
+Game_Action.prototype.makeDamageValue = function(target, critical) {
+	const baseDamage = J.PASSIVE.EXT.AFFIX.Aliased.Game_Action.get("makeDamageValue").call(this, target, critical);
+	return this.applyMutantDamageBonus(baseDamage, target);
+};
+/**
+* Applies this action's subject's bonus damage against mutants to the given damage.<br/>
+* Only harm is scaled: a heal landing on a mutant heals it no more than it would anything else, and a hit that lands
+* nothing has nothing to scale. A hit the bonus has no say in, against a regular enemy or from a subject carrying no
+* bonus, passes through exactly as it came. Everything else is scaled by the subject's multiplier against the target,
+* then rounded back to the whole number the engine deals damage in.
+* @param {number} baseDamage The damage the hit lands before this bonus, negative when it heals.
+* @param {Game_Battler} target The target being hit.
+* @returns {number}
+*/
+Game_Action.prototype.applyMutantDamageBonus = function(baseDamage, target) {
+	if (baseDamage <= 0) return baseDamage;
+	const multiplier = this.subject().mutantDamageMultiplierAgainst(target);
+	if (multiplier === 1) return baseDamage;
+	const scaledDamage = baseDamage * multiplier;
+	return Math.round(scaledDamage);
+};
+
+//#endregion
+//#region src/plugins/passive/ext/affix/objects/Game_Battler.js
+/**
+* Whether this battler is a mutant: anything that is not just a regular enemy.<br/>
+* Only an enemy can be one, so every other battler answers false here, and {@link Game_Enemy#isMutant} gives an
+* enemy's own answer. Living on every battler is what lets anything ask the question of any target without first
+* checking what kind of battler it is holding.
+* @returns {boolean}
+*/
+Game_Battler.prototype.isMutant = function() {
+	return false;
+};
+/**
+* The bonus damage this battler deals to mutants, as a whole-number percent.<br/>
+* Read from every source the battler carries, gear, states, passives and all, so an accessory, a buff or a class can
+* each grant it without any of them needing to know about the others. Every source adds into the one bonus, and a
+* battler carrying none sits at 0.
+* @returns {number}
+*/
+Game_Battler.prototype.mutantDamageBonus = function() {
+	const notes = this.getAllNotes();
+	return RPGManager.getSumFromAllNotesByRegex(notes, J.PASSIVE.EXT.AFFIX.RegExp.MutantDamage);
+};
+/**
+* The multiplier this battler's damage takes against the given target for being a mutant.<br/>
+* Keyed on what the target is rather than on what the attack is made of, the same way a slayer bonus is. A target that
+* is not a mutant takes the hit at an even 1, the identity for the multiplication this feeds. A mutant takes this
+* battler's whole bonus on top of the hit.
+* @param {Game_Battler} target The target being struck.
+* @returns {number}
+*/
+Game_Battler.prototype.mutantDamageMultiplierAgainst = function(target) {
+	if (target.isMutant() === false) return 1;
+	const bonus = this.mutantDamageBonus();
+	return 1 + bonus / 100;
+};
+
+//#endregion
 //#region src/plugins/passive/ext/affix/objects/Game_Enemy.js
 /**
 * Computes the combined reward multiplier for a given reward type by scanning
@@ -639,6 +749,64 @@ Game_Enemy.prototype.getDropMultiplierBonus = function() {
 	const base = J.PASSIVE.EXT.AFFIX.Aliased.Game_Enemy.get("getDropMultiplierBonus").call(this);
 	const rewardMultiplier = this.getRewardMultiplierByType("drops");
 	return base * rewardMultiplier;
+};
+/**
+* Whether or not this enemy is a named, one of a kind rather than one of many.
+* @returns {boolean}
+*/
+Game_Enemy.prototype.isNamed = function() {
+	return this.enemy().isNamed;
+};
+/**
+* The stripe tier this enemy wears, read off its first enemy-prefix passive state.<br/>
+* A tiered prefix, Origin up to Elysian, is what draws the colored stripe beside an enemy's name, so this is the
+* number to ask about for "a striped enemy of tier N or better". An enemy without one sits at 0.
+* @returns {number}
+*/
+Game_Enemy.prototype.stripeTier = function() {
+	return J.PASSIVE.EXT.AFFIX.Helpers.resolvePassiveTierRank(this);
+};
+/**
+* Whether or not this enemy wears at least one of the given affix states.<br/>
+* An affix is worn as a passive state, so the passive list is the only place one can be.
+* @param {number[]} stateIds The ids of the affix states to look for.
+* @returns {boolean}
+*/
+Game_Enemy.prototype.hasAnyAffixState = function(stateIds) {
+	return this.getPassiveStateIds().some((stateId) => stateIds.includes(stateId));
+};
+/**
+* Whether or not this enemy wears any affix at all, a prefix or a suffix.<br/>
+* What counts as an affix is the same answer the affix roll itself uses, so the two can never disagree.
+* @returns {boolean}
+*/
+Game_Enemy.prototype.hasAnyAffix = function() {
+	return this.getPassiveStateIds().some((stateId) => J.PASSIVE.EXT.AFFIX.Metadata.isAffixStateId(stateId));
+};
+/**
+* Whether or not this enemy is inanimate where it stands.<br/>
+* The map event an enemy stands on can say so on its page, and the event's say wins over the database row's. Its JABS
+* battler read both when it was built, so this asks the battler. An enemy with no battler on the map, such as one only
+* being looked at in a menu, can only go by its row.
+* @returns {boolean}
+*/
+Game_Enemy.prototype.isInanimateOnMap = function() {
+	const jabsBattler = JABS_AiManager.getBattlerByUuid(this.getUuid());
+	if (jabsBattler === undefined) return this.isInanimate();
+	return jabsBattler.isInanimate();
+};
+/**
+* Whether or not this enemy is a mutant, which is anything that is not just a regular enemy.<br/>
+* A named always is, even an inanimate one, because it is one of a kind. Otherwise an inanimate enemy never is, so
+* grass, trees, ore and hazards stay out of the hunt even when they wear an affix, whether their row or their map event
+* says so. Anything else is a mutant once it wears an affix, prefix or suffix, which covers every striped enemy. Any
+* battler that is not an enemy answers false instead, through {@link Game_Battler#isMutant}.
+* @returns {boolean}
+*/
+Game_Enemy.prototype.isMutant = function() {
+	if (this.isNamed() === true) return true;
+	if (this.isInanimateOnMap() === true) return false;
+	return this.hasAnyAffix();
 };
 
 //#endregion
