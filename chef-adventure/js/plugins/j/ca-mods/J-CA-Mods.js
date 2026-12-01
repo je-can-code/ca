@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.0.0 CAMODS] JS Mods exclusive to Chef Adventure.
+ * [v1.1.0 CAMODS] JS Mods exclusive to Chef Adventure.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -44,7 +44,7 @@ J.CAMods = {};
 /**
 * The metadata associated with this plugin, such as name and version.
 */
-J.CAMods.Metadata = new J_CaModsPluginMetadata("J-CA-Mods", "1.0.0");
+J.CAMods.Metadata = new J_CaModsPluginMetadata("J-CA-Mods", "1.1.0");
 /**
 * The actual `plugin parameters` extracted from RMMZ.
 */
