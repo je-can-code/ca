@@ -102,6 +102,10 @@ sequential, but the gist runs: arrival island, three or four island maps with wa
 the palace approach with its rest map, then the palace. Roughly a dozen outdoor maps plus the palace,
 about Peaks scale.
 
+**No treasure for now** (Jeremy, 2026-11-30): "there is PLENTY of other nodes and loot to be had. The gold jars are
+basically ultimate loot." The pockets stay scenery; the one real waterfall pocket, Approach Rest's left island
+across the snakerope, is a quiet spot rather than a payout.
+
 Waterfalls pour off the islands into the sky below. A link to the Deluge Plains was floated and
 **rejected**: Nimbus is western Erocia and Deluge is the far east.
 
@@ -111,7 +115,7 @@ Four scenery types, four rosters, which is how a biome stays legible:
 |---|---|
 | Outdoor islands | Beaks tier, the Nimbus slime (see open item) |
 | Waterfall pockets | Sovereign (Pegasus line) with Beaks |
-| Guard structures | Runebound tier around lv88, a light or gale hazard around lv87 |
+| Guard structures | Runebound tier around lv88, and the hazards the family already has (no new light or gale hazard: see the palace) |
 | The palace | slimes, orbs, hazards, and Gloria |
 
 Family homes in the database: Beaks `372-380` under Garuda, Sovereign `571-580` in the Deity family
@@ -121,7 +125,10 @@ the base.
 
 **The named bird `LOCKED`:** a `!`-named rare with a fixed nest map, not an RNG spawn, so the Leo
 journal quest stays completable. It drops Leo's rucksack and **one** journal page only. The lore already
-says the bird scattered the pages across the continent, so the rest stay where they are.
+says the bird scattered the pages across the continent, so the rest stay where they are. **Built 2026-11-30:**
+`!Huginn` (enemy 380) on the Aerie (`Map369`), 4:00-8:00. The rucksack is switch 328 rather than an item, and the
+page rides inside it: Leo gets the rucksack back on the duo's next visit and hands the page over (see
+[alchemy-pages.md](../unlockables/alchemy-pages.md)).
 
 ---
 
@@ -167,9 +174,10 @@ drafting under the canon's [THE SPLIT](../story-canon.md#the-split--the-duo-runs
 ## The palace, six maps `LOCKED`
 
 1. **Grand entry hall.**
-2. **Pillared hall** with gilded nonsense. The pillars are hazard cover: beam hazards plus
-   sightline-breaking pillars are the palace's combat identity. The intro cave taught guard-the-fireball;
-   this is the graduate course.
+2. **Pillared hall** with gilded nonsense. The beam hazards drafted here are **dropped** (Jeremy, 2026-11-30):
+   "there are already hazards around the palace. No need for more. Plus it ruins the whole 'five enemy tiers
+   and a named' thing." The hall holds what he populated it with. (Every J-ABS action event is `through`, so
+   pillars would only have blocked a beam given its own action event that stops at walls.)
 3. **Stairs up.**
 4. **Save map.** Enemy-free by convention, as every rest map is (corrected 2026-09-17: JABS enemies
    respawn on their own timers, not on map re-entry, so this is not an engine rule). Save sigil plus
@@ -293,7 +301,8 @@ drop-sources.md for the block layout rather than guessing positions.
   does not gate Nimbus: the palace switch can point at the hub before its door art exists, which is the
   current state of the fortress and subterranean doors.
 - **Whisper network ships with Nimbus, not with the Subterranean.** Canon says whisper density about the
-  shaft rises after Nimbus, so those Raevula and miner events are part of this milestone.
+  shaft rises after Nimbus, so those Raevula and miner events are part of this milestone. Jeremy builds it
+  himself as he playtests (2026-11-30).
 
 ---
 

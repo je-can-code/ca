@@ -29,14 +29,12 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [x] Hall of Repose: save platform and teleportal (Map378)
 - [x] Approach Rest: what the rest stop holds (Map374)
 - [x] The duo's banter on the way up, the joking the Subterranean later takes away (Map363)
-- [~] The Aerie: the named bird on its 4:00-8:00 window, dropping Leo's rucksack and the first page (Map369)
-- [ ] Treasure on the islands and in the waterfall pockets
+- [x] The Aerie: the named bird on its 4:00-8:00 window, and Leo's rucksack back with the first page inside (Map369, Map034)
 - [x] Grass of Purity and its drop tag
 - [x] The gold urn destructible, feeding the urn materials
 - [x] West Gatehouse: its sigil, where Jerald shrugs or Rupert works it out, whichever the duo reaches first (Map372)
 - [x] East Gatehouse: its sigil, the same either way round (Map373)
 - [x] The palace gate opens once one man holds each sigil, and they rejoin in front of it (Map371)
-- [ ] Pillared Hall: beam hazards, with the pillars as cover (Map376)
 - [x] Music for the islands and the palace, none of the eighteen maps has any
 - [ ] The whisper network in Raevula after Nimbus: the miners and the boarded shaft
 
