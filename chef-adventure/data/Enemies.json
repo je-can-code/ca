@@ -3905,8 +3905,8 @@
   },
   {
     "id": 43,
-    "name": "=== TBD Destructible",
-    "note": "\u003cknockbackResist:100\u003e\n\u003cnoRewardPoints\u003e\n\u003cmonsterType:destructible\u003e",
+    "name": "*Golden Jar",
+    "note": "\u003clevel:85\u003e\n\u003cknockbackResist:100\u003e\n\u003cimmuneToStates\u003e\n\u003cno-rng-passives\u003e\n\u003crespawn:[game-minutes, 2880]\u003e\n\u003cgoldPlus:[(a.level * 40)]\u003e\n\u003cdrops:[i,60,5]\u003e\n\u003cdrops:[i,60,5]\u003e\n\u003cdrops:[i,60,5]\u003e\n\u003cdrops:[i,60,5]\u003e\n\u003cdrops:[i,62,5]\u003e\n\u003cdrops:[i,62,5]\u003e\n\u003cdrops:[i,62,5]\u003e\n\u003cdrops:[i,62,5]\u003e\n\u003cdrops:[i,64,5]\u003e\n\u003cdrops:[i,64,5]\u003e\n\u003cdrops:[i,64,5]\u003e\n\u003cdrops:[i,64,5]\u003e\n\u003cdrops:[i,66,5]\u003e\n\u003cdrops:[i,66,5]\u003e\n\u003cdrops:[i,66,5]\u003e\n\u003cdrops:[i,66,5]\u003e\n\u003cdrops:[i,68,5]\u003e\n\u003cdrops:[i,68,5]\u003e\n\u003cdrops:[i,68,5]\u003e\n\u003cdrops:[i,68,5]\u003e\n\u003cdrops:[i,70,5]\u003e\n\u003cdrops:[i,70,5]\u003e\n\u003cdrops:[i,70,5]\u003e\n\u003cdrops:[i,70,5]\u003e\n\u003cdrops:[i,162,25]\u003e\n\u003cdrops:[i,162,25]\u003e\n\u003cdrops:[i,162,25]\u003e\n\u003cdrops:[i,162,25]\u003e\n\u003cdrops:[i,163,5]\u003e\n\u003cdrops:[i,163,5]\u003e\n\u003cdrops:[i,163,5]\u003e\n\u003cdrops:[i,163,5]\u003e\n\u003cdrops:[i,164,1]\u003e\n\u003cdrops:[i,164,1]\u003e\n\u003cdrops:[i,164,1]\u003e\n\u003cdrops:[i,164,1]\u003e\n\u003cjabsConfig:inanimate\u003e\n\u003cno:exp\u003e\n\u003cmonsterType:destructible\u003e",
     "battlerName": "",
     "traits": [
       {
@@ -3921,151 +3921,46 @@
       },
       {
         "code": 11,
-        "dataId": 3,
-        "value": 2
-      },
-      {
-        "code": 11,
         "dataId": 19,
         "value": 2
-      },
-      {
-        "code": 14,
-        "dataId": 4,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 5,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 6,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 7,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 8,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 9,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 10,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 11,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 13,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 14,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 15,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 16,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 17,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 18,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 22,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 23,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 34,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 35,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 36,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 37,
-        "value": 1
       }
     ],
     "actions": [],
     "battlerHue": 0,
     "dropItems": [
       {
-        "dataId": 0,
-        "denominator": 30,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       },
       {
-        "dataId": 0,
-        "denominator": 15,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       },
       {
-        "dataId": 0,
-        "denominator": 15,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       }
     ],
     "exp": 0,
     "gold": 0,
     "params": [
-      1000,
+      300,
       0,
       0,
-      40,
       0,
-      40,
-      20,
+      0,
+      0,
+      0,
       0
     ]
   },
   {
     "id": 44,
-    "name": "=== TBD Destructible",
-    "note": "\u003cknockbackResist:100\u003e\n\u003cnoRewardPoints\u003e\n\u003cmonsterType:destructible\u003e",
+    "name": "*Gilded Vase",
+    "note": "\u003clevel:85\u003e\n\u003cknockbackResist:100\u003e\n\u003cimmuneToStates\u003e\n\u003cno-rng-passives\u003e\n\u003crespawn:[game-minutes, 1440]\u003e\n\u003cgoldPlus:[(a.level * 10)]\u003e\n\u003cdrops:[i,60,5]\u003e\n\u003cdrops:[i,62,5]\u003e\n\u003cdrops:[i,64,5]\u003e\n\u003cdrops:[i,66,5]\u003e\n\u003cdrops:[i,68,5]\u003e\n\u003cdrops:[i,70,5]\u003e\n\u003cdrops:[i,162,25]\u003e\n\u003cdrops:[i,163,5]\u003e\n\u003cdrops:[i,164,1]\u003e\n\u003cjabsConfig:inanimate\u003e\n\u003cno:exp\u003e\n\u003cmonsterType:destructible\u003e",
     "battlerName": "",
     "traits": [
       {
@@ -4080,144 +3975,39 @@
       },
       {
         "code": 11,
-        "dataId": 3,
-        "value": 2
-      },
-      {
-        "code": 11,
         "dataId": 19,
         "value": 2
-      },
-      {
-        "code": 14,
-        "dataId": 4,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 5,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 6,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 7,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 8,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 9,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 10,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 11,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 13,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 14,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 15,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 16,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 17,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 18,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 22,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 23,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 34,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 35,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 36,
-        "value": 1
-      },
-      {
-        "code": 14,
-        "dataId": 37,
-        "value": 1
       }
     ],
     "actions": [],
     "battlerHue": 0,
     "dropItems": [
       {
-        "dataId": 0,
-        "denominator": 30,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       },
       {
-        "dataId": 0,
-        "denominator": 15,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       },
       {
-        "dataId": 0,
-        "denominator": 15,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       }
     ],
     "exp": 0,
     "gold": 0,
     "params": [
-      1000,
+      300,
       0,
       0,
-      40,
       0,
-      40,
-      20,
+      0,
+      0,
+      0,
       0
     ]
   },

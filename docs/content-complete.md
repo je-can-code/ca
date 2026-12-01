@@ -25,19 +25,19 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 ## Nimbus
 
 - [x] Room of Sacrifice: the tome, the spare gelatin in the urn, the offering and the ascent (Map322)
-- [ ] Room of Sacrifice: the corpse by the coffin, clutching something expensive (Map322)
+- [x] Room of Sacrifice: the corpse by the coffin, clutching something expensive (Map322)
 - [x] Hall of Repose: save platform and teleportal (Map378)
-- [ ] Approach Rest: what the rest stop holds (Map374)
-- [ ] The duo's banter on the way up, the joking the Subterranean later takes away (Map363)
-- [ ] The Aerie: the named bird on its 4:00-8:00 window, dropping Leo's rucksack and the first page (Map369)
+- [x] Approach Rest: what the rest stop holds (Map374)
+- [x] The duo's banter on the way up, the joking the Subterranean later takes away (Map363)
+- [~] The Aerie: the named bird on its 4:00-8:00 window, dropping Leo's rucksack and the first page (Map369)
 - [ ] Treasure on the islands and in the waterfall pockets
-- [ ] Grass of Purity and its drop tag
-- [ ] The gold urn destructible, feeding the urn materials
+- [x] Grass of Purity and its drop tag
+- [x] The gold urn destructible, feeding the urn materials
 - [ ] West Gatehouse: Jerald's turn, control handed over by events (Map372)
 - [ ] East Gatehouse: Rupert's turn (Map373)
 - [ ] The palace gate opens once both gatehouses are clear (Map371)
 - [ ] Pillared Hall: beam hazards, with the pillars as cover (Map376)
-- [ ] Music for the islands and the palace, none of the eighteen maps has any
+- [x] Music for the islands and the palace, none of the eighteen maps has any
 - [ ] The whisper network in Raevula after Nimbus: the miners and the boarded shaft
 
 ## The Subterranean
@@ -47,7 +47,7 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] The Basin mouth: pick the floor, build the way in, land it on Dark 5b (Map405)
 - [ ] Darkness pass: the torches thin out, bioluminescent props, a light on every save sigil
 - [ ] The glowing butterflies on their own team, so the worms eat them
-- [ ] The heartbeat BGS, its volume by depth, and the theme fading out as it rises
+- [x] The heartbeat BGS, its volume by depth, and the theme fading out as it rises
 - [ ] The tonal pivot: the jokes stop (Map393)
 - [ ] The inert voidal figures on the way down, if they stay
 - [ ] Treasure in the ribs and the dead-end pockets
@@ -56,13 +56,13 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 ## The Frozen Fortress
 
 - [x] The gate opens to the hypercube, and the point of no return is signposted (Map116)
-- [ ] Entry hall: the mundane exchange, the spring trap and the trapdoor (Map411; the trap and trapdoor are wired,
+- [~] Entry hall: the mundane exchange, the spring trap and the trapdoor (Map411; the trap and trapdoor are wired,
       the exchange's lines are Jeremy's TODO)
 - [x] Who to follow: the moogle-style pick (Map411)
-- [ ] Party cycle off from the trap to the reunion, with the dead button beat (cycling is dead from the pick and
+- [~] Party cycle off from the trap to the reunion, with the dead button beat (cycling is dead from the pick and
       live again from the reunion; the beat's lines are Jeremy's TODO, in CE25)
 - [x] Sigils in the six switcher rooms move between lanes, and save with no way out
-- [ ] Rafters: the spring lands Jerald on the beam, with the hall as parallax (Map413; the landing is wired and
+- [~] Rafters: the spring lands Jerald on the beam, with the hall as parallax (Map413; the landing is wired and
       his beat on the beam is Jeremy's TODO; the parallax waits for the polished hall)
 - [x] Landing and slide: Rupert's fall, and no climbing back up (Map429; the slide's line is Jeremy's TODO)
 - [ ] What the hazard grate does to Rupert (Map430, Map434, Map435; the grate is plain passable floor today, so
@@ -73,59 +73,59 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [x] Goop Ocean: the fallen chunk becomes the bridge (Map433)
 - [x] Dead elevator: power-gated, riding up to the Bolt Gallery (Map418; the block flag, the cross-cut in CE29,
       and the variant line's TODO)
-- [ ] Bolt Gallery: traps in the niches, and Jerald's line about the old castle (Map419; the seven traps are in,
+- [~] Bolt Gallery: traps in the niches, and Jerald's line about the old castle (Map419; the seven traps are in,
       and the line is Jeremy's TODO)
 - [x] Needless Hazards: destroying them all reverse-charges the circuit (Map420)
 - [x] Hazard Field: the switch puzzle, the jumps, and the light bridge both ways (Map435; the puzzle is a
       placeholder of three coloured switches whose order the stones' lights give)
-- [ ] Mini-boss: the elysian ghost (Map422)
-- [ ] Mini-boss: the horde (Map438)
+- [x] Mini-boss: the elysian ghost (Map422)
+- [x] Mini-boss: the horde (Map438)
 - [x] Elevator ride: the climbing parallax, the robot waves and the care package trigger (Map423, Map424; the
       parallax is a placeholder made from the tower's own stone)
-- [ ] Cultists' Lair: torches lighting as he nears, demon waves off the platforms (Map439; the torches are in,
+- [~] Cultists' Lair: torches lighting as he nears, demon waves off the platforms (Map439; the torches are in,
       and the waves wait for the votary rows)
 - [x] Dome Approach: the barely perceptible button (Map440)
 - [x] The two care packages in the final switcher rooms (Map425, Map441)
-- [ ] The fall: the tumble, the flip motion, the monologue, the forced flip to Rupert (Map426, Map417; all wired,
+- [~] The fall: the tumble, the flip motion, the monologue, the forced flip to Rupert (Map426, Map417; all wired,
       with the monologue and the thought bubble as Jeremy's TODO, and the shaft's windows still to place)
 - [x] The VERY convenient elevator: Rupert's exit, the forced flip to Jerald (Map443; his remark and the thought
       bubble are Jeremy's TODO)
-- [ ] The reunion, with both duration lines (Map411; the elevator, the drop and the party back together are wired,
+- [~] The reunion, with both duration lines (Map411; the elevator, the drop and the party back together are wired,
       and both duration lines are Jeremy's TODO)
 - [x] The courtyard gate needs the key behind Envy and the power (Map411, Map444; the key is a placeholder row,
       item 175)
-- [ ] Votary rows 596 (Lust's succubi) and 598-599 (Greed's two shades); 597 is Hunger's, postgame
+- [x] Votary rows 596 (Lust's succubi) and 598-599 (Greed's two shades); 597 is Hunger's, postgame
 - [ ] Treasure in the lanes
 - [ ] Music for the hall, the tower and the basement, none of the twenty-nine maps has any
 
 ## Boss fights
 
-- [ ] Gloria: her row and look, and the ten homunculi dressed by affix (Map380)
-- [ ] Gloria: her entrance, the duo asking if she drops recipes (Map380)
-- [ ] Gloria: the showcase, intros shrinking to "FINE, I WILL DO THIS MYSELF" (Map380)
-- [ ] Gloria: her fall, the Verte disk, and her theme as an .ogg (Map380)
-- [ ] Sloth: her row, the void statue and its light (Map409)
-- [ ] Sloth: phase one, the minion waves and the statue chipping away (Map409)
-- [ ] Sloth: phase two, she opts back in (Map409)
+- [~] Gloria: her row and look, and the ten homunculi dressed by affix (Map380)
+- [~] Gloria: her entrance, the duo asking if she drops recipes (Map380)
+- [~] Gloria: the showcase, intros shrinking to "FINE, I WILL DO THIS MYSELF" (Map380)
+- [~] Gloria: her fall, the Verte disk, and her theme as an .ogg (Map380)
+- [~] Sloth: her row, the void statue and its light (Map409)
+- [x] Sloth: phase one, the minion waves and the statue chipping away (Map409)
+- [x] Sloth: phase two, she opts back in (Map409)
 - [ ] Sloth: the Bleu disk, and the oblique lore that points at Lust (Map409)
-- [ ] Lust: his row and sprite (Map443)
-- [ ] Lust: the approach on proximity beats (Map443)
+- [x] Lust: his row and sprite (Map443)
+- [~] Lust: the approach on proximity beats (Map443)
 - [ ] Lust: Rupert's flashback, the ship, the castle and the crater
-- [ ] Lust: the fight, immune until he reaches, with the avoidable grab (Map443)
-- [ ] Envy: her row, her sheet and her phase-4 glitch look (Map426)
-- [ ] Envy: the scene with the chatter stream under it (Map426)
+- [x] Lust: the fight, immune until he reaches, with the avoidable grab (Map443)
+- [x] Envy: her row, her sheet and her phase-4 glitch look (Map426)
+- [~] Envy: the scene with the chatter stream under it (Map426)
 - [ ] Envy: Jerald's flashbacks, Weird Island and the morph manifestation
-- [ ] Envy: the fight, Grudj's stolen remote cranked through four phases, then his intercom (Map426)
-- [ ] Grudj: his row and sprite, and stepping out from behind the statue (Map444)
-- [ ] Grudj: the reveal and the thesis, said out loud (Map444)
-- [ ] Grudj: the scrambler machine's cycle, ailments and SDP blackout (Map444)
-- [ ] Grudj: Meltima as an enemy skill with a ten-second cast
-- [ ] Grudj: the arsenal, blinks, beams, spirals, zap traps, quakes and void zones
-- [ ] Grudj: the desperation cooldown reduction
-- [ ] Grudj: the Treis gate, the baton's zap and the paralysis that never lands
+- [~] Envy: the fight, Grudj's stolen remote cranked through four phases, then his intercom (Map426)
+- [x] Grudj: his row and sprite, and stepping out from behind the statue (Map444)
+- [~] Grudj: the reveal and the thesis, said out loud (Map444)
+- [x] Grudj: the scrambler machine's cycle, ailments and SDP blackout (Map444)
+- [x] Grudj: Meltima as an enemy skill with a ten-second cast
+- [x] Grudj: the arsenal, blinks, beams, spirals, zap traps, quakes and void zones
+- [x] Grudj: the desperation cooldown reduction
+- [x] Grudj: the Treis gate, the baton's zap and the paralysis that never lands
 - [x] Earthie: design the fight, since all four elementals get fought
 - [x] Earthie: build the fight
-- [ ] The sin panels drop from the right fights, with their real parameters
+- [~] The sin panels drop from the right fights, with their real parameters
 
 ## Holding the story together
 
@@ -136,7 +136,7 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] RGB Technohypercube: the fusion at the Spacial Flux Engine
 - [ ] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
 - [ ] The Bleu disk gate: what it opens (Map280)
-- [ ] The Greed reveal: its thresholds, Trainer Lord's lounge line, and the mirror battle he throws the duo into
+- [~] The Greed reveal: its thresholds, Trainer Lord's lounge line, and the mirror battle he throws the duo into
 - [ ] The Sabre cameo, somewhere before chapter 5
 - [ ] Wyatt and Lucian stop calling themselves Lord of anything
 - [ ] The final scene: the meal
@@ -177,7 +177,7 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)
 - [ ] `leo`: the new quest before "The Student", finding out what happened to his master, finished by killing Pride
 - [ ] `alice-002`: the Acolyte's Favor
-- [ ] `iris-001`: the Monsterpedia showing drop rates and node chances (plugin work)
+- [~] `iris-001`: the Monsterpedia showing drop rates and node chances (plugin work)
 - [ ] `iris-003`: the black market's stock
 - [ ] `fortuitus-001`: the chase minigame, the five facts and somewhere to log them
 

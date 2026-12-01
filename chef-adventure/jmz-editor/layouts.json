@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 332
+                    "size": 1216
                   },
                   {
                     "type": "leaf",
@@ -31,7 +31,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 733
+                    "size": 35
                   },
                   {
                     "type": "leaf",
@@ -42,24 +42,22 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 268
+                    "size": 35
                   }
                 ],
-                "size": 368
+                "size": 388
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
                     "start",
-                    "map-371",
-                    "map-375",
-                    "map-376"
+                    "map-363"
                   ],
-                  "activeView": "map-376",
+                  "activeView": "map-363",
                   "id": "4"
                 },
-                "size": 1916
+                "size": 1353
               },
               {
                 "type": "branch",
@@ -74,7 +72,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1298
+                    "size": 1251
                   },
                   {
                     "type": "leaf",
@@ -83,19 +81,19 @@
                         "history",
                         "events"
                       ],
-                      "activeView": "history",
+                      "activeView": "events",
                       "id": "6"
                     },
                     "size": 35
                   }
                 ],
-                "size": 0
+                "size": 670
               }
             ],
-            "size": 1333
+            "size": 1286
           },
-          "width": 2284,
-          "height": 1333,
+          "width": 2411,
+          "height": 1286,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -108,20 +106,23 @@
                 364,
                 20,
                 39,
-                14,
                 3,
                 386,
                 388,
                 407,
                 403,
                 12,
-                13,
-                120,
                 367,
                 370,
                 379,
                 110,
                 122,
+                13,
+                239,
+                258,
+                259,
+                264,
+                120,
                 371
               ]
             },
@@ -155,32 +156,14 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-371": {
-            "id": "map-371",
+          "map-363": {
+            "id": "map-363",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 371
+              "mapId": 363
             },
-            "title": "The Approach"
-          },
-          "map-375": {
-            "id": "map-375",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 375
-            },
-            "title": "Grand Entry Hall"
-          },
-          "map-376": {
-            "id": "map-376",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 376
-            },
-            "title": "Pillared Hall"
+            "title": "Arrival Island"
           },
           "map-properties": {
             "id": "map-properties",
@@ -211,26 +194,22 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "3",
+        "activeGroup": "4",
         "collapsedGroups": {
-          "6": {
-            "height": 1298,
+          "2": {
+            "height": 620,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
-          }
-        },
-        "collapsedSides": {
-          "right": {
-            "5": {
-              "width": 554,
-              "minimumWidth": 300,
-              "maximumWidth": 9007199254740991
-            },
-            "6": {
-              "width": 554,
-              "minimumWidth": 300,
-              "maximumWidth": 9007199254740991
-            }
+          },
+          "3": {
+            "height": 1216,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
+          },
+          "6": {
+            "height": 1182,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
           }
         }
       }
