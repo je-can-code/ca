@@ -329,7 +329,7 @@ beneficiary is already standing at the block; otherwise the cause side gets its 
 effect is simply present on arrival.
 
 **Control is never seized mid-lane; geography guarantees one cross-cut** `LOCKED (2026-09-16)`.
-Nimbus already spent "control forfeited to events" on its gatehouse joke, and the Fortress takes the
+Nimbus already spent its split on a two-map joke at the gatehouses, and the Fortress takes the
 button away; taking the choice away too would turn the solo run into a corridor. So the player is
 never told who to be while there is a choice left; the one exception is the forced flip when a lane
 is finished, under the reunion above. What geography guarantees is that **at least one cross-cut lands as drafted every run**,
@@ -573,10 +573,10 @@ Notes on the draft:
 - **The chatter bubbles are a build requirement**: a stream of short popups running concurrently with
   a normal dialogue exchange. Worth checking against what the messaging upgrade in flight can do
   before assuming it is free.
-- `OPEN`: canon's "one line about volunteering for the Nimbus split, not a joke" was written for
-  Jerald alone in the basement. He is alone in the tower instead, and this scene is all noise until
-  the fight. Whether the line lands somewhere on his climb, after the fight, or is dropped, is
-  undecided.
+- `OPEN`: canon's one line about the Nimbus split, not a joke, is Jerald's: at Nimbus he stayed put
+  while Rupert walked, and found five minutes apart weird. He is alone in the tower now, and this
+  scene is all noise until the fight. Whether the line lands somewhere on his climb, after the fight,
+  or is dropped, is undecided.
 
 ### The fight `PROPOSED (2026-09-17, reviewing the August idea)`
 

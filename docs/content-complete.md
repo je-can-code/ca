@@ -33,9 +33,9 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] Treasure on the islands and in the waterfall pockets
 - [x] Grass of Purity and its drop tag
 - [x] The gold urn destructible, feeding the urn materials
-- [ ] West Gatehouse: Jerald's turn, control handed over by events (Map372)
-- [ ] East Gatehouse: Rupert's turn (Map373)
-- [ ] The palace gate opens once both gatehouses are clear (Map371)
+- [x] West Gatehouse: its sigil, where Jerald shrugs or Rupert works it out, whichever the duo reaches first (Map372)
+- [x] East Gatehouse: its sigil, the same either way round (Map373)
+- [x] The palace gate opens once one man holds each sigil, and they rejoin in front of it (Map371)
 - [ ] Pillared Hall: beam hazards, with the pillars as cover (Map376)
 - [x] Music for the islands and the palace, none of the eighteen maps has any
 - [ ] The whisper network in Raevula after Nimbus: the miners and the boarded shaft

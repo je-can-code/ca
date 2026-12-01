@@ -53,7 +53,9 @@ Staging, mapped onto the room as built:
   circle, jiggles, melts, and the pentagram lights as the ascent point. The room is dark because it is
   heaven's antechamber, and the light only arrives when the door opens. The existing darkness event and
   torch radii are the tech; it needs the trigger. The ascent itself is a screen tint to white and a
-  transfer to the arrival island (Jeremy, 2026-09-10).
+  transfer to the arrival island (Jeremy, 2026-09-10). **One gelatin is enough** (Jeremy, 2026-11-30:
+  "only one is required, it stays open"): once Pride has eaten one, the pentagram lifts the duo whenever
+  they stand on it, and the way out to Peak Rest opens again, so climbing back down never traps anyone.
 - **The urns hold a spare Droopy Gelatin** `LOCKED (2026-09-10)`. A player who arrives without one
   cannot be stuck at the gate, and the cheapest offering in the game turning up in the trash when you
   go looking is the joke. Rupert's loop already comments on the urns; the check pays off after the
@@ -123,19 +125,41 @@ says the bird scattered the pages across the continent, so the rest stay where t
 
 ---
 
-## The split `LOCKED (2026-08-31)`
+## The split `SHIPPED (2026-11-30)`
 
-The canon's two-switch seed, ratified. Two ornate gatehouses flank the palace approach and each must be
-cleared to open the palace gate, so the split is unskippable and has a reason. Control is forfeited to
-events for the duration: "first Jerald goes, then Rupert goes," nothing fancy, kept entirely comic.
-Orbs and hazards inside; these can simply be the guard structures from the roster table.
+Two ornate gatehouses flank The Approach (`Map371`), and each has a big sigil painted on its floor: the west
+one (`Map372`) at (12-15, 11-14), the east one (`Map373`) at (25-28, 11-14). The palace gate opens only with
+one man standing on each, so the split is unskippable and has a reason. Jeremy simplified it on 2026-11-30,
+replacing "control forfeited to events": it is a two-map errand, not a journey, and it never goes dark the way
+the Fortress does. It is "bro I'm right here, get over to the other sigil so we can be done with this."
+
+- **Either order.** Whichever sigil the duo reaches first gets Jerald's shrug ("Huh, what a fancy sigil. Prolly
+  does something useful, or whatever."), and its side goes into variable 46 (1 west, 2 east). At the other one
+  Rupert works it out ("Another? How peculiar... WAIT A SECOND!"), Jerald says he can see the other gatehouse
+  through the walls, across the other map, "Go over there," and stays put on the sigil. The party is Rupert alone.
+- **Cycling is not permitted.** A party of one has nobody to cycle to.
+- **Dying alone is a game over** (Jeremy, 2026-11-30): the duo are the whole party, so Rupert going down on the
+  walk ends the run like any wipe.
+- **No backtracking.** While split, Rupert only goes between the two gatehouses and The Approach. The Approach's
+  ways down to the Gilded Causeway and Approach Rest refuse, and so does Providence.
+- **The reunion.** Rupert stepping onto the first sigil holds both: the screen flashes and shakes, and both men
+  land in front of the palace gate. They rejoin with Jerald leading, the gold gate swings open, and Jerald: "Well
+  that was weird, even if we were only apart for like 5 earth minutes." Rupert: "I know, Jerald."
+- **Switches:** 227 `nimbus: first sigil found`, 228 `nimbus: split` (on only while they are apart, like
+  `fortress: split`), 229 `nimbus: both sigils held`, 230 `nimbus: palace gate open`.
+- **Events:** each gatehouse has its sigil (`<areaEvent:[4,3]>` over the circle's lower three rows, since an orb
+  sits on its top row) and Jerald's stand-in. The Approach has the gate (`!$SF_Gate3`, the gold one) at (25,2),
+  resting on its open frame (facing right) once open, since the sheet's fourth row is empty. Under it, the doorway
+  needs a body on every column, because under pixel movement an `<areaEvent>` never widens a body: the gate holds
+  the middle, a blocker at (24,2) the left (its `<areaEvent:[3,1]>` only carries "Locked." across all three), a post
+  at (26,2) the right. Then Jerald's stand-in at the gate, and the reunion.
 
 Nobody says it out loud, but Pride's gate requires two people. The domain of the sin of self-sufficiency
 cannot be entered alone. That converts the "why two switches in separate buildings" game logic into
 load-bearing architecture for free.
 
-Why it has to stay painless: it exists to train the reflex the Frozen Fortress takes away. In Nimbus
-they are in two places but both present, and cycling works. In the Fortress the button is gone. Full
+Why it stays painless: it seeds the split the Frozen Fortress makes real. In Nimbus it is two map lengths and a
+joke; in the Fortress it is the whole dungeon, the button is gone for all of it, and nobody makes the joke. Full
 drafting under the canon's [THE SPLIT](../story-canon.md#the-split--the-duo-runs-the-fortress-alone-proposed-2026-08-06).
 
 ---
@@ -282,7 +306,8 @@ drop-sources.md for the block layout rather than guessing positions.
 - [ ] Enemy rows: Beaks tier, Sovereign tier, Runebound tier, light hazard, the `!` bird, Gloria at 583,
       Prideful Homunculi in `531-540`, plus their Armors material blocks.
 - [ ] Destructibles: Grass of Purity placements and the state 386 drop tag, gold urn row, Heartwood.
-- [ ] The scripted split at the gatehouses (party-cycle disable window, per-protagonist control).
+- [x] The split at the gatehouses: a sigil in each, Jerald staying on one while Rupert walks to the other, the gold
+      gate and the reunion in front of it (2026-11-30; see [The split](#the-split-shipped-2026-11-30)).
 - [x] Save map with sigil and teleportal switch: the Hall of Repose (`Map378`), with the teleportal switch and portal at
       (8,7) and (9,7) on switch 173 `tp-nimbus-active`, into `Map381` "Nimbus Teleportal" under the hub, and a Save
       Platform across the hall from them at (20,7) (2026-10-27). Its hub door waits on the reckoning above.
