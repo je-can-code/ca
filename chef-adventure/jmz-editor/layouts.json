@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 321
+                    "size": 890
                   },
                   {
                     "type": "leaf",
@@ -31,7 +31,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 507
+                    "size": 35
                   },
                   {
                     "type": "leaf",
@@ -42,27 +42,21 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 468
+                    "size": 372
                   }
                 ],
-                "size": 400.3671875
+                "size": 409
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
-                    "start",
-                    "map-330",
-                    "map-445",
-                    "map-446",
-                    "map-447",
-                    "map-448",
-                    "map-449"
+                    "start"
                   ],
-                  "activeView": "map-449",
+                  "activeView": "start",
                   "id": "4"
                 },
-                "size": 1983.6328125
+                "size": 2029
               },
               {
                 "type": "branch",
@@ -77,7 +71,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1261
+                    "size": 1262
                   },
                   {
                     "type": "leaf",
@@ -95,10 +89,10 @@
                 "size": 0
               }
             ],
-            "size": 1296
+            "size": 1297
           },
-          "width": 2384,
-          "height": 1296,
+          "width": 2438,
+          "height": 1297,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -131,13 +125,13 @@
                 193,
                 196,
                 194,
-                84,
                 455,
                 111,
                 112,
-                118,
-                291,
-                448
+                448,
+                412,
+                333,
+                124
               ]
             },
             "title": "Maps",
@@ -170,60 +164,6 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-330": {
-            "id": "map-330",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 330
-            },
-            "title": "Entrance from Path"
-          },
-          "map-445": {
-            "id": "map-445",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 445
-            },
-            "title": "Great Chasm"
-          },
-          "map-446": {
-            "id": "map-446",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 446
-            },
-            "title": "Yawning Maw"
-          },
-          "map-447": {
-            "id": "map-447",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 447
-            },
-            "title": "Crystallized Emptiness"
-          },
-          "map-448": {
-            "id": "map-448",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 448
-            },
-            "title": "Blanket of Fear"
-          },
-          "map-449": {
-            "id": "map-449",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 449
-            },
-            "title": "The Oldest Structure"
-          },
           "map-properties": {
             "id": "map-properties",
             "contentComponent": "map-properties",
@@ -253,8 +193,13 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "2",
+        "activeGroup": "4",
         "collapsedGroups": {
+          "2": {
+            "height": 940,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
+          },
           "6": {
             "height": 546,
             "minimumHeight": 100,
