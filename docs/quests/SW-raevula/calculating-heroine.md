@@ -16,7 +16,8 @@ mind sharp. The town reads her as mercenary. She's actually the most disciplined
 
 ## Quests
 
-### 0) Unlock Quest: `main-003` (alongside rich-and-poor's opening)
+### 0) Unlock Quest: none (open from the start, like rich-and-poor's opening)
+Her errands need nothing to have happened first (Jeremy, 2026-12-04). `iris-002` keeps its own succession gate.
 
 ### 1) Cost-Benefit: `iris-001`
 Iris hires the duo for oddly specific errands: price checks at Gilbert's stall (interlock), weight-verification

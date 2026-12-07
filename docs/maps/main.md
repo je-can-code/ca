@@ -22,9 +22,12 @@ Here you can dig into specific regions and learn more about them.
   graves north of the Crossroads laid out like a compass: a necropolis round the shrine at the heart, an
   arm of graves out to a great stone at each point, and underground, which the torch opens, a second
   compass of catacombs bigger than the surface and the smith's crypt, three maps deep.
-- [The Windward Tunnels][10] — the Deluge Caverns, rough pass drafted and installed. Three ways in from
-  the Deluge Valley braid into one long cave road west to the Pearl Salt Mines' Overmined Corner, then on
-  north and colder into the Negative Peaks, with the wind blowing down its gust lanes the whole way.
+- [The Windward Tunnels][10] — cut 2026-12-05. The fourteen tunnel maps are gone; the Deluge Valley's
+  three access caves stay, likely as drain holes of 2-3 maps each. Bera's bearcat den (`yelena-004`)
+  stands at the top of the canyon road out of Northeastern Valley instead.
+- [Bera's den][11] — `yelena-004`'s venue, rough pass drafted and installed. An entrance at the top of
+  Northeastern Valley's canyon road, three caves that grow as they go deeper, an offshoot for treasure,
+  and Bera's room at the end.
 
 ## Progression
 
@@ -59,3 +62,5 @@ Here you can dig into specific regions and learn more about them.
 [9]: graves.md
 
 [10]: tunnels.md
+
+[11]: den.md

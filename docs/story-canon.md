@@ -428,7 +428,7 @@ side-quest-driven passive grind may raise real-world numbers. Map sizes and enem
 **Phase intent** `LOCKED — protect this on re-read`: Ch4 is deliberately **wrapperless and open**. The player
 knows the what and the why; this chapter is execution *in an open continent* — forks unlock via Raevula NPC
 questlines, hunts run, and the optional continent opens: the **Crystalline Ravine** (Erocian Isthmus), the
-**Deluge Plains** and **Windward Tunnels** (cavern route from Deluge to the Pearlsalt Mines), the
+**Deluge Plains**, the
 **Seashell Shores** (from the Outer Cliffs — a *Disaster Of Time* throwback), the **Desolate Graves** (purpose
 `OPEN`), and the Subterranean waiting to be *whispered about*. The
 two technodisk retrievals are the only mandatory beats, and they should feel like **expeditions the player

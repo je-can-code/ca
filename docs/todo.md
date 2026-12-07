@@ -52,8 +52,9 @@ Perhaps this should have new deposits for `Pearl Salt` (rarely) and other ore?
 
 #### Offshoot N (northern caverns)
 There is nothing here, but it was intended to have a `Suspicious Crack` leading to somewhere in the `Negative Peaks`.
-Its one chest holds the named double swords, at (56,3). Drafted 2026-10-25: the mines reach the Peaks after all, through
-the Windward Tunnels from Overmined Corner (`Map148`) to Where It Gets Colder (`Map302`); see `docs/maps/tunnels.md`.
+Its one chest holds the named double swords, at (56,3). The Windward Tunnels joined
+Overmined Corner (`Map148`) to the Peaks' Where It Gets Colder (`Map302`) from 2026-10-25 until they were cut on
+2026-12-05; both openings are walled up again.
 
 
 ### DUNGEON: Subterranean Depths
@@ -125,8 +126,10 @@ and the joins between its parts are still to be evented.
 #### Derelict Fork (going south)
 There is a `Durable Post` pair that leads to the south, which ultimately will bring the player to the `Deluge Plains`,
 but that place hasn't been woven into the story (the maps exist, though).
-Drafted 2026-10-25: the Windward Tunnels under the valley, joining it to the mines' Overmined Corner (see
-`docs/maps/tunnels.md`); all three of the valley's doors into them work both ways since 2026-10-26.
+The Windward Tunnels under the valley were cut on 2026-12-05. The valley's three doors still lead into Jeremy's
+access caves (`Map325`-`Map327`), which are likely to grow into drain holes of 2-3 maps each. Bera's bearcat den
+(`yelena-004`) stands at the top of the canyon road that runs north off Northeastern Valley (`Map234`), drafted on
+2026-12-06 as `Map557`-`Map562` (see [the den](maps/den.md)).
 
 #### Derelict Fork (going east)
 There is a `Durable Post` pair inside the connector map, which ultimately will lead the player to the `Frostbite

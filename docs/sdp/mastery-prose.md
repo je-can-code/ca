@@ -147,7 +147,8 @@ changing its meaning is refused outright.
 | Deity | sin, sin-votary | **undecided, and staying that way** |
 
 `deity-sin` (1581-1589) carries nine named shells with zero tags: Glutton's, Wrath's, Pride's, Envy's,
-Sloth's, Lust's and Hunger's Dogma, then Greed's two, Jerald's and Rupert's (renumbered 2026-11-24 so Greed
+Sloth's and Lust's Dogma, Devourer's Dogma for Hunger, then Greed's two, the Dogma of More (Jerald's shade) and
+the Dogma of Mine (Rupert's shade) (renumbered 2026-11-24 so Greed
 comes last). 1590-1600 are eleven "Reserved" shells. Both are deliberately undecided; prose cannot precede
 mechanics, so neither gets written until that changes.
 

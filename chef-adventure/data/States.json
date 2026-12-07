@@ -5583,11 +5583,17 @@
   },
   {
     "id": 185,
-    "name": "",
-    "note": "\u003cindefiniteState\u003e",
+    "name": "Feline Favor",
+    "note": "\u003cctrBuffPlus:[10]\u003e",
     "description": "",
-    "iconIndex": 0,
-    "traits": [],
+    "iconIndex": 245,
+    "traits": [
+      {
+        "code": 21,
+        "dataId": 7,
+        "value": 1.1
+      }
+    ],
     "autoRemovalTiming": 0,
     "chanceByDamage": 100,
     "minTurns": 1,

@@ -9,8 +9,10 @@
  * the world, the node panels from their names, and the crafting from a supply trace that walks every
  * way an item can enter the game.
  *
- * Tile polish is reported beside the count and never inside it, since it is not part of the definition.
- * Neither is anything under the checklist's "After the line" heading.
+ * Polish is a hand-kept lane like any other, one line per new map. A map with everything standing on it
+ * can still look rough or play badly, and nothing in its tiles can tell a finished map from a decorated
+ * one, so the areas report reads Jeremy's ticks. Nothing under the checklist's "After the line" heading
+ * counts toward the target.
  *
  * Usage:
  *   bun tools/burndown.js          # print the count
@@ -97,6 +99,12 @@ const AUTOMATIC_LANES = {
 const OFF_THE_LINE = 'After the line';
 
 /**
+ * The checklist heading that holds one line per new map, ticked when Jeremy calls that map polished.
+ * @type {string}
+ */
+const POLISH_LANE = 'Polish';
+
+/**
  * Every run of ids from first to last, both included.
  * @param {number} first The lowest id.
  * @param {number} last The highest id.
@@ -124,7 +132,7 @@ const AREAS = [
   { name: 'Crystalline Ravine', maps: range(445, 449), noRoster: [] },
   { name: 'Seashell Shores', maps: range(451, 457), noRoster: [] },
   { name: 'Desolate Graves', maps: range(458, 478), noRoster: [] },
-  { name: 'Windward Tunnels', maps: range(479, 492), noRoster: [] },
+  { name: 'Bera\'s den', maps: range(558, 562), noRoster: [] },
 ];
 
 /**
@@ -219,49 +227,6 @@ const countDialogueLines = map => map.events
   .length;
 
 /**
- * The commit that first added a map, which for a rough map is the commit of its draft.
- * @param {number} id The map's id.
- * @returns {string}
- */
-const firstCommitOf = id =>
-{
-  const path = `chef-adventure/data/${mapFileName(id)}`;
-  const log = Bun.spawnSync([ 'git', '-C', ROOT, 'log', '--diff-filter=A', '--format=%h', '--', path ]);
-  return log.stdout.toString().trim().split('\n').pop();
-};
-
-/**
- * Whether any painted tile differs from a map's draft, which is the only sign of polish the data holds.
- *
- * Only the four tile layers are compared. The two above them are shadows and regions, which the rough
- * passes set themselves, and events are left out because placing enemies is not polish.
- * @param {number} id The map's id.
- * @param {object} map The map as it stands now.
- * @returns {boolean}
- */
-const isPolished = (id, map) =>
-{
-  const commit = firstCommitOf(id);
-  if (!commit) return false;
-
-  const shown = Bun.spawnSync([ 'git', '-C', ROOT, 'show', `${commit}:chef-adventure/data/${mapFileName(id)}` ]);
-  if (shown.exitCode !== 0) return false;
-
-  const draft = JSON.parse(shown.stdout.toString());
-
-  // a resized canvas is reworked by definition, and its layers no longer line up to compare.
-  if (draft.width !== map.width || draft.height !== map.height) return true;
-
-  const tileCount = map.width * map.height * 4;
-  for (let index = 0; index < tileCount; index += 1)
-  {
-    if (draft.data[index] !== map.data[index]) return true;
-  }
-
-  return false;
-};
-
-/**
  * The status of a map from how many creatures stand on it.
  * @param {number} placed The creatures placed on it.
  * @returns {string}
@@ -276,10 +241,12 @@ const statusOfMap = placed =>
 };
 
 /**
- * Measures every area: its maps, how far each one is populated, its dialogue and its polish.
+ * Measures every area: its maps, how far each one is populated, its dialogue, and how many of its maps
+ * Jeremy has called polished.
+ * @param {Set<number>} polishedMaps The new maps ticked on the checklist's polish lane.
  * @returns {Promise<{ areas: object[], maps: BurndownItem[] }>}
  */
-const surveyAreas = async () =>
+const surveyAreas = async polishedMaps =>
 {
   const infos = (await readData('MapInfos.json')).filter(info => info);
   const names = new Map(infos.map(info => [ info.id, info.name ]));
@@ -297,7 +264,7 @@ const surveyAreas = async () =>
 
       row.maps += 1;
       row.lines += countDialogueLines(map);
-      if (isPolished(id, map)) row.polished += 1;
+      if (polishedMaps.has(id)) row.polished += 1;
 
       // rooms without a roster still count as maps of the area, they just owe the enemy lane nothing.
       if (area.noRoster.includes(id)) continue;
@@ -852,6 +819,24 @@ const parseChecklist = text =>
 };
 
 /**
+ * The new maps Jeremy has called polished, read off the ticked lines of the checklist's polish lane.
+ * @param {Array<{ name: string, entries: object[] }>} lanes The checklist's lanes.
+ * @returns {Set<number>}
+ */
+const polishedMapsOf = lanes =>
+{
+  const { entries } = lanes.find(lane => lane.name === POLISH_LANE);
+  const ticked = entries.filter(entry => statusOfBox(entry.mark) === 'Done');
+
+  // every polish line names its one map in the trailing reference, as "Map464".
+  return new Set(ticked.map(entry =>
+  {
+    const { where } = splitWhere(entry.text);
+    return Number(where.replace('Map', ''));
+  }));
+};
+
+/**
  * Builds the full list, slotting the measured lanes in at their headings.
  * @param {Array<{ name: string, entries: object[] }>} lanes The checklist's lanes.
  * @param {Map<string, BurndownItem[]>} measured The measured lanes, by heading.
@@ -958,7 +943,8 @@ const printCount = (lanes, areas, supply) =>
 
 //endregion reporting
 
-const { areas, maps } = await surveyAreas();
+const checklist = parseChecklist(await Bun.file(CHECKLIST_PATH).text());
+const { areas, maps } = await surveyAreas(polishedMapsOf(checklist));
 const world = await surveyWorld();
 const { supply, gaps, gear } = await surveySupply(world);
 
@@ -971,7 +957,6 @@ const measured = new Map([
   [ AUTOMATIC_LANES.gear, gear ],
 ]);
 
-const checklist = parseChecklist(await Bun.file(CHECKLIST_PATH).text());
 const items = buildItems(checklist, measured);
 const lanes = countLanes(items);
 const history = await historyWithToday(lanes);

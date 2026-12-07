@@ -14251,10 +14251,10 @@
     {
       "key": "SIN_7",
       "identity": {
-        "name": "===TBD SIN-7",
+        "name": "Devourer's Dogma",
         "iconIndex": 1547,
         "unlockedByDefault": false,
-        "description": ""
+        "description": "The dogma of the Devourer is held above all else: \"thou must satiate thine everything\"."
       },
       "progression": {
         "maxRank": 20,
@@ -14311,10 +14311,10 @@
     {
       "key": "SIN_8",
       "identity": {
-        "name": "===TBD SIN-8",
+        "name": "Dogma of More",
         "iconIndex": 1547,
         "unlockedByDefault": false,
-        "description": ""
+        "description": "The dogma of More is held above all else: \"thou must satiate thine spoils\"."
       },
       "progression": {
         "maxRank": 20,
@@ -14371,10 +14371,10 @@
     {
       "key": "SIN_9",
       "identity": {
-        "name": "===TBD SIN-9",
+        "name": "Dogma of Mine",
         "iconIndex": 1547,
         "unlockedByDefault": false,
-        "description": ""
+        "description": "The dogma of Mine is held above all else: \"thou must satiate thine collection\"."
       },
       "progression": {
         "maxRank": 20,

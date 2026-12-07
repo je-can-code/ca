@@ -2,7 +2,7 @@
 
 ## Location
 Raevula, the northwest section, planted in front of her own house like a one-child garrison. "You may not enter
-my abode." Chapters 1–4: immovable.
+my abode." Immovable, until she decides otherwise.
 
 ## About
 The snotty little kid's name is Silia. Surface: maximum snot, zero fear, guards her door against two visible
@@ -15,9 +15,10 @@ and the game's Nanako: a kid processing a loss she doesn't have words for, growi
 
 ## Quests
 
-### 0) Unlock Quest: chapter 4 (the house opens)
-In chapter 4 she finally lets the duo in — not because she trusts them, but because they're the only people in
-town who go where she can't.
+### 0) Unlock Quest: none (open from the start)
+She finally lets the duo in — not because she trusts them, but because they're the only people in town who go
+where she can't. Her holding out was never tied to an event, so the quest is there from the start (Jeremy,
+2026-12-04); the snake rope walls gate the deep part of `silia-002` by themselves.
 
 ### 1) The Fort: `silia-001`
 Inside, the house is... kept. Tidy. A place at the table set. She wants help gathering "supplies dad likes" —

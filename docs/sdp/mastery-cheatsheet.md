@@ -334,9 +334,9 @@ authored separately from the panel dogma title.
 | `SIN_4` | 1584 | 584 | 594 | Envy |
 | `SIN_5` | 1585 | 585 | 595 | Sloth |
 | `SIN_6` | 1586 | 586 | 596 | Lust |
-| `SIN_7` | 1587 | 587 | 597 | Hunger (Ammit), TBD |
-| `SIN_8` | 1588 | 588 | 598 | Greed, Jerald's shade |
-| `SIN_9` | 1589 | 589 | 599 | Greed, Rupert's shade |
+| `SIN_7` | 1587 | 587 | 597 | Hunger (Ammit), panel "Devourer's Dogma" (Jeremy, 2026-12-04: Hunger's read too much like Gluttony) |
+| `SIN_8` | 1588 | 588 | 598 | Greed, Jerald's shade, panel "Dogma of More" |
+| `SIN_9` | 1589 | 589 | 599 | Greed, Rupert's shade, panel "Dogma of Mine" |
 
 **Renumbered 2026-11-24 (Jeremy: Greed "last last (after hunger)", and "No holes!").** Lust moved from 7 to 6, Hunger
 from 8 to 7, Greed from 6 to 8 and 9. `SIN_10` and the meta padding (Vanity's, Despair's and Irony's Dogma) are gone.

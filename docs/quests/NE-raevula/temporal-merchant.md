@@ -35,11 +35,11 @@ prices. The chain runs the OLD Chef Adventure pilgrimage route (mines → graves
 The tone starts pure comedy (weird merchant logistics) and quietly walks downhill into the truth, then returns to
 comedy that hits different on the way back up.
 
-### 0) Unlock Quest: `main-003`
-Available when the player returns to town after defeating the Gluttonwolf Mayor — which is when the first restock
-announcement ("thanks to CERTAIN SOMEONES, I've had to update my stock") actually lands. Jerald asks the obvious
-question (where does the stock come from when everything outside the walls wants to eat everyone?), Gilbert
-deflects with a sales pitch, and the chain unlocks.
+### 0) Unlock Quest: none (open from the start)
+He is always there, so the chain is too (Jeremy, 2026-12-04: a quest opens when its giver exists, unless it is
+built on an event that has to have happened). Jerald asks the obvious question (where does the stock come from when
+everything outside the walls wants to eat everyone?), Gilbert deflects with a sales pitch, and the chain unlocks.
+The opener can't lean on the mayor being dead or on a restock having happened yet.
 
 ### 1) Cart Trouble: `gilbert-001`
 Gilbert's incoming shipment is "delayed." The delay is that it is inside the Pearlsalt Mines, because — as the

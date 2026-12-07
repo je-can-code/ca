@@ -1742,6 +1742,8 @@ validate OK. Committed work before it: CA `ac8b104d`.
   CE59 now opens with a gate on `$gameSwitches.value(189) && !$gameSwitches.value(188)` that shows the Fortress split's
   own "stays cold in your hand" line. *Read:* Providence (item 125) is a J-ABS tool, so it works with the menu locked,
   and CE59 only refused it during the Fortress split (switch 113); every other arena still lets the duo leave.
+  *Since 2026-12-06:* CE59 reads one switch instead, 25 "providence: blocked", which the mirror battle turns on in its
+  pre-boss scene and off in its post-boss scene, as the Fortress and Nimbus splits and the Trial of Swift do for theirs.
   *Read:* RMMZ's `Game_Map.setup` never clears the map interpreter, so the lines after both cross-map transfers play,
   and J-Weather re-reads each map's note on arrival, so the gold fog stays in the mirror.
 - **Fallen art.** `img/characters/$m_sin-greed-jerald-fallen.png` / `-rupert-fallen.png`: each shade's front-facing

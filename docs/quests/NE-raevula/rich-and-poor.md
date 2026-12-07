@@ -28,9 +28,11 @@ Vanderslop who deems him a worthless peasant who should obey him on lineage alon
 Vanderslop perceives Peter as a rival/inferior, and as a result, with every quest completed his rantings and ravings
 towards Peter will escalate further and further. 
 
-### 0) Unlock Quest: `main-003`
-Upon Jerald and Rupert's return after slaying Wyatt in the Forest of Dreams, the protagonists hear the two arguing
-especially loudly; Vanderslop is fed up with Peter's insolence and so the quest chain is unlocked.
+### 0) Unlock Quest: none (open from the start)
+The two argue outside the inn from the day the duo arrive; Vanderslop is fed up with Peter's insolence and so the
+quest chain is unlocked. The tributes never need Wyatt dead. The back half (4a onward) still waits on his estate,
+through Frederick's chain. (Jeremy, 2026-12-04: a quest opens when its giver exists, unless it is built on an event
+that has to have happened.)
 
 ### 1a) Tribute: `richpoor-001`
 Vanderslop is absolutely livid with Peter's ignorance of his wealth. As a result, he demands tribute in the form of

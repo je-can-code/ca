@@ -58,6 +58,31 @@ The apex of the bearcat family tree: a named progenitor — the thing even Stone
 venue: Maker's call — deep Forest of Dreams and the Deluge Plains both plausible). Yelena has wanted this hunt
 her whole life. And this time she is not asking to watch.
 
+**Decided 2026-12-05 (Jeremy):**
+- **The name is Bera.** Old Norse for "she-bear", and in the saga she is Bjarki's mother, so the family's named,
+  !Bjarki, is her son.
+- **The venue is a bearcat den in the Deluge Valley, at the top of the canyon road** north out of Northeastern Valley
+  (`Map234`), whose top edge opens onto it since 2026-12-06 (event 32). The road ends on an "entrance" map ("most
+  every dungeon has an 'entrance' if you look back"), and it's not a climb: the den is beyond a cave's maw, into its
+  depths. The entrance is the den's first map and sets the tone ("Shows a little of everything. Usually lol."). It's
+  the cave's outside, the maw in the open air, not the cave's first map the way the mines' and the grotto's entrances
+  are. Every bearcat tier at very high levels, plus a couple of Walker and Titan types. The Windward Tunnels were cut
+  the same day to make room for it. The valley's three access caves (`Map325`-`Map327`) are not ways in: "The three
+  caves can just be 2-3 maps each perhaps- drain holes."
+- **The den's shape, 2026-12-06, his lean:** "Probably would be a linear cave right? Probably three wide linear caves,
+  with each getting bigger and wider as you go deeper, and then maybe the second one has an offshoot map that will
+  later have some treasure." Drafted that morning as it stands, five maps in all (`Map557`-`Map562`); see
+  [the den](../../maps/den.md). Bera waits in the last cave's big end room: "Bera absolutely waits in the deepest of
+  the den."
+- **The den's name:** Den of Gore at first, then leaning toward **Den of Carnage**: a previous Chef Adventure had a
+  "bloody path", a challenge path where you kill the enemies and reach the end for a unique accessory.
+- **The tileset:** the Room of Sacrifice's (`Map322`, tileset 18 "EX Dungeon Normal"): "I think that tileset will work"
+  (2026-12-06).
+- **The fight:** Bera takes an enemy slot, a quest-specific bearcat at about level 85. Yelena gets an actor at level 100
+  and fights on regular ally AI ("The 15 level difference required."). Jerald and Rupert get a custom state, "Observing"
+  or similar, that holds them in place until it is removed, so the player only watches her destroy Bera, with the
+  duo's commentary as it happens.
+
 **The reveal:** apron off. Kitchen steel out — cleaver and tenderizer, chef-verbs as combat verbs (temporary
 ally battler; the allyai tech exists). The innkeeper is a MONSTER — the Star Ocean 2 "Slayers" homage finally
 lands at full volume. She breaks the matriarch down mid-fight like a carcass on a block, narrating cuts of meat.

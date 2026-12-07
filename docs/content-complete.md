@@ -1,8 +1,9 @@
 # Content complete
 
 Content complete means every event is built and theoretically works (Jeremy, 2026-11-05). The target is December 20,
-2026. Minimal testing is fine along the way, and one full playthrough comes before the game is called done. Tile polish
-is not on this list.
+2026. Minimal testing is fine along the way, and one full playthrough comes before the game is called done. Polish is on
+this list too (Jeremy, 2026-12-04): the quests send the player into these maps, and a map with everything standing on it
+can still look rough or play badly, so a polish line is ticked only when Jeremy calls the map done.
 
 This file is the denominator behind the burndown. Tick a box when the thing exists in the data: `- [x]` is done and
 `- [~]` is started. Add a line when something new turns up, and delete a line that stops mattering. A line can wrap onto
@@ -144,7 +145,9 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 
 ## What the quests need built
 
-- [ ] `yelena-004`: the Matriarch's name, venue and row, and Yelena as a temporary ally
+- [ ] `yelena-004`: Bera's enemy row, Yelena's actor as a level 100 ally, and the duo's Observing state
+- [ ] `yelena-004`: Bera's den at the top of Northeastern Valley's canyon road, rough pass drafted (`Map557`-`Map562`)
+- [ ] `yelena-004`: treasure in Bera's den, in its offshoot (`Map562`)
 - [ ] `yelena-005`: the Family Cookbook and Nana's Ledger
 - [ ] `treis-003`: the lab going up on the vacant lot in visible stages
 - [ ] `treis-003`: the invention crafting unlock
@@ -169,7 +172,7 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] `cecil-002`: the night patrol route
 - [ ] `viktor` and `viskra`: the race, its order tracking, the closure and Viktor's exit
 - [ ] `viskra-004`: the exotics, the stone tablet and her masterwork
-- [ ] `mittens`: the tribute tiers, Feline Favor and the follow behavior
+- [x] `mittens`: the tribute tiers, Feline Favor and the follow behavior
 - [ ] `satoru-002`: his outcome
 - [ ] `silverkayla-003`: the destination and the Promise Ring
 - [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)
@@ -251,8 +254,114 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] Seashell Shores: treasure
 - [ ] Desolate Graves: the ghost and the legendary rite (Map478)
 - [ ] Desolate Graves: treasure
-- [ ] Windward Tunnels: loot in the pockets
-- [ ] Windward Tunnels: lights for the ambient dark
+- [ ] Deluge Valley: the three access caves as drain holes, 2-3 maps each (`Map325`-`Map327`)
+
+## Polish
+
+- [x] Nimbus: Arrival Island (Map363)
+- [x] Nimbus: Cloudbreak (Map364)
+- [x] Nimbus: Whispering Fall (Map365)
+- [x] Nimbus: The Long Span (Map366)
+- [x] Nimbus: Sunlit Terrace (Map367)
+- [x] Nimbus: Goldenmist Fall (Map368)
+- [x] Nimbus: The Aerie (Map369)
+- [x] Nimbus: Gilded Causeway (Map370)
+- [x] Nimbus: The Approach (Map371)
+- [x] Nimbus: West Gatehouse (Map372)
+- [x] Nimbus: East Gatehouse (Map373)
+- [x] Nimbus: Approach Rest (Map374)
+- [x] Nimbus: Grand Entry Hall (Map375)
+- [x] Nimbus: Pillared Hall (Map376)
+- [x] Nimbus: Gilded Stair (Map377)
+- [x] Nimbus: Hall of Repose (Map378)
+- [x] Nimbus: The Final Door (Map379)
+- [x] Nimbus: Throne of Glory (Map380)
+- [x] The Subterranean: Shaft 1b (Map385)
+- [x] The Subterranean: Shaft 1c (Map386)
+- [x] The Subterranean: Shaft 2a (Map387)
+- [x] The Subterranean: Shaft 2b (Map388)
+- [x] The Subterranean: Shaft 2c (Map389)
+- [x] The Subterranean: Cavern 2d (Map390)
+- [x] The Subterranean: Rib 1c (Map391)
+- [x] The Subterranean: Rib 2b (Map392)
+- [x] The Subterranean: Snake 3a (Map393)
+- [x] The Subterranean: Snake 3b (Map394)
+- [x] The Subterranean: Snake 3c (Map395)
+- [x] The Subterranean: Islands 4a (Map400)
+- [x] The Subterranean: Islands 4b (Map401)
+- [x] The Subterranean: Islands 4c (Map402)
+- [x] The Subterranean: Dark 5a (Map404)
+- [x] The Subterranean: Dark 5b (Map405)
+- [x] The Subterranean: Respite (Map406)
+- [x] The Subterranean: Prelude (Map408)
+- [x] The Subterranean: Arena (Map409)
+- [ ] The Frozen Fortress: Entry Hall (Map411)
+- [ ] The Frozen Fortress: Tower 1: Rafters (Map413)
+- [ ] The Frozen Fortress: Tower 2: Boring Floor (Map414)
+- [ ] The Frozen Fortress: Tower 3: Crumbling Floor (Map415)
+- [ ] The Frozen Fortress: Tower 4: Switcher Room (Map416)
+- [ ] The Frozen Fortress: Tower 14: The Fall (Map417)
+- [ ] The Frozen Fortress: Tower 5: Dead Elevator (Map418)
+- [ ] The Frozen Fortress: Tower 6: Bolt Gallery (Map419)
+- [ ] The Frozen Fortress: Tower 7: Needless Hazards (Map420)
+- [ ] The Frozen Fortress: Tower 8: Switcher Room (Map421)
+- [ ] The Frozen Fortress: Tower 9: Mini-Boss (Map422)
+- [ ] The Frozen Fortress: Tower 10: Elevator Ride (Map423)
+- [ ] The Frozen Fortress: Tower 11: Grand Staircase (Map424)
+- [ ] The Frozen Fortress: Tower 12: Switcher Room (Map425)
+- [ ] The Frozen Fortress: Tower 13: Envy (Map426)
+- [ ] The Frozen Fortress: Basement 1: Landing (Map429)
+- [ ] The Frozen Fortress: Basement 2: Dark Floor (Map430)
+- [ ] The Frozen Fortress: Basement 3: The Lever (Map431)
+- [ ] The Frozen Fortress: Basement 4: Switcher Room (Map432)
+- [ ] The Frozen Fortress: Basement 5: Goop Ocean (Map433)
+- [ ] The Frozen Fortress: Basement 6: Hazard Floors (Map434)
+- [ ] The Frozen Fortress: Basement 7: Hazard Field (Map435)
+- [ ] The Frozen Fortress: Basement 8: Switcher Room (Map436)
+- [ ] The Frozen Fortress: Basement 9: The Horde (Map438)
+- [ ] The Frozen Fortress: Basement 10: Cultists' Lair (Map439)
+- [ ] The Frozen Fortress: Basement 11: Dome Approach (Map440)
+- [ ] The Frozen Fortress: Basement 12: Switcher Room (Map441)
+- [ ] The Frozen Fortress: Basement 13: Lust (Map443)
+- [ ] The Frozen Fortress: The Courtyard (Map444)
+- [x] Crystalline Ravine: Great Chasm (Map445)
+- [x] Crystalline Ravine: Yawning Maw (Map446)
+- [x] Crystalline Ravine: Crystallized Emptiness (Map447)
+- [x] Crystalline Ravine: Blanket of Fear (Map448)
+- [x] Crystalline Ravine: The Oldest Structure (Map449)
+- [x] Seashell Shores: The Way Down (Map451)
+- [x] Seashell Shores: Little Slice of Heaven (Map452)
+- [x] Seashell Shores: Beachside Paradise (Map453)
+- [x] Seashell Shores: The Cove (high tide) (Map454)
+- [x] Seashell Shores: The Cove (low tide) (Map455)
+- [x] Seashell Shores: Gloryhole (Map456)
+- [x] Seashell Shores: Pool of Wonder (Map457)
+- [ ] Desolate Graves: The Heart (Map458)
+- [ ] Desolate Graves: North Stone (Map459)
+- [ ] Desolate Graves: East Stone (Map460)
+- [ ] Desolate Graves: West Stone (Map461)
+- [ ] Desolate Graves: The Smith's Crypt (Map462)
+- [ ] Desolate Graves: The Catacombs (Map463)
+- [x] Desolate Graves: South Graves (Map464)
+- [ ] Desolate Graves: North Graves (Map465)
+- [ ] Desolate Graves: East Graves (Map466)
+- [ ] Desolate Graves: West Graves (Map467)
+- [ ] Desolate Graves: The Lower Catacombs (Map468)
+- [ ] Desolate Graves: North Catacombs (Map469)
+- [ ] Desolate Graves: North Deep (Map470)
+- [ ] Desolate Graves: East Catacombs (Map471)
+- [ ] Desolate Graves: East Deep (Map472)
+- [ ] Desolate Graves: West Catacombs (Map473)
+- [ ] Desolate Graves: West Deep (Map474)
+- [ ] Desolate Graves: South Catacombs (Map475)
+- [ ] Desolate Graves: South Deep (Map476)
+- [ ] Desolate Graves: The Burial Gallery (Map477)
+- [ ] Desolate Graves: The Burial Chamber (Map478)
+- [ ] Bera's den: Entrance from Canyon (Map558)
+- [ ] Bera's den: Depths 1 (Map559)
+- [ ] Bera's den: Depths 2 (Map560)
+- [ ] Bera's den: The Hoard (Map562)
+- [ ] Bera's den: Depths 3 (Map561)
 
 ## Loose ends
 

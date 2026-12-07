@@ -174,9 +174,9 @@ var JabsBossEncounter = class {
 *
 * Routines are what a fight keeps doing; reactions are what it does in answer. The boss seals itself
 * away as the fight opens, the rocks come faster each time one of its guardians falls, the seal breaks
-* once they all have, and a boss worn down past a third of its health flares up and changes the room.
-* Each reaction fires at most once per fight, on the first frame its trigger holds, and a fight started
-* again starts with every reaction unfired.
+* once they all have, a boss worn down past a third of its health flares up and changes the room, and
+* whatever the fight held shut while it ran opens again as it ends. Each reaction fires at most once per
+* fight, on the first frame its trigger holds, and a fight started again starts with every reaction unfired.
 */
 var JabsBossReaction = class {
 	/**
@@ -195,7 +195,16 @@ var JabsBossReaction = class {
 		* Every one of the named participants- or the boss, when none are named- is still standing at or below a
 		* percent of its health. A fight's turning points: the boss flaring up as it is worn down.
 		*/
-		Health: "health"
+		Health: "health",
+		/**
+		* The fight is over, won or not: the story ended it, or the party left the map it was fought on. A fight
+		* forgotten because its whole game ended, for a new game or a loaded save, never answers this, since every
+		* switch it would set belongs to the game that ended.
+		*
+		* A fight that ended because the party left its map is answered once the next map is already in place, so only
+		* steps that turn a switch on or off may answer this: a switch belongs to no map.
+		*/
+		End: "end"
 	};
 	/**
 	* The author-facing name for this reaction.
@@ -429,7 +438,16 @@ var JabsBossManager = class JabsBossManager {
 		/**
 		* Has a participant leap onto another tile, such as a boss hopping down from a ledge nobody else can reach.
 		*/
-		Jump: "jump"
+		Jump: "jump",
+		/**
+		* Turns a switch on, such as one the story reads to keep a door shut for as long as the fight runs. A switch is
+		* how a fight tells the world outside it what is going on, without anything out there knowing the fight exists.
+		*/
+		TurnOnSwitch: "turnOnSwitch",
+		/**
+		* Turns a switch off again, such as that same door's switch as the fight ends.
+		*/
+		TurnOffSwitch: "turnOffSwitch"
 	};
 	/**
 	* Every encounter known to the game, keyed by its author-facing name.
@@ -460,8 +478,8 @@ var JabsBossManager = class JabsBossManager {
 	static #routineCadences = new Map();
 	/**
 	* The reactions to bodies falling that have already fired in the active encounter. Each fires once per
-	* fight. Reactions to the fight beginning are never kept here, because they fire as the fight starts
-	* and at no other moment.
+	* fight. Reactions to the fight beginning or ending are never kept here, because each fires at that one
+	* moment and at no other.
 	* @type {Set<JabsBossReaction>}
 	*/
 	static #firedReactions = new Set();
@@ -611,7 +629,26 @@ var JabsBossManager = class JabsBossManager {
 	* @param {JabsBossEncounter} encounter The encounter that just began.
 	*/
 	static #fireStartReactions(encounter) {
-		encounter.reactions().filter((reaction) => reaction.trigger() === JabsBossReaction.Triggers.Start).forEach((reaction) => this.#performReaction(reaction));
+		this.#fireReactionsTo(encounter, JabsBossReaction.Triggers.Start);
+	}
+	/**
+	* Fires every one of the active encounter's reactions to the fight ending, when a fight is running at all.
+	*
+	* Only switches change here, and changing one holds nothing up, so every step lands at once: nothing is left
+	* waiting in a lane for a fight that is about to be forgotten.
+	*/
+	static #fireEndReactions() {
+		if (this.hasActiveEncounter() === false) return;
+		this.#fireReactionsTo(this.#activeEncounter, JabsBossReaction.Triggers.End);
+	}
+	/**
+	* Fires every one of an encounter's reactions to a moment that comes exactly once in a fight: its beginning, or
+	* its ending. Neither is spent among the fired reactions, since neither moment can come around again.
+	* @param {JabsBossEncounter} encounter The encounter whose moment it is.
+	* @param {string} trigger The moment that has come, one of {@link JabsBossReaction.Triggers}.
+	*/
+	static #fireReactionsTo(encounter, trigger) {
+		encounter.reactions().filter((reaction) => reaction.trigger() === trigger).forEach((reaction) => this.#performReaction(reaction));
 	}
 	/**
 	* Ends the active encounter and discards its runtime state.
@@ -620,11 +657,15 @@ var JabsBossManager = class JabsBossManager {
 	* story wants done with a survivor belongs to the scene that ends it. What the fight put on the map for
 	* itself is different: a hazard it woke, a bystander it stood at the edge of the room, or a tint it laid
 	* over the screen, is the fight's own and leaves with it.
+	*
+	* The fight answers its own ending here too, won or not, however it ended: the story ending it, or the party
+	* leaving its map. Whatever it held on for as long as it ran, such as a switch keeping a door shut, lets go.
 	*/
 	static endEncounter() {
 		this.#clearExtraBodies();
 		this.#clearBystanders();
 		this.#restoreTone();
+		this.#fireEndReactions();
 		this.discardEncounter();
 	}
 	/**
@@ -636,6 +677,9 @@ var JabsBossManager = class JabsBossManager {
 	* new game and a loaded save each build a world of their own, and the bodies, hazards and tint belonged to the
 	* one that ended. There is nothing of theirs left to take off the map or hand back to the screen, and doing
 	* either would reach into the new world instead. All that is left to undo is this manager's memory of the fight.
+	*
+	* Its reactions to ending never fire either. Every switch they would set belongs to the game that ended, and the
+	* game replacing it arrives with switches of its own.
 	*/
 	static discardEncounter() {
 		this.#activeEncounter = null;
@@ -813,10 +857,22 @@ var JabsBossManager = class JabsBossManager {
 	static #validateDefeatSwitch(encounter) {
 		const switchId = encounter.defeatSwitchId();
 		if (switchId === 0) return;
+		const where = `encounter [ ${encounter.key()} ]`;
+		this.#validateSwitch(switchId, `${where} turns on switch [ ${switchId} ] when won`);
+	}
+	/**
+	* Confirms a switch something in an encounter turns on or off is one the game actually has.
+	*
+	* The engine quietly ignores a switch it does not have, so a mistyped id would change nothing at all, with
+	* nothing anywhere saying why: a story waiting on a boss that already fell, or a door a fight meant to hold
+	* shut standing open.
+	* @param {number} switchId The switch to check.
+	* @param {string} failure Where in the configuration the switch is named and what is done with it, for the error.
+	*/
+	static #validateSwitch(switchId, failure) {
 		const lastSwitchId = $dataSystem.switches.length - 1;
 		if (switchId > 0 && switchId <= lastSwitchId) return;
-		const where = `encounter [ ${encounter.key()} ]`;
-		throw new Error(`Boss ${where} turns on switch [ ${switchId} ] when won, but the game only has switches 1-${lastSwitchId}.`);
+		throw new Error(`Boss ${failure}, but the game only has switches 1-${lastSwitchId}.`);
 	}
 	/**
 	* Confirms every step within a single routine still refers to things that exist, and that none of them summons.
@@ -860,6 +916,9 @@ var JabsBossManager = class JabsBossManager {
 			case JabsBossReaction.Triggers.Health:
 				this.#validateHealthTrigger(encounter, reaction, where);
 				return;
+			case JabsBossReaction.Triggers.End:
+				this.#validateEndTrigger(reaction, where);
+				return;
 			default: throw new Error(`Boss ${where} answers [ ${reaction.trigger()} ], which is not a moment a fight has.`);
 		}
 	}
@@ -889,6 +948,34 @@ var JabsBossManager = class JabsBossManager {
 			throw new Error(`Boss ${where} ${threshold}, which is no turning point a fight has.`);
 		}
 		reaction.participantKeys().forEach((key) => this.#validateParticipantKey(encounter, key, where));
+	}
+	/**
+	* Confirms a reaction to the fight ending does nothing but turn switches on or off. Like the fight beginning, the
+	* fight ending waits on nobody, so whatever it lists is never read.
+	*
+	* A fight can end because the party left the map it was fought on, and that ending is answered once the next map
+	* is already in place. The fight's bodies are gone by then, and a line said, a body moved or a hazard woken would
+	* land in a room the fight was never in. A switch belongs to no map, so it is the one thing an ending can still
+	* change. Only switch steps are let through, rather than the rest being turned away by name, so a misspelled verb
+	* is refused here as well: a step failing as the map changed would leave its fight unforgotten, to fail again on
+	* every map change after it.
+	* @param {JabsBossReaction} reaction The reaction to check.
+	* @param {string} where Where in the configuration the reaction lives, named for the error.
+	*/
+	static #validateEndTrigger(reaction, where) {
+		const strayVerbs = reaction.steps().filter((step) => this.#isSwitchStep(step) === false).map((step) => step.verb());
+		if (strayVerbs.length === 0) return;
+		const reason = "a fight that has ended can only turn switches on or off";
+		throw new Error(`Boss ${where} answers the fight ending with [ ${strayVerbs.join(", ")} ], but ${reason}.`);
+	}
+	/**
+	* Determines whether a step does nothing but turn a switch on or off.
+	* @param {JabsBossStep} step The step to check.
+	* @returns {boolean}
+	*/
+	static #isSwitchStep(step) {
+		const verb = step.verb();
+		return verb === JabsBossManager.Verbs.TurnOnSwitch || verb === JabsBossManager.Verbs.TurnOffSwitch;
 	}
 	/**
 	* Confirms a single step refers only to things that exist, judged by what its verb reads.
@@ -950,6 +1037,12 @@ var JabsBossManager = class JabsBossManager {
 				return;
 			case JabsBossManager.Verbs.Jump:
 				this.#validateStepParticipant(encounter, step, where);
+				return;
+			case JabsBossManager.Verbs.TurnOnSwitch:
+				this.#validateSwitch(step.switchId(), `${where} turns on switch [ ${step.switchId()} ]`);
+				return;
+			case JabsBossManager.Verbs.TurnOffSwitch:
+				this.#validateSwitch(step.switchId(), `${where} turns off switch [ ${step.switchId()} ]`);
 				return;
 		}
 	}
@@ -1208,7 +1301,18 @@ var JabsBossManager = class JabsBossManager {
 	*/
 	static #updateReactions() {
 		if (this.#bossDefeated) return;
-		this.#activeEncounter.reactions().filter((reaction) => reaction.trigger() !== JabsBossReaction.Triggers.Start).filter((reaction) => this.#isReactionDue(reaction)).forEach((reaction) => this.#fireReaction(reaction));
+		this.#activeEncounter.reactions().filter((reaction) => this.#isMidFightReaction(reaction)).filter((reaction) => this.#isReactionDue(reaction)).forEach((reaction) => this.#fireReaction(reaction));
+	}
+	/**
+	* Determines whether a reaction answers something that happens partway through a fight: bodies falling, or bodies
+	* worn down. Those are watched for on every frame. The fight beginning and the fight ending each come exactly once,
+	* and are answered at that moment instead.
+	* @param {JabsBossReaction} reaction The reaction to check.
+	* @returns {boolean}
+	*/
+	static #isMidFightReaction(reaction) {
+		const trigger = reaction.trigger();
+		return trigger === JabsBossReaction.Triggers.Fallen || trigger === JabsBossReaction.Triggers.Health;
 	}
 	/**
 	* Determines whether a reaction is due: not yet spent this fight, and its moment has arrived.
@@ -1481,6 +1585,12 @@ var JabsBossManager = class JabsBossManager {
 				break;
 			case JabsBossManager.Verbs.Jump:
 				this.#executeJump(step, lane);
+				break;
+			case JabsBossManager.Verbs.TurnOnSwitch:
+				this.#executeSwitch(step, true);
+				break;
+			case JabsBossManager.Verbs.TurnOffSwitch:
+				this.#executeSwitch(step, false);
 				break;
 			default: throw new Error(`Unrecognized boss step verb: [ ${step.verb()} ].`);
 		}
@@ -1831,6 +1941,18 @@ var JabsBossManager = class JabsBossManager {
 		$mapLogs.dialog.addLog(log);
 	}
 	/**
+	* Turns the switch a step names on or off.
+	*
+	* The world outside a fight reads the switch and nothing else, so a door the story keeps shut while the fight runs
+	* never has to know the fight exists. Changing a switch is instant and holds nothing up, and it belongs to no map,
+	* which makes it the one step a fight that has already ended can still take.
+	* @param {JabsBossStep} step The step naming the switch.
+	* @param {boolean} turnOn Whether the switch turns on, rather than off.
+	*/
+	static #executeSwitch(step, turnOn) {
+		$gameSwitches.setValue(step.switchId(), turnOn);
+	}
+	/**
 	* Holds a step's lane for the time the step names, before anything behind it plays.
 	* @param {JabsBossStep} step The step naming how long.
 	* @param {JabsBossLane} lane The lane to hold.
@@ -2140,6 +2262,7 @@ var JabsBossStep = class {
 	* @property {string} participantKey The participant the step acts on, or empty for the primary.
 	* @property {number} skillId The skill a forced skill performs.
 	* @property {number} stateId The state added to or removed from the participant.
+	* @property {number} switchId The switch a switch step turns on or off.
 	* @property {string} expect The name the referenced skill, state, enemy or animation carried when authored.
 	* @property {boolean} cast Whether a forced skill observes its own cast time.
 	* @property {string} characterName The character sheet a participant changes into.
@@ -2183,6 +2306,11 @@ var JabsBossStep = class {
 	* @type {number}
 	*/
 	#stateId = 0;
+	/**
+	* The id of the switch this step turns on or off.
+	* @type {number}
+	*/
+	#switchId = 0;
 	/**
 	* The name the skill, state, enemy or animation this step references had when it was authored, used to
 	* detect database drift. Empty means the author recorded no name to check against.
@@ -2289,6 +2417,7 @@ var JabsBossStep = class {
 		this.#participantKey = details.participantKey;
 		this.#skillId = details.skillId;
 		this.#stateId = details.stateId;
+		this.#switchId = details.switchId;
 		this.#expect = details.expect;
 		this.#cast = details.cast;
 		this.#characterName = details.characterName;
@@ -2334,6 +2463,13 @@ var JabsBossStep = class {
 	*/
 	stateId() {
 		return this.#stateId;
+	}
+	/**
+	* Gets the id of the switch this step turns on or off.
+	* @returns {number}
+	*/
+	switchId() {
+		return this.#switchId;
 	}
 	/**
 	* Gets the skill or state name recorded when this step was authored.
@@ -2571,8 +2707,8 @@ var J_BossPluginMetadata = class extends PluginMetadata {
 		return new JabsBossStep(rawStep.verb, details);
 	}
 	/**
-	* Reads what a step acts on and refers to: its participant, the skill, state or routine it names, and the
-	* time it works across.
+	* Reads what a step acts on and refers to: its participant, the skill, state, switch or routine it names, and
+	* the time it works across.
 	* @param {any} rawStep The unparsed step from configuration.
 	* @returns {Object} Those fields of the step's details.
 	*/
@@ -2581,6 +2717,7 @@ var J_BossPluginMetadata = class extends PluginMetadata {
 			participantKey: rawStep.participant ?? String.empty,
 			skillId: rawStep.skill ?? 0,
 			stateId: rawStep.state ?? 0,
+			switchId: rawStep.switch ?? 0,
 			expect: rawStep.expect ?? String.empty,
 			cast: rawStep.cast !== false,
 			routineKey: rawStep.routine ?? String.empty,

@@ -1,8 +1,7 @@
 # The Page
 
 ## Location
-Raevula, the northwest section — the mayor's mansion, which is closed off from the end of chapter 1 until
-chapter 4. Frederick maintains it alone in the interim.
+Raevula, the northwest section — the mayor's mansion, which Frederick maintains alone after the mayor's death.
 
 ## About
 The Page's name is Frederick. He served Wyatt — and per the rich-and-poor doc, he "had concerns" about what the
@@ -19,7 +18,9 @@ never once addressed it. Frederick's chain is where the town finally processes w
 
 ## Quests
 
-### 0) Unlock Quest: chapter 4 (the mansion reopens)
+### 0) Unlock Quest: `main-003` (the mayor is dead)
+The chain is the town processing its dead mayor, so it opens once he is dead, and not before (Jeremy,
+2026-12-04). The mansion door (Map022 ev19) is always open.
 
 ### 1) The Estate: `frederick-001`
 Frederick asks the duo to help inventory the mansion — the town wants answers about its mayor, and nobody else

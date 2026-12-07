@@ -68,7 +68,7 @@ Two different hunts, for variety:
 | Heat | Volcanis Grotto |
 | Liquid | Forlorn Basin, Deluge Valley |
 | Ground | Earthen Layer, Crystalline Ravine |
-| Air | Outer Cliffs, Negative Peaks, Windward Tunnels |
+| Air | Outer Cliffs, Negative Peaks |
 | Energy | Pearlsalt Mines, Nimbus |
 | Void | Subterranean, Fallen Kingdom |
 
@@ -171,7 +171,7 @@ thirteenth was removed on 2026-09-28; anything past the third wave is an extensi
 them to the NPC.
 
 ### Proposed extensions (`???`)
-1. **Wave 4 — the Deluge Safari** (post-ch4): the Deluge Plains + Windward Tunnels named-enemy roster becomes the
+1. **Wave 4 — the Deluge Safari** (post-ch4): the Deluge Plains named-enemy roster becomes the
    guild's biggest board yet (zone doctrine: Deluge = the safari zone). Overlaps the named boards above.
 2. **Guild Rank**: cumulative hunt completion earns rank titles with small permanent perks (board discounts,
    anomaly tracking on the map). Final rank... still doesn't get you upstairs.
