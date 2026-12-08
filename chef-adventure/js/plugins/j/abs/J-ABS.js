@@ -1010,6 +1010,8 @@ var J_AbsPluginMetadata = class J_AbsPluginMetadata extends PluginMetadata {
 		this.AiAllyDefensiveGuardCooldownFrames = 30;
 		this.AiAllyDefensiveGuardMaxHoldFrames = 120;
 		this.AiAllyDefensiveGuardMaintainMaxTiles = 2.35;
+		this.AiRepositionProgressSteps = 4;
+		this.AiRepositionStallFrames = 30;
 	}
 	/**
 	* Maps default enemy battler setup fields from plugin parameters.
@@ -8222,11 +8224,18 @@ var JABS_AiManager = class JABS_AiManager {
 	}
 	/**
 	* The battler attempts to move into a position where they can execute
-	* their decided skill and land a hit.
+	* their decided skill and land a hit.<br/>
+	* A battler whose steps have stopped landing settles for what it can do from where it stands instead; see
+	* {@link #settleStalledRepositioning}.
 	* @param {JABS_Battler} battler The battler trying to get into position.
 	*/
 	static decideAiPhase2Movement(battler) {
 		if (!this.canPerformPhase2Movement(battler)) return;
+		battler.observeRepositioning();
+		if (battler.hasStalledRepositioning()) {
+			this.settleStalledRepositioning(battler);
+			return;
+		}
 		if (this.needsToMoveCloser(battler)) {
 			this.phase2MoveCloser(battler);
 		} else if (this.needsAxisAlignment(battler)) {
@@ -8234,6 +8243,24 @@ var JABS_AiManager = class JABS_AiManager {
 		} else {
 			battler.setInPosition(true);
 		}
+	}
+	/**
+	* Settles a battler whose steps toward position have stopped landing, rather than handing it the same step again.
+	*
+	* Nothing else in phase 2 notices a step that never lands: a battler pressed against its target's own body, or
+	* asking for a step something else refuses, would otherwise ask again on every frame for as long as its target stands
+	* still. What it settles for depends on what the step was for. A target still out of the decided action's reach
+	* cannot be hit from here, so the battler drops the action and decides again, and the next decision may well be
+	* one that reaches. A target already in reach only needed the battler to line up with it, so the battler fires
+	* from where it stands, the same as it does when the side-step it wanted is blocked outright.
+	* @param {JABS_Battler} battler The battler whose repositioning has stalled.
+	*/
+	static settleStalledRepositioning(battler) {
+		if (this.needsToMoveCloser(battler)) {
+			this.cancelActionSetup(battler);
+			return;
+		}
+		battler.setInPosition(true);
 	}
 	/**
 	* Determines whether or not this battler can (or needs to) perform ai phase 2 movement.
@@ -9157,6 +9184,115 @@ var JABS_GuardData = class {
 	*/
 	canCounter() {
 		return !!(this.counterGuardIds.length || this.counterParryIds.length);
+	}
+};
+
+//#endregion
+//#region src/plugins/abs/core/models/JABS_RepositionStall.js
+/**
+* Tracks whether the steps a battler asks for while getting into position for its decided action are landing, so
+* a position it cannot reach is given up on instead of chased forever.
+*
+* Phase 2 of the AI asks for one step toward position on every frame until the battler is in position, and nothing
+* in that loop notices when the steps stop landing. A battler pressed against its target's own body, or asking for a
+* step something else refuses, is handed the same step again on every frame and never arrives. Because a move command
+* faces its character whether or not the move succeeds, the result reads as a battler standing still with its
+* action ready rather than as one that is stuck.
+*
+* **Movement is measured, not distance to the target.** A battler chasing a target that walks away, or walking the
+* long way around an obstacle, can spend a long time getting no closer while doing exactly the right thing, and
+* must never be stopped for it. What is tracked instead is the spot the battler last stood on, and how many frames
+* have passed without a step carrying it clear of that spot. Any real walk clears it within a few frames and
+* starts the count over; a battler walking in place, or shuffling a step back and forth against whatever blocks
+* it, never does.
+*/
+var JABS_RepositionStall = class {
+	/**
+	* The decided action the current attempt belongs to, or `null` before this battler has made an attempt at all.
+	*
+	* An attempt belongs to one decision rather than being cleared by whoever makes the next one, because more than
+	* one thing decides actions for a battler, and a reset missed by any of them would hand the new decision a stall
+	* it never earned. Comparing the decision itself catches every one of them.
+	* @type {JABS_Action|null}
+	*/
+	#action = null;
+	/**
+	* The x coordinate of the spot this battler last stood on.
+	* @type {number}
+	*/
+	#anchorX = 0;
+	/**
+	* The y coordinate of the spot this battler last stood on.
+	* @type {number}
+	*/
+	#anchorY = 0;
+	/**
+	* How many consecutive repositioning frames have passed without a step carrying this battler clear of
+	* {@link #anchorX}, {@link #anchorY}.
+	* @type {number}
+	*/
+	#framesWithoutProgress = 0;
+	/**
+	* Records how this frame's repositioning went.
+	*
+	* A decision other than the one the attempt belongs to starts a fresh attempt. The next action may want a
+	* different spot entirely, and even when it wants the same one, the frames spent failing at the last action are
+	* not this one's to inherit.
+	* @param {JABS_Action} action The decided action the battler is getting into position for.
+	* @param {number} x The battler's x coordinate this frame.
+	* @param {number} y The battler's y coordinate this frame.
+	* @param {number} progressDistance How far a step must carry the battler from where it last stood to count.
+	*/
+	observe(action, x, y, progressDistance) {
+		if (action !== this.#action) {
+			this.#beginAttempt(action, x, y);
+			return;
+		}
+		if (this.#hasLeftAnchor(x, y, progressDistance)) {
+			this.#anchorAt(x, y);
+			return;
+		}
+		this.#framesWithoutProgress += 1;
+	}
+	/**
+	* Whether the battler has moved far enough from the spot it last stood on for the step to count.
+	* @param {number} x The battler's x coordinate this frame.
+	* @param {number} y The battler's y coordinate this frame.
+	* @param {number} progressDistance How far a step must carry the battler from where it last stood to count.
+	* @returns {boolean} True if the battler has left the spot, false if it is still standing on it.
+	*/
+	#hasLeftAnchor(x, y, progressDistance) {
+		const distance = Math.hypot(x - this.#anchorX, y - this.#anchorY);
+		return distance > progressDistance;
+	}
+	/**
+	* Starts a fresh attempt for the given decision, measured from wherever the battler happens to be standing.
+	* @param {JABS_Action} action The decided action the attempt belongs to.
+	* @param {number} x The battler's x coordinate this frame.
+	* @param {number} y The battler's y coordinate this frame.
+	*/
+	#beginAttempt(action, x, y) {
+		this.#action = action;
+		this.#anchorAt(x, y);
+	}
+	/**
+	* Takes the given spot as the one the battler last stood on, and starts the count of frames without progress
+	* over from it.
+	* @param {number} x The x coordinate of the spot.
+	* @param {number} y The y coordinate of the spot.
+	*/
+	#anchorAt(x, y) {
+		this.#anchorX = x;
+		this.#anchorY = y;
+		this.#framesWithoutProgress = 0;
+	}
+	/**
+	* Whether the battler has gone long enough without a step landing to stop asking for them.
+	* @param {number} stallFrames How many repositioning frames without progress are tolerated.
+	* @returns {boolean} True if the battler should stop asking for steps, false otherwise.
+	*/
+	isStalled(stallFrames) {
+		return this.#framesWithoutProgress >= stallFrames;
 	}
 };
 
@@ -10553,6 +10689,12 @@ var JABS_Battler = class JABS_Battler {
 		*/
 		this._decidedAction = null;
 		/**
+		* How this battler is faring at the steps it asks for while getting into position for its decided action.
+		* Only utilized by AI.
+		* @type {JABS_RepositionStall}
+		*/
+		this._repositionStall = new JABS_RepositionStall();
+		/**
 		* A queue of actions pending execution from a designated leader.
 		* @type {number|null}
 		*/
@@ -11112,6 +11254,36 @@ var JABS_Battler = class JABS_Battler {
 	*/
 	setInPosition(inPosition = true) {
 		this._inPosition = inPosition;
+	}
+	/**
+	* Gets how this battler is faring at the steps it asks for while getting into position for its decided action.
+	* @returns {JABS_RepositionStall} The tracker for this battler's current attempt.
+	*/
+	getRepositionStall() {
+		return this._repositionStall;
+	}
+	/**
+	* Records how this frame's repositioning went, for the decided action this battler is getting into position for.
+	*
+	* A battler held still on purpose is not failing to step. Mid-dodge, or behind its guard, the movers refuse
+	* every step it asks for by design, so those frames count for nothing either way. A step counts once it has
+	* carried the battler a few frames of its own walking distance from where it last stood, so the bar scales with
+	* how fast the battler walks: a shuffle forward and back stays inside it at any speed, and a real walk clears it.
+	*/
+	observeRepositioning() {
+		if (this.isDodging() || this.guarding()) return;
+		const [action] = this.getDecidedAction();
+		const character = this.getCharacter();
+		const progressDistance = character.distancePerFrame() * J.ABS.Metadata.AiRepositionProgressSteps;
+		this.getRepositionStall().observe(action, character.x, character.y, progressDistance);
+	}
+	/**
+	* Whether this battler has spent long enough asking for steps that never land to stop asking for them.
+	* @returns {boolean} True if the battler should settle for what it can do from where it stands, false otherwise.
+	*/
+	hasStalledRepositioning() {
+		const stallFrames = J.ABS.Metadata.AiRepositionStallFrames;
+		return this.getRepositionStall().isStalled(stallFrames);
 	}
 	/**
 	* Gets whether or not this battler has decided an action.
@@ -14451,21 +14623,38 @@ var JABS_Battler = class JABS_Battler {
 	}
 	/**
 	* Applies a single slip/regen tick for one state. Called by the owning {@link JABS_State}
-	* whenever its own dynamically-resolved tick counter elapses- there is no longer a shared
-	* battler-wide divisor, so a state ticking faster than another deals/heals proportionally more
-	* over time. That's the intended power lever of a faster tick speed.
+	* whenever its own dynamically-resolved tick counter elapses. Every state counts its own ticks,
+	* so a state ticking faster than another deals/heals proportionally more over time- that's the
+	* intended power lever of a faster tick speed.<br/>
+	* Every stack the state holds ticks along with it, so one tick lands the state's slip once per
+	* stack; see {@link #stackedSlipResources}.
 	* @param {RPG_State} state The state whose slip tags should be applied for this tick.
 	*/
 	processStateTick(state) {
 		if (this.canProcessStateTick() === false) return;
-		const slipResources = [
+		const battlerUuid = this.getBattler().getUuid();
+		const jabsState = $jabsEngine.getJabsStateByUuidAndStateId(battlerUuid, state.id);
+		const slipResources = this.stackedSlipResources(state, jabsState);
+		slipResources.forEach((slipAmount, index) => this.processSlipEffect(slipAmount, index, jabsState), this);
+	}
+	/**
+	* The hp, mp and tp that one tick of a state moves, in that order.<br/>
+	* A state's slip tags describe a single stack, and every stack the state holds ticks on its own, so
+	* the tick lands that slip once per stack: a regen of 50 a tick heals 350 at seven stacks, and a bleed
+	* of 10 a tick takes 250 at twenty-five. A state that never stacks holds one stack, so it ticks its
+	* slip exactly as written.
+	* @param {RPG_State} state The state whose slip tags are read.
+	* @param {JABS_State} jabsState The tracked state holding how many stacks are applied.
+	* @returns {[number, number, number]}
+	*/
+	stackedSlipResources(state, jabsState) {
+		const perStackResources = [
 			this.stateSlipHp(state),
 			this.stateSlipMp(state),
 			this.stateSlipTp(state)
 		];
-		const battlerUuid = this.getBattler().getUuid();
-		const jabsState = $jabsEngine.getJabsStateByUuidAndStateId(battlerUuid, state.id);
-		slipResources.forEach((slipAmount, index) => this.processSlipEffect(slipAmount, index, jabsState), this);
+		const { stackCount } = jabsState;
+		return perStackResources.map((slipAmount) => slipAmount * stackCount);
 	}
 	/**
 	* Checks if the state can process the tick.

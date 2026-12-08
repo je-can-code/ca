@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 962
+                    "size": 1236
                   },
                   {
                     "type": "leaf",
@@ -45,19 +45,18 @@
                     "size": 35
                   }
                 ],
-                "size": 322
+                "size": 397.8359375
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
-                    "start",
-                    "map-21"
+                    "start"
                   ],
-                  "activeView": "map-21",
+                  "activeView": "start",
                   "id": "4"
                 },
-                "size": 1598
+                "size": 1986.1640625
               },
               {
                 "type": "branch",
@@ -72,7 +71,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 997
+                    "size": 1271
                   },
                   {
                     "type": "leaf",
@@ -90,10 +89,10 @@
                 "size": 0
               }
             ],
-            "size": 1032
+            "size": 1306
           },
-          "width": 1920,
-          "height": 1032,
+          "width": 2384,
+          "height": 1306,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -104,7 +103,6 @@
             "params": {
               "expanded": [
                 364,
-                3,
                 386,
                 388,
                 407,
@@ -114,14 +112,12 @@
                 370,
                 379,
                 110,
-                122,
                 264,
                 371,
                 396,
                 397,
                 398,
                 399,
-                193,
                 196,
                 194,
                 455,
@@ -129,12 +125,14 @@
                 112,
                 448,
                 412,
-                124,
                 463,
                 462,
                 477,
+                125,
+                557,
+                560,
                 13,
-                19
+                120
               ]
             },
             "title": "Maps",
@@ -166,15 +164,6 @@
             "contentComponent": "start",
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
-          },
-          "map-21": {
-            "id": "map-21",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 21
-            },
-            "title": "Southeast Section"
           },
           "map-properties": {
             "id": "map-properties",
@@ -208,12 +197,12 @@
         "activeGroup": "4",
         "collapsedGroups": {
           "2": {
-            "height": 491,
+            "height": 596,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
           },
           "3": {
-            "height": 827,
+            "height": 1031,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
           },

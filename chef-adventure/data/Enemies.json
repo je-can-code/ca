@@ -31544,40 +31544,154 @@
   },
   {
     "id": 359,
-    "name": "",
-    "note": "",
-    "battlerName": "",
-    "traits": [],
-    "actions": [],
-    "battlerHue": 0,
+    "name": "Bera",
+    "note": "\u003clevel:85\u003e\n\u003cpassive:[1855, 325]\u003e\n\u003cmhpBuffPlus:[(a.level ** 2) * 190]\u003e\n\u003catkBuffPlus:[(a.level * 7)]\u003e\n\u003cdefBuffPlus:[(a.level * 6)]\u003e\n\u003cmatBuffPlus:[(a.level * 2.25)]\u003e\n\u003cmdfBuffPlus:[(a.level * 5)]\u003e\n\u003cagiBuffPlus:[(a.level * 3.75)]\u003e\n\u003clukBuffPlus:[(a.level * 6)]\u003e\n\u003cmonsterFamilyIcon:53\u003e\n\u003csdpPlus:[(a.level ** 1.5 * 3)]\u003e\n\u003csdpPoints:30\u003e\n\u003cap:3\u003e\n\u003csdpDropData:[HBR_5,1]\u003e\n\u003cdrops:[a,363,70]\u003e\n\u003cdrops:[a,363,65]\u003e\n\u003cdrops:[a,363,60]\u003e\n\u003cdrops:[a,388,70]\u003e\n\u003cdrops:[a,388,65]\u003e\n\u003cdrops:[a,388,60]\u003e\n\u003cdrops:[a,448,70]\u003e\n\u003cdrops:[a,448,65]\u003e\n\u003cdrops:[a,448,60]\u003e\n\u003cdrops:[a,383,70]\u003e\n\u003cdrops:[a,383,65]\u003e\n\u003cdrops:[a,383,60]\u003e\n\u003cdrops:[a,518,70]\u003e\n\u003cdrops:[a,518,65]\u003e\n\u003cdrops:[a,518,60]\u003e\n\u003cdrops:[a,364,30]\u003e\n\u003cdrops:[a,364,20]\u003e\n\u003cdrops:[a,389,30]\u003e\n\u003cdrops:[a,389,20]\u003e\n\u003cdrops:[a,449,30]\u003e\n\u003cdrops:[a,449,20]\u003e\n\u003cdrops:[a,384,30]\u003e\n\u003cdrops:[a,384,20]\u003e\n\u003cdrops:[a,519,30]\u003e\n\u003cdrops:[a,519,20]\u003e\n\u003cdrops:[a,365,30]\u003e\n\u003cdrops:[a,365,20]\u003e\n\u003cdrops:[a,390,30]\u003e\n\u003cdrops:[a,390,20]\u003e\n\u003cdrops:[a,450,30]\u003e\n\u003cdrops:[a,450,20]\u003e\n\u003cdrops:[a,385,30]\u003e\n\u003cdrops:[a,385,20]\u003e\n\u003cdrops:[a,520,30]\u003e\n\u003cdrops:[a,520,20]\u003e\n\u003cdrops:[i,212,70]\u003e\n\u003cdrops:[i,212,65]\u003e\n\u003cdrops:[i,212,60]\u003e\n\u003cdrops:[i,232,70]\u003e\n\u003cdrops:[i,232,65]\u003e\n\u003cdrops:[i,232,60]\u003e\n\u003cdrops:[i,237,70]\u003e\n\u003cdrops:[i,237,65]\u003e\n\u003cdrops:[i,237,60]\u003e\n\u003cdrops:[i,213,30]\u003e\n\u003cdrops:[i,213,20]\u003e\n\u003cdrops:[i,233,30]\u003e\n\u003cdrops:[i,233,20]\u003e\n\u003cdrops:[i,238,30]\u003e\n\u003cdrops:[i,238,20]\u003e\n\u003cdrops:[i,213,30]\u003e\n\u003cdrops:[i,213,20]\u003e\n\u003cdrops:[i,233,30]\u003e\n\u003cdrops:[i,233,20]\u003e\n\u003cdrops:[i,238,30]\u003e\n\u003cdrops:[i,238,20]\u003e\n\u003caiTrait:executor\u003e\n\u003csight:2\u003e\n\u003cpursuit:10\u003e\n\u003chitboxSize:[5.85, 4.35]\u003e\n\u003calertDuration:120\u003e\n\u003calertedSightBoost:10\u003e\n\u003calertedPursuitBoost:10\u003e",
+    "battlerName": "SF_Brownbear",
+    "traits": [
+      {
+        "code": 35,
+        "dataId": 2351,
+        "value": 1
+      },
+      {
+        "code": 31,
+        "dataId": 9,
+        "value": 0
+      },
+      {
+        "code": 33,
+        "dataId": 0,
+        "value": 80
+      },
+      {
+        "code": 22,
+        "dataId": 0,
+        "value": 1.15
+      },
+      {
+        "code": 22,
+        "dataId": 2,
+        "value": 0.3
+      },
+      {
+        "code": 23,
+        "dataId": 1,
+        "value": 1.6
+      },
+      {
+        "code": 22,
+        "dataId": 3,
+        "value": 0.05
+      },
+      {
+        "code": 11,
+        "dataId": 16,
+        "value": 2
+      },
+      {
+        "code": 11,
+        "dataId": 20,
+        "value": 2
+      },
+      {
+        "code": 11,
+        "dataId": 24,
+        "value": 2
+      },
+      {
+        "code": 31,
+        "dataId": 16,
+        "value": 0
+      },
+      {
+        "code": 31,
+        "dataId": 20,
+        "value": 0
+      },
+      {
+        "code": 23,
+        "dataId": 6,
+        "value": 0.75
+      },
+      {
+        "code": 23,
+        "dataId": 7,
+        "value": 1.25
+      }
+    ],
+    "actions": [
+      {
+        "conditionParam1": 0,
+        "conditionParam2": 0,
+        "conditionType": 0,
+        "rating": 5,
+        "skillId": 2356
+      },
+      {
+        "conditionParam1": 0,
+        "conditionParam2": 0,
+        "conditionType": 0,
+        "rating": 5,
+        "skillId": 2355
+      },
+      {
+        "conditionParam1": 0,
+        "conditionParam2": 0,
+        "conditionType": 0,
+        "rating": 5,
+        "skillId": 2354
+      },
+      {
+        "conditionParam1": 0,
+        "conditionParam2": 0,
+        "conditionType": 0,
+        "rating": 5,
+        "skillId": 2353
+      },
+      {
+        "conditionParam1": 0,
+        "conditionParam2": 0,
+        "conditionType": 0,
+        "rating": 5,
+        "skillId": 2352
+      },
+      {
+        "conditionParam1": 0,
+        "conditionParam2": 0,
+        "conditionType": 0,
+        "rating": 5,
+        "skillId": 2002
+      }
+    ],
+    "battlerHue": 206,
     "dropItems": [
       {
-        "dataId": 0,
-        "denominator": 0,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       },
       {
-        "dataId": 0,
-        "denominator": 0,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       },
       {
-        "dataId": 0,
-        "denominator": 0,
+        "dataId": 1,
+        "denominator": 1,
         "kind": 0
       }
     ],
     "exp": 0,
     "gold": 0,
     "params": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      220,
+      2260,
+      28,
+      24,
+      9,
+      20,
+      15,
+      24
     ]
   },
   {

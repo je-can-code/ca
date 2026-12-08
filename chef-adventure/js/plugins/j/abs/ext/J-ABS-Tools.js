@@ -7,8 +7,10 @@
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
  * @base J-ABS
+ * @base J-Pixelistics
  * @orderAfter J-Base
  * @orderAfter J-ABS
+ * @orderAfter J-Pixelistics
  * @orderAfter J-Base-Save
  * @help
  * ============================================================================
@@ -122,8 +124,8 @@ J.ABS.EXT.TOOLS.RegExp = {
 /**
 * All types of gap close modes that are available to pick from.
 * The mode is the means of which the battler will travel the to the destination.
-* All modes bypass terrain.
-* If they should not bypass terrain, consider eventing instead.
+* Every mode crosses terrain on the way, and only where the battler lands is checked.
+* A gap close that must respect terrain the whole way carries <respectTerrain> instead.
 */
 J.ABS.EXT.TOOLS.GapCloseModes = {
 	/**
@@ -163,6 +165,346 @@ J.ABS.EXT.TOOLS.GapClosePositions = {
 	* gap-closing battler will be ontop of the target.
 	*/
 	Same: "same"
+};
+
+//#endregion
+//#region src/plugins/abs/ext/tools/_models/JABS_FlushLanding.js
+/**
+* Works out where one body can come to rest flush against another: where a gap close lands "in front of"
+* or "behind" its target, and how far a pull can drag something before it touches its caster.
+*
+* Both bodies are measured as the boxes pixel movement collides them with, in tiles. A target with a
+* custom hitbox is therefore the rectangle it actually occupies, standing up from its feet, rather than a
+* radius around its tile; a radius sized by a big body's longest side puts its "edge" tiles away from where
+* the body really ends.
+*
+* The mover's center can rest anywhere on the outline of the target's box grown by half the mover's own
+* size plus a thin gap, because every point of that outline is a spot where the two bodies touch without
+* overlapping. "In front" is the first point of the outline the mover reaches heading straight for the
+* target's center, which is the closest edge between them. "Behind" is where that same line leaves the
+* outline on the far side. A mover whose center is already on or inside the outline is already touching,
+* and has no closer spot to reach.
+*
+* When the ideal spot cannot be stood on, the spots around it are offered nearest first, walking the
+* outline in both directions, so the mover slides around the target's edge rather than giving up.
+*/
+var JABS_FlushLanding = class JABS_FlushLanding {
+	/**
+	* The breathing room left between two bodies resting against each other, in tiles.
+	*
+	* Touching edges never count as overlapping, but a hair of space keeps rounding from deciding otherwise
+	* on the next frame.
+	* @type {number}
+	*/
+	static GAP = .05;
+	/**
+	* How far apart, along the target's outline, consecutive resting spots are offered, in tiles.
+	*
+	* A quarter of a tile is finer than any gap a body could fit through, and coarse enough that walking a
+	* boss-sized outline stays a few dozen checks.
+	* @type {number}
+	*/
+	static SLIDE_STEP = .25;
+	/**
+	* How close a point has to be to a side of the outline to count as lying on it, in tiles.
+	* @type {number}
+	*/
+	static ON_SIDE_TOLERANCE = 1e-6;
+	/**
+	* The x coordinate of the mover's center where it stands now, in tiles.
+	* @type {number}
+	*/
+	#fromX = 0;
+	/**
+	* The y coordinate of the mover's center where it stands now, in tiles.
+	* @type {number}
+	*/
+	#fromY = 0;
+	/**
+	* The x coordinate of the target's center, which the mover heads for, in tiles.
+	* @type {number}
+	*/
+	#towardX = 0;
+	/**
+	* The y coordinate of the target's center, which the mover heads for, in tiles.
+	* @type {number}
+	*/
+	#towardY = 0;
+	/**
+	* Half the mover's width, which it keeps wherever it lands, in tiles.
+	* @type {number}
+	*/
+	#halfWidth = 0;
+	/**
+	* Half the mover's height, which it keeps wherever it lands, in tiles.
+	* @type {number}
+	*/
+	#halfHeight = 0;
+	/**
+	* The left side of the outline the mover's center rests on, in tiles.
+	* @type {number}
+	*/
+	#left = 0;
+	/**
+	* The top side of the outline the mover's center rests on, in tiles.
+	* @type {number}
+	*/
+	#top = 0;
+	/**
+	* The right side of the outline the mover's center rests on, in tiles.
+	* @type {number}
+	*/
+	#right = 0;
+	/**
+	* The bottom side of the outline the mover's center rests on, in tiles.
+	* @type {number}
+	*/
+	#bottom = 0;
+	/**
+	* Measures a mover against a target, both where they currently stand.
+	* @param {{left: number, top: number, right: number, bottom: number}} moverBody The mover's body, in tiles.
+	* @param {{left: number, top: number, right: number, bottom: number}} targetBody The target's body, in tiles.
+	*/
+	constructor(moverBody, targetBody) {
+		this.#fromX = (moverBody.left + moverBody.right) / 2;
+		this.#fromY = (moverBody.top + moverBody.bottom) / 2;
+		this.#towardX = (targetBody.left + targetBody.right) / 2;
+		this.#towardY = (targetBody.top + targetBody.bottom) / 2;
+		this.#halfWidth = (moverBody.right - moverBody.left) / 2;
+		this.#halfHeight = (moverBody.bottom - moverBody.top) / 2;
+		const reachX = this.#halfWidth + JABS_FlushLanding.GAP;
+		const reachY = this.#halfHeight + JABS_FlushLanding.GAP;
+		this.#left = targetBody.left - reachX;
+		this.#top = targetBody.top - reachY;
+		this.#right = targetBody.right + reachX;
+		this.#bottom = targetBody.bottom + reachY;
+	}
+	/**
+	* Determines whether the mover has any line toward the target at all.<br/>
+	* Two bodies centered on the same point have no "toward", so there is no edge between them to find.
+	* @returns {boolean} True if the two centers differ, false if they coincide.
+	*/
+	hasHeading() {
+		return this.#fromX !== this.#towardX || this.#fromY !== this.#towardY;
+	}
+	/**
+	* Determines whether the mover already rests against the target, or overlaps it.
+	* @returns {boolean} True if the mover's center is on or inside the outline, false otherwise.
+	*/
+	isTouching() {
+		const withinX = this.#fromX >= this.#left && this.#fromX <= this.#right;
+		const withinY = this.#fromY >= this.#top && this.#fromY <= this.#bottom;
+		return withinX && withinY;
+	}
+	/**
+	* Gets the resting spot in front of the target: the first point of its outline the mover reaches heading
+	* straight for it, which is the closest edge between the two.
+	* @returns {[number, number]} The mover's center at that spot.
+	*/
+	infront() {
+		const { enter } = this.#crossings();
+		return this.#pointAlong(enter);
+	}
+	/**
+	* Gets the resting spot behind the target: where the line from the mover through the target's center
+	* leaves the outline on the far side.
+	* @returns {[number, number]} The mover's center at that spot.
+	*/
+	behind() {
+		const { exit } = this.#crossings();
+		return this.#pointAlong(exit);
+	}
+	/**
+	* Gets the direction from the mover toward the target, one tile long.
+	* @returns {[number, number]} The unit direction, or `[0, 0]` when the two share a center.
+	*/
+	heading() {
+		if (this.hasHeading() === false) return [0, 0];
+		const [runX, runY] = this.#run();
+		const length = Math.hypot(runX, runY);
+		return [runX / length, runY / length];
+	}
+	/**
+	* Gets how far the mover can travel toward the target before the two touch, in tiles.<br/>
+	* Two bodies sharing a center are touching by definition, since the target's center always lies inside the
+	* outline, so they have nowhere to travel either.
+	* @returns {number} The distance, or 0 when they already touch.
+	*/
+	distanceToContact() {
+		if (this.isTouching()) return 0;
+		const { enter } = this.#crossings();
+		const [runX, runY] = this.#run();
+		return enter * Math.hypot(runX, runY);
+	}
+	/**
+	* Gets how far the mover's center has to travel to reach a resting spot.<br/>
+	* The mover's own coordinates move by the same amount, since its body rides along with them.
+	* @param {[number, number]} spot The mover's center at the resting spot.
+	* @returns {[number, number]} The offset along each axis, in tiles.
+	*/
+	offsetTo(spot) {
+		const [spotX, spotY] = spot;
+		return [spotX - this.#fromX, spotY - this.#fromY];
+	}
+	/**
+	* Lists resting spots around the target, starting with the given one and working outward around the
+	* outline in both directions, nearest first.<br/>
+	* Walking the outline rather than searching open floor keeps every spot flush against the target, so
+	* sliding away from a wall never lands the mover somewhere it was not reaching for.
+	* @param {[number, number]} spot The resting spot to start from, on the outline.
+	* @returns {Array<[number, number]>} Every spot to try, in the order to try them.
+	*/
+	spotsAround(spot) {
+		const start = this.#positionOnOutline(spot);
+		const halfLap = this.#outlineLength() / 2;
+		const stepsEachWay = Math.floor(halfLap / JABS_FlushLanding.SLIDE_STEP);
+		const distances = Array.from({ length: stepsEachWay }, (_, index) => {
+			return (index + 1) * JABS_FlushLanding.SLIDE_STEP;
+		});
+		const around = distances.flatMap((distance) => {
+			const clockwise = this.#pointOnOutline(start + distance);
+			const counterclockwise = this.#pointOnOutline(start - distance);
+			return [clockwise, counterclockwise];
+		});
+		return [spot, ...around];
+	}
+	/**
+	* Gets the ground a mover resting at a spot has to share with the target: its own body there, stretched
+	* across the gap to just inside the target's edge.<br/>
+	* A wall running anywhere through that stretch either cuts through the mover's body or stands between it
+	* and the target, and either way the spot is no place to land.
+	* @param {[number, number]} spot The mover's center at the resting spot.
+	* @returns {{left: number, top: number, right: number, bottom: number}} The ground, in tiles.
+	*/
+	reachFrom(spot) {
+		const [x, y] = spot;
+		const across = JABS_FlushLanding.GAP * 2;
+		let left = x - this.#halfWidth;
+		let top = y - this.#halfHeight;
+		let right = x + this.#halfWidth;
+		let bottom = y + this.#halfHeight;
+		if (this.#isOnSide(y, this.#top)) bottom += across;
+		if (this.#isOnSide(y, this.#bottom)) top -= across;
+		if (this.#isOnSide(x, this.#left)) right += across;
+		if (this.#isOnSide(x, this.#right)) left -= across;
+		return {
+			left,
+			top,
+			right,
+			bottom
+		};
+	}
+	/**
+	* Gets the full line from the mover's center to the target's.
+	* @returns {[number, number]} The distance to cover along each axis, in tiles.
+	*/
+	#run() {
+		return [this.#towardX - this.#fromX, this.#towardY - this.#fromY];
+	}
+	/**
+	* Finds where the line from the mover toward the target's center enters and leaves the outline.<br/>
+	* Measured in lengths of that line, so 0 is where the mover stands and 1 is the target's center. The
+	* outline surrounds the target's center, so the line always passes through it.
+	* @returns {{enter: number, exit: number}} How far along the line it enters and leaves.
+	*/
+	#crossings() {
+		const [runX, runY] = this.#run();
+		const [enterX, exitX] = this.#crossingsOnAxis(this.#fromX, runX, this.#left, this.#right);
+		const [enterY, exitY] = this.#crossingsOnAxis(this.#fromY, runY, this.#top, this.#bottom);
+		return {
+			enter: Math.max(enterX, enterY),
+			exit: Math.min(exitX, exitY)
+		};
+	}
+	/**
+	* Finds where a line enters and leaves a span along one axis.
+	* @param {number} from Where the line starts along this axis.
+	* @param {number} run How far the line travels along this axis over its whole length.
+	* @param {number} low The near end of the span.
+	* @param {number} high The far end of the span.
+	* @returns {[number, number]} How far along the line it enters and leaves the span.
+	*/
+	#crossingsOnAxis(from, run, low, high) {
+		if (run === 0) return [-Infinity, Infinity];
+		const towardLow = (low - from) / run;
+		const towardHigh = (high - from) / run;
+		return [Math.min(towardLow, towardHigh), Math.max(towardLow, towardHigh)];
+	}
+	/**
+	* Gets the point a given fraction of the way along the line from the mover to the target's center.
+	* @param {number} fraction How far along the line, where 1 is the whole line.
+	* @returns {[number, number]} The point, in tiles.
+	*/
+	#pointAlong(fraction) {
+		const [runX, runY] = this.#run();
+		return [this.#fromX + runX * fraction, this.#fromY + runY * fraction];
+	}
+	/**
+	* Determines whether a coordinate lies on one side of the outline.
+	* @param {number} coordinate The coordinate to test.
+	* @param {number} side The side's coordinate on the same axis.
+	* @returns {boolean} True if the coordinate is on that side, false otherwise.
+	*/
+	#isOnSide(coordinate, side) {
+		return Math.abs(coordinate - side) < JABS_FlushLanding.ON_SIDE_TOLERANCE;
+	}
+	/**
+	* Gets how wide the outline is, in tiles.
+	* @returns {number}
+	*/
+	#outlineWidth() {
+		return this.#right - this.#left;
+	}
+	/**
+	* Gets how tall the outline is, in tiles.
+	* @returns {number}
+	*/
+	#outlineHeight() {
+		return this.#bottom - this.#top;
+	}
+	/**
+	* Gets how far it is all the way around the outline, in tiles.
+	* @returns {number}
+	*/
+	#outlineLength() {
+		return 2 * (this.#outlineWidth() + this.#outlineHeight());
+	}
+	/**
+	* Finds how far around the outline a point on it lies, walking clockwise from the top-left corner.<br/>
+	* The point is matched to whichever side it sits closest to, so a spot carrying a hair of rounding error
+	* still lands on the side it belongs to.
+	* @param {[number, number]} point A point on the outline.
+	* @returns {number} The distance around the outline, in tiles.
+	*/
+	#positionOnOutline(point) {
+		const [x, y] = point;
+		const width = this.#outlineWidth();
+		const height = this.#outlineHeight();
+		const offTop = Math.abs(y - this.#top);
+		const offRight = Math.abs(x - this.#right);
+		const offBottom = Math.abs(y - this.#bottom);
+		const offLeft = Math.abs(x - this.#left);
+		const nearest = Math.min(offTop, offRight, offBottom, offLeft);
+		if (nearest === offTop) return x - this.#left;
+		if (nearest === offRight) return width + (y - this.#top);
+		if (nearest === offBottom) return width + height + (this.#right - x);
+		return 2 * width + height + (this.#bottom - y);
+	}
+	/**
+	* Gets the point a given distance around the outline, walking clockwise from the top-left corner.
+	* @param {number} position The distance around the outline, in tiles; any number of laps either way.
+	* @returns {[number, number]} The point, in tiles.
+	*/
+	#pointOnOutline(position) {
+		const width = this.#outlineWidth();
+		const height = this.#outlineHeight();
+		const length = this.#outlineLength();
+		const lap = (position % length + length) % length;
+		if (lap < width) return [this.#left + lap, this.#top];
+		if (lap < width + height) return [this.#right, this.#top + (lap - width)];
+		if (lap < 2 * width + height) return [this.#right - (lap - width - height), this.#bottom];
+		return [this.#left, this.#bottom - (lap - 2 * width - height)];
+	}
 };
 
 //#endregion
@@ -353,27 +695,33 @@ JABS_Battler.prototype.pullToCaster = function(action, caster) {
 	$jabsEngine.announceKnockback(action, this, finalX, finalY);
 };
 /**
-* Resolves the unit vector and maximum safe travel distance for pulling this battler toward
-* the caster. Mirrors the vector math in {@link determineGapCloseCoordinates}, but the roles
-* are reversed- this battler is the mover, and the caster is the fixed goal point.
+* Resolves the direction and the farthest safe distance for pulling this battler toward the caster.<br/>
+* The same body geometry a gap close lands by, with the roles reversed: this battler is the mover, and the
+* caster is what it comes to rest against. Both are measured by the bodies they actually occupy, so a pull
+* toward a big caster stops at its real edge instead of a radius sized by its longest side.
 * @param {JABS_Battler} caster The battler being pulled toward.
 * @returns {{unitX: number, unitY: number, maxPullDistance: number}}
 */
 JABS_Battler.prototype.resolvePullVector = function(caster) {
-	const casterCharacter = caster.getCharacter();
-	const [x, y] = [this.getX(), this.getY()];
-	const goalX = casterCharacter.deltaXFrom(x);
-	const goalY = casterCharacter.deltaYFrom(y);
-	const magnitude = Math.sqrt(goalX * goalX + goalY * goalY);
-	const unitX = magnitude > 0 ? goalX / magnitude : 0;
-	const unitY = magnitude > 0 ? goalY / magnitude : 0;
-	const edgeOffset = casterCharacter.getEffectiveRadius() + this.getCharacter().getEffectiveRadius() + .05;
-	const maxPullDistance = Math.max(0, magnitude - edgeOffset);
+	const landing = this.measureLandingAgainst(caster);
+	const [unitX, unitY] = landing.heading();
+	const maxPullDistance = landing.distanceToContact();
 	return {
 		unitX,
 		unitY,
 		maxPullDistance
 	};
+};
+/**
+* Measures this battler's body against another battler's, both where they currently stand.<br/>
+* This battler is the one that would move, and the other is the one it would come to rest against.
+* @param {JABS_Battler} other The battler this one would come to rest against.
+* @returns {JABS_FlushLanding} The geometry of resting flush against the other battler.
+*/
+JABS_Battler.prototype.measureLandingAgainst = function(other) {
+	const moverBody = this.getCharacter().getBodyBox();
+	const otherBody = other.getCharacter().getBodyBox();
+	return new JABS_FlushLanding(moverBody, otherBody);
 };
 /**
 * Collects all skill IDs that should fire when this battler's gap close lands.
@@ -391,29 +739,85 @@ JABS_Battler.prototype.resolveGapCloseEndSkillIds = function() {
 * Determines the jump delta coordinates for the gap close based on the desired landing position.
 * Returns a delta (not absolute coordinates) suitable for passing to {@link Game_Character.jump}.
 * Axis convention: +X = right, -X = left, +Y = down, -Y = up.
+*
+* "In front" and "behind" are relative to the caster, and both land flush against the target's body as
+* it actually stands: a custom hitbox is the rectangle it describes, so a big target's edge is where its
+* body really ends. "In front" is the closest edge between the two, so a caster already resting against
+* the target hops where it stands rather than being thrown back out to some edge farther away. "Behind" is
+* the far edge along the same line.
+*
+* Only the landing has to be somewhere the caster could stand; the trip there still sails over whatever
+* lies between. A landing sunk in a wall, inside another body, or cut off from the target by a wall slides
+* around the target's edge to the nearest spot that is none of those, and with no such spot anywhere around
+* the target, the caster hops where it stands. "Same" lands on the target's own tile, inside its body by
+* design, so it is never moved.
 * @param {JABS_Battler} target The target being gap closed to.
 * @param {J.ABS.EXT.TOOLS.GapClosePositions} position The desired landing position relative to the target.
 * @returns {[number, number]} The [dx, dy] delta to jump.
 */
 JABS_Battler.prototype.determineGapCloseCoordinates = function(target, position) {
+	if (position === J.ABS.EXT.TOOLS.GapClosePositions.Same) {
+		return this.determineGapCloseCoordinatesOnto(target);
+	}
+	const landing = this.measureLandingAgainst(target);
+	if (this.shouldHoldGapClosePosition(landing, position)) return [0, 0];
+	const idealSpot = this.idealGapCloseSpot(landing, position);
+	return this.findGapCloseLanding(landing, idealSpot);
+};
+/**
+* Determines the jump delta that lands the caster directly on the target's own tile.
+* @param {JABS_Battler} target The target being gap closed to.
+* @returns {[number, number]} The [dx, dy] delta to jump.
+*/
+JABS_Battler.prototype.determineGapCloseCoordinatesOnto = function(target) {
 	const targetCharacter = target.getCharacter();
 	const [x, y] = [this.getX(), this.getY()];
-	const goalX = targetCharacter.deltaXFrom(x);
-	const goalY = targetCharacter.deltaYFrom(y);
-	const magnitude = Math.sqrt(goalX * goalX + goalY * goalY);
-	const unitX = magnitude > 0 ? goalX / magnitude : 0;
-	const unitY = magnitude > 0 ? goalY / magnitude : 0;
-	const casterCharacter = this.getCharacter();
-	const radiiSum = targetCharacter.getEffectiveRadius() + casterCharacter.getEffectiveRadius() + .05;
-	const dominantAxisComponent = Math.max(Math.abs(unitX), Math.abs(unitY));
-	const edgeOffset = dominantAxisComponent > 0 ? radiiSum / dominantAxisComponent : 0;
-	if (position === J.ABS.EXT.TOOLS.GapClosePositions.Infront) {
-		return [goalX - unitX * edgeOffset, goalY - unitY * edgeOffset];
-	}
-	if (position === J.ABS.EXT.TOOLS.GapClosePositions.Behind) {
-		return [goalX + unitX * edgeOffset, goalY + unitY * edgeOffset];
-	}
-	return [goalX, goalY];
+	return [targetCharacter.deltaXFrom(x), targetCharacter.deltaYFrom(y)];
+};
+/**
+* Determines whether a gap close has nowhere closer to take the caster than where it stands.
+* @param {JABS_FlushLanding} landing The caster's body measured against the target's.
+* @param {J.ABS.EXT.TOOLS.GapClosePositions} position The desired landing position relative to the target.
+* @returns {boolean} True if the caster should land where it stands, false otherwise.
+*/
+JABS_Battler.prototype.shouldHoldGapClosePosition = function(landing, position) {
+	if (landing.hasHeading() === false) return true;
+	if (position === J.ABS.EXT.TOOLS.GapClosePositions.Infront && landing.isTouching()) return true;
+	return false;
+};
+/**
+* Gets the resting spot a gap close position asks for, before checking whether it can be stood on.
+* @param {JABS_FlushLanding} landing The caster's body measured against the target's.
+* @param {J.ABS.EXT.TOOLS.GapClosePositions} position The desired landing position relative to the target.
+* @returns {[number, number]} The caster's center at the ideal spot.
+*/
+JABS_Battler.prototype.idealGapCloseSpot = function(landing, position) {
+	if (position === J.ABS.EXT.TOOLS.GapClosePositions.Behind) return landing.behind();
+	return landing.infront();
+};
+/**
+* Finds where around the target a gap close can actually put the caster down, starting with the ideal spot
+* and sliding around the target's edge from there, nearest first.
+* @param {JABS_FlushLanding} landing The caster's body measured against the target's.
+* @param {[number, number]} idealSpot The caster's center at the spot the position asks for.
+* @returns {[number, number]} The [dx, dy] delta to jump, or `[0, 0]` when nowhere around the target fits.
+*/
+JABS_Battler.prototype.findGapCloseLanding = function(landing, idealSpot) {
+	const spot = landing.spotsAround(idealSpot).find((candidate) => this.canLandGapCloseAt(landing, candidate));
+	if (!spot) return [0, 0];
+	return landing.offsetTo(spot);
+};
+/**
+* Determines whether the caster's body can come to rest at one resting spot around the target.
+* @param {JABS_FlushLanding} landing The caster's body measured against the target's.
+* @param {[number, number]} spot The caster's center at the resting spot.
+* @returns {boolean} True if the caster can land there, false otherwise.
+*/
+JABS_Battler.prototype.canLandGapCloseAt = function(landing, spot) {
+	const character = this.getCharacter();
+	const [offsetX, offsetY] = landing.offsetTo(spot);
+	const reach = landing.reachFrom(spot);
+	return character.canLandAt(character.x + offsetX, character.y + offsetY, reach);
 };
 /**
 * Determines if this battler has reached its gap close destination coordinates yet.
@@ -642,6 +1046,83 @@ Game_CharacterBase.prototype.initToolsMembers = function() {
 	this._j._tools._grabThrow._throw._directionFix = false;
 	this._j._tools._grabThrow._throw._range = 0;
 	this._j._tools._grabThrow._throw._wait = new JABS_Timer(0);
+};
+/**
+* Gets this character's body where it stands now: the footprint pixel movement collides it with, in tiles.
+* <br/>
+* A character with a custom hitbox is the rectangle it describes, standing up from its feet; anyone else is
+* the square around their own pivot.
+* @returns {{left: number, top: number, right: number, bottom: number, width: number, height: number}}
+*/
+Game_CharacterBase.prototype.getBodyBox = function() {
+	const radius = this.getEffectiveRadius();
+	return this.getCollisionAabbAt(this.x, this.y, radius);
+};
+/**
+* Determines whether this character could come to rest at a spot a forced move would put it down on.<br/>
+* The trip there is not checked, only the landing: the body has to fit clear of solid walls and of anyone
+* else's body, and no wall may run through the ground it shares with whatever it was moving toward. That
+* last check is what keeps a landing off the far side of a thin wall, where the body would fit perfectly well
+* and still never walk back.
+* @param {number} x The x coordinate this character would stand at.
+* @param {number} y The y coordinate this character would stand at.
+* @param {{left: number, top: number, right: number, bottom: number}} reach The ground this character would
+*   share with whatever it moved toward, in tiles: its body there, stretched to reach it.
+* @returns {boolean} True if this character can land there, false otherwise.
+*/
+Game_CharacterBase.prototype.canLandAt = function(x, y, reach) {
+	const radius = this.getEffectiveRadius();
+	const pivotX = x + this.getCollisionPivotX();
+	const pivotY = y + this.getCollisionPivotY();
+	if (this.isOverlappingSolidTiles(pivotX, pivotY, radius)) return false;
+	if (this.isCharacterCollisionAt(x, y, radius)) return false;
+	return this.isTerrainOpenWithin(reach);
+};
+/**
+* Determines whether every tile an area covers can be walked between, with no wall separating any two
+* neighbors.<br/>
+* Thin walls sit on the edges between tiles rather than filling them, so an area can lie entirely on open
+* floor and still be split in two; this is the check that notices.
+* @param {{left: number, top: number, right: number, bottom: number}} area The area to check, in tiles.
+* @returns {boolean} True if no wall runs through the area, false otherwise.
+*/
+Game_CharacterBase.prototype.isTerrainOpenWithin = function(area) {
+	const columns = this.tileSpanOf(area.left, area.right);
+	const rows = this.tileSpanOf(area.top, area.bottom);
+	const openAcross = rows.every((row) => this.isRowOpenAcross(row, columns));
+	if (openAcross === false) return false;
+	return columns.every((column) => this.isColumnOpenDown(column, rows));
+};
+/**
+* Gets every tile index a stretch along one axis covers.
+* @param {number} low Where the stretch begins, in tiles.
+* @param {number} high Where the stretch ends, in tiles.
+* @returns {number[]} The tile indices, lowest first.
+*/
+Game_CharacterBase.prototype.tileSpanOf = function(low, high) {
+	const first = Math.floor(low + 1e-6);
+	const last = Math.floor(high - 1e-6);
+	return Array.from({ length: last - first + 1 }, (_, offset) => first + offset);
+};
+/**
+* Determines whether a row of covered tiles can be walked across, each into its right-hand neighbor.
+* @param {number} row The row the tiles sit in.
+* @param {number[]} columns The covered columns, lowest first.
+* @returns {boolean} True if no wall stands between any two of them, false otherwise.
+*/
+Game_CharacterBase.prototype.isRowOpenAcross = function(row, columns) {
+	const leftHandTiles = columns.slice(0, -1);
+	return leftHandTiles.every((column) => this.canPassTerrainOnly(column, row, J.ABS.Directions.RIGHT));
+};
+/**
+* Determines whether a column of covered tiles can be walked down, each into the one below it.
+* @param {number} column The column the tiles sit in.
+* @param {number[]} rows The covered rows, highest first.
+* @returns {boolean} True if no wall stands between any two of them, false otherwise.
+*/
+Game_CharacterBase.prototype.isColumnOpenDown = function(column, rows) {
+	const upperTiles = rows.slice(0, -1);
+	return upperTiles.every((row) => this.canPassTerrainOnly(column, row, J.ABS.Directions.DOWN));
 };
 
 //#endregion

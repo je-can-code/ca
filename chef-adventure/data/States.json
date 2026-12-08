@@ -671,7 +671,7 @@
   {
     "id": 19,
     "name": "Serum Regen",
-    "note": "\u003cstackType:stack\u003e\n\u003cstateRefreshDiminish:0\u003e\n\u003cstackMax:99\u003e\n\u003closeAllStacksAtOnce\u003e\n\u003chpFormula:[-1 * (b.mhp*0.01) * b.stackCount(s.id)]\u003e\n\u003cstateDuration:600\u003e",
+    "note": "\u003cstackType:stack\u003e\n\u003cstateRefreshDiminish:0\u003e\n\u003cstackMax:99\u003e\n\u003closeAllStacksAtOnce\u003e\n\u003chpFormula:[-1 * (b.mhp*0.01)]\u003e\n\u003cstateDuration:600\u003e",
     "description": "",
     "iconIndex": 179,
     "traits": [],
@@ -697,7 +697,7 @@
   {
     "id": 20,
     "name": "Ether Regen",
-    "note": "\u003cstackType:stack\u003e\n\u003cstateRefreshDiminish:0\u003e\n\u003cstackMax:99\u003e\n\u003closeAllStacksAtOnce\u003e\n\u003cmpFormula:[-1 * (b.mmp*0.01) * b.stackCount(s.id)]\u003e\n\u003cstateDuration:600\u003e",
+    "note": "\u003cstackType:stack\u003e\n\u003cstateRefreshDiminish:0\u003e\n\u003cstackMax:99\u003e\n\u003closeAllStacksAtOnce\u003e\n\u003cmpFormula:[-1 * (b.mmp*0.01)]\u003e\n\u003cstateDuration:600\u003e",
     "description": "",
     "iconIndex": 178,
     "traits": [],
@@ -2211,7 +2211,7 @@
   {
     "id": 72,
     "name": "Null Acid",
-    "note": "<type:negative>\n\u003cstackMax:25\u003e\n\u003chpFormula:[a.hp*0.02]\u003e\n\u003cstateDuration:60\u003e\n\u003ctype:poison\u003e\n\u003cstackOnExpire\u003e",
+    "note": "\u003ctype:negative\u003e\n\u003cstackMax:25\u003e\n\u003chpFormula:[a.hp*0.02]\u003e\n\u003cstateDuration:60\u003e\n\u003ctype:poison\u003e\n\u003cstackOnExpire\u003e",
     "description": "",
     "iconIndex": 3819,
     "traits": [],
@@ -2237,7 +2237,7 @@
   {
     "id": 73,
     "name": "Creeping Tendrils",
-    "note": "<type:negative>\n\u003cstackMax:25\u003e\n\u003cindefiniteState\u003e\n\u003cspeedBoost:-3\u003e\n\u003ctype:poison\u003e",
+    "note": "\u003ctype:negative\u003e\n\u003cstackMax:25\u003e\n\u003cindefiniteState\u003e\n\u003cspeedBoost:-3\u003e\n\u003ctype:poison\u003e",
     "description": "",
     "iconIndex": 3823,
     "traits": [],
@@ -2263,7 +2263,7 @@
   {
     "id": 74,
     "name": "Corroding Resistance",
-    "note": "<type:negative>\n\u003cstackMax:50\u003e\n\u003cindefiniteState\u003e\n\u003ctype:poison\u003e",
+    "note": "\u003ctype:negative\u003e\n\u003cstackMax:50\u003e\n\u003cindefiniteState\u003e\n\u003ctype:poison\u003e",
     "description": "",
     "iconIndex": 3820,
     "traits": [
@@ -19188,11 +19188,17 @@
   },
   {
     "id": 641,
-    "name": "",
-    "note": "\u003cindefiniteState\u003e",
+    "name": "The Hunt",
+    "note": "\u003cindefiniteState\u003e\n\u003cautoExecuteSkill:[642, time, 600]\u003e\n\u003cmotion:[throb, 120, 60, 0, 0, 30]\u003e",
     "description": "",
-    "iconIndex": 0,
-    "traits": [],
+    "iconIndex": 3830,
+    "traits": [
+      {
+        "code": 43,
+        "dataId": 641,
+        "value": 1
+      }
+    ],
     "autoRemovalTiming": 0,
     "chanceByDamage": 100,
     "minTurns": 1,
@@ -19202,22 +19208,22 @@
     "message3": "",
     "message4": "",
     "motion": 0,
-    "overlay": 0,
+    "overlay": 4,
     "priority": 50,
     "restriction": 0,
     "removeAtBattleEnd": false,
     "removeByDamage": false,
     "removeByRestriction": false,
     "removeByWalking": false,
-    "stepsToRemove": 0,
+    "stepsToRemove": 100,
     "messageType": 1
   },
   {
     "id": 642,
-    "name": "",
-    "note": "\u003cindefiniteState\u003e",
+    "name": "Lust for...",
+    "note": "\u003cindefiniteState\u003e\n\u003cautoApplyState:[643, time, 60]\u003e",
     "description": "",
-    "iconIndex": 0,
+    "iconIndex": 3379,
     "traits": [],
     "autoRemovalTiming": 0,
     "chanceByDamage": 100,
@@ -19235,15 +19241,15 @@
     "removeByDamage": false,
     "removeByRestriction": false,
     "removeByWalking": false,
-    "stepsToRemove": 0,
+    "stepsToRemove": 100,
     "messageType": 1
   },
   {
     "id": 643,
-    "name": "",
-    "note": "\u003cindefiniteState\u003e",
+    "name": "Ferocity",
+    "note": "\u003cindefiniteState\u003e\n\u003cstackType:stack\u003e\n\u003cstackMax:60\u003e\n\u003cfastCooldownRate:[-1.5]\u003e",
     "description": "",
-    "iconIndex": 0,
+    "iconIndex": 3748,
     "traits": [],
     "autoRemovalTiming": 0,
     "chanceByDamage": 100,
@@ -19261,16 +19267,37 @@
     "removeByDamage": false,
     "removeByRestriction": false,
     "removeByWalking": false,
-    "stepsToRemove": 0,
+    "stepsToRemove": 100,
     "messageType": 1
   },
   {
     "id": 644,
-    "name": "",
-    "note": "\u003cindefiniteState\u003e",
-    "description": "",
+    "name": "Observing",
+    "note": "\u003cindefiniteState\u003e\n\u003cparalyzed\u003e\n\u003cknockbackResist:100\u003e",
+    "description": "Watching this one, not fighting it.",
     "iconIndex": 0,
-    "traits": [],
+    "traits": [
+      {
+        "code": 23,
+        "dataId": 6,
+        "value": 0
+      },
+      {
+        "code": 23,
+        "dataId": 7,
+        "value": 0
+      },
+      {
+        "code": 14,
+        "dataId": 15,
+        "value": 1
+      },
+      {
+        "code": 14,
+        "dataId": 8,
+        "value": 1
+      }
+    ],
     "autoRemovalTiming": 0,
     "chanceByDamage": 100,
     "minTurns": 1,

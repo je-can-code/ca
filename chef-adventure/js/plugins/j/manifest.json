@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generatedBy": "rmmz-plugins src/build-tools/generate-manifest.js - generated, never edit by hand",
   "files": {
-    "abs/J-ABS.js": "faf127449cf02a001532a51fd26784dd778e603a8c8280477893b8773bc40e4d",
+    "abs/J-ABS.js": "d67f567e3e8efa8579146313e6b6f3ce3c8597fb1db657af8747cdf1b9568cbf",
     "abs/ext/J-ABS-AllyAI.js": "3268e6c59757c3379cd118cb19a8b131d3aca37b57b959cf8e4a8f1548e9cf56",
     "abs/ext/J-ABS-Boss.js": "8cc6b9a5b6defeab84fc886ed507d92b6ba9fc03bd99f8012651c6597f5ed47a",
     "abs/ext/J-ABS-Charge.js": "2d7d5bddab9327c8d47194fba3b241fbba0a280b83fb7e1a6c56011e2c62c1ff",
@@ -23,7 +23,7 @@
     "abs/ext/J-ABS-Targeting.js": "a17cae29b81b8c05866c133dce3fb0881094350bf61284ec16afa806f11f6144",
     "abs/ext/J-ABS-Time.js": "66752305a7add3796d88db6a04356b5c5e7226ad0f8ad3d21838e6de72695d65",
     "abs/ext/J-ABS-Timing.js": "0a2da42008d3bd97be9b7a211fb9e5ac7190d4cb25b5ff6171671be211e6f14c",
-    "abs/ext/J-ABS-Tools.js": "77ab9e3ac302fe90e2e78fa2d580a2d08b2c669a5abb9f57d462d038fc5ede6b",
+    "abs/ext/J-ABS-Tools.js": "5c39ba38583d1afad3bfd73d719187a4827628f9217d013110a6918d814159fd",
     "apt/J-Aptitude-Typed.js": "15e08073d7a31268cf53a870a33d7d0566bc9221b5f14d7f5291a4a22a33d8d4",
     "apt/J-Aptitude.js": "bb766a790d4aa75c331a4065d8f42b52d58b5d632228a6d12b65c6f937c98b02",
     "base/J-Base.js": "02a5aa03112b454f4fbc980abfd841c55aa747a3d611ecef142b6abff346c116",

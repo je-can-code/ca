@@ -2902,6 +2902,22 @@
           ]
         }
       ]
+    },
+    {
+      "key": "bera",
+      "map": 561,
+      "defeatSwitch": 28,
+      "participants": [
+        {
+          "key": "bera",
+          "enemyId": 359,
+          "expect": "Bera",
+          "x": 33,
+          "y": 15
+        }
+      ],
+      "aiControl": "shared",
+      "routines": []
     }
   ],
   "foodTypes": [
