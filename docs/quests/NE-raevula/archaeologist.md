@@ -34,14 +34,15 @@ underneath everything.
 - **The Red Wand** (`Items[123]`), the torch tool, is *found* here `LOCKED (Jeremy, 2026-10-25)`: deep in the oldest
   structure (`Map449` "The Oldest Structure"), resting between two torches that never went out, under the
   sigil wall. Magic and old, from the man who studies old things. It lights the Outer Cliffs' Hidey Hole, whose
-  torches open the way down to the Seashell Shores (`yelena-003`), and the two crypts inside the Desolate Graves
-  (`cerak-003` below). It opens only optional places: the wand "won't be required for anything… non-optional"
-  (Jeremy).
+  torches open the way down to the Seashell Shores (`yelena-003`), and the smith's crypt inside the Desolate Graves;
+  the catacomb under the shrine is the four stones' to open (`cerak-003` below, Jeremy, 2026-12-10). It opens only
+  optional places: the wand "won't be required for anything… non-optional" (Jeremy).
 
 ### 3) The Four Great Stones: `cerak-003`
-> Gate: chapter 4. The Graves themselves are open from the Crossroads; the torch opens only the two crypts inside
-> them, the smith's and the catacomb under the shrine (Jeremy, 2026-10-25: "How is a torch gonna block what is
-> effectively a forest with graves everywhere lmao"). See [graves.md](../../maps/graves.md).
+> Gate: chapter 4. The Graves themselves are open from the Crossroads (Jeremy, 2026-10-25: "How is a torch gonna
+> block what is effectively a forest with graves everywhere lmao"). The torch opens only the smith's crypt inside
+> them, and the four stones open the catacomb under the shrine (Jeremy, 2026-12-10: "What if the four great stones
+> unlocked the catacombs themselves rather than just the torches?"). See [graves.md](../../maps/graves.md).
 
 The ravine script points north — to the Desolate Graves, where four great monuments stand that no living person
 built, beside a wreckage that isn't there. Cerak has cross-referenced every record the continent has (all seven
@@ -53,7 +54,8 @@ names, no journal entry. Cerak witnesses the answer to his life's question and k
 will ever believe him. (He was almost right the whole time. Not aliens. He never gets the real word.)
 
 **The Mother-Sigil:** the stones are keys — the graves' massive shrine wakes as the original sigil site, the
-ancestor of the one Raevula was built around. Reward: a unique Panel cache within.
+ancestor of the one Raevula was built around, and opens onto the catacombs beneath it. Reward: a unique Panel cache
+within, an SSR panel down in the catacombs (Jeremy, 2026-12-10), likely in the Lower Catacombs' far chamber.
 
 #### After effects of "The Four Great Stones"
 - If Gilbert's chain has reached the graves (or does later), adjacency dialogue plays between the two old men —

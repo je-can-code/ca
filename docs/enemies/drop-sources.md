@@ -117,15 +117,15 @@ After the destructible split, these are the `drop` families that belong on creat
 | `protein+meat+tail` | `i206-208` Lanky, Beefy, Dargin Tail | beast-rat, beast-quadruped, reptile-dargin, reptile-draconite, insect-scorpion |
 | `protein+meat+flank` | `i211-213` Ripped, Bearcat, Giga Flank | beast-bearcat, humanoid-minotaur, beast-quadruped |
 | `protein+meat+ribs` | `i216-218` Boney, Lamia, Ouroboros Ribs | reptile-lamia, reptile-snake, undead-skeleton, humanoid-minotaur |
-| `protein+meat+wing` | `i221-223` Flappy, Double, Iridescent Wing | beast-bat, beast-beaker, insect-brood, reptile-dargin, slime-aerial, plant-dryad, insect-needler, reptile-salamander |
-| `protein+offal+eyeball` | `i226-228` Detached, Snooping, Peerless Eyeball | humanoid-cyclops, aquatic-cephalopod, undead-wisp, slime-roper, beast-bat |
+| `protein+meat+wing` | `i221-223` Flappy, Double, Iridescent Wing | beast-bat, beast-beaker, reptile-dargin, slime-aerial, plant-dryad, insect-needler, reptile-salamander |
+| `protein+offal+eyeball` | `i226-228` Detached, Snooping, Peerless Eyeball | humanoid-cyclops, aquatic-cephalopod, undead-wisp, slime-roper, beast-bat, insect-brood (eight of them) |
 | `protein+offal+blood` | `i231-233` Dried, Virgin, Blue Blood | humanoid-orc, humanoid-bandit, undead-reborn, deity-devil, slime-roper, beast-bearcat |
 | `protein+offal+heart` | `i236-238` Beast, Hydro, Titan Heart | beast-bearcat, aquatic-kappa, construct-titan, reptile-dargin, humanoid-minotaur |
 | `protein+gel` | `i241-244` Droopy, Big, Oversized, Colossus Gelatin | slime-puddle, slime-jelly, slime-cube, slime-aerial |
 | `protein+fish` | `i246-249` Smelly, Fresh, Sparkling, Pristine Fish | aquatic-fish, aquatic-kappa, aquatic-frog |
 | `vegetable+vine` | `i261-264` Bitter, Poison, Venom, Death Vine | plant-trap |
 | `sweet+jelly` | `i396-399` Leftover, Slimy, Putrid, Archaic Slime | slime-jelly, slime-roper, slime-aerial |
-| `dairy+milk` | `i372-374` Moo, Bug, Dragon Juice | humanoid-minotaur, insect-brood, reptile-dargin |
+| `dairy+milk` | `i372-374` Moo, Bug, Dragon Juice | each its own creature at every level: Moo Juice humanoid-minotaur, Bug Juice insect-brood, Dragon Juice reptile-dargin |
 | `liquid` | `i421-424` Water and its refinements | aquatic-kappa, aquatic-frog, slime-puddle |
 
 **The item names already did most of this work.** Bearcat Flank, Lamia Ribs, Dargin Tail, Froggo Eggs,
@@ -139,6 +139,13 @@ proposal at all; it is transcription.
 Bug Juice and Dragon Juice. Bugs and dargins exist. And `humanoid-minotaur` — implemented, Minitaur
 lv10 in the Pearl Salt Mines and Megataur lv25 on the Outer Cliffs and Lakeside Road — is a bovine
 standing in an early band waiting to be milked. That is funnier and cheaper than authoring a cow.
+
+**But each creature gives its own milk, never the ladder** (2026-12-08, Jeremy: "Please fucking god fix whatever
+drugs I was on when I said that was a good idea"). Run as a ladder like every other block, the three families each
+dropped whichever rung their level reached, so a level-12 spider dropped Moo Juice, "straight from something that
+moos. Probably.", and the big minotaurs dropped dragon milk. Now every milk slot on a minotaur is Moo Juice, on a
+spider Bug Juice and on a dargin Dragon Juice, at the same rates. The creatures' own bands keep the rungs roughly in
+order anyway: minotaurs from level 10, spiders from 12, dargins from 20.
 
 **Fish has a subgroup and no members.** `aquatic-fish` is one of nine subgroups with zero implemented
 enemies. Fish is a four-rung `drop` family. The Seashell Shores at 80-95 is the natural home for the
@@ -324,13 +331,20 @@ skin-flapped one. `beast-beaker` — `=== TBD Beaks` — is the separate bird li
 |---|---|
 | `insect-needler` | **346 stinger**, 461 acupuncture, 351 wings |
 | `insect-crawler` | **331 scales**, **356 fangs**, **376 spines** |
-| `insect-brood` | **331 scales**, **376 spines**, 491 jar, 351 wings |
+| `insect-brood` | **331 scales**, **376 spines**, 356 fangs, and silk: threads `i81-89` (items, Bare up to Arachne) |
 | `insect-scorpion` | **331 scales**, **376 spines**, 346 stinger, 361 talon |
 | `insect-parasite` | **331 scales**, **376 spines**, 476 syringe, 381 liver |
 
 Acupuncture on `insect-needler` is the closest thing to a free win in the table — the family is named
 for needles and the block is a set of needles that improves proficiency. Talon on the scorpion means
 pincers.
+
+**The brood are spiders, and drop like spiders** (2026-12-08). They had been filed with the flying insects:
+wings, meat wings and glow jars ("flying insects bottle their own glow"), and no silk, while every thread in the
+game came off orcs and kobolds. Each of those slots was re-aimed rung for rung at the same rates: the material wings
+became threads (Butter to Bare, Silk to Durable, Whisper to Silken, Phantom to Tri, Vanishing to Arachne, so the
+Subterranean's Tsuchigumo and Well-diver drop real Arachne Threads), the meat wings became eyeballs, and the jars
+became fangs. The jar block still drops from wisps, goo bats and hazards, so the lanterns that burn it lose nothing.
 
 ### Humanoid — ids 451-500
 
@@ -397,8 +411,8 @@ The inverted view. Its only job is to prove every assignable block has somewhere
 | 336 | toe | aquatic-frog, beast-rat, beast-quadruped, humanoid-minotaur, reptile-salamander |
 | 341 | clover | plant-flower, plant-trap |
 | 346 | stinger | **insect-needler**, insect-scorpion |
-| 351 | wings | reptile-dargin, slime-aerial, beast-bat, beast-beaker, insect-needler, insect-brood |
-| 356 | fangs | **undead-skeleton**, **reptile-snake**, **beast-bat**, **beast-rat**, **insect-crawler**, **beast-quadruped**, reptile-dargin |
+| 351 | wings | reptile-dargin, slime-aerial, beast-bat, beast-beaker, insect-needler |
+| 356 | fangs | **undead-skeleton**, **reptile-snake**, **beast-bat**, **beast-rat**, **insect-crawler**, **beast-quadruped**, reptile-dargin, insect-brood |
 | 361 | talon | **beast-bearcat**, **deity-sin**, reptile-dargin, beast-beaker, insect-scorpion |
 | 366 | core | **undead-wisp**, **construct-hazard**, construct-orb, deity-elemental |
 | 371 | branch | **plant-trap**, **plant-fungus**, plant-treant |
@@ -425,7 +439,7 @@ The inverted view. Its only job is to prove every assignable block has somewhere
 | 476 | syringe | undead-reborn, insect-parasite |
 | 481 | aid | slime-puddle, slime-jelly, deity-emotion |
 | 486 | cell | construct-hazard, construct-bot |
-| 491 | jar | insect-brood, undead-wisp, slime-aerial, construct-hazard |
+| 491 | jar | undead-wisp, slime-aerial, construct-hazard |
 | 496 | radiator | construct-titan, construct-bot |
 | 501 | memory | construct-bot, construct-puppet |
 | 506 | urn | undead-ghosty, humanoid-bandit, deity-sin |

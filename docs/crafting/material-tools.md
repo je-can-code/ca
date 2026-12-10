@@ -111,8 +111,10 @@ its raw ladder, and node items, because Geode is the one thing worth farming the
   build the next tier — a Rusty Hatchet into a better axe. The natural rule is that equipment inherits
   the tool of its dominant material, so a hatchet is metal and a wand is wood, but it has not been
   decided.
-- **`survive-extra` (Accessorizing) has no recipes yet**, which is where "accessories: various" is
-  headed.
+- **`survive-extra` (Accessorizing) has recipes now, but no family rule.** It holds 48: 36 stat
+  accessories and the 12 [light accessories](./light-accessories.md). "Accessories: various" above describes them
+  rather than deciding them. The lights take one tool per material they use, and the rung each is crafted from
+  takes none.
 - **Plain stone under the graver is an inference, not a ruling.** Round, Circular and Worn Stone are
   worked with the same carving tools as gems, so they are filed there; bone and root were assigned to
   the adze explicitly, and stone never came up.

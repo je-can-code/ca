@@ -39537,6 +39537,812 @@
       "tier": 3
     },
     {
+      "key": "a-extra-lantern-1",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 111,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 491,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 31,
+          "type": "i",
+          "count": 6,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 2,
+          "categories": [
+            "oil"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 127,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 1
+    },
+    {
+      "key": "a-extra-lantern-2",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 111,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 127,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 492,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 31,
+          "type": "i",
+          "count": 8,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 2,
+          "categories": [
+            "oil"
+          ]
+        },
+        {
+          "id": 387,
+          "type": "a",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 128,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 2
+    },
+    {
+      "key": "a-extra-lantern-3",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 111,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 128,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 494,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 31,
+          "type": "i",
+          "count": 10,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 2,
+          "categories": [
+            "oil"
+          ]
+        },
+        {
+          "id": 388,
+          "type": "a",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 129,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 3
+    },
+    {
+      "key": "a-extra-lantern-4",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 111,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 129,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 495,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 31,
+          "type": "i",
+          "count": 12,
+          "categories": []
+        },
+        {
+          "id": 436,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 389,
+          "type": "a",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 130,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 4
+    },
+    {
+      "key": "a-extra-torch-1",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 112,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 45,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 6,
+          "categories": [
+            "branch"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 2,
+          "categories": [
+            "oil"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 131,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 1
+    },
+    {
+      "key": "a-extra-torch-2",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 112,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 131,
+          "type": "a",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 8,
+          "categories": [
+            "branch"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 2,
+          "categories": [
+            "oil"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 3,
+          "categories": [
+            "thread"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 132,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 2
+    },
+    {
+      "key": "a-extra-torch-3",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 112,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 132,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 51,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 10,
+          "categories": [
+            "branch"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 2,
+          "categories": [
+            "oil"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 3,
+          "categories": [
+            "thread"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 133,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 3
+    },
+    {
+      "key": "a-extra-torch-4",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 112,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 133,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 55,
+          "type": "i",
+          "count": 4,
+          "categories": []
+        },
+        {
+          "id": 375,
+          "type": "a",
+          "count": 12,
+          "categories": []
+        },
+        {
+          "id": 434,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 89,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 134,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 4
+    },
+    {
+      "key": "a-extra-halo-1",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 111,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 115,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 72,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 33,
+          "type": "i",
+          "count": 6,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "cell"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 135,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 1
+    },
+    {
+      "key": "a-extra-halo-2",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 111,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 115,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 116,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 135,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 72,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 33,
+          "type": "i",
+          "count": 8,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "cell"
+          ]
+        },
+        {
+          "id": 312,
+          "type": "a",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 136,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 2
+    },
+    {
+      "key": "a-extra-halo-3",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 111,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 115,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 116,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 136,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 73,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 334,
+          "type": "a",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 33,
+          "type": "i",
+          "count": 10,
+          "categories": []
+        },
+        {
+          "id": 313,
+          "type": "a",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 137,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 3
+    },
+    {
+      "key": "a-extra-halo-4",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 111,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 115,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 116,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 137,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 74,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 334,
+          "type": "a",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 33,
+          "type": "i",
+          "count": 12,
+          "categories": []
+        },
+        {
+          "id": 315,
+          "type": "a",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 138,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 4
+    },
+    {
       "key": "mat-coremata-up-1",
       "name": "",
       "iconIndex": -1,

@@ -64,8 +64,9 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [~] Rafters: the spring lands Jerald on the beam, with the hall as parallax (Map413; the landing is wired and
       his beat on the beam is Jeremy's TODO; the parallax waits for the polished hall)
 - [x] Landing and slide: Rupert's fall, and no climbing back up (Map429; the slide's line is Jeremy's TODO)
-- [ ] What the hazard grate does to Rupert (Map430, Map434, Map435; the grate is plain passable floor today, so
-      the field's hops and bridge save nothing until this is decided)
+- [ ] What the hazard grate does to Rupert (Map430, Map434, Map435; decided 2026-12-10: it shreds 5% of max HP off
+      the top per second he stands on it, through a region skill, with an animation; until that's built the grate is
+      plain passable floor, so the field's hops and bridge save nothing)
 - [x] The floor collapse: unskippable, with its cross-cut and variant line (Map415; the cut into the goop is CE36,
       and the variant line is Jeremy's TODO)
 - [x] The lever: unskippable, with its cross-cut and variant line (Map431; the cut up to the elevator is CE29)
@@ -158,7 +159,8 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] `cerak-001`: the three sigils placed around Raevula
 - [ ] `cerak-002`: the dig camp and the sigil-script (Map330, Map449)
 - [ ] `cerak-002`: the Red Wand between its two ever-lit torches (Map449)
-- [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache
+- [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache (decided 2026-12-10:
+      the stones open the shrine onto the catacombs, and the cache is an SSR panel down in the catacombs)
 - [ ] `gilbert-002`: the waystation camp map
 - [ ] `gilbert-003`: the caravan graves and Gilbert's one line (Map461)
 - [ ] `gilbert-003`: Naren Imports' stock
@@ -347,14 +349,6 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] Desolate Graves: East Graves (Map466)
 - [ ] Desolate Graves: West Graves (Map467)
 - [ ] Desolate Graves: The Lower Catacombs (Map468)
-- [ ] Desolate Graves: North Catacombs (Map469)
-- [ ] Desolate Graves: North Deep (Map470)
-- [ ] Desolate Graves: East Catacombs (Map471)
-- [ ] Desolate Graves: East Deep (Map472)
-- [ ] Desolate Graves: West Catacombs (Map473)
-- [ ] Desolate Graves: West Deep (Map474)
-- [ ] Desolate Graves: South Catacombs (Map475)
-- [ ] Desolate Graves: South Deep (Map476)
 - [ ] Desolate Graves: The Burial Gallery (Map477)
 - [ ] Desolate Graves: The Burial Chamber (Map478)
 - [ ] Bera's den: Entrance from Canyon (Map558)
@@ -389,7 +383,8 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] Giga Deflect and Giga Protect still say TBD in their descriptions, until Jeremy decides what they become: "they are
   expected to radically change and enhance their respective guard types" (2026-11-22). Iris Threads' "TBD" is part of
   its joke ("yet to be determined") and stays
-- [ ] The Whisk's real icon
+- [x] The Whisk's real icon (2026-12-10: the whisk from Caz's "Pixel Fantasy Icons PACK 17", spliced into IconSet.png
+  at 2110 beside the wooden spoon, ticked at Jeremy's word)
 - [ ] Yelena's line about a utensil merchant who never existed
 - [x] Icons for the folk quests, their category and the ch5 tag (2026-11-22: each line got its own icon, picked for who
   they are and what they do, at Jeremy's word. The folk category already had icon 82, and the ch5 tag icon 2060, the

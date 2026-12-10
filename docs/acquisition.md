@@ -246,8 +246,10 @@ Three slots × three lines × three named rungs = **27 named armors, and 27 salv
 Salvage is **hand-placed in the world**, not dropped and not bought, so finishing a named armor means
 having explored rather than having farmed — the same standard the ⭐ weapons already hold.
 
-**Accessories are excluded.** `survive-extra` has 36 items, no named rungs under this scheme, and no
-recipes authored at all. That is a deliberate gap rather than an oversight, and it stays open.
+**Accessories are excluded.** `survive-extra` has 48 items: 36 stat accessories and the 12
+[light accessories](./crafting/light-accessories.md). None of them has named rungs under this scheme; Millie teaches
+their recipes instead, every family's tier 1 in her starter set and the rest on her study shelf. That is a
+deliberate gap rather than an oversight, and it stays open.
 
 ### Why the rungs land where they do
 

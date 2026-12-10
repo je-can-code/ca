@@ -20,8 +20,8 @@ Here you can dig into specific regions and learn more about them.
   twice, once for each tide, with two sea caves.
 - [The Desolate Graves][9] — a chapter 4 optional area, rough pass drafted and installed. A forest of
   graves north of the Crossroads laid out like a compass: a necropolis round the shrine at the heart, an
-  arm of graves out to a great stone at each point, and underground, which the torch opens, a second
-  compass of catacombs bigger than the surface and the smith's crypt, three maps deep.
+  arm of graves out to a great stone at each point, and underground, two floors of catacombs under the
+  shrine, which the four stones open, and the smith's crypt, three maps deep, which the torch opens.
 - [The Windward Tunnels][10] — cut 2026-12-05. The fourteen tunnel maps are gone; the Deluge Valley's
   three access caves stay, likely as drain holes of 2-3 maps each. Bera's bearcat den (`yelena-004`)
   stands at the top of the canyon road out of Northeastern Valley instead.

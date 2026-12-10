@@ -298,9 +298,10 @@ Game_Character.prototype.canHandleRegionStates = function() {
 };
 /**
 * Applies all relevant region states based on their regionId.<br/>
-* Each tagged state is one the battler standing on the region gives itself, so its chance is rolled through
-* {@link JABS_Fate.resolveStateProcCount} with that battler as both the roller and the recipient: the tag's chance
-* meets its own resistances to the state, its fate counts once, and it holds no luck over itself.<br/>
+* Each tagged state is rolled through {@link JABS_Fate.resolveGroundStateProcCount}, against the resistances of the
+* battler standing on the region. A harmful state is harm from the ground, which only that battler's own fate resists:
+* its curses give the state more chances to land, and its luck gives it more to pass. A helpful state is one the battler
+* gives itself, its fate counted once.<br/>
 * Every landing adds the state through {@link Game_Battler#addState}, credited to the battler itself, exactly as any
 * other application would: J-ABS checks the battler's immunities on each one, starts the state on a battler that does
 * not carry it yet, and reapplies it by the state's own rule- refreshed, extended or stacked- on a battler that
@@ -313,7 +314,7 @@ Game_Character.prototype.applyRegionStates = function() {
 	const battler = this.getJabsBattler().getBattler();
 	regionStateDatas.forEach((regionStateData) => {
 		const { stateId, chance, animationId } = regionStateData;
-		const procCount = JABS_Fate.resolveStateProcCount(battler, battler, stateId, chance);
+		const procCount = JABS_Fate.resolveGroundStateProcCount(battler, stateId, chance);
 		if (procCount === 0) return;
 		for (let i = 0; i < procCount; i++) {
 			battler.addState(stateId, battler);

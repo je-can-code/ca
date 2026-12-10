@@ -304,19 +304,18 @@ Game_Character.prototype.canHandleRegionSkills = function() {
 	return true;
 };
 /**
-* Executes all relevant region skills based on their regionId.
+* Executes all relevant region skills based on their regionId.<br/>
+* Each tag rolls for its own proc through {@link #resolveRegionSkillProcCount}, and only a roll that landed goes on to
+* ready the dummy caster and cast: once per landing, at the coordinates of whoever is standing on the region.
 */
 Game_Character.prototype.executeRegionSkills = function() {
 	const regionSkillDatas = this.getRegionSkillsByCurrentRegionId();
 	if (regionSkillDatas.length === 0) return;
 	const targetJabsBattler = this.getJabsBattler();
+	const walkerBattler = targetJabsBattler.getBattler();
 	regionSkillDatas.forEach((regionSkillData) => {
-		const { skillId, chance, casterId, isFriendly } = regionSkillData;
-		const walkerBattler = targetJabsBattler.getBattler();
-		const skill = $dataSkills.at(skillId);
-		const positiveRolls = 1 + walkerBattler.getPositiveRollsForSkill(skill);
-		const negativeRolls = walkerBattler.getNegativeRollsForSkill(skill);
-		const procCount = RPGManager.resolveProcCount(walkerBattler, chance, positiveRolls, negativeRolls);
+		const { skillId, casterId, isFriendly } = regionSkillData;
+		const procCount = this.resolveRegionSkillProcCount(regionSkillData, walkerBattler);
 		if (procCount === 0) return;
 		const currentDummyCaster = $jabsEngine.getMapDamageBattler();
 		const hasDummyCaster = currentDummyCaster !== null && currentDummyCaster !== undefined;
@@ -329,6 +328,24 @@ Game_Character.prototype.executeRegionSkills = function() {
 			$jabsEngine.forceMapAction($jabsEngine.getMapDamageBattler(), skillId, false, targetJabsBattler.getX(), targetJabsBattler.getY(), true);
 		}
 	});
+};
+/**
+* Resolves how many times a region skill's proc executes against the battler standing on its region.<br/>
+* A hostile region is harm from the ground, so the walker's own fate is all that resists it, as
+* {@link JABS_Fate.resolveGroundHarmProcCount} describes: its curses give the hazard more chances to land, its lucky
+* rolls give it more to pass, and it lands at most once a tick. The caster enemy lends the skill its stats, never its
+* fate. A friendly region is a boon the walker reaches for, so it is the walker's own roll with the region's skill in
+* hand, and the walker's own fate overrides, Accumulate Mode and Encore count the landings.
+* @param {RegionSkillData} regionSkillData The region skill being rolled for.
+* @param {Game_Battler} walkerBattler The battler standing on the region.
+* @returns {number}
+*/
+Game_Character.prototype.resolveRegionSkillProcCount = function(regionSkillData, walkerBattler) {
+	const { skillId, chance, isFriendly } = regionSkillData;
+	if (isFriendly === false) return JABS_Fate.resolveGroundHarmProcCount(walkerBattler, chance);
+	const skill = $dataSkills.at(skillId);
+	const [positiveRolls, negativeRolls] = JABS_Fate.ownRolls(walkerBattler, skill);
+	return RPGManager.resolveProcCount(walkerBattler, chance, positiveRolls, negativeRolls);
 };
 /**
 * Gets all {@link RegionSkillData}s associated with this character's current regionId.
