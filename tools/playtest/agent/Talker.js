@@ -57,45 +57,81 @@ class Talker
   #frames = 0;
 
   /**
+   * What listens to everything said for which way to go, and for when to turn back.
+   * @type {Hints}
+   */
+  #hints;
+
+  /**
    * @param {Thumbs} thumbs The hands doing the pressing.
    * @param {Journal} journal Where lines go.
    * @param {function(): boolean} wantsToSave Whether the bot wants to save when offered.
    * @param {boolean} takesEveryOffer Whether to take the story branch of a choice instead of skipping.
+   * @param {Hints} hints What listens to everything said for which way to go, and for when to turn back.
    */
-  constructor(thumbs, journal, wantsToSave, takesEveryOffer)
+  constructor(thumbs, journal, wantsToSave, takesEveryOffer, hints)
   {
     this.#thumbs = thumbs;
     this.#journal = journal;
     this.#wantsToSave = wantsToSave;
     this.#takesEveryOffer = takesEveryOffer;
+    this.#hints = hints;
   }
 
   /**
-   * Strips the control codes out of a line of dialogue, leaving what a player reads.
+   * Strips the control codes out of a line of dialogue, leaving what a player reads. A name code becomes the name,
+   * since stripping it would leave a gap where somebody is being spoken to.
    * @param {string} text The raw line.
    * @returns {string}
    */
-  #plainTextOf(text)
+  static plainTextOf(text)
   {
     return text
+      .replace(/\\N\[(\d+)\]/gi, (code, actorId) => $gameActors.actor(Number(actorId))
+        .name())
       .replace(/\\[A-Za-z]+\[[^\]]*\]/g, '')
       .replace(/\\[.|^!<>{}$*_]/g, '')
       .trim();
   }
 
   /**
-   * Copies the current message into the journal, once.
+   * Determines whether the message up came from the game speaking up on its own: a parallel event, a common event,
+   * or an event that starts by itself, rather than something the bot walked up to and set off.
+   * @returns {boolean}
+   */
+  #isUnprompted()
+  {
+    const interpreter = $gameMap._interpreter;
+
+    // the map's own interpreter sitting idle means a parallel event is talking, and nobody sets one of those off.
+    if (interpreter.isRunning() === false) return true;
+
+    // an event that has since carried the party to another map is not one to read anything into.
+    if (interpreter.isOnCurrentMap() === false) return false;
+
+    const eventId = interpreter.eventId();
+
+    // a common event has no page to have been set off by, and an autorun or parallel page sets itself off.
+    return eventId === 0 || $gameMap.event(eventId)
+      .isTriggerIn([ 3, 4 ]);
+  }
+
+  /**
+   * Copies the current message into the journal, once, with who is speaking, and lets the hints hear it.
    */
   #writeDownMessage()
   {
     const lines = $gameMessage._texts
-      .map(text => this.#plainTextOf(text))
+      .map(text => Talker.plainTextOf(text))
       .join(' ');
 
     if (lines === '' || lines === this.#lastLines) return;
 
     this.#lastLines = lines;
-    this.#journal.note(`says: ${lines}`);
+    const speaker = Talker.plainTextOf($gameMessage.speakerName());
+    const said = speaker === '' ? lines : `${speaker}: ${lines}`;
+    this.#journal.note(`says: ${said}`);
+    this.#hints.hear($gameMessage._texts, lines, this.#isUnprompted());
   }
 
   /**
@@ -112,6 +148,12 @@ class Talker
     {
       return this.#wantsToSave() ? choices.indexOf('Save') : -1;
     }
+
+    // with somebody down, a bed for the night is a way to bring them back, so an inn's offer gets taken.
+    const bed = choices.findIndex(choice => /^stay\b/i.test(choice));
+    const isAnyoneDown = $gameParty.members()
+      .some(member => member.isDead());
+    if (bed >= 0 && isAnyoneDown) return bed;
 
     // a choice with no way to cancel it needs an actual answer, and the first one is as good as any.
     return this.#takesEveryOffer === false && $gameMessage.choiceCancelType() >= 0 ? -1 : 0;

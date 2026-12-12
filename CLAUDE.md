@@ -194,8 +194,8 @@ result ever seems too good to be true.
 ## Playing the game
 
 **`bun run playtest` boots a frozen copy of the game on a hidden display and lets a scripted bot play it**
-from a real New Game, through real button presses, until it reaches the Crossroads, gets stuck, dies three
-times or crashes the game. Each of those is an outcome rather than a failure of the tool: stuck is a bug
+from a real New Game (or a checkpoint, with `--from`), through real button presses, until it reaches its goal
+(the Crossroads by default), gets stuck, dies three times or crashes the game. Each of those is an outcome rather than a failure of the tool: stuck is a bug
 report. Everything lands in the gitignored `dist/playtest/<stamp>/`: `journal.log`, `report.json`,
 `shots/`, and `film.mp4`.
 
@@ -207,6 +207,14 @@ report. Everything lands in the gitignored `dist/playtest/<stamp>/`: `journal.lo
 | `--reflexes sloppy` | How it plays: `sharp` reacts in 18 frames and pokes from the tip of its reach (default), `sloppy` reacts in 18 to 48 and hugs its target, `statue` never reacts and hugs too |
 | `--no-film` | Skip the recording at real speed |
 | `--minutes 5` | Stop after this much real time, default 30 |
+| `--build` | Build the duo between fights: on each map, spend Jerald's and Rupert's SDP points on their archetype's panels from `tools/playtest/archetypes.json`, cheapest rank first, and wear the owned gear that scores best on the archetype's leans. Every spend and equip lands in `journal.log` and under `build` in `report.json` |
+| `--goal-map 20` | End the run on arriving at this map instead of the Crossroads |
+| `--goal-quest train-000` | End the run once this quest shows up in the log, or with `KEY:ID` once that objective is complete. Replaces the map goal |
+| `--checkpoint crossroads` | At the goal, save through the game's own save into the playthrough's slot, and copy that slot to `dist/playtest/checkpoints/crossroads/`, along with what the bot had explored |
+| `--from crossroads` | Start from that checkpoint instead of a New Game: its slot is copied into the frozen copy and loaded through Continue, and the bot carries on from what the leg that wrote it explored. Any slot a checkpoint run leaves behind is removed afterwards |
+
+`bun tools/playtest/archetypes.js` regenerates `archetypes.json` from the mapping doc's family tables,
+`config.sdp.json` and `Enemies.json`. The actor picks and the gear leans live in that script.
 
 It runs without the `test` flag, muted, on a private display, and never touches the live project. Icon
 sprites come out as black squares on film, because the software renderer caps textures below the height of

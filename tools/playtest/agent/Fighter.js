@@ -1,6 +1,7 @@
 //region Fighter
 import Cartographer from './Cartographer.js';
 import Eyes from './Eyes.js';
+import Odds from './Odds.js';
 import Thumbs from './Thumbs.js';
 
 /**
@@ -76,10 +77,22 @@ class Fighter
   static SidestepFrames = 45;
 
   /**
+   * How close something the bot will not fight can come after it before it runs, in tiles.
+   * @type {number}
+   */
+  static ChaseRange = 5;
+
+  /**
    * The hands doing the pressing.
    * @type {Thumbs}
    */
   #thumbs;
+
+  /**
+   * What decides which enemies are worth a fight.
+   * @type {Odds}
+   */
+  #odds;
 
   /**
    * The legs getting into position.
@@ -152,13 +165,44 @@ class Fighter
    * @param {Walker} walker The legs getting into position.
    * @param {Journal} journal Where lines go.
    * @param {number} meleeReachShare How much of a melee skill's radius to count on.
+   * @param {Odds} odds What decides which enemies are worth a fight.
    */
-  constructor(thumbs, walker, journal, meleeReachShare)
+  constructor(thumbs, walker, journal, meleeReachShare, odds)
   {
     this.#thumbs = thumbs;
     this.#walker = walker;
     this.#journal = journal;
     this.#meleeReachShare = meleeReachShare;
+    this.#odds = odds;
+  }
+
+  /**
+   * Lets go of whoever was being fought when the map changes under the bot. A battler that went away with its
+   * map, or with a game over's reload, was never beaten, so it must never be counted as a kill.
+   */
+  onMapEntered()
+  {
+    this.#foe = null;
+    this.#routeAge = 0;
+    this.#sidesteppingFor = 0;
+  }
+
+  /**
+   * Finds an enemy the bot will not fight that is coming after it: one that has picked a fight with the party,
+   * is on the move, and has got close. A plant that bites whatever walks past picks fights too, but it never
+   * moves, so it gets walked around instead of run from.
+   * @returns {JABS_Battler|null} The nearest one, or null if nothing like that is about.
+   */
+  findChaser()
+  {
+    const me = $jabsEngine.getPlayer1();
+    const [ chaser ] = this.#foesOf(me)
+      .filter(foe => foe.isEngaged() && foe.getCharacter()
+        .isMoving())
+      .filter(foe => this.#distanceTo(me, foe) <= Fighter.ChaseRange && this.#odds.judge(foe) === false)
+      .sort((left, right) => this.#distanceTo(me, left) - this.#distanceTo(me, right));
+
+    return chaser ?? null;
   }
 
   /**
@@ -179,7 +223,7 @@ class Fighter
   #foesOf(me)
   {
     return JABS_AiManager.getOpposingBattlers(me)
-      .filter(foe => foe.isInanimate() === false && foe.isInvincible() === false && foe.isDead() === false);
+      .filter(foe => Odds.isFightable(foe));
   }
 
   /**
@@ -419,6 +463,8 @@ class Fighter
     const nearby = this.#foesOf(me)
       .map(foe => ({ foe, distance: this.#distanceTo(me, foe) }))
       .filter(({ distance }) => distance <= range)
+      // anything too far over the party gets walked past, and is sized up the first time it comes near.
+      .filter(({ foe }) => this.#odds.judge(foe))
       .sort((left, right) => left.distance - right.distance);
 
     if (nearby.length === 0) return false;

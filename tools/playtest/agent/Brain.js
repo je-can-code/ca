@@ -1,10 +1,14 @@
 //region Brain
+import Builder from './Builder.js';
 import Explorer from './Explorer.js';
 import Eyes from './Eyes.js';
 import Fighter from './Fighter.js';
+import Hints from './Hints.js';
 import Journal from './Journal.js';
 import Ledger from './Ledger.js';
+import Medic from './Medic.js';
 import Menus from './Menus.js';
+import Odds from './Odds.js';
 import Reflexes from './Reflexes.js';
 import Talker from './Talker.js';
 import Thumbs from './Thumbs.js';
@@ -70,6 +74,22 @@ class Brain
   static StuckFrames = 5400;
 
   /**
+   * How many arrivals in a row, between the same two maps and with nothing new found, make a bounce. Six is three
+   * trips each way, past anything a door that needs a second look explains.
+   * @type {number}
+   */
+  static BounceArrivals = 6;
+
+  /**
+   * How many other maps a map's doors have to lead to for it to count as a crossroads. Every route crosses a
+   * crossroads, so once the bot has walked through one it never turns back from it again: there it walks past what
+   * it will not fight, and runs only when something comes after it. The first time in, it gets sized up like any
+   * other map, since a mine with three tunnels out of it is still a mine.
+   * @type {number}
+   */
+  static CrossroadsWays = 3;
+
+  /**
    * The most game frames a single rendered frame is allowed to run, so that a slow stretch cannot wind
    * up an endless debt of frames to catch up on.
    * @type {number}
@@ -92,7 +112,9 @@ class Brain
   /**
    * What this run was told.
    * @type {{runDirectory: string, doneMarker: string, minutes: number, speed: number, draw: boolean,
-   * story: boolean, reflexes: string}}
+   * story: boolean, reflexes: string, patient: boolean, build: boolean, archetypes: object|null,
+   * checkpoint: string, checkpointDirectory: string, from: string, fromSlot: number, goalMap: number,
+   * goalQuest: string, explored: object|null}}
    */
   #config;
 
@@ -199,6 +221,13 @@ class Brain
   #isRestless = false;
 
   /**
+   * What had been found by each arrival in the map log, kept in step with it. It is how a bounce between two maps
+   * with nothing new along the way gets told apart from walking back through them to somewhere new.
+   * @type {string[]}
+   */
+  #arrivalMarks = [];
+
+  /**
    * The tiles that have been stood on.
    * @type {Set<string>}
    */
@@ -259,6 +288,85 @@ class Brain
   #isOnGameOver = false;
 
   /**
+   * The part that builds the duo between fights, or null when this run leaves the build alone.
+   * @type {Builder|null}
+   */
+  #builder = null;
+
+  /**
+   * Whether the build is owed a visit, which it is once on every map, as soon as no fight is on.
+   * @type {boolean}
+   */
+  #isBuildDue = false;
+
+  /**
+   * The map whose arrival ends the run, or 0 when a quest step does instead.
+   * @type {number}
+   */
+  #goalMapId = 0;
+
+  /**
+   * How the goal was reached, once it has been and a checkpoint is waiting to be written; empty until then.
+   * @type {string}
+   */
+  #goalReason = '';
+
+  /**
+   * The frame the goal was reached on, which bounds how long the checkpoint waits for the scene to settle.
+   * @type {number}
+   */
+  #goalFrame = 0;
+
+  /**
+   * Whether the checkpoint's save is in flight, during which the game is left entirely alone.
+   * @type {boolean}
+   */
+  #isSavingCheckpoint = false;
+
+  /**
+   * What sizes up enemies and maps against the party.
+   * @type {Odds}
+   */
+  #odds;
+
+  /**
+   * The name of the last enemy run from, or empty if nothing has been.
+   * @type {string}
+   */
+  #lastFled = '';
+
+  /**
+   * What listens to the game for which way to go, and for when to turn back.
+   * @type {Hints}
+   */
+  #hints;
+
+  /**
+   * The part that brings a fallen partner back.
+   * @type {Medic}
+   */
+  #medic;
+
+  /**
+   * The map the party walked in from, or 0 if this map was loaded into rather than walked into.
+   * @type {number}
+   */
+  #cameFrom = 0;
+
+  /**
+   * Whether the bot is running from something right now, through a door.
+   * @type {boolean}
+   */
+  #isFleeing = false;
+
+  /**
+   * Whether the bot arrived on this map running from something on the last one, which makes the last one the
+   * place not to run back to.
+   * @type {boolean}
+   */
+  #arrivedFleeing = false;
+
+  /**
    * @param {object} config What this run was told.
    * @param {Journal} journal Where lines go.
    */
@@ -267,14 +375,28 @@ class Brain
     this.#config = config;
     this.#journal = journal;
 
+    // a quest step as the goal replaces the map, and no goal at all keeps the one every run has always had.
+    if (config.goalQuest === '')
+    {
+      this.#goalMapId = config.goalMap === 0 ? Brain.GoalMapId : config.goalMap;
+    }
+
+    if (config.build) this.#builder = new Builder(journal, config.archetypes);
+
     const walker = new Walker(this.#thumbs);
-    this.#menus = new Menus(this.#thumbs, journal);
-    this.#talker = new Talker(this.#thumbs, journal, () => this.#wantsToSave(), config.story);
+    this.#hints = new Hints(journal);
+    this.#medic = new Medic(journal);
+    this.#menus = new Menus(this.#thumbs, journal, config.fromSlot);
+    this.#talker = new Talker(this.#thumbs, journal, () => this.#wantsToSave(), config.story, this.#hints);
     const { meleeReachShare } = Reflexes.Profiles[config.reflexes];
 
-    this.#fighter = new Fighter(this.#thumbs, walker, journal, meleeReachShare);
+    this.#odds = new Odds(journal);
+    this.#fighter = new Fighter(this.#thumbs, walker, journal, meleeReachShare, this.#odds);
     this.#reflexes = new Reflexes(this.#thumbs, walker, journal, config.reflexes);
-    this.#explorer = new Explorer(this.#thumbs, walker, journal);
+    this.#explorer = new Explorer(this.#thumbs, walker, journal, this.#hints);
+
+    // a leg from a checkpoint carries on from what the leg that wrote it explored.
+    if (config.explored !== null) this.#explorer.restore(config.explored);
   }
 
   //region install
@@ -288,6 +410,13 @@ class Brain
     this.#hookPacing();
     this.#hookLighting();
     this.#hookDamage();
+
+    // the odds read the danger indicator's power level, which a switched-off plugin leaves undefined.
+    if (Odds.ensurePowerLevel() === 'lifted')
+    {
+      this.#journal.note('the danger indicator is switched off in the plugin list, so its power level was lifted '
+        + `from the shipped ${Odds.IndicatorFile}, and nothing else of it runs.`);
+    }
 
     // a run without a film has nobody to draw for, and drawing is most of what a frame costs.
     if (this.#config.draw === false)
@@ -443,11 +572,20 @@ class Brain
    */
   #playMap(scene)
   {
-    // between maps there is nothing to see and nothing to press.
-    if (scene.isActive() === false || $gamePlayer.isTransferring()) return;
+    // between maps there is nothing to see and nothing to press, and a checkpoint being saved has the game alone.
+    if (scene.isActive() === false || $gamePlayer.isTransferring() || this.#isSavingCheckpoint) return;
 
     this.#watch();
     if (this.#isFinished) return;
+
+    // a scene that never settles, a tutorial waiting on a press the bot does not know, still gets its checkpoint,
+    // mid-scene, once the bot has waited as long as it waits for anything.
+    if (this.#goalReason !== '' && Graphics.frameCount - this.#goalFrame >= Brain.RestlessFrames)
+    {
+      this.#journal.note('the scene never settled, so the checkpoint is written mid-scene.');
+      this.#writeCheckpoint();
+      return;
+    }
 
     this.#reflexes.look(scene);
 
@@ -462,6 +600,24 @@ class Brain
     if ($gameMap.isEventRunning() || $gamePlayer.canMove() === false) return;
 
     this.#talker.clearMemory();
+
+    // the goal is behind it and the scene has settled, so the checkpoint can be written.
+    if (this.#goalReason !== '')
+    {
+      this.#writeCheckpoint();
+      return;
+    }
+
+    // the build gets its visit between fights, once per map.
+    if (this.#isBuildDue && this.#isInFight() === false)
+    {
+      this.#isBuildDue = false;
+      this.#builder.run(`map ${this.#mapId}`);
+    }
+
+    // a warning the game just gave is acted on as soon as the scene that gave it lets go.
+    this.#heedWarning();
+
     this.#takeAction();
   }
 
@@ -484,6 +640,20 @@ class Brain
    */
   #decide()
   {
+    // on the way out through a door, running or turning back, nothing else gets a look in until it is through.
+    if (this.#explorer.isLeaving() && this.#explorer.update(1)) return;
+
+    // a map turned back from is only ever walked out of: a way out that got dropped is picked up again, rather than
+    // exploring further into the place it decided to leave.
+    if (this.#explorer.isClosedWay(this.#mapId) && this.#cameFrom !== 0
+      && this.#explorer.leaveFor(this.#cameFrom, `still heading back from map ${this.#mapId}`)) return;
+
+    // something it will not fight coming after it is something to run from.
+    if (this.#runFromChaser()) return;
+
+    // a partner down gets brought back as soon as nothing is fighting.
+    if (this.#medic.update(this.#isInFight() === false)) return;
+
     // an enemy in the way comes first.
     if (this.#fighter.engage()) return;
 
@@ -506,7 +676,90 @@ class Brain
     // stands and waits for whatever it does next, and only the clock ends it.
     if (this.#config.patient) return;
 
-    this.#finish('stuck', 'every door, event and enemy within reach has been tried, and nothing moved');
+    // a way shut for being too dangerous is still a way, so the reason names every one of them.
+    const closed = this.#explorer.closedWays();
+    const shut = closed.length === 0 ? '' : `; closed for now: ${closed.join(', ')}`;
+    this.#finish('stuck', `every door, event and enemy within reach has been tried, and nothing moved${shut}`);
+  }
+
+  /**
+   * Runs from an enemy it will not fight that has come after it: back out the door it came in by if that is in
+   * reach, since the map behind it is one it already got through, otherwise the nearest door back to anywhere
+   * already seen, and only then the nearest of any. Breaking away on foot is a race the bot loses to anything
+   * faster than it, and a door ends every chase.
+   * @returns {boolean} True if it is running.
+   */
+  #runFromChaser()
+  {
+    const chaser = this.#fighter.findChaser();
+    if (chaser === null) return false;
+
+    // with no door in reach, there is nowhere to run, and the frame goes to whatever else is going on. a map it
+    // only just ran from is the last place to run back to, since whatever chased it there is still there.
+    const enemy = chaser.getBattler();
+    const reason = `runs from: ${enemy.name()}, level ${enemy.level}`;
+    const avoid = this.#arrivedFleeing ? this.#cameFrom : 0;
+    if (this.#explorer.leaveFor(this.#cameFrom, reason, avoid) === false) return false;
+
+    this.#lastFled = enemy.name();
+    this.#isFleeing = true;
+
+    return this.#explorer.update(1);
+  }
+
+  /**
+   * Sizes up a map just walked into, and turns back if most of what lives there is hopeless. Every new map gets
+   * the look, crossroads included; only a crossroads already walked through is let be, and so is a map that was
+   * loaded rather than walked into.
+   * @param {number} mapId The map arrived on.
+   * @param {number} previousMapId The map just left, or 0 if this arrival was a load.
+   * @param {boolean} wasVisited Whether the map had been stood on before this arrival.
+   */
+  #sizeUpArrival(mapId, previousMapId, wasVisited)
+  {
+    // a load has no way back that the bot walked.
+    if (previousMapId === 0) return;
+
+    // a crossroads already walked through is one every route crosses, so it is never turned back from again.
+    if (wasVisited && this.#explorer.waysOut() >= Brain.CrossroadsWays) return;
+
+    if (this.#odds.sizeUpMap() === false) return;
+
+    this.#turnBack(mapId, previousMapId, 'too dangerous to stay');
+  }
+
+  /**
+   * Acts on a warning the game gave on this map, the way it acts on a map sized up as hopeless: the way in gets
+   * closed for now, and the party heads back out the way it came.
+   */
+  #heedWarning()
+  {
+    const warning = this.#hints.takeWarning();
+    if (warning === '') return;
+
+    this.#journal.note(`heeds a warning: "${warning}"`);
+
+    // a map loaded into has no way back that the bot walked, so the warning is noted and nothing more.
+    if (this.#cameFrom === 0) return;
+
+    this.#turnBack(this.#mapId, this.#cameFrom, 'warned off by the game');
+  }
+
+  /**
+   * Turns back from a map: closes the way in until the leader reaches the level the odds name, and heads out the
+   * door to the map it came from. With no door off the map in reach, the run is over, cornered.
+   * @param {number} mapId The map being turned back from.
+   * @param {number} previousMapId The map to head back to.
+   * @param {string} why Why, for the journal if it comes to being cornered.
+   */
+  #turnBack(mapId, previousMapId, why)
+  {
+    const level = this.#odds.reopenLevel();
+    this.#explorer.closeWay(mapId, level);
+    const reason = `heads back to map ${previousMapId}, with map ${mapId} closed until level ${level}`;
+    if (this.#explorer.leaveFor(previousMapId, reason)) return;
+
+    this.#finish('stuck', `cornered on map ${mapId}: ${why}, and no door off it in reach; ${Eyes.situation()}`);
   }
 
   //endregion frame
@@ -550,22 +803,39 @@ class Brain
     const mapId = $gameMap.mapId();
     if (mapId === this.#mapId) return;
 
+    const previousMapId = this.#mapId;
+    const wasVisited = this.#explorer.hasVisited(mapId);
     this.#mapId = mapId;
+    this.#cameFrom = previousMapId;
+    this.#arrivedFleeing = this.#isFleeing;
+    this.#isFleeing = false;
     this.#markProgress();
     this.#explorer.onMapEntered(mapId);
+    this.#fighter.onMapEntered();
+    this.#odds.forget();
+    this.#hints.fade();
 
     const name = $gameMap.displayName() || $dataMapInfos[mapId].name;
     this.#mapLog.push({ mapId, name, at: Journal.formatFrames(this.#gameFrames()) });
+    this.#arrivalMarks.push(this.#explorationMark());
     const health = $gameParty.members()
       .map(member => `${member.name()} ${member.hp}/${member.mhp}`)
       .join(', ');
     this.#journal.note(`arrives: map ${mapId}, ${name} (${health})`);
     this.#shotDueAt = Graphics.frameCount + Brain.ShotDelay;
+    if (this.#builder !== null) this.#isBuildDue = true;
 
-    if (mapId === Brain.GoalMapId)
+    // a run from a checkpoint starts on a map rather than arriving at it, so its first map never counts.
+    const isStartOfLoadedRun = this.#config.fromSlot > 0 && this.#mapLog.length === 1;
+
+    if (mapId === this.#goalMapId && isStartOfLoadedRun === false)
     {
-      this.#finish('reached the goal', `made it to ${name}`);
+      this.#reachGoal(`made it to ${name}`);
+      return;
     }
+
+    this.#sizeUpArrival(mapId, previousMapId, wasVisited);
+    this.#watchBounce();
   }
 
   /**
@@ -628,6 +898,14 @@ class Brain
     this.#questMark = mark;
     this.#markProgress();
     this.#journal.note(`quest log: ${mark}`);
+
+    // a player reads the quest log too, and an objective saying which way the town is counts as being told.
+    this.#hints.readQuests(entries);
+
+    if (this.#config.goalQuest !== '' && this.#isQuestGoalMet(entries))
+    {
+      this.#reachGoal(`the quest log reached ${this.#config.goalQuest}`);
+    }
   }
 
   /**
@@ -695,6 +973,45 @@ class Brain
   }
 
   /**
+   * Gets a mark of how much has been found so far: the maps stood on, the event pages ever tried, and where the
+   * quest log stands. It only changes when something new turns up, so two arrivals carrying the same mark had
+   * nothing new between them.
+   * @returns {string}
+   */
+  #explorationMark()
+  {
+    // a way closed for being too dangerous is something learned too, which is what keeps a retreat from
+    // reading as a bounce.
+    return `${this.#explorer.discoveries()}|${this.#explorer.closedWays().length}|${this.#questMark}`;
+  }
+
+  /**
+   * Calls the run stuck once it has gone back and forth between the same two maps without finding anything new.
+   * Every arrival counts as something happening, so a bounce never runs down the clock the rest of the run is
+   * judged by, and would otherwise burn the whole run.
+   */
+  #watchBounce()
+  {
+    // a patient run only ends when time runs out, and too few arrivals cannot be a bounce yet.
+    if (this.#config.patient || this.#mapLog.length < Brain.BounceArrivals) return;
+
+    const recent = this.#mapLog.slice(-Brain.BounceArrivals);
+    const mapIds = Array.from(new Set(recent.map(({ mapId }) => mapId)));
+    const [ firstMark ] = this.#arrivalMarks.slice(-Brain.BounceArrivals);
+
+    // a bounce is two maps and no more, with nothing new found since the first of those arrivals.
+    if (mapIds.length !== 2 || firstMark !== this.#explorationMark()) return;
+
+    const [ one, other ] = mapIds;
+    const givenUp = this.#explorer.lastGivenUp();
+    const lastTarget = givenUp === '' ? 'nothing' : givenUp;
+    const lastFled = this.#lastFled === '' ? 'nothing' : this.#lastFled;
+    this.#finish('stuck', `bouncing between map ${one} and map ${other}: ${Brain.BounceArrivals} arrivals with `
+      + `no new map, event page or quest step since ${recent[0].at}; last gave up on ${lastTarget}; `
+      + `last ran from ${lastFled}; ${Eyes.situation()}`);
+  }
+
+  /**
    * Records that something happened.
    */
   #markProgress()
@@ -717,6 +1034,7 @@ class Brain
 
     // a game over ends the game in memory, so what the bot remembers about the world goes with it.
     this.#mapId = 0;
+    this.#explorer.rewind();
 
     if (this.#gameOvers >= Brain.GameOverLimit)
     {
@@ -735,6 +1053,122 @@ class Brain
   }
 
   //endregion watching
+
+  //region goal
+  /**
+   * Determines whether the quest log shows the step this run is aiming for: `KEY` is reached once that quest
+   * shows up in the log at all, and `KEY:ID` once that objective of it is complete.
+   * @param {object[]} entries The quests the log shows, each with at least one objective under way.
+   * @returns {boolean}
+   */
+  #isQuestGoalMet(entries)
+  {
+    const [ key, objectiveId ] = this.#config.goalQuest.split(':');
+    const quest = entries.find(entry => entry.key === key);
+
+    // a quest the log does not show yet has not been reached in any sense.
+    if (quest === undefined) return false;
+
+    // the quest alone is reached the moment it shows up.
+    if (objectiveId === undefined) return true;
+
+    // an objective is reached once it is complete, which the quest log counts as state 2.
+    return quest.objectives.some(objective => objective.id === Number(objectiveId) && objective.state === 2);
+  }
+
+  /**
+   * Ends the run at its goal or, with a checkpoint to write, holds it there until the scene around it settles.
+   * @param {string} reason How the goal was reached.
+   */
+  #reachGoal(reason)
+  {
+    if (this.#config.checkpoint === '')
+    {
+      this.#finish('reached the goal', reason);
+      return;
+    }
+
+    // the goal is only ever reached once, however long the scene around it runs.
+    if (this.#goalReason !== '') return;
+
+    this.#goalReason = reason;
+    this.#goalFrame = Graphics.frameCount;
+    this.#journal.note(`reaches the goal: ${reason}. The checkpoint waits for the scene to settle.`);
+  }
+
+  /**
+   * Determines whether any enemy on the map is in a fight with the party right now.
+   * @returns {boolean}
+   */
+  #isInFight()
+  {
+    const me = $jabsEngine.getPlayer1();
+
+    return JABS_AiManager.getOpposingBattlers(me)
+      .some(foe => foe.isEngaged());
+  }
+
+  /**
+   * Writes the checkpoint: the save a player makes from the menu, into the slot this playthrough was given, then a
+   * copy of that slot where the next run can find it. The run ends once both are done, or as a finding if either
+   * fails.
+   */
+  #writeCheckpoint()
+  {
+    this.#isSavingCheckpoint = true;
+    const slot = $gameSystem.savefileId();
+
+    // the menu takes this snapshot on the way in, and the save draws its thumbnail from it.
+    SceneManager.snapForBackground();
+    $gameSystem.onBeforeSave();
+
+    DataManager.saveGame(slot)
+      .then(() =>
+      {
+        this.#copyCheckpointOut(slot);
+        this.#finish('reached the goal', `${this.#goalReason}; checkpoint "${this.#config.checkpoint}" written`);
+      })
+      .catch(error =>
+      {
+        const text = error && error.stack ? error.stack : String(error);
+        this.#finish('checkpoint failed', text.slice(0, 1500));
+      });
+  }
+
+  /**
+   * Copies a freshly saved slot out to the checkpoint's own folder, whole, with a note of what it holds. A slot's
+   * folder is every generation plus the pointer to the live one, so the copy loads exactly as it was written.
+   * @param {number} slot The slot just saved.
+   */
+  #copyCheckpointOut(slot)
+  {
+    const { checkpoint, checkpointDirectory, runDirectory } = this.#config;
+    const saveName = DataManager.makeSavename(slot);
+
+    fs.rmSync(checkpointDirectory, { recursive: true, force: true });
+    fs.mkdirSync(checkpointDirectory, { recursive: true });
+    fs.cpSync(SaveFileSystem.slotDirectory(saveName), `${checkpointDirectory}/${saveName}`, { recursive: true });
+
+    const about = {
+      name: checkpoint,
+      slot,
+      saveName,
+      reached: this.#goalReason,
+      mapId: $gameMap.mapId(),
+      x: $gamePlayer.x,
+      y: $gamePlayer.y,
+      quests: this.#questMark,
+      party: this.#partySummary(),
+      build: this.#builder === null ? null : this.#builder.report().party,
+      explored: this.#explorer.memory(),
+      run: runDirectory,
+    };
+
+    fs.writeFileSync(`${checkpointDirectory}/checkpoint.json`, JSON.stringify(about, null, 2));
+    this.#journal.note(`checkpoint "${checkpoint}" written: slot ${slot}, copied to ${checkpointDirectory}`);
+  }
+
+  //endregion goal
 
   //region finishing
   /**
@@ -788,6 +1222,9 @@ class Brain
     this.#journal.writeReport({
       outcome,
       reason,
+      start: this.#config.from === '' ? 'new game' : `checkpoint ${this.#config.from}`,
+      goal: this.#config.goalQuest === '' ? `map ${this.#goalMapId}` : `quest ${this.#config.goalQuest}`,
+      checkpoint: this.#config.checkpoint,
       gameTime: Journal.formatFrames(this.#gameFrames()),
       realSeconds: Math.round((Date.now() - this.#startedAt) / 1000),
       frames: this.#gameFrames(),
@@ -801,6 +1238,12 @@ class Brain
       maps: this.#mapLog,
       damage: this.#ledger.rows(),
       reflexes: this.#reflexes.report(),
+      build: this.#builder === null ? null : this.#builder.report(),
+      decisions: this.#odds.decisions(),
+      closedWays: this.#explorer.closedWays(),
+      hint: this.#hints.way(),
+      warnings: this.#hints.warnings(),
+      revives: this.#medic.revives(),
     });
 
     fs.writeFileSync(this.#config.doneMarker, outcome);

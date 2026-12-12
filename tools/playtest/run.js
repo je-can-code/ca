@@ -34,9 +34,19 @@
  *   bun tools/playtest/run.js --patient   never call a run stuck, so it only ends when time runs out. For a
  *                                         probe that drives the story itself: long scenes and rooms left
  *                                         empty between its steps would otherwise read as nothing left to do.
+ *   bun tools/playtest/run.js --build     build the duo as it goes: on every map, outside fights, spend each one's
+ *                                         SDP points on their archetype's panels from archetypes.json and wear the
+ *                                         gear that suits that archetype best. Every spend and equip is logged.
+ *   bun tools/playtest/run.js --goal-map 20       end the run on arriving at this map instead of the Crossroads.
+ *   bun tools/playtest/run.js --goal-quest train-000  end the run once this quest shows up in the log, or with
+ *                                         KEY:ID once that objective of it is complete. Replaces the map goal.
+ *   bun tools/playtest/run.js --checkpoint crossroads  at the goal, save through the game's own save and copy the
+ *                                         slot to dist/playtest/checkpoints/crossroads/.
+ *   bun tools/playtest/run.js --from crossroads  start from that checkpoint instead of a new game: its slot is
+ *                                         copied into the frozen copy and loaded from the title screen.
  */
 //region playtest
-const { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } = require('fs');
+const { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require('fs');
 const { join, resolve } = require('path');
 const { spawn, spawnSync } = require('child_process');
 
@@ -93,7 +103,8 @@ const GRACE_MS = 3000;
 /**
  * Reads the command line into the handful of options a run takes.
  * @returns {{fresh: boolean, film: boolean, story: boolean, minutes: number, speed: number, probe: string,
- * reflexes: string, patient: boolean}}
+ * reflexes: string, patient: boolean, build: boolean, checkpoint: string, from: string, goalMap: number,
+ * goalQuest: string}}
  */
 const readOptions = () =>
 {
@@ -102,6 +113,10 @@ const readOptions = () =>
   const speedAt = args.indexOf('--speed');
   const probeAt = args.indexOf('--probe');
   const reflexesAt = args.indexOf('--reflexes');
+  const checkpointAt = args.indexOf('--checkpoint');
+  const fromAt = args.indexOf('--from');
+  const goalMapAt = args.indexOf('--goal-map');
+  const goalQuestAt = args.indexOf('--goal-quest');
   const speed = speedAt === -1 ? 1 : Number(args[speedAt + 1]);
 
   return {
@@ -113,6 +128,11 @@ const readOptions = () =>
     probe: probeAt === -1 ? '' : args[probeAt + 1],
     reflexes: reflexesAt === -1 ? 'sharp' : args[reflexesAt + 1],
     patient: args.includes('--patient'),
+    build: args.includes('--build'),
+    checkpoint: checkpointAt === -1 ? '' : args[checkpointAt + 1],
+    from: fromAt === -1 ? '' : args[fromAt + 1],
+    goalMap: goalMapAt === -1 ? 0 : Number(args[goalMapAt + 1]),
+    goalQuest: goalQuestAt === -1 ? '' : args[goalQuestAt + 1],
   };
 };
 
@@ -148,12 +168,78 @@ const freezeGame = () =>
 };
 
 /**
+ * Where checkpoints are kept between runs: gitignored like everything else a run makes, and off tmpfs, so that a
+ * reboot does not take them.
+ * @type {string}
+ */
+const CHECKPOINTS = join(CA_ROOT, 'dist', 'playtest', 'checkpoints');
+
+/**
+ * Lists the save slots the frozen copy holds right now. Each slot is a folder, `file1`, `file2`.
+ * @returns {string[]}
+ */
+const listSlots = () =>
+{
+  const directory = join(FROZEN_GAME, 'save');
+  mkdirSync(directory, { recursive: true });
+
+  return readdirSync(directory)
+    .filter(name => /^file\d+$/.test(name));
+};
+
+/**
+ * Puts a checkpoint's slot into the frozen copy, over whatever that slot held, and says which slot it is, so that
+ * the run loads exactly that one rather than whichever save happens to be newest. Hands back what the leg that
+ * wrote it had explored as well, which the next leg carries on from.
+ * @param {string} name The checkpoint's name.
+ * @returns {{slot: number, explored: object}} The slot it went into, and what had been explored by then.
+ */
+const placeCheckpoint = name =>
+{
+  const directory = join(CHECKPOINTS, name);
+  const aboutPath = join(directory, 'checkpoint.json');
+
+  if (existsSync(aboutPath) === false)
+  {
+    throw new Error(`there is no checkpoint named ${name} under ${CHECKPOINTS}`);
+  }
+
+  const { slot, saveName, explored } = JSON.parse(readFileSync(aboutPath, 'utf8'));
+
+  // a checkpoint written before the bot kept its exploration would send the next leg back the way it came.
+  if (explored === undefined)
+  {
+    throw new Error(`checkpoint ${name} holds no record of what was explored, so write it again`);
+  }
+
+  const target = join(FROZEN_GAME, 'save', saveName);
+  rmSync(target, { recursive: true, force: true });
+  cpSync(join(directory, saveName), target, { recursive: true });
+
+  return { slot, explored };
+};
+
+/**
+ * Takes away any slot a checkpoint run left in the frozen copy, so that a plain run afterwards still opens on a
+ * title screen with nothing to continue, exactly as it always has.
+ * @param {string[]} slotsBefore The slots the frozen copy held before the run.
+ */
+const restoreSlots = slotsBefore =>
+{
+  listSlots()
+    .filter(slot => slotsBefore.includes(slot) === false)
+    .forEach(slot => rmSync(join(FROZEN_GAME, 'save', slot), { recursive: true, force: true }));
+};
+
+/**
  * Bundles the bot into one script and points the frozen copy's manifest at it. The key is written over
  * whatever is there rather than added to it, because the manifest may have been copied while another
  * tool had its own probe named in it. Reads it back afterwards, since a run that silently plays with the
  * wrong script injected would report on the wrong thing.
  * @param {{runDirectory: string, doneMarker: string, minutes: number, speed: number, story: boolean,
- * draw: boolean, reflexes: string, patient: boolean}} config What the bot needs to know about this run.
+ * draw: boolean, reflexes: string, patient: boolean, build: boolean, archetypes: object|null, checkpoint: string,
+ * checkpointDirectory: string, from: string, fromSlot: number, goalMap: number, goalQuest: string,
+ * explored: object|null}} config What the bot needs to know about this run.
  * @param {string} probe The path of a script to inject alongside the bot, or nothing.
  */
 const injectAgent = async (config, probe) =>
@@ -330,6 +416,14 @@ const printEnding = (runDirectory, ending) =>
     const { profile, dodges, hitsWhileClear } = reflexes;
     console.log(`outcome: ${outcome}, game time ${gameTime}, deaths ${deaths}, maps ${mapsVisited}`);
     console.log(`reflexes: ${profile}, stepped out of ${dodges} attacks, ${hitsWhileClear} hits while clear`);
+
+    const { start, goal, build } = JSON.parse(readFileSync(reportPath, 'utf8'));
+    console.log(`start: ${start}, goal: ${goal}`);
+    if (build !== null)
+    {
+      build.party.forEach(({ name, level, points, panels, equips }) => console.log(`build: ${name} level ${level}, `
+        + `${points} points left, panels [${panels.join(', ')}], wearing [${equips.filter(Boolean).join(', ')}]`));
+    }
   }
   else
   {
@@ -378,15 +472,28 @@ const closeOnStop = children =>
  */
 const main = async () =>
 {
-  const { fresh, film, story, minutes, speed, probe, reflexes, patient } = readOptions();
+  const options = readOptions();
+  const { fresh, film, story, minutes, speed, probe, reflexes, patient, build, checkpoint, from } = options;
+  const { goalMap, goalQuest } = options;
 
   if (fresh || existsSync(FROZEN_GAME) === false) freezeGame();
 
   const runDirectory = join(CA_ROOT, 'dist', 'playtest', stampOfNow());
   mkdirSync(join(runDirectory, 'shots'), { recursive: true });
 
+  // a run that writes or starts from a checkpoint leaves the frozen copy's saves the way it found them.
+  const touchesSaves = checkpoint !== '' || from !== '';
+  const slotsBefore = listSlots();
+  const { slot: fromSlot, explored } = from === '' ? { slot: 0, explored: null } : placeCheckpoint(from);
+
+  // the plan goes in whole, so that a run's build is the plan it was given even if the file changes mid-run.
+  const archetypes = build ? JSON.parse(readFileSync(join(import.meta.dir, 'archetypes.json'), 'utf8')) : null;
+  const checkpointDirectory = checkpoint === '' ? '' : join(CHECKPOINTS, checkpoint);
+
   const doneMarker = join(runDirectory, 'done');
-  await injectAgent({ runDirectory, doneMarker, minutes, speed, story, draw: film, reflexes, patient }, probe);
+  const config = { runDirectory, doneMarker, minutes, speed, story, draw: film, reflexes, patient, build, archetypes,
+    checkpoint, checkpointDirectory, from, fromSlot, goalMap, goalQuest, explored };
+  await injectAgent(config, probe);
 
   // the profile goes every run, so that nothing one run did leaks into the next.
   rmSync(join(WORK_ROOT, 'profile'), { recursive: true, force: true });
@@ -417,6 +524,7 @@ const main = async () =>
     xvfb.kill('SIGTERM');
   }
 
+  if (touchesSaves) restoreSlots(slotsBefore);
   printEnding(runDirectory, ending);
 };
 
