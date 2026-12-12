@@ -48,11 +48,12 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [~] Darkness pass: the torches thin out, bioluminescent props, a light on every save sigil (the torches and wall
       lamps thin out with depth since Jeremy's 2026-12-03 polish, and both save sigils, at the entrance (Map331) and
       Respite (Map406), glow a faint blue since 2026-12-10; nothing bioluminescent glows yet)
-- [ ] The glowing butterflies on their own team, so the worms eat them
+- [x] The glowing butterflies on their own team, so the worms eat them
 - [x] The heartbeat BGS, its volume by depth, and the theme fading out as it rises
 - [ ] The tonal pivot: the jokes stop (Map393)
 - [ ] The inert voidal figures on the way down, if they stay
-- [ ] Treasure in the ribs and the dead-end pockets
+- [x] Treasure in the ribs and the dead-end pockets (2026-12-11: a lost miner's remains in Rib 1c and Flux Drive:
+      Aqua in Rib 2b; the pockets keep their nodes and ambushes)
 - [x] Absolute Solitude and its neighbours: already the Vampire King's kit, all four in use (Map284)
 
 ## The Frozen Fortress
@@ -153,7 +154,8 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
       actor 3, state 644)
 - [x] `yelena-004`: Bera's den at the top of Northeastern Valley's canyon road (`Map557`-`Map562`; polished and
       populated by Jeremy, 2026-12-08)
-- [ ] `yelena-004`: treasure in Bera's den, in its offshoot (`Map562`)
+- [x] `yelena-004`: treasure in Bera's den, in its offshoot (`Map562`; Flux Drive: Royal in its north alcove,
+      2026-12-11)
 - [ ] `yelena-005`: the Family Cookbook and Nana's Ledger
 - [ ] `treis-003`: the lab going up on the vacant lot in visible stages
 - [ ] `treis-003`: the invention crafting unlock
@@ -256,12 +258,14 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 
 ## Optional areas
 
-- [ ] Crystalline Ravine: loot on the thirteen islands
+- [x] Crystalline Ravine: loot on the thirteen islands (2026-12-11: a chest of materials on each island, 13 of
+      13: the top rung of what its guards or coral drop, a Seal, or an elemental Essence)
 - [ ] Crystalline Ravine: decide when the door opens
 - [ ] Seashell Shores: the tide spawns as time pages
 - [ ] Seashell Shores: treasure
 - [ ] Desolate Graves: the ghost and the legendary rite (Map478)
-- [ ] Desolate Graves: treasure
+- [x] Desolate Graves: treasure (2026-12-11: Flux Drive: Viridian in the Catacombs' west ossuary and a grave
+      robber's remains in South Graves; the West Stone's caravan waits on `gilbert-003`)
 - [ ] Deluge Valley: the three access caves as drain holes, 2-3 maps each (`Map325`-`Map327`)
 
 ## Polish
@@ -365,7 +369,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 ## Loose ends
 
 - [ ] Northwestern Depths: its rope posts connect to nothing yet
-- [ ] Dangerous Oneway: what the rope chest holds
+- [x] Dangerous Oneway: what the rope chest holds (Serum II and Ether II, two of each, 2026-12-11)
 - [ ] Northern Caverns: a reason to go there
 - [ ] Marshy Secret: a secret
 - [ ] Terraced Cliffside: a way to drop down to the crack

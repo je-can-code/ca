@@ -631,7 +631,7 @@ map; the dialogue can land whenever Jeremy wants to write it.
   and fog the way `submerged` stacks motes and bubbles.
 - **Perpetually dark, but not black,** with fluorescent lights around to light the area up.
 - **The entrance:** when the two enter, the gent steps out from behind a statue and prepares his evil
-  monologue.
+  monologue. Jeremy's 2026-12-11 draft of the scene is canon for now: story-canon, *The Courtyard*.
 - **No clock** (Jeremy: "You can't come here during the day and it'll be lighter or at night to get it
   darker").
 
@@ -890,7 +890,7 @@ and golems around 130 for Rupert.
 - [ ] Entry hall: the mundane-castle exchange, the spring trap and trapdoor, the moogle-style pick. **Wired
       2026-11-23** (`Map411` e2 "the trap", four steps in at row 40, across the whole hall): the spring, the trapdoor
       and the pick; the exchange's lines are Jeremy's TODO, with canon's pre-swap ambush draft quoted in the event's
-      comments.
+      comments. His 2026-12-11 draft of the exchange is canon for now: story-canon, *The ambush*.
 - [x] **The split's machinery, wired and walked in engine 2026-11-23.** A party of one: common event 20 "fortress:
       follow" (the followed man joins, the other leaves, transfer to his kept spot) and 23 "fortress: switch lanes"
       (keep the leaving man's spot, follow the other). Switch 113 is the split; variable 32 is who is followed, 33-36
@@ -983,7 +983,8 @@ and golems around 130 for Rupert.
   - The sigils (common event 26) stop offering the other man once his lane is done, and only save.
   - The reunion: `Map411` e7, an autorun once both lanes are done. Rupert's elevator (e3 and e4, the basement's
     sliding door) dings open as Jerald (stand-in e6) drops out of the rafters and lands in front of it, Rupert
-    (stand-in e5) steps out, and whoever left first gets his duration line's TODO. Then both men join the party, the
+    (stand-in e5) steps out, and whoever left first gets his duration line's TODO (his 2026-12-11 lines for it are
+    canon for now, in story-canon's drafted scene under *The Courtyard*). Then both men join the party, the
     split switch goes off, the follower is shown, and the hall's elevator stays shut for good. With the split off,
     the way out (`Map411` e1) and Providence (common event 59) work again, and the gate outside lets them back in
     without its warning (`Map116` e1's third page, on item 174 and switch 182); the trap stays sprung. Walked in

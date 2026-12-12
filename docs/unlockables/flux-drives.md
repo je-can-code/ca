@@ -50,11 +50,10 @@ For convenience, a list is provided of all `Fluxes` in Chef Adventure.
 |---------------------------|------------------------------------|
 | [Crimson](#drive-crimson) | Salt Mines - Mansion Entrance      |
 | [Saffron](#drive-saffron) | Erocia Kingdom - Patrol Gate Entry |
-| Lemon                     | ???? (undecided)                   |
-| Viridian                  | ???? (undecided)                   |
-| Aqua                      | ???? (undecided)                   |
-| Royal                     | ???? (undecided)                   |
-| Saffron                   | ???? (undecided)                   |
+| Lemon                     | Highwater Way - Northern Way       |
+| Viridian                  | Desolate Graves - The Catacombs    |
+| Aqua                      | Subterranean - Rib 2b              |
+| Royal                     | Den of Carnage - The Hoard         |
 
 
 ## <a name="drive-crimson" /> `Flux Drive: Crimson`

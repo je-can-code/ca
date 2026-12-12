@@ -4013,8 +4013,8 @@
   },
   {
     "id": 45,
-    "name": "=== TBD Destructible",
-    "note": "\u003cknockbackResist:100\u003e\n\u003cnoRewardPoints\u003e\n\u003cmonsterType:destructible\u003e",
+    "name": "*Glowing Butterfly",
+    "note": "\u003clevel:100\u003e\n\u003cteamId:3\u003e\n\u003cjabsConfig:canIdle\u003e\n\u003cjabsConfig:noHpBar\u003e\n\u003cjabsConfig:noName\u003e\n\u003cnoDangerIndicator\u003e\n\u003cno-rng-passives\u003e\n\u003cnoRewardPoints\u003e\n\u003cno:exp\u003e\n\u003cmonsterType:destructible\u003e\n\u003cdescriptionLine:Luxurious azure butterflies found in the depths of the subterranean.\u003e\n\u003cdescriptionLine:It is not the clearest how the ecosystem supports this weirdness,\u003e\n\u003cdescriptionLine:but at least their glow lights the way before they get chomped by glowurms.\u003e\n\u003cdrops:[a,493,30]\u003e\n\u003cdrops:[a,494,5]\u003e\n\u003cdrops:[a,495,1]\u003e",
     "battlerName": "",
     "traits": [
       {
@@ -4029,13 +4029,13 @@
       },
       {
         "code": 11,
-        "dataId": 3,
+        "dataId": 17,
         "value": 2
       },
       {
-        "code": 11,
-        "dataId": 19,
-        "value": 2
+        "code": 31,
+        "dataId": 17,
+        "value": 0
       },
       {
         "code": 14,
@@ -4160,14 +4160,14 @@
     "exp": 0,
     "gold": 0,
     "params": [
-      1000,
-      0,
-      0,
-      40,
-      0,
-      40,
-      20,
-      0
+      5400,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
     ]
   },
   {
