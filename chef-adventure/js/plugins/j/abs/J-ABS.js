@@ -2117,6 +2117,24 @@ J.ABS.RegExp = {
 	*/
 	EnemyWeightOverride: /<enemy-weight-override:[ ]?(\[\d+,[ ]?\d+])>/i,
 	TeamId: /<teamId:[ ]?(\d+)>/i,
+	/**
+	* The teams this battler pays no mind to when choosing what to fight. A battler on one of them is left
+	* alone until it strikes this battler or the leader; hits still land both ways, so only the choosing
+	* changes. Read from an actor's class or own notes, or an enemy's notes and event page comments.
+	*
+	* <pre>
+	* Structure:
+	*  <ignoreTeams:[TEAMS]>
+	*
+	* Example:
+	*  <ignoreTeams:[3]>
+	*
+	* Translation:
+	*  Nothing on team 3 is picked as a target, until that very battler has struck this one or the leader.
+	* </pre>
+	* @type {RegExp}
+	*/
+	IgnoreTeams: /<ignoreTeams:[ ]?(\[\d+(?:,[ ]?\d+)*])>/i,
 	Sight: /<sight:[ ]?((0|([1-9][0-9]*))(\.[0-9]+)?)>/i,
 	Pursuit: /<pursuit:[ ]?((0|([1-9][0-9]*))(\.[0-9]+)?)>/i,
 	GuardRange: /<guardRange:[ ]?((0|([1-9][0-9]*))(\.[0-9]+)?)>/i,
@@ -6292,6 +6310,12 @@ var JABS_BattlerCoreDataBuilder = class {
 	*/
 	#teamId = JABS_Battler.enemyTeamId();
 	/**
+	* The team ids this battler ignores when choosing a target.
+	* @type {number[]}
+	* @private
+	*/
+	#ignoredTeamIds = [];
+	/**
 	* The AI of this battler.
 	* @type {JABS_AI}
 	* @private
@@ -6396,6 +6420,7 @@ var JABS_BattlerCoreDataBuilder = class {
 		const core = new JABS_BattlerCoreData({
 			battlerId: this.#battlerId,
 			teamId: this.#teamId,
+			ignoredTeamIds: this.#ignoredTeamIds,
 			battlerAI: this.#battlerAi,
 			battlerRole: this.#battlerRole,
 			sightRange: this.#sightRange,
@@ -6424,6 +6449,7 @@ var JABS_BattlerCoreDataBuilder = class {
 	setBattler(battler) {
 		this.#battlerId = battler.battlerId();
 		this.#teamId = battler.teamId();
+		this.#ignoredTeamIds = battler.ignoredTeamIds();
 		this.#battlerAi = battler.ai();
 		this.#sightRange = battler.sightRange();
 		this.#alertedSightBoost = battler.alertedSightBoost();
@@ -6484,6 +6510,15 @@ var JABS_BattlerCoreDataBuilder = class {
 	*/
 	setTeamId(teamId) {
 		this.#teamId = teamId;
+		return this;
+	}
+	/**
+	* Sets the team ids this battler ignores when choosing a target.
+	* @param {number[]} ignoredTeamIds The ids of the teams this battler leaves alone until struck.
+	* @returns {this} This builder for fluent-building.
+	*/
+	setIgnoredTeamIds(ignoredTeamIds) {
+		this.#ignoredTeamIds = ignoredTeamIds;
 		return this;
 	}
 	/**
@@ -6642,6 +6677,7 @@ var JABS_BattlerCoreData = class {
 	* Initializes this battler data object.
 	* @param {number} battlerId This enemy id.
 	* @param {number} teamId This battler's team id.
+	* @param {number[]} ignoredTeamIds The team ids this battler ignores when choosing a target.
 	* @param {JABS_EnemyAI} battlerAI This battler's converted AI.
 	* @param {JABS_BattlerRole} battlerRole This battler's structural coordination role.
 	* @param {number} sightRange The sight range.
@@ -6657,7 +6693,7 @@ var JABS_BattlerCoreData = class {
 	* @param {boolean} isInvincible Whether or not this battler is invincible.
 	* @param {boolean} isInanimate Whether or not this battler is inanimate.
 	*/
-	initialize({ battlerId, teamId, battlerAI, battlerRole, sightRange, alertedSightBoost, pursuitRange, alertedPursuitBoost, alertDuration, guardRange, canIdle, showHpBar, showStates, showBattlerName, isInvincible, isInanimate }) {
+	initialize({ battlerId, teamId, ignoredTeamIds, battlerAI, battlerRole, sightRange, alertedSightBoost, pursuitRange, alertedPursuitBoost, alertDuration, guardRange, canIdle, showHpBar, showStates, showBattlerName, isInvincible, isInanimate }) {
 		/**
 		* The id of the enemy that this battler represents.
 		* @type {number}
@@ -6668,6 +6704,12 @@ var JABS_BattlerCoreData = class {
 		* @type {number}
 		*/
 		this._teamId = teamId;
+		/**
+		* The ids of the teams this battler leaves alone when choosing a target, until one of their number
+		* strikes it or the leader. A bundle that names none ignores no team.
+		* @type {number[]}
+		*/
+		this._ignoredTeamIds = ignoredTeamIds ?? [];
 		/**
 		* The converted-from-binary AI of this battler.
 		* @type {JABS_EnemyAI}
@@ -6763,6 +6805,13 @@ var JABS_BattlerCoreData = class {
 	*/
 	team() {
 		return this._teamId;
+	}
+	/**
+	* Gets the team ids this battler ignores when choosing a target.
+	* @returns {number[]}
+	*/
+	ignoredTeamIds() {
+		return this._ignoredTeamIds;
 	}
 	/**
 	* Gets this battler's AI.
@@ -7304,7 +7353,8 @@ var JABS_AiManager = class JABS_AiManager {
 	* @returns {JABS_Battler|null} The closest battler, or null if no opponent is in sight.
 	*/
 	static getClosestOpposingBattler(selectedBattler) {
-		const battlers = this.getOpposingBattlersWithinRange(selectedBattler, selectedBattler.getSightRadius());
+		const battlersInSight = this.getOpposingBattlersWithinRange(selectedBattler, selectedBattler.getSightRadius());
+		const battlers = this.#filterBattlersByAttention(battlersInSight, selectedBattler);
 		if (!battlers.length) return null;
 		const [closestBattler] = this.#sortBattlersByDistanceFromBattlerAscending(battlers, selectedBattler);
 		return closestBattler;
@@ -7376,6 +7426,18 @@ var JABS_AiManager = class JABS_AiManager {
 			return isOpposingTeam;
 		};
 		return battlers.filter(filtering);
+	}
+	/**
+	* Filters out the battlers the selected battler is ignoring.<br/>
+	* This is applied where a target or a threat is chosen, rather than to every search for opponents, so
+	* an ignored battler still counts wherever opponents are merely tallied, such as a passive that reads
+	* how many foes stand nearby. See {@link JABS_Battler#isIgnoring}.
+	* @param {JABS_Battler[]} battlers The opposing battlers to be filtered.
+	* @param {JABS_Battler} selectedBattler The battler choosing among them.
+	* @returns {JABS_Battler[]} The filtered list of only battlers the selected battler is not ignoring.
+	*/
+	static #filterBattlersByAttention(battlers, selectedBattler) {
+		return battlers.filter((battler) => selectedBattler.isIgnoring(battler) === false);
 	}
 	/**
 	* Filters the battlers based on whether or not the battler is on an allied
@@ -8525,7 +8587,8 @@ var JABS_AiManager = class JABS_AiManager {
 	*/
 	static findDefensiveThreatBattler(selfBattler) {
 		const radius = J.ABS.Metadata.AiDefensiveThreatRadiusTiles;
-		const candidates = JABS_AiManager.getOpposingBattlersWithinRange(selfBattler, radius);
+		const opponents = JABS_AiManager.getOpposingBattlersWithinRange(selfBattler, radius);
+		const candidates = JABS_AiManager.#filterBattlersByAttention(opponents, selfBattler);
 		if (!candidates.length) {
 			return null;
 		}
@@ -9914,6 +9977,13 @@ var JABS_Battler = class JABS_Battler {
 		return this._team;
 	}
 	/**
+	* Gets the ignored team ids.
+	* @returns {number[]} The ignoredTeamIds.
+	*/
+	ignoredTeamIds() {
+		return this._ignoredTeamIds;
+	}
+	/**
 	* Gets the inanimate.
 	* @returns {boolean} The inanimate.
 	*/
@@ -10045,6 +10115,13 @@ var JABS_Battler = class JABS_Battler {
 	*/
 	setLastHitCountdown(newLastHitCountdown) {
 		this._lastHitCountdown = newLastHitCountdown;
+	}
+	/**
+	* Gets the struck uuids.
+	* @returns {Set<string>} The struckUuids.
+	*/
+	struckUuids() {
+		return this._struckUuids;
 	}
 	/**
 	* Gets the home x.
@@ -10356,6 +10433,12 @@ var JABS_Battler = class JABS_Battler {
 		*/
 		this._team = battlerCoreData.team();
 		/**
+		* The teams this battler leaves alone when choosing a target, until one of their number strikes it
+		* or the leader. See {@link #isIgnoring}.
+		* @type {number[]}
+		*/
+		this._ignoredTeamIds = battlerCoreData.ignoredTeamIds();
+		/**
 		* The distance this battler requires before it will engage with a non-allied target.
 		* @type {number}
 		*/
@@ -10653,6 +10736,13 @@ var JABS_Battler = class JABS_Battler {
 		* @type {JABS_Battler}
 		*/
 		this._lastHit = null;
+		/**
+		* The uuids of every battler this battler has landed a hit on, for as long as it lives.<br/>
+		* The last hit only ever holds the latest; this holds them all and forgets nothing, which is how a
+		* battler that ignores this one's team learns it has been provoked. See {@link #isIgnoring}.
+		* @type {Set<string>}
+		*/
+		this._struckUuids = new Set();
 		/**
 		* The targeted `JABS_Battler` that this battler is aiming to support.
 		* @type {JABS_Battler}
@@ -11181,6 +11271,23 @@ var JABS_Battler = class JABS_Battler {
 		return JABS_TeamRules.isOpposed(this.getTeam(), targetTeam);
 	}
 	/**
+	* Determines whether this battler is ignoring another when choosing a target.
+	*
+	* A battler on a team this one was told to ignore is left alone, however opposed the teams may be,
+	* until that very battler strikes this one or the leader. A strike is never forgotten, so a battler
+	* that has provoked this one stays a fair target for the rest of its life. Ignoring decides only what
+	* gets chosen: hits still land both ways.
+	* @param {JABS_Battler} battler The battler that may be ignored.
+	* @returns {boolean} True if this battler is ignoring that one, false otherwise.
+	*/
+	isIgnoring(battler) {
+		const ignoredTeamIds = this.ignoredTeamIds();
+		if (ignoredTeamIds.includes(battler.getTeam()) === false) return false;
+		if (battler.hasStruck(this)) return false;
+		const leader = $jabsEngine.getPlayer1();
+		return battler.hasStruck(leader) === false;
+	}
+	/**
 	* Gets this battler's team id.
 	* @returns {number}
 	*/
@@ -11505,6 +11612,21 @@ var JABS_Battler = class JABS_Battler {
 	clearBattlerLastHit() {
 		this.setBattlerLastHit(null);
 		this.setLastBattlerHitCountdown(0);
+	}
+	/**
+	* Remembers that this battler has landed a hit on another, for the rest of this battler's life.
+	* @param {JABS_Battler} battler The battler that was struck.
+	*/
+	recordStruckBattler(battler) {
+		this.struckUuids().add(battler.getUuid());
+	}
+	/**
+	* Determines whether this battler has ever landed a hit on another.
+	* @param {JABS_Battler} battler The battler that may have been struck.
+	* @returns {boolean} True if this battler has struck that one, false otherwise.
+	*/
+	hasStruck(battler) {
+		return this.struckUuids().has(battler.getUuid());
 	}
 	/**
 	* Sets the last battler hit countdown.
@@ -18988,6 +19110,7 @@ var JABS_Engine = class JABS_Engine {
 		this.triggerAlert(caster, target);
 		if (JABS_TeamRules.isOpposed(caster.getTeam(), target.getTeam())) {
 			caster.setBattlerLastHit(target);
+			caster.recordStruckBattler(target);
 			const isHealing = action.isHealing();
 			const hitOrParry = result.isHit() || result.parried;
 			if (hitOrParry && isHealing === false && target.isInanimate() === false) {
@@ -23444,6 +23567,15 @@ Object.defineProperty(RPG_BaseBattler.prototype, "jabsTeamId", { get: function()
 	return RPGManager.getNumberFromNoteByRegex(this, J.ABS.RegExp.TeamId, true);
 } });
 /**
+* The JABS team ids this battler ignores when choosing a target.
+* A battler on one of these teams is left alone until it strikes this battler or the leader.
+* An untagged battler ignores no team at all.
+* @type {number[]}
+*/
+Object.defineProperty(RPG_BaseBattler.prototype, "jabsIgnoredTeamIds", { get: function() {
+	return RPGManager.getArrayFromNotesByRegex(this, J.ABS.RegExp.IgnoreTeams);
+} });
+/**
 * The JABS prepare time for this battler.
 * This number represents how many frames must pass before this battler can
 * decide an action to perform when controlled by the {@link JABS_AiManager}.
@@ -27422,6 +27554,18 @@ Game_Actor.prototype.teamId = function() {
 	return JABS_Battler.allyTeamId();
 };
 /**
+* Gets the team ids this actor ignores when choosing a target while an ally.
+* The class speaks first and the actor second, the same precedence as this actor's other JABS
+* parameters, such as sight and pursuit.
+* @returns {number[]}
+*/
+Game_Actor.prototype.ignoredTeamIds = function() {
+	const classData = this.currentClass();
+	const classTeamIds = RPGManager.getArrayFromNotesByRegex(classData, J.ABS.RegExp.IgnoreTeams, true);
+	if (classTeamIds !== null) return classTeamIds;
+	return this.actor().jabsIgnoredTeamIds;
+};
+/**
 * Checks if this actor has anything that is preventing party cycling.
 * @returns {boolean} True if party cycling is blocked, false otherwise.
 */
@@ -28104,6 +28248,14 @@ Game_Battler.prototype.alertDuration = function() {
 */
 Game_Battler.prototype.teamId = function() {
 	return JABS_Battler.enemyTeamId();
+};
+/**
+* All battlers pay attention to every team they oppose by default.
+* The team ids returned here are the ones this battler leaves alone when choosing a target.
+* @returns {number[]}
+*/
+Game_Battler.prototype.ignoredTeamIds = function() {
+	return [];
 };
 /**
 * All battlers have a default AI.
@@ -30195,6 +30347,14 @@ Game_Enemy.prototype.teamId = function() {
 	return referenceData.jabsTeamId;
 };
 /**
+* Gets the team ids this enemy ignores when choosing a target, from their notes.
+* This will be overwritten by values provided from an event.
+* @returns {number[]}
+*/
+Game_Enemy.prototype.ignoredTeamIds = function() {
+	return this.databaseData().jabsIgnoredTeamIds;
+};
+/**
 * Gets the enemy's ai from their notes.
 * This will be overwritten by values provided from an event.
 * @returns {JABS_EnemyAI}
@@ -30736,6 +30896,7 @@ Game_Event.prototype.parseEnemyComments = function() {
 	const battlerId = this.getBattlerIdOverrides();
 	const enemyBattler = $gameEnemies.enemy(battlerId);
 	let teamId = this.getTeamIdOverrides() ?? enemyBattler.teamId();
+	const ignoredTeamIds = this.getIgnoredTeamIdsOverrides() ?? enemyBattler.ignoredTeamIds();
 	const ai = this.getBattlerAiOverrides() ?? enemyBattler.ai();
 	const battlerRole = this.getBattlerRoleOverrides() ?? enemyBattler.jabsBattlerRole;
 	const sightRange = this.getSightRangeOverrides() ?? enemyBattler.sightRange();
@@ -30756,7 +30917,7 @@ Game_Event.prototype.parseEnemyComments = function() {
 		if (this.getShowHpBarOverrides() === null) showHpBar = false;
 		if (this.getShowBattlerNameOverrides() === null) showBattlerName = false;
 	}
-	const battlerCoreData = JABS_BattlerCoreData.Builder().setBattlerId(battlerId).setBattlerAi(ai).setBattlerRole(battlerRole).setTeamId(teamId).setSightRange(sightRange).setAlertedSightBoost(alertedSightBoost).setPursuitRange(pursuitRange).setAlertedPursuitBoost(alertedPursuitBoost).setAlertDuration(alertDuration).setGuardRange(guardRange).setCanIdle(canIdle).setShowHpBar(showHpBar).setShowStates(showStates).setShowBattlerName(showBattlerName).setIsInvincible(isInvincible).setIsInanimate(isInanimate).build();
+	const battlerCoreData = JABS_BattlerCoreData.Builder().setBattlerId(battlerId).setBattlerAi(ai).setBattlerRole(battlerRole).setTeamId(teamId).setIgnoredTeamIds(ignoredTeamIds).setSightRange(sightRange).setAlertedSightBoost(alertedSightBoost).setPursuitRange(pursuitRange).setAlertedPursuitBoost(alertedPursuitBoost).setAlertDuration(alertDuration).setGuardRange(guardRange).setCanIdle(canIdle).setShowHpBar(showHpBar).setShowStates(showStates).setShowBattlerName(showBattlerName).setIsInvincible(isInvincible).setIsInanimate(isInanimate).build();
 	this.initializeCoreData(battlerCoreData);
 };
 /**
@@ -30816,6 +30977,20 @@ Game_Event.prototype.getTeamIdOverrides = function() {
 		teamId = parseInt(regexResult[1]);
 	});
 	return teamId;
+};
+/**
+* Parses out the team ids this battler ignores when choosing a target from a list of event commands.
+* @returns {number[]|null} The found team ids, or null if not found.
+*/
+Game_Event.prototype.getIgnoredTeamIdsOverrides = function() {
+	let ignoredTeamIds = null;
+	this.getValidCommentCommands().forEach((command) => {
+		const [comment] = command.parameters;
+		const regexResult = J.ABS.RegExp.IgnoreTeams.exec(comment);
+		if (!regexResult) return;
+		ignoredTeamIds = JsonMapper.parseObject(regexResult[1]);
+	});
+	return ignoredTeamIds;
 };
 /**
 * Parses out the battler ai including their bonus ai traits.
