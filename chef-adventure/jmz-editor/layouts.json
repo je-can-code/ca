@@ -14,13 +14,12 @@
                     "type": "leaf",
                     "data": {
                       "views": [
-                        "map-tree",
-                        "stamps"
+                        "map-tree"
                       ],
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 344
+                    "size": 35
                   },
                   {
                     "type": "leaf",
@@ -31,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 802
+                    "size": 767
                   },
                   {
                     "type": "leaf",
@@ -42,7 +41,7 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 177
+                    "size": 521
                   }
                 ],
                 "size": 399
@@ -51,9 +50,17 @@
                 "type": "leaf",
                 "data": {
                   "views": [
-                    "start"
+                    "start",
+                    "map-411",
+                    "map-421",
+                    "map-422",
+                    "map-423",
+                    "map-424",
+                    "map-425",
+                    "map-426",
+                    "map-417"
                   ],
-                  "activeView": "start",
+                  "activeView": "map-426",
                   "id": "4"
                 },
                 "size": 1985
@@ -135,17 +142,11 @@
                 475,
                 460,
                 84,
-                118
+                118,
+                410
               ]
             },
             "title": "Maps",
-            "minimumWidth": 240
-          },
-          "stamps": {
-            "id": "stamps",
-            "contentComponent": "stamps",
-            "tabComponent": "props.defaultTabComponent",
-            "title": "Stamps",
             "minimumWidth": 240
           },
           "palette": {
@@ -167,6 +168,78 @@
             "contentComponent": "start",
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
+          },
+          "map-411": {
+            "id": "map-411",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 411
+            },
+            "title": "Entry Hall"
+          },
+          "map-421": {
+            "id": "map-421",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 421
+            },
+            "title": "Tower 8: Switcher Room"
+          },
+          "map-422": {
+            "id": "map-422",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 422
+            },
+            "title": "Tower 9: Mini-Boss"
+          },
+          "map-423": {
+            "id": "map-423",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 423
+            },
+            "title": "Tower 10: Elevator Ride"
+          },
+          "map-424": {
+            "id": "map-424",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 424
+            },
+            "title": "Tower 11: Grand Staircase"
+          },
+          "map-425": {
+            "id": "map-425",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 425
+            },
+            "title": "Tower 12: Switcher Room"
+          },
+          "map-426": {
+            "id": "map-426",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 426
+            },
+            "title": "Tower 13: Envy"
+          },
+          "map-417": {
+            "id": "map-417",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 417
+            },
+            "title": "Tower 14: The Fall"
           },
           "map-properties": {
             "id": "map-properties",
@@ -197,8 +270,13 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "1",
+        "activeGroup": "4",
         "collapsedGroups": {
+          "1": {
+            "height": 344,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
+          },
           "6": {
             "height": 546,
             "minimumHeight": 100,

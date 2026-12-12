@@ -2505,8 +2505,8 @@
               "enemyId": 594,
               "expect": "Voidal Tendril",
               "template": 618,
-              "x": 9,
-              "y": 18,
+              "x": 11,
+              "y": 8,
               "animation": 101
             },
             {
@@ -2514,8 +2514,8 @@
               "enemyId": 594,
               "expect": "Voidal Tendril",
               "template": 618,
-              "x": 19,
-              "y": 18,
+              "x": 28,
+              "y": 8,
               "animation": 101
             },
             {
@@ -2523,8 +2523,8 @@
               "enemyId": 594,
               "expect": "Voidal Tendril",
               "template": 618,
-              "x": 29,
-              "y": 18,
+              "x": 11,
+              "y": 12,
               "animation": 101
             },
             {
@@ -2532,26 +2532,8 @@
               "enemyId": 594,
               "expect": "Voidal Tendril",
               "template": 618,
-              "x": 9,
-              "y": 30,
-              "animation": 101
-            },
-            {
-              "verb": "spawn",
-              "enemyId": 594,
-              "expect": "Voidal Tendril",
-              "template": 618,
-              "x": 19,
-              "y": 30,
-              "animation": 101
-            },
-            {
-              "verb": "spawn",
-              "enemyId": 594,
-              "expect": "Voidal Tendril",
-              "template": 618,
-              "x": 29,
-              "y": 30,
+              "x": 28,
+              "y": 12,
               "animation": 101
             },
             {
@@ -2637,27 +2619,9 @@
               "verb": "spawn",
               "enemyId": 594,
               "expect": "Voidal Tendril",
-              "template": 619,
-              "x": 0,
-              "y": 8,
-              "animation": 101
-            },
-            {
-              "verb": "spawn",
-              "enemyId": 594,
-              "expect": "Voidal Tendril",
-              "template": 619,
-              "x": 0,
-              "y": 14,
-              "animation": 101
-            },
-            {
-              "verb": "spawn",
-              "enemyId": 594,
-              "expect": "Voidal Tendril",
-              "template": 619,
-              "x": 0,
-              "y": 26,
+              "template": 620,
+              "x": 32,
+              "y": 9,
               "animation": 101
             },
             {
@@ -2665,8 +2629,8 @@
               "enemyId": 594,
               "expect": "Voidal Tendril",
               "template": 620,
-              "x": 39,
-              "y": 20,
+              "x": 32,
+              "y": 13,
               "animation": 101
             },
             {
@@ -2674,17 +2638,8 @@
               "enemyId": 594,
               "expect": "Voidal Tendril",
               "template": 620,
-              "x": 39,
-              "y": 32,
-              "animation": 101
-            },
-            {
-              "verb": "spawn",
-              "enemyId": 594,
-              "expect": "Voidal Tendril",
-              "template": 620,
-              "x": 39,
-              "y": 38,
+              "x": 32,
+              "y": 17,
               "animation": 101
             },
             {

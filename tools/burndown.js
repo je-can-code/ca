@@ -116,9 +116,9 @@ const range = (first, last) => Array.from({ length: last - first + 1 }, (_, inde
  * The areas built after chapter 3.
  *
  * `noRoster` lists the maps that never count toward the enemy lane: rest rooms and switcher rooms, which
- * are enemy-free by convention, the quiet room every boss gets before its fight, arenas, and rooms whose
- * fight sits on the checklist by hand, so that nothing is counted twice. Folder rows in these ranges hold
- * no tiles and are skipped when read.
+ * are enemy-free by convention, the quiet room every boss gets before its fight, arenas, rooms kept empty
+ * on purpose (the Burial Chamber), and rooms whose fight sits on the checklist by hand, so that nothing is
+ * counted twice. Folder rows in these ranges hold no tiles and are skipped when read.
  * @type {Array<{ name: string, maps: number[], noRoster: number[] }>}
  */
 const AREAS = [
@@ -131,7 +131,7 @@ const AREAS = [
   },
   { name: 'Crystalline Ravine', maps: range(445, 449), noRoster: [] },
   { name: 'Seashell Shores', maps: range(451, 457), noRoster: [] },
-  { name: 'Desolate Graves', maps: range(458, 478), noRoster: [] },
+  { name: 'Desolate Graves', maps: range(458, 478), noRoster: [ 478 ] },
   { name: 'Bera\'s den', maps: range(558, 562), noRoster: [] },
 ];
 

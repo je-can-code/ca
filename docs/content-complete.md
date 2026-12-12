@@ -20,7 +20,8 @@ an indented second line. `bun tools/burndown.js` counts this file; the usage is 
 | Things nothing supplies | every ingredient and tool a recipe asks for | a drop, chest, shop, event or recipe provides it |
 | Named gear recipes | the recipe outputs in `config.crafting.json` | the line's upper rungs each have a recipe |
 
-Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the enemy lane; `AREAS` in the tool names them.
+Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed by hand owe nothing to the enemy lane;
+`AREAS` in the tool names them.
 **After the line** is listed so it isn't forgotten, and never counts toward the target.
 
 ## Nimbus
@@ -44,7 +45,9 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [x] Respite: save platform and teleportal (Map406)
 - [ ] Cavern 2d: the snakerope crossing onto teal ground (Map390)
 - [ ] The Basin mouth: pick the floor, build the way in, land it on Dark 5b (Map405)
-- [ ] Darkness pass: the torches thin out, bioluminescent props, a light on every save sigil
+- [~] Darkness pass: the torches thin out, bioluminescent props, a light on every save sigil (the torches and wall
+      lamps thin out with depth since Jeremy's 2026-12-03 polish, and both save sigils, at the entrance (Map331) and
+      Respite (Map406), glow a faint blue since 2026-12-10; nothing bioluminescent glows yet)
 - [ ] The glowing butterflies on their own team, so the worms eat them
 - [x] The heartbeat BGS, its volume by depth, and the theme fading out as it rises
 - [ ] The tonal pivot: the jokes stop (Map393)
@@ -146,8 +149,10 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 
 ## What the quests need built
 
-- [ ] `yelena-004`: Bera's enemy row, Yelena's actor as a level 100 ally, and the duo's Observing state
-- [ ] `yelena-004`: Bera's den at the top of Northeastern Valley's canyon road, rough pass drafted (`Map557`-`Map562`)
+- [x] `yelena-004`: Bera's enemy row, Yelena's actor as a level 100 ally, and the duo's Observing state (enemy 359,
+      actor 3, state 644)
+- [x] `yelena-004`: Bera's den at the top of Northeastern Valley's canyon road (`Map557`-`Map562`; polished and
+      populated by Jeremy, 2026-12-08)
 - [ ] `yelena-004`: treasure in Bera's den, in its offshoot (`Map562`)
 - [ ] `yelena-005`: the Family Cookbook and Nana's Ledger
 - [ ] `treis-003`: the lab going up on the vacant lot in visible stages
@@ -162,7 +167,8 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache (decided 2026-12-10:
       the stones open the shrine onto the catacombs, and the cache is an SSR panel down in the catacombs)
 - [ ] `gilbert-002`: the waystation camp map
-- [ ] `gilbert-003`: the caravan graves and Gilbert's one line (Map461)
+- [~] `gilbert-003`: the caravan graves and Gilbert's one line (Map461; the graves are the West Stone's stoneless
+      ones, and Gilbert's placement there and his line are still to build)
 - [ ] `gilbert-003`: Naren Imports' stock
 - [ ] `gilbert-004`: the loop trail
 - [ ] `amy-001` and `amy-003`: the map secrets and the deep-entrance mark
@@ -297,21 +303,21 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [x] The Subterranean: Respite (Map406)
 - [x] The Subterranean: Prelude (Map408)
 - [x] The Subterranean: Arena (Map409)
-- [ ] The Frozen Fortress: Entry Hall (Map411)
-- [ ] The Frozen Fortress: Tower 1: Rafters (Map413)
-- [ ] The Frozen Fortress: Tower 2: Boring Floor (Map414)
-- [ ] The Frozen Fortress: Tower 3: Crumbling Floor (Map415)
-- [ ] The Frozen Fortress: Tower 4: Switcher Room (Map416)
+- [x] The Frozen Fortress: Entry Hall (Map411)
+- [x] The Frozen Fortress: Tower 1: Rafters (Map413)
+- [x] The Frozen Fortress: Tower 2: Boring Floor (Map414)
+- [x] The Frozen Fortress: Tower 3: Crumbling Floor (Map415)
+- [x] The Frozen Fortress: Tower 4: Switcher Room (Map416)
 - [ ] The Frozen Fortress: Tower 14: The Fall (Map417)
-- [ ] The Frozen Fortress: Tower 5: Dead Elevator (Map418)
-- [ ] The Frozen Fortress: Tower 6: Bolt Gallery (Map419)
-- [ ] The Frozen Fortress: Tower 7: Needless Hazards (Map420)
-- [ ] The Frozen Fortress: Tower 8: Switcher Room (Map421)
-- [ ] The Frozen Fortress: Tower 9: Mini-Boss (Map422)
-- [ ] The Frozen Fortress: Tower 10: Elevator Ride (Map423)
-- [ ] The Frozen Fortress: Tower 11: Grand Staircase (Map424)
-- [ ] The Frozen Fortress: Tower 12: Switcher Room (Map425)
-- [ ] The Frozen Fortress: Tower 13: Envy (Map426)
+- [x] The Frozen Fortress: Tower 5: Dead Elevator (Map418)
+- [x] The Frozen Fortress: Tower 6: Bolt Gallery (Map419)
+- [x] The Frozen Fortress: Tower 7: Needless Hazards (Map420)
+- [x] The Frozen Fortress: Tower 8: Switcher Room (Map421)
+- [x] The Frozen Fortress: Tower 9: Mini-Boss (Map422)
+- [x] The Frozen Fortress: Tower 10: Elevator Ride (Map423)
+- [x] The Frozen Fortress: Tower 11: Grand Staircase (Map424)
+- [x] The Frozen Fortress: Tower 12: Switcher Room (Map425)
+- [x] The Frozen Fortress: Tower 13: Envy (Map426)
 - [ ] The Frozen Fortress: Basement 1: Landing (Map429)
 - [ ] The Frozen Fortress: Basement 2: Dark Floor (Map430)
 - [ ] The Frozen Fortress: Basement 3: The Lever (Map431)
@@ -338,24 +344,23 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [x] Seashell Shores: The Cove (low tide) (Map455)
 - [x] Seashell Shores: Gloryhole (Map456)
 - [x] Seashell Shores: Pool of Wonder (Map457)
-- [ ] Desolate Graves: The Heart (Map458)
-- [ ] Desolate Graves: North Stone (Map459)
-- [ ] Desolate Graves: East Stone (Map460)
-- [ ] Desolate Graves: West Stone (Map461)
-- [ ] Desolate Graves: The Smith's Crypt (Map462)
-- [ ] Desolate Graves: The Catacombs (Map463)
+- [x] Desolate Graves: The Heart (Map458)
+- [x] Desolate Graves: North Stone (Map459)
+- [x] Desolate Graves: East Stone (Map460)
+- [x] Desolate Graves: West Stone (Map461)
+- [x] Desolate Graves: The Smith's Crypt (Map462)
+- [x] Desolate Graves: The Catacombs (Map463)
 - [x] Desolate Graves: South Graves (Map464)
-- [ ] Desolate Graves: North Graves (Map465)
-- [ ] Desolate Graves: East Graves (Map466)
-- [ ] Desolate Graves: West Graves (Map467)
-- [ ] Desolate Graves: The Lower Catacombs (Map468)
-- [ ] Desolate Graves: The Burial Gallery (Map477)
-- [ ] Desolate Graves: The Burial Chamber (Map478)
-- [ ] Bera's den: Entrance from Canyon (Map558)
-- [ ] Bera's den: Depths 1 (Map559)
-- [ ] Bera's den: Depths 2 (Map560)
-- [ ] Bera's den: The Hoard (Map562)
-- [ ] Bera's den: Depths 3 (Map561)
+- [x] Desolate Graves: North Graves (Map465)
+- [x] Desolate Graves: East Graves (Map466)
+- [x] Desolate Graves: West Graves (Map467)
+- [x] Desolate Graves: The Lower Catacombs (Map468)
+- [x] Desolate Graves: The Burial Chamber (Map478)
+- [x] Bera's den: The Open Maw (Map558)
+- [x] Bera's den: Bloody Swallow (Map559)
+- [x] Bera's den: Gore Tract (Map560)
+- [x] Bera's den: The Hoard (Map562)
+- [x] Bera's den: Seat of Carnage (Map561)
 
 ## Loose ends
 
@@ -393,14 +398,14 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
   461-463 were already blank, and CE31 "Recipes init" is live, the innkeeper's five starter recipes, called from Map28,
   Map1 and Map221, so it stays)
 - [ ] J&R's lines that say they wiped out Majik's whole species (Map172, Map284, Map320)
-- [ ] The HUD redesign (in 1.0.0, Jeremy 2026-11-22; what it covers is still being decided)
 - [x] Every character sheet a `$` single (in 1.0.0, Jeremy 2026-11-22: "everything", objects and unused sheets too). Cut the same day: 155 sheets into 1,060 singles, every event repointed; the two unused off-grid sheets (`m_bats-sm`, `m_slimeMedium`) deleted at his word
 - [x] Onboarding: the P1 and P2 beats (in 1.0.0, Jeremy 2026-11-22: "I can't have an incomplete tutorial"). Settled the same day: the save talk, the Monsterpedia lines and the parry corner built; the lap and the weapon blurbs already covered; the rest dropped (see `tutorials/onboarding-backlog.md`)
 
 ## Calls to make
 
 - [x] Is the style picker, and the family prep line behind it, in 1.0? (No: parked for 1.1.0, Jeremy 2026-11-22)
-- [x] Is the HUD redesign in 1.0?
+- [x] Is the HUD redesign in 1.0? (Yes on 2026-11-22, then shelved by Jeremy on 2026-11-23: the current HUD ships
+  in 1.0.0 as it is)
 - [x] Are spawner enemies in 1.0?
 - [x] One fork quest per trunk, or one per fork? (Per trunk, Jeremy 2026-11-22: six quests plus the two pointers, one objective per fork; see `quests/fork-quests.md`)
 - [x] Names for Sloth and Lust
