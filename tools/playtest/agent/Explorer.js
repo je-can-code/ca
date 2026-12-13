@@ -1062,6 +1062,10 @@ class Explorer
     if (bump !== 0 && this.#finishingFor === Explorer.BumpFrames && $gamePlayer.direction() !== bump
       && this.#stepBack(bump)) return;
 
+    // a page that starts on being walked onto only does so on the step in, so standing on one that did nothing never
+    // tries it again; stepping off and back on does.
+    if (bump === 0 && isAction === false && this.#finishingFor === Explorer.BumpFrames && this.#stepOff()) return;
+
     if (isAction && this.#finishingFor % Explorer.BumpFrames === 0)
     {
       this.#thumbs.tap('ok');
@@ -1072,6 +1076,32 @@ class Explorer
       this.#journal.note(`nothing happened at: ${this.#target.name}`);
       this.#settle();
     }
+  }
+
+  /**
+   * Steps off the event being stood on and walks back onto it, which is the only way a page that starts on being
+   * walked onto gets another go. Only once per target, and only to a neighbouring tile it can reach and stand on.
+   * @returns {boolean} True if it is stepping off.
+   */
+  #stepOff()
+  {
+    if (this.#target.hasSteppedOff) return false;
+
+    // any neighbouring tile it can reach will do, since all it has to be is somewhere else for a moment.
+    const { tile } = this.#target.approach;
+    const field = Cartographer.floodFrom($gamePlayer);
+    const off = Cartographer.Steps
+      .map(step => ({ x: tile.x + step.x, y: tile.y + step.y }))
+      .find(spot => field.has(Cartographer.keyOf(spot.x, spot.y)));
+    if (off === undefined) return false;
+
+    this.#target.hasSteppedOff = true;
+    this.#journal.note(`steps off and back onto: ${this.#target.name}`);
+    this.#walker.follow([ off, { x: tile.x, y: tile.y } ]);
+    this.#phase = 'walking';
+    this.#finishingFor = 0;
+
+    return true;
   }
 
   /**

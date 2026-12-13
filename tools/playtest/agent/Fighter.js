@@ -911,9 +911,10 @@ class Fighter
    * Fights for a frame.
    * @param {number} range How far out to look for somebody to fight.
    * @param {number} maxWalk The longest walk worth taking to reach them, in tiles.
+   * @param {number[]} eventIds The events whose foes alone are worth fighting, or none for any foe.
    * @returns {boolean} True if there was somebody to fight, and a way of reaching them.
    */
-  #fight(range, maxWalk)
+  #fight(range, maxWalk, eventIds = [])
   {
     // somebody else had the controls, so wherever the route was, the player no longer is.
     if (Graphics.frameCount - this.#lastFrame > 1)
@@ -929,6 +930,8 @@ class Fighter
     const nearby = this.#foesOf(me)
       .map(foe => ({ foe, distance: this.#distanceTo(me, foe) }))
       .filter(({ distance }) => distance <= range)
+      // a hunt for particular foes leaves every other one to the engage range, should it come close.
+      .filter(({ foe }) => eventIds.length === 0 || eventIds.includes(foe.getCharacter().eventId()))
       // anything too far over the party gets walked past, and is sized up the first time it comes near.
       .filter(({ foe }) => this.#odds.judge(foe))
       // and anything found to have no way to it gets left be for a while.
@@ -981,13 +984,15 @@ class Fighter
   }
 
   /**
-   * Goes looking for everything left alive on the map. Some rooms do not open until the last thing in
-   * them is dead, and this is what the bot falls back on once it has run out of doors to try.
+   * Goes looking for everything left alive on the map, or only for the foes of some events. Some rooms do not open
+   * until the last thing in them is dead, and this is what the bot falls back on once it has run out of doors to try;
+   * a floor that opens on a count of particular foes is hunted for those alone.
+   * @param {number[]} eventIds The events whose foes alone are hunted, or none to hunt everything.
    * @returns {boolean} True if there was somebody to hunt.
    */
-  hunt()
+  hunt(eventIds = [])
   {
-    return this.#fight(Infinity, Infinity);
+    return this.#fight(Infinity, Infinity, eventIds);
   }
 }
 

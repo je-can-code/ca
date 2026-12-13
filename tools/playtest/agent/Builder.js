@@ -8,9 +8,10 @@ import Journal from './Journal.js';
  * The game is not meant to be beatable by a party that never ranks a panel, so a run that never touches them
  * would be testing a game nobody plays. Jeremy's answer, 2026-12-11, is a deliberately simple strategy rather
  * than a clever one: each of the duo has an archetype, Jerald a Vanguard and Rupert a Wizard, and
- * `tools/playtest/archetypes.json` lists the panels each may rank. Points go down a spend order: their own
- * archetype first, then the other families a tier at a time, and their partner's archetype last, so neither of the
- * duo drifts into the other's build. Nothing here grants anything. It spends only points the run earned, only on
+ * `tools/playtest/archetypes.json` lists the panels each may rank. Points only ever go to the archetypes on a
+ * character's allowlist, their own first and then the rest of the list a tier at a time, so neither of the duo drifts
+ * into a build that is not theirs; with nothing on the list left to rank, the points wait for a new panel on it.
+ * Nothing here grants anything. It spends only points the run earned, only on
  * panels the party found, through the same calls the panel and equip screens make, and the elementals and anyone
  * else without an archetype keep their points.
  */
@@ -73,9 +74,9 @@ class Builder
   #journal;
 
   /**
-   * The plan from `archetypes.json`: who plays which archetype, the tiers each of them spends in, and what each
-   * archetype ranks and wears.
-   * @type {{actors: Object<string, string>, spendOrder: Object<string, string[][]>, archetypes: Object<string, object>}}
+   * The plan from `archetypes.json`: who plays which archetype, the tiers of archetypes each of them may rank, and
+   * what each archetype ranks and wears.
+   * @type {{actors: Object<string, string>, allowlist: Object<string, string[][]>, archetypes: Object<string, object>}}
    */
   #plan;
 
@@ -150,7 +151,7 @@ class Builder
   }
 
   /**
-   * Finds everyone in the party who has an archetype, with that archetype's plan and the order they spend in.
+   * Finds everyone in the party who has an archetype, with that archetype's plan and the allowlist they spend down.
    * @returns {{actor: Game_Actor, archetype: string, order: string[][], plan: object}[]}
    */
   #duo()
@@ -160,7 +161,7 @@ class Builder
       .map(actor =>
       {
         const archetype = this.#plan.actors[actor.actorId()];
-        const order = this.#plan.spendOrder[actor.actorId()];
+        const order = this.#plan.allowlist[actor.actorId()];
 
         return { actor, archetype, order, plan: this.#plan.archetypes[archetype] };
       });
@@ -168,11 +169,12 @@ class Builder
 
   //region points
   /**
-   * Spends a character's points down their spend order, a tier at a time, cheapest rank first inside a tier. A tier
+   * Spends a character's points down their allowlist, a tier at a time, cheapest rank first inside a tier. A tier
    * is only left behind once every panel of it the party holds is maxed: while one still has a rank to go, the points
-   * wait for it rather than spilling into the tiers after it, however long the wait.
+   * wait for it rather than spilling into the tiers after it, however long the wait. Nothing off the list is ever
+   * bought, so once all of it is maxed the points wait for the party to find a new panel that is on it.
    * @param {Game_Actor} actor The character.
-   * @param {string[][]} order Their tiers of archetypes, first to last.
+   * @param {string[][]} order Their allowlist's tiers of archetypes, first to last.
    * @param {string} where Where it happened.
    */
   #spendPoints(actor, order, where)
@@ -181,10 +183,10 @@ class Builder
     {
       const tier = this.#tierBeingSpentOn(actor, order);
 
-      // nothing held anywhere down the order has a rank left to buy, found or not.
+      // nothing held on the list has a rank left to buy, and nothing off it ever gets the points.
       if (tier === null)
       {
-        this.#noteIdle(actor, `${actor.getSdpPoints()} points, no panel held with a rank left to buy`, where);
+        this.#noteIdle(actor, `${actor.getSdpPoints()} points, waiting for a new panel on the list`, where);
         return;
       }
 
@@ -204,9 +206,9 @@ class Builder
   }
 
   /**
-   * Finds the tier a character's points go to now: the first in their order holding a panel with a rank left to buy.
+   * Finds the tier a character's points go to now: the first on their list holding a panel with a rank left to buy.
    * @param {Game_Actor} actor The character.
-   * @param {string[][]} order Their tiers of archetypes, first to last.
+   * @param {string[][]} order Their allowlist's tiers of archetypes, first to last.
    * @returns {{names: string[], held: PanelRanking[]}|null} Null once every panel held, in every tier, is maxed.
    */
   #tierBeingSpentOn(actor, order)

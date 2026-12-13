@@ -8,7 +8,7 @@
     "Map 164's way on is shut twice over. The door to map 165 (event 39) only opens once switch 48 is on, and the orb that turns it on (event 37, at 41,16) sits behind the floor's Spires, as does the door itself, and no one Spire alone opens the way to either. So every Spire on the floor is worth the Ukelele, and gates names none for it.",
     "A broken Spire stays broken for the rest of that game: the Spire (enemy 31) and the Suspicious Crack (enemy 32) both carry <noRespawn>, so a chain opened once stays open. Only a reload from a save made before one fell stands it up again.",
     "Map 165 can greet the duo with a DANGER warning, a named monster drawing near, and the level 100 Dominatrix (event 51, at 38,22) stands there from 4:00 to 16:00. Either way it is one to walk around, never a reason to turn back.",
-    "Map 166's door (event 4) is an ambush lock that opens once eight of the floor's ten counted foes are down. Eight of them stand where the duo can walk to before the door, the two Spookies (events 21 and 22, at 16,23 and 15,26) included; events 17 and 18 wait behind it.",
+    "Map 166's door (event 4) is an ambush lock that opens once eight of the floor's ten counted foes are down. Eight of them stand where the duo can walk to before the door, the two Spookies (events 21 and 22, at 16,23 and 15,26) included; events 17 and 18 wait behind it. Each counted foe's death adds one to variable 1, and the enemy tracker (event 3) turns switch 52 on at eight, which opens the door; locks lists it. None of them carries a respawn tag, so CA's J-ABS default applies (seconds, 120, in js/plugins.js): each one stands up again two minutes after it falls, with the duo still on the floor, and walking out and back in sooner leaves it down, since a respawn that isn't due yet also blocks the rebuild on entry. Each one counts again when it falls again, and the count keeps across a trip out. Its own way on past the door is the orb (event 23, switch 53) and the touch door beside it (event 24) to map 167.",
     "Most monster spots on these floors are J-ABS enemy pools that roll again every time the map is built: a Foxglove spot can come up Nightshade (40), Hemlock (65) or Wolfsbane (100), and the Draconite, Whipper, Spooky, Living Box, Ghastroom, Whisperer and Golem spots climb as high as 100 to 120. Anything more than nine levels over the duo gets walked around.",
     "The ancient gate on map 167 (event 1) stays sealed until all four boulder puzzles are solved, one in each of the Reaches (maps 168 to 171). Each boulder moves one tile away from whoever presses on it and turns its switch on once it rests on its mark. Which boulder goes onto which mark is listed under boulders; the bot works out the pushes itself.",
     "Four more Spires (enemy 31, events 5 to 8) stand across the Northern Reaches' corridor on map 171, the only way the boulder can go, so the duo needs the Ukelele or a Time Bomb. The bot uses whichever it carries.",
@@ -28,6 +28,9 @@
     { "map": 169, "boulder": 2, "to": 3, "switch": 56 },
     { "map": 170, "boulder": 2, "to": 5, "switch": 58 },
     { "map": 171, "boulder": 2, "to": 4, "switch": 60 }
+  ],
+  "locks": [
+    { "map": 166, "switch": 52, "variable": 1, "needs": 8, "foes": [ 10, 11, 12, 15, 16, 17, 18, 20, 21, 22 ] }
   ],
   "gates": []
 }

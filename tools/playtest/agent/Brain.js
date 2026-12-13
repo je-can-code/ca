@@ -141,7 +141,8 @@ class Brain
    * story: boolean, reflexes: string, patient: boolean, build: boolean, archetypes: object|null,
    * checkpoint: string, checkpointDirectory: string, from: string, fromSlot: number, goalMap: number,
    * goalQuest: string, goalSwitch: number, ready: string, zone: string, practice: number[]|null,
-   * knowhow: {answers: object[], boulders: object[], gates: object[], maps: number[]}|null, explored: object|null}}
+   * knowhow: {answers: object[], boulders: object[], gates: object[], locks: object[], maps: number[]}|null,
+   * explored: object|null}}
    */
   #config;
 
@@ -333,6 +334,33 @@ class Brain
   #lowestHealth = new Map();
 
   /**
+   * The states worth knowing about at a fall, as last seen on each party member while standing, by actor id. A fall
+   * clears every state, so what was running is read from the frame before it.
+   * @type {Map<number, string>}
+   */
+  #statesBeforeFall = new Map();
+
+  /**
+   * The floors whose way on stays shut until enough of their counted foes are down, from the zone's knowhow: the map,
+   * the switch that opens it, the variable that counts, how many that needs, and the events whose foes count.
+   * @type {{map: number, switch: number, variable: number, needs: number, foes: number[]}[]}
+   */
+  #locks = [];
+
+  /**
+   * The locked floor a trip out is going straight back to, so that its counted foes stand up again; 0 when no trip
+   * is under way.
+   * @type {number}
+   */
+  #lockTrip = 0;
+
+  /**
+   * The maps whose lock has been seen open, so that each opening is written down once.
+   * @type {Set<number>}
+   */
+  #openLocks = new Set();
+
+  /**
    * How many times the whole party has gone down.
    * @type {number}
    */
@@ -476,7 +504,8 @@ class Brain
     if (config.build) this.#builder = new Builder(journal, config.archetypes);
 
     const walker = new Walker(this.#thumbs);
-    const knowhow = config.knowhow ?? { answers: [], boulders: [], gates: [], maps: [] };
+    const knowhow = config.knowhow ?? { answers: [], boulders: [], gates: [], locks: [], maps: [] };
+    this.#locks = knowhow.locks;
     this.#hints = new Hints(journal);
     this.#medic = new Medic(journal);
     this.#menus = new Menus(this.#thumbs, journal, config.fromSlot);
@@ -914,6 +943,9 @@ class Brain
     // on the way out through a door, running or turning back, nothing else gets a look in until it is through.
     if (this.#explorer.isLeaving() && this.#explorer.update(1)) return 'leaving';
 
+    // a trip out to stand a locked floor's counted foes up again turns straight round on the map it stepped out to.
+    if (this.#headBackToLock()) return 'lock trip';
+
     // a map turned back from is only ever walked out of: a way out that got dropped is picked up again, rather than
     // exploring further into the place it decided to leave.
     if (this.#explorer.isClosedWay(this.#mapId) && this.#cameFrom !== 0
@@ -938,6 +970,11 @@ class Brain
     // an enemy in the way comes first.
     if (this.#fighter.engage()) return 'engage';
 
+    // a floor that stays shut until enough of its counted foes are down gets those foes hunted before anything else on
+    // it is looked at.
+    const lock = this.#shutLock();
+    if (lock !== null && this.#fighter.hunt(lock.foes)) return 'lock hunt';
+
     // then everything on this map, and anywhere new.
     if (this.#explorer.update(1)) return 'explore';
 
@@ -950,6 +987,10 @@ class Brain
 
     // then a puzzle's boulder that is not on its mark yet.
     if (this.#pusher.update()) return 'push';
+
+    // a locked floor with none of its counted foes left standing within reach gets built anew, rather than explored
+    // away from.
+    if (lock !== null && this.#startLockTrip(lock)) return 'lock trip';
 
     // then going back the way it came, which may reveal something that changed.
     if (this.#explorer.update(2)) return 'explore again';
@@ -970,6 +1011,51 @@ class Brain
     this.#finish('stuck', `every door, event and enemy within reach has been tried, and nothing moved${shut}`);
 
     return 'stuck';
+  }
+
+  /**
+   * Finds the lock on the floor the party stands on, while it is still shut.
+   * @returns {{map: number, switch: number, variable: number, needs: number, foes: number[]}|null} Null on a floor
+   * with no lock, or once its switch is on.
+   */
+  #shutLock()
+  {
+    const lock = this.#locks.find(({ map }) => map === this.#mapId);
+    if (lock === undefined || $gameSwitches.value(lock.switch)) return null;
+
+    return lock;
+  }
+
+  /**
+   * Steps off a locked floor whose counted foes are all down or out of reach, which is the only way to stand them up
+   * again: none of them carries a respawn tag, so J-ABS brings them back only when the floor is built anew, and the
+   * count, a game variable, keeps across the trip. The door it came in by is the shortest way out and back.
+   * @param {{map: number, variable: number, needs: number}} lock The floor's lock.
+   * @returns {boolean} True if it is stepping out.
+   */
+  #startLockTrip(lock)
+  {
+    // a floor loaded into from a save has no door known to have been come in by.
+    if (this.#cameFrom === 0) return false;
+
+    const count = $gameVariables.value(lock.variable);
+    const reason = `steps out to map ${this.#cameFrom} so map ${lock.map}'s counted foes stand again, `
+      + `${count} of ${lock.needs} down`;
+    if (this.#explorer.leaveFor(this.#cameFrom, reason) === false) return false;
+
+    this.#lockTrip = lock.map;
+    return true;
+  }
+
+  /**
+   * Turns a trip out from a locked floor straight round, once it has stepped off that floor.
+   * @returns {boolean} True if it is heading back.
+   */
+  #headBackToLock()
+  {
+    if (this.#lockTrip === 0 || this.#mapId === this.#lockTrip) return false;
+
+    return this.#explorer.leaveFor(this.#lockTrip, `heads straight back to map ${this.#lockTrip} for its counted foes`);
   }
 
   /**
@@ -1148,6 +1234,7 @@ class Brain
     if (Graphics.frameCount % Brain.WatchEvery === 0)
     {
       this.#watchWorld();
+      this.#watchLocks();
       this.#watchQuests();
       this.#watchTally();
     }
@@ -1173,6 +1260,9 @@ class Brain
     const wasVisited = this.#explorer.hasVisited(mapId);
     this.#mapId = mapId;
     this.#cameFrom = previousMapId;
+
+    // arriving back on the floor a trip set out from ends the trip.
+    if (mapId === this.#lockTrip) this.#lockTrip = 0;
     this.#arrivedFleeing = this.#isFleeing;
     this.#isFleeing = false;
     this.#markProgress();
@@ -1307,11 +1397,53 @@ class Brain
           const cause = lastHit === undefined ? 'with no enemy hit seen since the last fall' : `last hit by ${lastHit}`;
           this.#lastHits.delete(id);
 
-          this.#journal.note(`falls: ${member.name()}, ${cause}`);
+          // a fall clears every state, so the ones that were running come from the frame before it.
+          const states = this.#statesBeforeFall.get(id) ?? 'no states seen';
+
+          this.#journal.note(`falls: ${member.name()}, ${cause}; ${states}`);
           this.#journal.snap(`fall-${member.name()}`);
         }
 
-        if (isDown === false) this.#fallen.delete(id);
+        if (isDown === false)
+        {
+          this.#fallen.delete(id);
+          this.#statesBeforeFall.set(id, this.#fallStatesOf(member));
+        }
+      });
+  }
+
+  /**
+   * Describes the states worth knowing about at a fall. Jerald's Numbness (state 69, from a passive) answers every hit
+   * on him with a cast of Delayed Pain on himself, and each cast adds a stack of Suffering (state 70), 5% of his max HP
+   * a tick, so a fall with no killing hit reads against how many stacks were running.
+   * @param {Game_Actor} member The party member.
+   * @returns {string} The states, as `Numbness on, Suffering 7 stacks`.
+   */
+  #fallStatesOf(member)
+  {
+    const numbness = 69;
+    const suffering = 70;
+
+    // a state can come from a passive as well as from being added, so both ways of holding it are asked.
+    const isNumb = member.isStateAffected(numbness) || member.states()
+      .some(state => state.id === numbness);
+
+    return `${$dataStates[numbness].name} ${isNumb ? 'on' : 'off'}, `
+      + `${$dataStates[suffering].name} ${member.stackCount(suffering)} stacks`;
+  }
+
+  /**
+   * Writes down a floor's lock opening, once, while the party stands on that floor.
+   */
+  #watchLocks()
+  {
+    this.#locks
+      .filter(lock => lock.map === this.#mapId && this.#openLocks.has(lock.map) === false)
+      .filter(lock => $gameSwitches.value(lock.switch))
+      .forEach(lock =>
+      {
+        this.#openLocks.add(lock.map);
+        this.#journal.note(`the lock on map ${lock.map} opens, switch ${lock.switch} on.`);
       });
   }
 
