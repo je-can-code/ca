@@ -12,6 +12,13 @@ import Thumbs from './Thumbs.js';
  * the boulder stands until some sequence of them lands it, then plays that sequence out one push at a time, working it
  * out again whenever a push does not go the way the plan said.
  *
+ * Under J-Pixelistics a push is not one move but a tile's worth of single-frame steps, each one deciding afresh which
+ * way is away from the player and each one simply skipped when something stands in the way. So a push held up partway
+ * leaves the boulder resting between tiles, where no push of a whole tile ever lands it on its mark. A player's way out
+ * of that is to walk out of the room and back in, which builds the map anew with the boulder where it started, and the
+ * bot does the same. Every press goes in the journal with where the player, the allies and the boulder were, so a push
+ * that fell short says what held it up.
+ *
  * Which boulder goes onto which mark is the zone script's know-how rather than the bot's guess, and so is the switch
  * that says a puzzle was solved, which keeps a solved puzzle solved after its boulder is back where it started.
  */
@@ -22,6 +29,13 @@ class Pusher
    * @type {number}
    */
   static RetryLimit = 4;
+
+  /**
+   * How many times one boulder's room gets walked out of and back into before that boulder is given up on, so one that
+   * keeps coming to rest between tiles cannot hold the run in a loop.
+   * @type {number}
+   */
+  static ResetLimit = 2;
 
   /**
    * How long a press gets to set the boulder's page off, in frames, before it counts as unanswered.
@@ -97,6 +111,19 @@ class Pusher
   #planless = new Set();
 
   /**
+   * The map whose boulder came to rest between tiles and wants the party to walk out and back in, which builds the
+   * boulder anew where it started; 0 when none does.
+   * @type {number}
+   */
+  #resetMap = 0;
+
+  /**
+   * How many times each puzzle's room has been walked out of and back into, as "mapId:eventId".
+   * @type {Map<string, number>}
+   */
+  #resets = new Map();
+
+  /**
    * The frame the last turn ran on, which tells a walk carrying straight on from one something else interrupted.
    * @type {number}
    */
@@ -133,6 +160,18 @@ class Pusher
     this.#job = null;
     this.#blocked.clear();
     this.#planless.clear();
+
+    // walking back into the map a walk out was for is what built its boulder anew.
+    if ($gameMap.mapId() === this.#resetMap) this.#resetMap = 0;
+  }
+
+  /**
+   * Gets the map whose boulder wants the party to walk out and back in, which is the Brain's walk to make.
+   * @returns {number} The map, or 0 when no boulder wants it.
+   */
+  resetMap()
+  {
+    return this.#resetMap;
   }
 
   /**
@@ -141,6 +180,30 @@ class Pusher
   onWorldChanged()
   {
     this.#planless.clear();
+  }
+
+  /**
+   * Forgets every puzzle done with, for a game over. The game goes back to its last save, and every boulder landed
+   * since then is back where it started with its switch off; the ones landed before the save keep their switch on,
+   * which finishes them again the moment they are looked at.
+   */
+  rewind()
+  {
+    this.#job = null;
+    this.#finished.clear();
+    this.#blocked.clear();
+    this.#planless.clear();
+    this.#resets.clear();
+    this.#resetMap = 0;
+  }
+
+  /**
+   * Watches a push playing out, every frame. The boulder's page runs the roll, and while a page runs the bot's other
+   * parts get no turn, so the frames of the roll are counted here rather than in the push's own turns.
+   */
+  watch()
+  {
+    if (this.#job !== null && this.#job.phase === 'settling') Pusher.#watchRoll(this.#job);
   }
 
   /**
@@ -171,6 +234,9 @@ class Pusher
   {
     const wasInterrupted = Graphics.frameCount - this.#lastFrame > 1;
     this.#lastFrame = Graphics.frameCount;
+
+    // a boulder waiting to be built anew gets nothing pushed until the party has walked out and back in.
+    if (this.#resetMap === $gameMap.mapId()) return false;
 
     if (this.#job === null) this.#job = this.#nextJob();
     if (this.#job === null) return false;
@@ -260,24 +326,42 @@ class Pusher
     job.isAnswered = false;
     job.phase = 'settling';
 
+    // where everyone stood at the press, to set beside where the boulder comes to rest.
+    const facing = Pusher.DirectionNames[$gamePlayer.direction()];
+    job.pressNumber += 1;
+    job.atPress = `player at ${Pusher.#at($gamePlayer)} facing ${facing}, allies at ${Pusher.#allies()}`;
+    job.roll = { moved: 0, held: 0, last: { x: job.boulder.x, y: job.boulder.y } };
+
     return true;
   }
 
   /**
    * Watches a push play out. One that lands where the plan said moves on to the next push; one that went somewhere
-   * else, or nowhere at all, means working the plan out again from where the boulder is now. A press nothing answered
-   * is simply made again, since the push never happened.
+   * else, or nowhere at all, means working the plan out again from where the boulder is now, unless it came to rest
+   * between tiles, where no plan starts. A press nothing answered is simply made again, since the push never happened.
    * @param {object} job The boulder being pushed.
    * @returns {boolean} True while there is still a boulder being pushed.
    */
   #settle(job)
   {
-    // the boulder takes a few frames to roll once its page lets it go.
-    if (job.boulder.isMoving()) return true;
+    // the boulder's page plays out in full before the push is judged: a roll held up for a frame by something in its
+    // way carries on once that thing moves, so a boulder standing still mid-roll has not come to rest.
+    if (Pusher.#isPlaying(job)) return true;
 
     const step = Pusher.#stepOf(job.plan[job.step]);
-    const isWherePlanned = job.boulder.x === job.from.x + step.x && job.boulder.y === job.from.y + step.y;
+    const planned = { x: job.from.x + step.x, y: job.from.y + step.y };
+    const isWherePlanned = job.boulder.x === planned.x && job.boulder.y === planned.y;
     const hasMoved = job.boulder.x !== job.from.x || job.boulder.y !== job.from.y;
+
+    // a press that has not been answered yet gets its moment.
+    const isWaiting = Graphics.frameCount - job.pressedAt < Pusher.AnswerFrames;
+    if (job.isAnswered === false && hasMoved === false && isWaiting) return true;
+
+    this.#notePress(job, step, planned);
+
+    // resting between tiles, it has no tile for a plan to start from.
+    const restsAt = Pusher.#at(job.boulder);
+    if (Pusher.isOffGrid(job.boulder)) return this.#reset(job, `it came to rest between tiles at ${restsAt}`);
 
     if (isWherePlanned)
     {
@@ -289,10 +373,7 @@ class Pusher
       return true;
     }
 
-    if (hasMoved) return this.#replan(job, `it rolled to ${job.boulder.x},${job.boulder.y} instead`);
-
-    // a press that has not been answered yet gets its moment.
-    if (job.isAnswered === false && Graphics.frameCount - job.pressedAt < Pusher.AnswerFrames) return true;
+    if (hasMoved) return this.#replan(job, `it rolled to ${Pusher.#at(job.boulder)} instead`);
 
     // answered and still there, the way that way is shut; unanswered, the press just goes again.
     if (job.isAnswered)
@@ -328,6 +409,49 @@ class Pusher
   }
 
   /**
+   * Writes one press down: where the player stood and faced, where the allies were then and after, and where the
+   * boulder went against where the plan said, with how many frames of its roll it moved on and how many it was held
+   * still for while its route ran.
+   * @param {object} job The boulder being pushed.
+   * @param {{direction: number}} step The push the plan called for.
+   * @param {{x: number, y: number}} planned Where the plan said the boulder would come to rest.
+   */
+  #notePress(job, step, planned)
+  {
+    const direction = Pusher.DirectionNames[step.direction];
+    const { moved, held } = job.roll;
+    const roll = job.isAnswered ? `rolled on ${moved} frames, held still on ${held}` : 'nothing answered';
+    const boulder = `${Pusher.#at(job.from)} to ${Pusher.#at(job.boulder)}, planned ${planned.x},${planned.y}`;
+
+    this.#journal.note(`press ${job.pressNumber} (${direction}): ${job.atPress}; boulder ${boulder}; ${roll}; `
+      + `allies after at ${Pusher.#allies()}.`);
+  }
+
+  /**
+   * Walks out of the boulder's room and back in, the way a player would with a boulder no push lands: the map is built
+   * anew on the way back in, the boulder with it, where it started. The walk is the Brain's to make, and the puzzle is
+   * picked up afresh once it has been made.
+   * @param {object} job The boulder being pushed.
+   * @param {string} why Where the boulder came to rest.
+   * @returns {boolean} Always false: there is no boulder being pushed until the party is back.
+   */
+  #reset(job, why)
+  {
+    const { map, boulder } = job.puzzle;
+    const key = `${map}:${boulder}`;
+    const resets = (this.#resets.get(key) ?? 0) + 1;
+    this.#resets.set(key, resets);
+    if (resets > Pusher.ResetLimit) return this.#giveUp(job, `${why}, after ${Pusher.ResetLimit} walks out and back`);
+
+    this.#journal.note(`${why}, where no push of a whole tile lands ${job.name}; walks out of map ${map} and back in, `
+      + 'which builds it again where it started.');
+    this.#resetMap = map;
+    this.#job = null;
+
+    return false;
+  }
+
+  /**
    * Works out the pushes that land the boulder from where it stands, and starts on the first.
    * @param {object} job The boulder being pushed.
    * @returns {boolean} True if there is a plan.
@@ -348,12 +472,17 @@ class Pusher
   }
 
   /**
-   * Determines whether the boulder sits on its mark.
+   * Determines whether the boulder sits on its mark, by the game's own verdict where the puzzle has a switch. That
+   * verdict is the one that counts, and it is not the same test as the tiles matching: the page checks by copying the
+   * boulder's coordinates into variables, which round down, so a boulder resting between tiles still counts as on its
+   * mark anywhere inside the mark's tile.
    * @param {object} job The boulder being pushed.
    * @returns {boolean}
    */
   #isLanded(job)
   {
+    if (job.puzzle.switch !== undefined) return $gameSwitches.value(job.puzzle.switch);
+
     return job.boulder.x === job.mark.x && job.boulder.y === job.mark.y;
   }
 
@@ -413,12 +542,20 @@ class Pusher
     const mark = $gameMap.event(puzzle.to);
     const name = `the boulder (event ${puzzle.boulder}) onto its mark (event ${puzzle.to})`;
     const job = { puzzle, boulder, mark, name, plan: [], step: 0, presses: 0, retries: 0, phase: 'walking',
-      isRouted: false, isAnswered: false, from: { x: 0, y: 0 }, pressedAt: 0 };
+      isRouted: false, isAnswered: false, from: { x: 0, y: 0 }, pressedAt: 0, pressNumber: 0, atPress: '',
+      roll: { moved: 0, held: 0, last: { x: 0, y: 0 } } };
 
     // a puzzle solved before, this visit or a leg ago, stays solved wherever its boulder has gone back to.
     if (puzzle.switch !== undefined && $gameSwitches.value(puzzle.switch))
     {
       this.#finished.add(`${mapId}:${puzzle.boulder}`);
+      return null;
+    }
+
+    // a boulder found resting between tiles, left that way by a press before a load, gets the same walk out and back.
+    if (Pusher.isOffGrid(boulder))
+    {
+      this.#reset(job, `finds it resting between tiles at ${Pusher.#at(boulder)}`);
       return null;
     }
 
@@ -480,12 +617,81 @@ class Pusher
   }
 
   /**
+   * Determines whether a character rests between tiles, which under J-Pixelistics is where a push held up partway
+   * leaves a boulder.
+   * @param {Game_Character} character The character, most often a boulder.
+   * @returns {boolean}
+   */
+  static isOffGrid(character)
+  {
+    return Number.isInteger(character.x) === false || Number.isInteger(character.y) === false;
+  }
+
+  /**
+   * Determines whether the push is still playing out: the boulder rolling, its route still running though something
+   * holds it still, or its page still going, which counts the waits and the fanfare of a landing.
+   * @param {object} job The boulder being pushed.
+   * @returns {boolean}
+   */
+  static #isPlaying(job)
+  {
+    return job.boulder.isMoving() || job.boulder.isMoveRouteForcing() || $gameMap.isEventRunning();
+  }
+
+  /**
+   * Counts one frame of a push playing out: a frame the boulder moved on, or one its route ran with it held still.
+   * @param {object} job The boulder being pushed.
+   */
+  static #watchRoll(job)
+  {
+    const { roll, boulder } = job;
+    const hasMoved = boulder.x !== roll.last.x || boulder.y !== roll.last.y;
+
+    if (hasMoved)
+    {
+      roll.moved += 1;
+      roll.last = { x: boulder.x, y: boulder.y };
+      return;
+    }
+
+    if (boulder.isMoveRouteForcing()) roll.held += 1;
+  }
+
+  /**
+   * Writes a position for the journal, whole or between tiles, trimmed to five places, which a boulder's steps of a
+   * thirty-second of a tile fit in exactly.
+   * @param {{x: number, y: number}} position The position.
+   * @returns {string}
+   */
+  static #at({ x, y })
+  {
+    return `${Number(x.toFixed(5))},${Number(y.toFixed(5))}`;
+  }
+
+  /**
+   * Writes where each ally walking with the player stands, for the journal.
+   * @returns {string}
+   */
+  static #allies()
+  {
+    const allies = $gamePlayer.followers()
+      .visibleFollowers()
+      .map(follower => `${follower.actor().name()} ${Pusher.#at(follower)}`);
+
+    return allies.length === 0 ? 'none' : allies.join(', ');
+  }
+
+  /**
    * Solves the puzzle: the fewest pushes that land the boulder on its mark from where it and the player stand now.
    *
    * It is a search outward over where the boulder is and which side of it the player stands on, which is all a
    * one-boulder puzzle has to it: from each, the player can reach whatever the floor lets it walk to with the boulder
    * in the way, and every side of the boulder it reaches is a push, if the floor beyond the boulder lets it roll. The
    * floor never changes during the search, so every step it allows is worked out once up front.
+   *
+   * The search is bounded by working in whole tiles only. Every state is a tile and a side, marked once, and every
+   * walk floods tiles marked once, so neither can grow past the map. A boulder resting between tiles has no tile to
+   * start from, so it has no plan; that is the caller's to see to before asking.
    * @param {Game_Event} boulder The boulder.
    * @param {Game_Event} mark Where it has to end up.
    * @param {Set<string>} blocked Pushes known to go nowhere, as "x,y,direction".
@@ -493,6 +699,8 @@ class Pusher
    */
   static solve(boulder, mark, blocked)
   {
+    if (Pusher.isOffGrid(boulder)) return null;
+
     const width = $gameMap.width();
     const open = Pusher.#openSteps(boulder);
     const start = Pusher.#startTile(boulder);

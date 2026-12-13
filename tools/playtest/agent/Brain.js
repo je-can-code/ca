@@ -1,5 +1,6 @@
 //region Brain
 import Builder from './Builder.js';
+import Cartographer from './Cartographer.js';
 import Explorer from './Explorer.js';
 import Eyes from './Eyes.js';
 import Fighter from './Fighter.js';
@@ -87,6 +88,12 @@ class Brain
   static PauseFrames = 300;
 
   /**
+   * How long the save point gets to set its page off once the party stands on it, in frames.
+   * @type {number}
+   */
+  static SaveWaitFrames = 30;
+
+  /**
    * How many frames of nothing changing before whatever is being attempted gets dropped.
    * @type {number}
    */
@@ -141,8 +148,8 @@ class Brain
    * story: boolean, reflexes: string, patient: boolean, build: boolean, archetypes: object|null,
    * checkpoint: string, checkpointDirectory: string, from: string, fromSlot: number, goalMap: number,
    * goalQuest: string, goalSwitch: number, ready: string, zone: string, practice: number[]|null,
-   * knowhow: {answers: object[], boulders: object[], gates: object[], locks: object[], maps: number[]}|null,
-   * explored: object|null}}
+   * knowhow: {answers: object[], boulders: object[], gates: object[], locks: object[], maps: number[],
+   * saves: object[]}|null, explored: object|null}}
    */
   #config;
 
@@ -348,11 +355,58 @@ class Brain
   #locks = [];
 
   /**
-   * The locked floor a trip out is going straight back to, so that its counted foes stand up again; 0 when no trip
-   * is under way.
+   * The tile a wait on a locked floor is kept at, at or beside a spot one of its counted foes stands up on again, or
+   * null when no wait is under way.
+   * @type {{x: number, y: number}|null}
+   */
+  #lockSpot = null;
+
+  /**
+   * The legs a wait on a locked floor walks to its tile with, its own, so that no other part's walk gets taken over.
+   * @type {Walker}
+   */
+  #lockWalker;
+
+  /**
+   * The map a walk out is going straight back into, so that its boulder is built anew where it started; 0 when no
+   * walk out is under way.
    * @type {number}
    */
-  #lockTrip = 0;
+  #resetTrip = 0;
+
+  /**
+   * The save points the zone's knowhow names: the map, the event, and the switches whose turning on is progress worth
+   * keeping there.
+   * @type {{map: number, event: number, after: number[]}[]}
+   */
+  #saves = [];
+
+  /**
+   * The legs a walk to a save point takes, its own, so that no other part's walk gets taken over.
+   * @type {Walker}
+   */
+  #saveWalker;
+
+  /**
+   * How many saves the game had made when last looked at, which is how a save, or a reload going back to one, gets
+   * noticed; -1 before the first look.
+   * @type {number}
+   */
+  #saveCount = -1;
+
+  /**
+   * How many of the save points' switches were on when the game was last saved or loaded. More on than that is
+   * progress a game over would take away.
+   * @type {number}
+   */
+  #keptSwitches = 0;
+
+  /**
+   * The walk to the save point on this map: its tile, the frame the walk got there, whether it has stepped off and back
+   * on, and whether it is over for this visit; null when none has set off.
+   * @type {{x: number, y: number, arrivedAt: number, hasSteppedOff: boolean, isOver: boolean}|null}
+   */
+  #saveTrip = null;
 
   /**
    * The maps whose lock has been seen open, so that each opening is written down once.
@@ -504,8 +558,9 @@ class Brain
     if (config.build) this.#builder = new Builder(journal, config.archetypes);
 
     const walker = new Walker(this.#thumbs);
-    const knowhow = config.knowhow ?? { answers: [], boulders: [], gates: [], locks: [], maps: [] };
+    const knowhow = config.knowhow ?? { answers: [], boulders: [], gates: [], locks: [], maps: [], saves: [] };
     this.#locks = knowhow.locks;
+    this.#saves = knowhow.saves;
     this.#hints = new Hints(journal);
     this.#medic = new Medic(journal);
     this.#menus = new Menus(this.#thumbs, journal, config.fromSlot);
@@ -524,6 +579,8 @@ class Brain
     this.#tinker = new Tinker(this.#thumbs, new Walker(this.#thumbs), journal, onFieldWork, knowhow.gates);
     this.#slotter = new Slotter(journal);
     this.#pusher = new Pusher(this.#thumbs, new Walker(this.#thumbs), journal, onFieldWork, knowhow.boulders);
+    this.#lockWalker = new Walker(this.#thumbs);
+    this.#saveWalker = new Walker(this.#thumbs);
 
     // a puzzle's boulder is the pusher's to move: pressing on it to see what it does shoves it somewhere at random,
     // and one shove into a corner can leave the puzzle unsolvable until the map is left and come back to.
@@ -943,8 +1000,8 @@ class Brain
     // on the way out through a door, running or turning back, nothing else gets a look in until it is through.
     if (this.#explorer.isLeaving() && this.#explorer.update(1)) return 'leaving';
 
-    // a trip out to stand a locked floor's counted foes up again turns straight round on the map it stepped out to.
-    if (this.#headBackToLock()) return 'lock trip';
+    // a walk out of a boulder's room turns straight round on the map it stepped out to.
+    if (this.#headBackForReset()) return 'reset trip';
 
     // a map turned back from is only ever walked out of: a way out that got dropped is picked up again, rather than
     // exploring further into the place it decided to leave.
@@ -973,7 +1030,15 @@ class Brain
     // a floor that stays shut until enough of its counted foes are down gets those foes hunted before anything else on
     // it is looked at.
     const lock = this.#shutLock();
-    if (lock !== null && this.#fighter.hunt(lock.foes)) return 'lock hunt';
+    if (lock !== null && this.#fighter.hunt(lock.foes))
+    {
+      // a hunt ends whatever wait it broke off, and the next wait picks its tile afresh from wherever this one ends.
+      this.#lockSpot = null;
+      return 'lock hunt';
+    }
+
+    // progress a game over would take away gets kept at the save point, whenever the party stands on its map.
+    if (this.#goSave()) return 'save trip';
 
     // then everything on this map, and anywhere new.
     if (this.#explorer.update(1)) return 'explore';
@@ -988,9 +1053,12 @@ class Brain
     // then a puzzle's boulder that is not on its mark yet.
     if (this.#pusher.update()) return 'push';
 
-    // a locked floor with none of its counted foes left standing within reach gets built anew, rather than explored
-    // away from.
-    if (lock !== null && this.#startLockTrip(lock)) return 'lock trip';
+    // a boulder resting between tiles gets its room walked out of and back into, which builds it anew.
+    if (this.#startResetTrip()) return 'reset trip';
+
+    // a locked floor with none of its counted foes standing within reach waits by their spots for them to stand up
+    // again, rather than being explored away from.
+    if (lock !== null && this.#waitAtLock(lock)) return 'lock wait';
 
     // then going back the way it came, which may reveal something that changed.
     if (this.#explorer.update(2)) return 'explore again';
@@ -1027,35 +1095,167 @@ class Brain
   }
 
   /**
-   * Steps off a locked floor whose counted foes are all down or out of reach, which is the only way to stand them up
-   * again: none of them carries a respawn tag, so J-ABS brings them back only when the floor is built anew, and the
-   * count, a game variable, keeps across the trip. The door it came in by is the shortest way out and back.
-   * @param {{map: number, variable: number, needs: number}} lock The floor's lock.
-   * @returns {boolean} True if it is stepping out.
+   * Waits on a locked floor whose counted foes are all down or out of reach, at a tile by one of their spots. None of
+   * them carries a respawn tag, so CA's J-ABS default stands each one up again two minutes after it falls, with the
+   * party still on the floor; stepping off sooner gains nothing, since a respawn not yet due also keeps it down when
+   * the floor is built anew. The hunt comes before this every frame, so the first one to stand up again gets hunted.
+   * @param {{map: number, variable: number, needs: number, foes: number[]}} lock The floor's lock.
+   * @returns {boolean} True if it is waiting.
    */
-  #startLockTrip(lock)
+  #waitAtLock(lock)
   {
-    // a floor loaded into from a save has no door known to have been come in by.
-    if (this.#cameFrom === 0) return false;
+    if (this.#lockSpot === null && this.#pickLockSpot(lock) === false) return false;
 
-    const count = $gameVariables.value(lock.variable);
-    const reason = `steps out to map ${this.#cameFrom} so map ${lock.map}'s counted foes stand again, `
-      + `${count} of ${lock.needs} down`;
-    if (this.#explorer.leaveFor(this.#cameFrom, reason) === false) return false;
+    // walked there or held up on the way, it stands and waits either way.
+    this.#lockWalker.step();
 
-    this.#lockTrip = lock.map;
     return true;
   }
 
   /**
-   * Turns a trip out from a locked floor straight round, once it has stepped off that floor.
+   * Picks the tile a locked floor's wait is kept at: the nearest one at or beside a spot a counted foe stands up on,
+   * that the party can walk to, and sets off for it. The foes behind the lock have spots no walk reaches, so they are
+   * never picked.
+   * @param {{map: number, variable: number, needs: number, foes: number[]}} lock The floor's lock.
+   * @returns {boolean} True if there is a tile to wait at.
+   */
+  #pickLockSpot(lock)
+  {
+    const field = Cartographer.floodFrom($gamePlayer);
+    const tiles = lock.foes
+      .map(eventId => $dataMap.events[eventId])
+      .flatMap(({ x, y }) => [ { x, y }, ...Cartographer.Steps.map(step => ({ x: x + step.x, y: y + step.y })) ])
+      .map(({ x, y }) => ({ x, y, tile: field.get(Cartographer.keyOf(x, y)) }))
+      .filter(({ tile }) => tile !== undefined);
+    if (tiles.length === 0) return false;
+
+    // the nearest as the crow flies, since the spots stand close enough together for any of them to do.
+    const distanceTo = ({ x, y }) => $gameMap.distance($gamePlayer.x, $gamePlayer.y, x, y);
+    const [ nearest ] = tiles.sort((left, right) => distanceTo(left) - distanceTo(right));
+    this.#lockWalker.follow(Cartographer.routeTo(nearest.tile));
+    this.#lockSpot = { x: nearest.x, y: nearest.y };
+
+    const count = $gameVariables.value(lock.variable);
+    this.#journal.note(`waits at ${nearest.x},${nearest.y} for map ${lock.map}'s counted foes to stand up again, `
+      + `${count} of ${lock.needs} down.`);
+
+    return true;
+  }
+
+  /**
+   * Walks out of a map whose boulder came to rest between tiles, by the door it came in by, which is the shortest way
+   * out and back: the map is built anew on the way back in, and the boulder with it, where it started.
+   * @returns {boolean} True if it is walking out.
+   */
+  #startResetTrip()
+  {
+    // a map loaded into from a save has no door known to have been come in by.
+    if (this.#pusher.resetMap() !== this.#mapId || this.#cameFrom === 0) return false;
+
+    const reason = `walks out to map ${this.#cameFrom} and straight back, so map ${this.#mapId}'s boulder is built `
+      + 'again where it started';
+    if (this.#explorer.leaveFor(this.#cameFrom, reason) === false) return false;
+
+    this.#resetTrip = this.#mapId;
+    return true;
+  }
+
+  /**
+   * Walks onto the save point on this map when progress a game over would take away has been made since the last
+   * save. Stepping onto it is all a player does there: its page asks, and the answer to a save is always yes. A touch
+   * that sets nothing off gets one step off and back on, and after that the walk is over for this visit.
+   * @returns {boolean} True if it is walking to the save point or waiting on it.
+   */
+  #goSave()
+  {
+    const point = this.#saves.find(({ map }) => map === this.#mapId);
+    if (point === undefined || this.#switchesOn() <= this.#keptSwitches) return false;
+    if (this.#saveTrip === null) return this.#setOffToSave(point);
+    if (this.#saveTrip.isOver || this.#saveWalker.step() === 'walking') return this.#saveTrip.isOver === false;
+
+    // standing on it, the page gets a moment to go off before anything is made of it.
+    if (this.#saveTrip.arrivedAt === 0) this.#saveTrip.arrivedAt = Graphics.frameCount;
+    if (Graphics.frameCount - this.#saveTrip.arrivedAt < Brain.SaveWaitFrames) return true;
+
+    return this.#stepOffSave();
+  }
+
+  /**
+   * Sets off for the save point's tile, or calls the walk over for this visit when there is no way to it.
+   * @param {{map: number, event: number}} point The save point.
+   * @returns {boolean} True if it set off.
+   */
+  #setOffToSave(point)
+  {
+    const { x, y } = $dataMap.events[point.event];
+    const tile = Cartographer.floodFrom($gamePlayer)
+      .get(Cartographer.keyOf(x, y));
+    this.#saveTrip = { x, y, arrivedAt: 0, hasSteppedOff: false, isOver: tile === undefined };
+    if (tile === undefined) return false;
+
+    this.#saveWalker.follow(Cartographer.routeTo(tile));
+    this.#journal.note(`heads for the save point at ${x},${y}, to keep what has been done since the last save.`);
+
+    return true;
+  }
+
+  /**
+   * Steps off the save point and back on, once, for a touch that set nothing off; a second time over, the walk is over
+   * for this visit.
+   * @returns {boolean} True if it is stepping off and back on.
+   */
+  #stepOffSave()
+  {
+    const trip = this.#saveTrip;
+    const field = Cartographer.floodFrom($gamePlayer);
+    const off = Cartographer.Steps.map(step => ({ x: trip.x + step.x, y: trip.y + step.y }))
+      .find(({ x, y }) => field.has(Cartographer.keyOf(x, y)));
+
+    trip.isOver = trip.hasSteppedOff || off === undefined;
+    if (trip.isOver) return false;
+
+    trip.hasSteppedOff = true;
+    trip.arrivedAt = 0;
+    this.#journal.note('steps off the save point and back on.');
+    this.#saveWalker.follow([ off, { x: trip.x, y: trip.y } ]);
+
+    return true;
+  }
+
+  /**
+   * Counts the save points' switches that are on, each switch once.
+   * @returns {number}
+   */
+  #switchesOn()
+  {
+    const switchIds = new Set(this.#saves.flatMap(({ after }) => after));
+
+    return [ ...switchIds ].filter(switchId => $gameSwitches.value(switchId)).length;
+  }
+
+  /**
+   * Notices a save being made, or a reload going back to one. Either way, the switches on right now are the ones a
+   * game over goes back to, and any walk to the save point has done its job.
+   */
+  #watchSaves()
+  {
+    const count = $gameSystem.saveCount();
+    if (count === this.#saveCount) return;
+
+    this.#saveCount = count;
+    this.#keptSwitches = this.#switchesOn();
+    this.#saveTrip = null;
+  }
+
+  /**
+   * Turns a walk out of a boulder's room straight round, once it has stepped off that map.
    * @returns {boolean} True if it is heading back.
    */
-  #headBackToLock()
+  #headBackForReset()
   {
-    if (this.#lockTrip === 0 || this.#mapId === this.#lockTrip) return false;
+    if (this.#resetTrip === 0 || this.#mapId === this.#resetTrip) return false;
 
-    return this.#explorer.leaveFor(this.#lockTrip, `heads straight back to map ${this.#lockTrip} for its counted foes`);
+    return this.#explorer.leaveFor(this.#resetTrip, `heads straight back into map ${this.#resetTrip} for its boulder`);
   }
 
   /**
@@ -1231,6 +1431,10 @@ class Brain
     // a fall is watched for every frame: a partner can bring the fallen back faster than one look in thirty.
     this.#watchParty();
 
+    // so is a push playing out, and a save being made, since both happen while a page runs.
+    this.#pusher.watch();
+    this.#watchSaves();
+
     if (Graphics.frameCount % Brain.WatchEvery === 0)
     {
       this.#watchWorld();
@@ -1261,8 +1465,11 @@ class Brain
     this.#mapId = mapId;
     this.#cameFrom = previousMapId;
 
-    // arriving back on the floor a trip set out from ends the trip.
-    if (mapId === this.#lockTrip) this.#lockTrip = 0;
+    // arriving back on the map a walk out set out from ends the walk, and a new map ends any wait for its foes and
+    // any walk to a save point.
+    if (mapId === this.#resetTrip) this.#resetTrip = 0;
+    this.#lockSpot = null;
+    this.#saveTrip = null;
     this.#arrivedFleeing = this.#isFleeing;
     this.#isFleeing = false;
     this.#markProgress();
@@ -1559,6 +1766,7 @@ class Brain
     // a game over ends the game in memory, so what the bot remembers about the world goes with it.
     this.#mapId = 0;
     this.#explorer.rewind();
+    this.#pusher.rewind();
 
     // a zone run keeps trying for longer, since every game over there only costs the walk back in.
     const limit = this.#config.zone === '' ? Brain.GameOverLimit : Brain.ZoneGameOverLimit;

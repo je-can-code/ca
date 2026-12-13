@@ -178,7 +178,7 @@ const applyZone = options =>
     goalQuest: hasOwnGoal ? options.goalQuest : finish.quest ?? '',
     goalSwitch: hasOwnGoal ? options.goalSwitch : finish.switch ?? 0,
     knowhow: { answers: zone.answers ?? [], boulders: zone.boulders ?? [], gates: zone.gates ?? [],
-      locks: zone.locks ?? [], maps: zone.maps },
+      locks: zone.locks ?? [], maps: zone.maps, saves: zone.saves ?? [] },
   };
 };
 

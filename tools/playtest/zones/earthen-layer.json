@@ -12,7 +12,9 @@
     "Most monster spots on these floors are J-ABS enemy pools that roll again every time the map is built: a Foxglove spot can come up Nightshade (40), Hemlock (65) or Wolfsbane (100), and the Draconite, Whipper, Spooky, Living Box, Ghastroom, Whisperer and Golem spots climb as high as 100 to 120. Anything more than nine levels over the duo gets walked around.",
     "The ancient gate on map 167 (event 1) stays sealed until all four boulder puzzles are solved, one in each of the Reaches (maps 168 to 171). Each boulder moves one tile away from whoever presses on it and turns its switch on once it rests on its mark. Which boulder goes onto which mark is listed under boulders; the bot works out the pushes itself.",
     "Four more Spires (enemy 31, events 5 to 8) stand across the Northern Reaches' corridor on map 171, the only way the boulder can go, so the duo needs the Ukelele or a Time Bomb. The bot uses whichever it carries.",
-    "The Southern Reaches' boulder (map 170) goes west, past the foxglove monsters, because the two doors on its straight line open only once it has landed."
+    "The Southern Reaches' boulder (map 170) goes west, past the foxglove monsters, because the two doors on its straight line open only once it has landed.",
+    "Each Reach takes two steps. Its boulder landing turns its switch on (54, 56, 58, 60), which opens the door to its orb (events 1, 'switch 4west/east/south/north'), and touching the orb turns on 55, 57, 59 or 61. The floor-switch watcher on each Reach turns switch 62 on once all four orbs are on, and switch 62 is what the ancient gate's open page waits for; it sends the party to map 172 at 15,15.",
+    "The Save Platform on map 167 (event 16, at 9,9) is a touch save point, and saves names it with the eight Reach switches. A game over goes back to the last save, so whenever one of those switches has come on since the last save and the party stands on map 167, it steps onto the platform and saves."
   ],
   "ready": "earthen-layer",
   "maps": [ 164, 165, 166, 167, 168, 169, 170, 171, 172 ],
@@ -32,5 +34,8 @@
   "locks": [
     { "map": 166, "switch": 52, "variable": 1, "needs": 8, "foes": [ 10, 11, 12, 15, 16, 17, 18, 20, 21, 22 ] }
   ],
-  "gates": []
+  "gates": [],
+  "saves": [
+    { "map": 167, "event": 16, "after": [ 54, 55, 56, 57, 58, 59, 60, 61 ] }
+  ]
 }
