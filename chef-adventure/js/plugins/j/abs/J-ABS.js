@@ -5880,7 +5880,7 @@ var JABS_EnemyAI = class extends JABS_AI {
 			if (opening.length) return opening;
 		}
 		const usableSkills = this.filterFollowUpOnlySkills(user, castableSkills);
-		if (reckless && usableSkills.length === 0) {
+		if (reckless && this.hasNothingButBasicAttack(user, availableSkills)) {
 			Diagnostics.warn("J-ABS", "a battler with the \"reckless\" trait was found with no skills.", user);
 		}
 		if (cleanser) {
@@ -5902,6 +5902,20 @@ var JABS_EnemyAI = class extends JABS_AI {
 			return this.decideAttackAction(user, usableSkills);
 		}
 		return this.decideGenericAction(user, usableSkills);
+	}
+	/**
+	* Determines whether the only skill an ordinary decision could ever land on is the battler's basic attack.<br/>
+	* Skills saved for follow-ups are set aside, since they never come up any other way, and readiness plays no part:
+	* a skill on cooldown still belongs to the battler. The basic attack rides along in every pool the
+	* {@link JABS_AiManager} hands over, so it says nothing about the skills the battler was given.
+	* @param {JABS_Battler} user The battler whose skills are being judged.
+	* @param {number[]} availableSkills Every skill id the battler could pick from, its basic attack included.
+	* @returns {boolean}
+	*/
+	hasNothingButBasicAttack(user, availableSkills) {
+		const ordinarySkills = this.filterFollowUpOnlySkills(user, availableSkills);
+		const basicAttackSkillId = user.getEnemyBasicAttack();
+		return ordinarySkills.every((skillId) => skillId === basicAttackSkillId);
 	}
 	/**
 	* The tactical opening: a skill that follows up on a state the target carries, else one that cuts its cast.<br/>
