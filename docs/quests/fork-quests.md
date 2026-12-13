@@ -102,6 +102,31 @@ to prove his mettle to... some random child who unexpectedly knows shit is ridic
   3,800 AP by level 10, 5,100 by 20, 7,350 by 50 and 12,000 by the end. So a one-class player masters a trunk
   around level 10, while a player rotating all three trunks can reach level 50 with none mastered, and that
   second player is exactly who the pointer exists for.
+- **Recalculated (2026-12-13), superseding the AP figures above.** Jeremy doubted them: "I have a hard time believing
+  that if you can hit 10 with a mastered trunk that you could hit 50 with no trunk mastered." He asked for a run that
+  goes "precisely where you need to go and kill everything in your way without stopping to farm (as in empty the
+  map)": the story beats from [the main scenario walk](../main-scenario-walk.md), the shortest door path between them,
+  every map on the way emptied once, and the 48 superbosses and elites standing ten or more levels above their own
+  map's crowd left alone. On the flat `<ap:3>` every enemy paid then, a one-class Rupert mastered Fate around level 48
+  and the other two trunks around level 60, so Jeremy tiered enemy AP the same day: T1 5, T2 8, T3 12, T4 18, T5 25,
+  and 250 for every Named foe. Rupert's trunk AP on the tiers, counted from the inn's mirror, wearing no AP charms:
+
+  | Rupert's level | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 99 |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | Trunk AP | 741 | 955 | 2,740 | 4,970 | 6,163 | 8,367 | 11,279 | 19,442 |
+
+  The chapters end with Rupert at level 10 (763 AP), 30 (2,932), 66 (11,135), 98 (19,406) and 116 (23,113). So a
+  one-class player masters Fate (2,500) around level 29, late in chapter 2, the other two trunks (3,250) around level
+  32, early in chapter 3, and a first fork (10,000) around level 63, still in chapter 3. The story bosses spawn by
+  script, so the run never meets them and their 250 apiece comes on top. The Pupil's charms (Armors 139-142, +50% to
+  +400% AP, crafted at Accessorizing) multiply all of it for a player who makes them. Kill XP comes from
+  J-Level-Flat's table, which ignores the row's exp and pays up to 1,000 for a foe fifteen levels up, while AP per
+  kill caps at 2x; chapter 2's crowd sits around level 25, so levels 10 to 20 go by for about 200 AP. Jerald's time
+  frame, chapter 1, is when the trunk holds 0 to about 750 AP. The costs above stand but not the reason given for
+  them: AP doesn't run in parallel here.
+  J-Classes-Aptitude runs with `buy-class-skills` on, so a class banks its own AP and masters once every skill it
+  sells is bought, which costs the sum of its rows: 3,250 for the Strategist and the Debilitator, 2,500 for Fate,
+  10,000 for each fork, and 79,000 for all ten of Rupert's classes.
 
 | Trunk | id | Forks (id) |
 |---|---:|---|
@@ -242,6 +267,13 @@ place."
 finishes the trunk, and the 12-13 direction above puts Rupert's forks in Jerald's time frame. The Volcanis rescue
 below is out.
 
+**Decided (2026-12-13): Rupert burns mushrooms for Alice.** He walks up to Alice, the Withered Thorn's alchemy
+acolyte, and tells her he is Lavos, before the quest has unlocked it. Then he burns down 20 Fungrowths (row 311,
+levels 10 to 12, all over the Forest of Dreams), which take double damage from fire, the only foe around that level
+that does. One Slay step, then he reports back to an alchemist who has just heard a man brag about incinerating a
+forest's worth of ingredients. Jeremy: "Yes Lavos burning mushrooms". The Fungrowths are also Equilibrium's proposed
+Entropy half; two of Jerald's forks already share the Bandit.
+
 **Proposed (2026-11-06), waiting on Jeremy's read:** Volcanis is the one place Jerald is useless. He's weak
 to heat and complains the whole way through, so it's Rupert's moment. The someone is Leo, who the main story
 already rescues once in the Forlorn Basin, and whose shipped line is "Can you folks not treat me like I'm
@@ -297,7 +329,12 @@ steps. Then he walks back into the inn and reports the tally to the bandito as i
 bandito answers with the first line he already ships with (`Map028` ev7): "What the fuck is your problem?" Jeremy:
 "Lmao that is ridiculous but fitting- perfectly balanced number of kills as the balanced world intended."
 
-**Open:** which two creatures, and where.
+**Proposed (2026-12-13), not yet confirmed:** Dryads (row 321, level 11) for Life and Fungrowths (row 311, levels
+10 to 12) for Entropy, the two equations Rebalance switches between. Both are all over the Forest of Dreams, well
+over a hundred of each. The first pitch, Will 'o' Wisps and Polliwogs on the Mines' Ground Level, sat at levels 7
+and 8, too low for a one-class player who masters the trunk around level 10. That figure came from the AP math the
+recalculation under How a fork unlocks corrected: on the tiers, the trunk masters around level 29 to 32, so this
+pair's levels need a second look too.
 
 ### Melufa (16), The Architect (17), RNGesus (22), Hexagonal (23)
 

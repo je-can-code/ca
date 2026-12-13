@@ -3228,18 +3228,12 @@
   },
   {
     "id": 139,
-    "name": "",
-    "note": "",
-    "description": "",
-    "iconIndex": 0,
-    "traits": [
-      {
-        "code": 22,
-        "dataId": 1,
-        "value": 0
-      }
-    ],
-    "etypeId": 2,
+    "name": "Pupil's Practice",
+    "note": "\u003captMultiplier:50\u003e",
+    "description": "A dog-eared workbook, every answer erased twice.\nAP earned is increased by 50%.",
+    "iconIndex": 1670,
+    "traits": [],
+    "etypeId": 5,
     "params": [
       0,
       0,
@@ -3251,22 +3245,16 @@
       0
     ],
     "price": 0,
-    "atypeId": 0
+    "atypeId": 1
   },
   {
     "id": 140,
-    "name": "",
-    "note": "",
-    "description": "",
-    "iconIndex": 0,
-    "traits": [
-      {
-        "code": 22,
-        "dataId": 1,
-        "value": 0
-      }
-    ],
-    "etypeId": 2,
+    "name": "Pupil's Study",
+    "note": "\u003captMultiplier:100\u003e",
+    "description": "A study guide highlighted until nothing stands out.\nAP earned is increased by 100%.",
+    "iconIndex": 1672,
+    "traits": [],
+    "etypeId": 5,
     "params": [
       0,
       0,
@@ -3278,22 +3266,16 @@
       0
     ],
     "price": 0,
-    "atypeId": 0
+    "atypeId": 1
   },
   {
     "id": 141,
-    "name": "",
-    "note": "",
-    "description": "",
-    "iconIndex": 0,
-    "traits": [
-      {
-        "code": 22,
-        "dataId": 1,
-        "value": 0
-      }
-    ],
-    "etypeId": 2,
+    "name": "Pupil's Grind",
+    "note": "\u003captMultiplier:200\u003e",
+    "description": "Drills nobody has ever finished. Filled out anyway.\nAP earned is increased by 200%.",
+    "iconIndex": 1669,
+    "traits": [],
+    "etypeId": 5,
     "params": [
       0,
       0,
@@ -3305,22 +3287,16 @@
       0
     ],
     "price": 0,
-    "atypeId": 0
+    "atypeId": 1
   },
   {
     "id": 142,
-    "name": "",
-    "note": "",
-    "description": "",
-    "iconIndex": 0,
-    "traits": [
-      {
-        "code": 22,
-        "dataId": 1,
-        "value": 0
-      }
-    ],
-    "etypeId": 2,
+    "name": "Pupil's Bender",
+    "note": "\u003captMultiplier:400\u003e",
+    "description": "Crammed in one sleepless night. Ask how much, not what.\nAP earned is increased by 400%.",
+    "iconIndex": 1671,
+    "traits": [],
+    "etypeId": 5,
     "params": [
       0,
       0,
@@ -3332,7 +3308,7 @@
       0
     ],
     "price": 0,
-    "atypeId": 0
+    "atypeId": 1
   },
   {
     "id": 143,

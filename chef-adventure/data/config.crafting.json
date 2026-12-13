@@ -40343,6 +40343,298 @@
       "tier": 4
     },
     {
+      "key": "a-extra-pupil-1",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 116,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 501,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 6,
+          "categories": [
+            "paper"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "clover"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "pills"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 139,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 1
+    },
+    {
+      "key": "a-extra-pupil-2",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 116,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 502,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 8,
+          "categories": [
+            "paper"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "clover"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "pills"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 3,
+          "categories": [
+            "dust"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 140,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 2
+    },
+    {
+      "key": "a-extra-pupil-3",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 116,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 503,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 10,
+          "categories": [
+            "paper"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "clover"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "pills"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 3,
+          "categories": [
+            "dust"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 141,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 3
+    },
+    {
+      "key": "a-extra-pupil-4",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "survive-extra"
+      ],
+      "tools": [
+        {
+          "id": 114,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 116,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 504,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 12,
+          "categories": [
+            "paper"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "clover"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 2,
+          "categories": [
+            "pills"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "a",
+          "count": 3,
+          "categories": [
+            "dust"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 142,
+          "type": "a",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 4
+    },
+    {
       "key": "mat-coremata-up-1",
       "name": "",
       "iconIndex": -1,
