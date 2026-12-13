@@ -2424,7 +2424,10 @@ Game_CharacterBase.prototype._pixelCheckHorizontalAtNewYRow = function(yCurrent,
 * front triggers on contact with either blocked axis, even while wall-sliding continues
 * successfully along the other axis - see the wall-sliding comment inline for why "moved
 * successfully via sliding" and "touched a blocked axis" are independent outcomes, not mutually
-* exclusive ones.
+* exclusive ones.<br/>
+* Whether or not the character moves, it ends up facing the nearest cardinal toward the angle,
+* the same way the base engine turns a character whose straight step was refused. A push that
+* goes nowhere is how a player turns to face a person or a door they are already pressed against.
 * @param {number} angleDegrees The angle in degrees (0–360, clockwise from right).
 * @param {number=} speed The movement speed in tile units; defaults to distancePerFrame.
 * @returns {boolean} True if the character moved, false if blocked.
@@ -2436,6 +2439,7 @@ Game_CharacterBase.prototype.vectorMoveByAngle = function(angleDegrees, speed = 
 	let dy = Math.sin(radians) * speed;
 	if (Math.abs(dx) < noiseEpsilon) dx = 0;
 	if (Math.abs(dy) < noiseEpsilon) dy = 0;
+	const facing = this.angleToNearestDirection(angleDegrees);
 	const prevX = this.x;
 	const prevY = this.y;
 	const radius = this.getEffectiveRadius();
@@ -2462,6 +2466,7 @@ Game_CharacterBase.prototype.vectorMoveByAngle = function(angleDegrees, speed = 
 	const finalDx = canMoveX ? dx : 0;
 	const finalDy = canMoveY ? dy : 0;
 	if (finalDx === 0 && finalDy === 0) {
+		this.setDirection(facing);
 		return false;
 	}
 	if (dx !== 0 && canMoveX === false) {
@@ -2479,6 +2484,7 @@ Game_CharacterBase.prototype.vectorMoveByAngle = function(angleDegrees, speed = 
 		this.setY(prevY);
 		this.setRealX(this.x);
 		this.setRealY(this.y);
+		this.setDirection(facing);
 		return false;
 	}
 	this.setMovedThisFrame(true);
@@ -2486,7 +2492,7 @@ Game_CharacterBase.prototype.vectorMoveByAngle = function(angleDegrees, speed = 
 	this.setRealY(this.y);
 	this.modMoveDistance(speed);
 	this.updatePixelStepping();
-	this.setDirection(this.angleToNearestDirection(angleDegrees));
+	this.setDirection(facing);
 	return true;
 };
 /**
