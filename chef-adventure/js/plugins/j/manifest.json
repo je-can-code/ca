@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generatedBy": "rmmz-plugins src/build-tools/generate-manifest.js - generated, never edit by hand",
   "files": {
-    "abs/J-ABS.js": "f8a918150a32577c8ac067f8749b2ef5eb8fd65bce295fdc2e0088f10d779611",
+    "abs/J-ABS.js": "fff8cd16f41f56647ee49b02967df8262b9600c6b0c079d08d2f4403ed1aac68",
     "abs/ext/J-ABS-AllyAI.js": "5b35548de052d59bd0fcbcabf052cc7201e71ac3d8fce4abc03c7d343257a528",
     "abs/ext/J-ABS-Boss.js": "8cc6b9a5b6defeab84fc886ed507d92b6ba9fc03bd99f8012651c6597f5ed47a",
     "abs/ext/J-ABS-Charge.js": "2d7d5bddab9327c8d47194fba3b241fbba0a280b83fb7e1a6c56011e2c62c1ff",

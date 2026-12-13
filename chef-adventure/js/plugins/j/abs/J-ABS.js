@@ -5913,9 +5913,10 @@ var JABS_EnemyAI = class extends JABS_AI {
 	* @returns {boolean}
 	*/
 	hasNothingButBasicAttack(user, availableSkills) {
-		const ordinarySkills = this.filterFollowUpOnlySkills(user, availableSkills);
 		const basicAttackSkillId = user.getEnemyBasicAttack();
-		return ordinarySkills.every((skillId) => skillId === basicAttackSkillId);
+		const ownSkills = availableSkills.filter((skillId) => skillId !== basicAttackSkillId);
+		const ordinarySkills = this.filterFollowUpOnlySkills(user, ownSkills);
+		return ordinarySkills.length === 0;
 	}
 	/**
 	* The tactical opening: a skill that follows up on a state the target carries, else one that cuts its cast.<br/>
