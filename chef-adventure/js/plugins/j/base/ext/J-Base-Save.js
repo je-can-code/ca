@@ -1951,11 +1951,20 @@ SerializableRegistry.register(Game_Map, {
 *
 * It has to be a transient rather than nothing at all, because `_j` on an event holds `JABS_Timer`s
 * - a type deliberately left unregistered - and the encoder would refuse to write them.
+*
+* **A parallel page's interpreter is written, the way `Game_CommonEvent` writes its own.** The engine
+* hands an event its `Game_Interpreter` in `setupPageSettings` when the active page is parallel, and
+* `updateParallel` only ever runs the one the event already holds; `refresh` builds a new one only when
+* the page changes. An interpreter dropped from the file would therefore leave a restored parallel
+* page showing but never running again, in any install that does not rebuild the map on load. Typed,
+* it comes back mid-run, exactly where the save caught it. It is also invisible to a seed, which is
+* why only a save on a map with a live parallel page ever reached it.
 */
 SerializableRegistry.register(Game_Event, {
 	id: "game-event",
 	aliases: ["Game_Event"],
-	transients: { _j: (event) => event._j }
+	transients: { _j: (event) => event._j },
+	typed: { _interpreter: Game_Interpreter }
 });
 /**
 * One parallel or autorun common event. Holds an interpreter while running.
