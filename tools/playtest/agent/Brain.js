@@ -53,6 +53,14 @@ class Brain
   static GameOverLimit = 3;
 
   /**
+   * How many game overs a zone run takes before the bot stops trying. A zone's last save can lie outside it, as the
+   * Earthen Layer's does, so every game over costs the walk back in and meets maps whose enemy pools have rolled
+   * again. Trying again is what a player does there, and the clock still ends the run.
+   * @type {number}
+   */
+  static ZoneGameOverLimit = 10;
+
+  /**
    * How many frames to wait after arriving on a map before taking its picture, so that it has faded in.
    * @type {number}
    */
@@ -804,6 +812,9 @@ class Brain
     if (this.#explorer.isClosedWay(this.#mapId) && this.#cameFrom !== 0
       && this.#explorer.leaveFor(this.#cameFrom, `still heading back from map ${this.#mapId}`)) return;
 
+    // a reload that put the party back outside its zone walks it back in, the way it first came.
+    if (this.#explorer.headBackToZone()) return;
+
     // something it will not fight coming after it is something to run from.
     if (this.#runFromChaser()) return;
 
@@ -948,13 +959,21 @@ class Brain
 
   /**
    * Turns back from a map: closes the way in until the leader reaches the level the odds name, and heads out the
-   * door to the map it came from. With no door off the map in reach, the run is over, cornered.
+   * door to the map it came from. With no door off the map in reach, the run is over, cornered. A zone map is never
+   * turned back from: the zone is the job and its way on runs through every one of its maps, so whatever made this
+   * one look hopeless, a named monster's warning included, gets walked around like any enemy it will not fight.
    * @param {number} mapId The map being turned back from.
    * @param {number} previousMapId The map to head back to.
-   * @param {string} why Why, for the journal if it comes to being cornered.
+   * @param {string} why Why, for the journal.
    */
   #turnBack(mapId, previousMapId, why)
   {
+    if (this.#explorer.isZoneMap(mapId))
+    {
+      this.#journal.note(`stays on map ${mapId}, part of the zone, though ${why}`);
+      return;
+    }
+
     const level = this.#odds.reopenLevel();
     this.#explorer.closeWay(mapId, level);
     const reason = `heads back to map ${previousMapId}, with map ${mapId} closed until level ${level}`;
@@ -1250,7 +1269,9 @@ class Brain
     this.#mapId = 0;
     this.#explorer.rewind();
 
-    if (this.#gameOvers >= Brain.GameOverLimit)
+    // a zone run keeps trying for longer, since every game over there only costs the walk back in.
+    const limit = this.#config.zone === '' ? Brain.GameOverLimit : Brain.ZoneGameOverLimit;
+    if (this.#gameOvers >= limit)
     {
       this.#finish('gave up', `${this.#gameOvers} game overs`);
     }

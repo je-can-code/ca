@@ -39,6 +39,22 @@ class Fighter
   static EngageWalk = 12;
 
   /**
+   * How much nearer, in tiles, another enemy has to be before the bot turns from the one it is already fighting.
+   * Two enemies at much the same distance otherwise trade places a frame at a time: a route round a wall can lead
+   * away from the nearest and towards the next, and the bot spends the whole fight changing its mind instead of
+   * swinging.
+   * @type {number}
+   */
+  static SwitchMargin = 2;
+
+  /**
+   * How long an enemy with no way to it at all is left be, in frames, before it is looked at again. Long enough for
+   * the ones that can be reached to get a look in, short enough that a door opening is noticed.
+   * @type {number}
+   */
+  static UnreachableFrames = 600;
+
+  /**
    * How many frames a route to a moving target stays worth following before it gets worked out again.
    * @type {number}
    */
@@ -134,6 +150,12 @@ class Fighter
   #foe = null;
 
   /**
+   * The enemies with no way to them, each with the frame until which it is left be.
+   * @type {Map<JABS_Battler, number>}
+   */
+  #unreachableUntil = new Map();
+
+  /**
    * How many frames the current route has been followed.
    * @type {number}
    */
@@ -205,6 +227,7 @@ class Fighter
   onMapEntered()
   {
     this.#foe = null;
+    this.#unreachableUntil.clear();
     this.#chaser = null;
     this.#routeAge = 0;
     this.#sidesteppingFor = 0;
@@ -462,6 +485,11 @@ class Fighter
       {
         // nothing was decided on, so the next look at this fight has to start from scratch.
         this.#routeAge = 0;
+
+        // one with no way to it at all is left be for a while, so the nearest enemy behind a wall or a shut door
+        // never keeps the bot from the ones it can reach.
+        if (route === null) this.#unreachableUntil.set(foe, Graphics.frameCount + Fighter.UnreachableFrames);
+
         return false;
       }
 
@@ -484,6 +512,21 @@ class Fighter
     this.#kills += 1;
     this.#journal.note(`defeats: ${this.#foe.getBattler().name()}`);
     this.#foe = null;
+  }
+
+  /**
+   * Picks who to fight from the enemies near enough: the nearest, unless the one already being fought is within
+   * the switch margin of it, in which case the bot keeps at the fight it is in.
+   * @param {{foe: JABS_Battler, distance: number}[]} nearby The enemies near enough, nearest first.
+   * @returns {{foe: JABS_Battler, distance: number}}
+   */
+  #pick(nearby)
+  {
+    const [ nearest ] = nearby;
+    const current = nearby.find(({ foe }) => foe === this.#foe);
+    if (current === undefined) return nearest;
+
+    return current.distance - nearest.distance < Fighter.SwitchMargin ? current : nearest;
   }
 
   /**
@@ -528,11 +571,13 @@ class Fighter
       .filter(({ distance }) => distance <= range)
       // anything too far over the party gets walked past, and is sized up the first time it comes near.
       .filter(({ foe }) => this.#odds.judge(foe))
+      // and anything found to have no way to it gets left be for a while.
+      .filter(({ foe }) => (this.#unreachableUntil.get(foe) ?? 0) <= Graphics.frameCount)
       .sort((left, right) => left.distance - right.distance);
 
     if (nearby.length === 0) return false;
 
-    const [ { foe, distance } ] = nearby;
+    const { foe, distance } = this.#pick(nearby);
     this.#trackFoe(foe);
 
     const skill = this.#mainhandSkillOf(me);

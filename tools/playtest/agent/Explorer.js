@@ -182,12 +182,19 @@ class Explorer
   #zone = new Set();
 
   /**
-   * Whether the party has stood in its zone yet. From then on every door out of the zone stays shut, running
-   * included: the job is this area, and a chase run out of it ends with the bot exploring somewhere it was never
-   * asked to be.
+   * Whether the party has stood in its zone yet. From then on the zone is where it belongs: every door out of a
+   * zone map stays shut, running included, and wherever a game over's reload puts it outside, it walks back in by
+   * the trail it first came in on.
    * @type {boolean}
    */
-  #isInZone = false;
+  #hasReachedZone = false;
+
+  /**
+   * The maps walked through on the way to the zone the first time, in order, ending with the first zone map stood
+   * in. It is the way back in from wherever a reload puts the party.
+   * @type {number[]}
+   */
+  #trail = [];
 
   /**
    * What the game has said about which way to go, which decides between doors that are otherwise as good as each
@@ -491,8 +498,11 @@ class Explorer
    */
   onMapEntered(mapId)
   {
-    // the first step inside the zone is the one that shuts every door out of it.
-    if (this.#zone.has(mapId)) this.#isInZone = true;
+    // until the zone is reached, every map walked through is the trail back to it, the zone's own first map included.
+    if (this.#zone.size > 0 && this.#hasReachedZone === false) this.#trail.push(mapId);
+
+    // the first step inside the zone is the one that makes it home.
+    if (this.#zone.has(mapId)) this.#hasReachedZone = true;
 
     this.#visited.add(mapId);
     this.#target = null;
@@ -681,16 +691,49 @@ class Explorer
   }
 
   /**
-   * Determines whether a door leads out of the zone the party is confined to, once it has stood inside it. Unlike a
-   * map turned back from, which a chase may still run into, nothing ever goes through one of these: a chase run out
-   * of the zone leaves the job there half done, and the bot comes back to whatever chased it out.
+   * Determines whether a door leads out of the zone from a map inside it. Unlike a map turned back from, which a
+   * chase may still run into, nothing ever goes through one of these: a chase run out of the zone leaves the job
+   * there half done, and the bot comes back to whatever chased it out. Outside the zone no door counts, so a reload
+   * that puts the party back on the way in never shuts it out.
    * @param {number} destination The map the door leads to, or 0 if it is not a door.
    * @returns {boolean}
    */
   #isOutOfZone(destination)
   {
     // 0 is not a door, so it never counts.
-    return this.#isInZone && destination !== 0 && this.#zone.has(destination) === false;
+    return this.isZoneMap($gameMap.mapId()) && destination !== 0 && this.isZoneMap(destination) === false;
+  }
+
+  /**
+   * Determines whether a map is part of the zone the run is confined to.
+   * @param {number} mapId The map to ask about.
+   * @returns {boolean}
+   */
+  isZoneMap(mapId)
+  {
+    return this.#zone.has(mapId);
+  }
+
+  /**
+   * Heads back into the zone from outside it, which only a game over's reload ever leaves the party: out the door
+   * to the map after this one on the trail it first walked in by.
+   * @returns {boolean} True if it is heading back in.
+   */
+  headBackToZone()
+  {
+    // there is nothing to head back to before the zone is reached, and nothing to do from inside it.
+    const mapId = $gameMap.mapId();
+    if (this.#hasReachedZone === false || this.isZoneMap(mapId)) return false;
+
+    // the last time the trail passed through here is the one closest to the zone; off the trail, there is no way
+    // back it knows of.
+    const step = this.#trail.lastIndexOf(mapId);
+    if (step === -1) return false;
+
+    // the trail ends on a zone map and this map is not one, so a next step always exists.
+    const nextMapId = this.#trail[step + 1];
+
+    return this.leaveFor(nextMapId, `heads back into the zone by way of map ${nextMapId}`);
   }
 
   /**
