@@ -12,6 +12,7 @@ import Menus from './Menus.js';
 import Odds from './Odds.js';
 import Pusher from './Pusher.js';
 import Reflexes from './Reflexes.js';
+import Slotter from './Slotter.js';
 import Talker from './Talker.js';
 import Thumbs from './Thumbs.js';
 import Tinker from './Tinker.js';
@@ -89,6 +90,14 @@ class Brain
    * @type {number}
    */
   static StuckFrames = 5400;
+
+  /**
+   * How long a patient run goes with nothing changing before it is called stuck anyway, in frames: ten minutes. That
+   * is long enough to wait out a long scene or several rounds of the 120-second respawn, and short of the three and a
+   * half hours one pilot spent stepping out of a single Foxglove's attacks.
+   * @type {number}
+   */
+  static PatientStuckFrames = 36000;
 
   /**
    * How many other maps a map's doors have to lead to for it to count as a crossroads. Every route crosses a
@@ -405,6 +414,12 @@ class Brain
   #tinker;
 
   /**
+   * The part that fills the party's empty skill slots from the game's own assign screen.
+   * @type {Slotter}
+   */
+  #slotter;
+
+  /**
    * The part that pushes a puzzle's boulder onto its mark.
    * @type {Pusher}
    */
@@ -440,6 +455,7 @@ class Brain
     // field work walks routes of its own, so that a walk the explorer left behind never gets taken over halfway.
     const onFieldWork = () => this.#onFieldWork();
     this.#tinker = new Tinker(this.#thumbs, new Walker(this.#thumbs), journal, onFieldWork, knowhow.gates);
+    this.#slotter = new Slotter(journal);
     this.#pusher = new Pusher(this.#thumbs, new Walker(this.#thumbs), journal, onFieldWork, knowhow.boulders);
 
     // a puzzle's boulder is the pusher's to move: pressing on it to see what it does shoves it somewhere at random,
@@ -800,6 +816,9 @@ class Brain
    */
   #decide()
   {
+    // a new class or weapon can change what the assign screen offers, so empty slots get filled before anything else.
+    this.#slotter.update();
+
     // whatever nearby it will not fight gets a berth on every route worked out this frame.
     const threats = this.#fighter.threats();
     this.#explorer.keepClearOf(threats);
@@ -817,6 +836,9 @@ class Brain
 
     // something it will not fight coming after it is something to run from.
     if (this.#runFromChaser()) return;
+
+    // pinned by something it has no way to, it gets out of that thing's reach, since dodging it forever wins nothing.
+    if (this.#fighter.stepOutOfReach()) return;
 
     // a partner down gets brought back as soon as nothing is fighting.
     if (this.#medic.update(this.#isInFight() === false)) return;
@@ -1194,7 +1216,9 @@ class Brain
       this.#explorer.refuseTarget();
     }
 
-    if (idleFrames >= Brain.StuckFrames && this.#config.patient === false)
+    // a patient run waits out long scenes and respawns, but not forever.
+    const limit = this.#config.patient ? Brain.PatientStuckFrames : Brain.StuckFrames;
+    if (idleFrames >= limit)
     {
       this.#finish('stuck', `nothing changed for ${Journal.formatFrames(idleFrames)}; ${Eyes.situation()}`);
     }
@@ -1407,7 +1431,9 @@ class Brain
   }
 
   /**
-   * Determines whether any enemy on the map is in a fight with the party right now.
+   * Determines whether any enemy on the map is in a fight with the party right now. One the bot has no way to does not
+   * count: there is no fighting it, only getting out of its reach, and a partner down would otherwise stay down for as
+   * long as it keeps attacking.
    * @returns {boolean}
    */
   #isInFight()
@@ -1415,7 +1441,7 @@ class Brain
     const me = $jabsEngine.getPlayer1();
 
     return JABS_AiManager.getOpposingBattlers(me)
-      .some(foe => foe.isEngaged());
+      .some(foe => foe.isEngaged() && this.#fighter.isUnreachable(foe) === false);
   }
 
   /**
@@ -1537,6 +1563,7 @@ class Brain
       zone: this.#config.zone,
       checkpoint: this.#config.checkpoint,
       fieldWork: [ ...this.#tinker.report(), ...this.#pusher.report() ],
+      slotted: this.#slotter.report(),
       gameTime: Journal.formatFrames(this.#gameFrames()),
       realSeconds: Math.round((Date.now() - this.#startedAt) / 1000),
       frames: this.#gameFrames(),

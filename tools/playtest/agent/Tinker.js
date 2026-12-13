@@ -424,14 +424,17 @@ class Tinker
     const strict = battler.getBattler()
       .strictElements();
 
+    // J-Elem hands a battler with no strict tags every element there is, so only a shorter list makes a wall of it.
+    const isWall = new Set(strict).size < $dataSystem.elements.length;
+
     const tool = this.#toolsInBag()
       .find(({ skill }) =>
       {
         // a post answers only to the rope made for it.
         if (key !== null) return skill.jabsGapClose === key;
 
-        // a wall answers to any tool dealing an element it can be hurt by.
-        return strict.includes(skill.damage.elementId);
+        // a wall answers to any tool dealing an element it can be hurt by; anything else is no wall at all.
+        return isWall && strict.includes(skill.damage.elementId);
       });
 
     return tool === undefined ? null : tool;

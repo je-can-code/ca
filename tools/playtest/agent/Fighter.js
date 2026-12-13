@@ -2,6 +2,7 @@
 import Cartographer from './Cartographer.js';
 import Eyes from './Eyes.js';
 import Odds from './Odds.js';
+import Slotter from './Slotter.js';
 import Thumbs from './Thumbs.js';
 
 /**
@@ -53,6 +54,31 @@ class Fighter
    * @type {number}
    */
   static UnreachableFrames = 600;
+
+  /**
+   * How close, in tiles, an enemy with no way to it has to be to count as pinning the bot, and so how far the bot
+   * walks off to get out of its reach. It is past the engage range, and past the reach of the spit and lash attacks
+   * the pilots were pinned by.
+   * @type {number}
+   */
+  static PinnedRange = 8;
+
+  /**
+   * The slot the mainhand swings from, and the input that swings it.
+   * @type {{slot: string, button: string}}
+   */
+  static Mainhand = { slot: 'Main', button: 'ok' };
+
+  /**
+   * The combat slots, each with the input that casts what it holds, in the order they are tried.
+   * @type {{slot: string, button: string}[]}
+   */
+  static CombatButtons = [
+    { slot: 'CombatSkill1', button: 'combat-skill-1' },
+    { slot: 'CombatSkill2', button: 'combat-skill-2' },
+    { slot: 'CombatSkill3', button: 'combat-skill-3' },
+    { slot: 'CombatSkill4', button: 'combat-skill-4' },
+  ];
 
   /**
    * How many frames a route to a moving target stays worth following before it gets worked out again.
@@ -154,6 +180,24 @@ class Fighter
    * @type {Map<JABS_Battler, number>}
    */
   #unreachableUntil = new Map();
+
+  /**
+   * The names of whatever last pinned the bot, which says when a new pin starts, for the journal.
+   * @type {string}
+   */
+  #pinnedBy = '';
+
+  /**
+   * The frame the bot was last walking out of a pin, so the same pin coming and going is not news.
+   * @type {number}
+   */
+  #pinnedAt = 0;
+
+  /**
+   * How many frames the way out of reach has been followed.
+   * @type {number}
+   */
+  #retreatAge = 0;
 
   /**
    * How many frames the current route has been followed.
@@ -292,6 +336,65 @@ class Fighter
   }
 
   /**
+   * Determines whether an enemy was found to have no way to it, and is still being left be for it.
+   * @param {JABS_Battler} foe The enemy to ask about.
+   * @returns {boolean}
+   */
+  isUnreachable(foe)
+  {
+    return (this.#unreachableUntil.get(foe) ?? 0) > Graphics.frameCount;
+  }
+
+  /**
+   * Walks out of reach of whatever has the bot pinned: an enemy in a fight with it, close enough to keep hitting it,
+   * and with no way to it. There is nothing to do about such an enemy but leave, since stepping out of its every
+   * attack wins nothing, and a partner down stays down for as long as the fight goes on.
+   * @returns {boolean} True if it is walking away this frame.
+   */
+  stepOutOfReach()
+  {
+    const me = $jabsEngine.getPlayer1();
+    const pinning = this.#foesOf(me)
+      .filter(foe => foe.isEngaged() && this.isUnreachable(foe) && this.#distanceTo(me, foe) < Fighter.PinnedRange);
+
+    if (pinning.length === 0)
+    {
+      this.#retreatAge = 0;
+      return false;
+    }
+
+    // a fresh way out every so often, since whatever pins it may move as the bot does.
+    this.#retreatAge += 1;
+    if (this.#retreatAge >= Fighter.RouteLifetime || this.#retreatAge === 1)
+    {
+      this.#retreatAge = 1;
+
+      const route = this.#routeOutOfReach(me, pinning);
+      if (route === null)
+      {
+        this.#retreatAge = 0;
+        return false;
+      }
+
+      // a new pin gets a line; every step of the walk away does not, and neither does the same pin coming and going
+      // as the bot crosses back and forth over the edge of its reach.
+      const names = pinning.map(foe => foe.getBattler()
+        .name())
+        .join(', ');
+      const isNews = names !== this.#pinnedBy || Graphics.frameCount - this.#pinnedAt >= Fighter.UnreachableFrames;
+      if (isNews) this.#journal.note(`steps out of reach of: ${names}, with no way to fight back`);
+
+      this.#pinnedBy = names;
+      this.#pinnedAt = Graphics.frameCount;
+      this.#walker.follow(route);
+    }
+
+    this.#walker.step();
+
+    return true;
+  }
+
+  /**
    * Gets how many enemies have been finished off so far.
    * @returns {number}
    */
@@ -362,12 +465,46 @@ class Fighter
   }
 
   /**
-   * Takes a swing, turning to face the target first if the skill cares about facing.
+   * Casts the first combat skill that does harm, reaches the target, has cooled down, and can be paid for, the way a
+   * player leads with the big hit and swings the mainhand while it cools down. Skills that only help are left to a
+   * player who knows when they are worth it.
    * @param {JABS_Battler} me The battler being played.
    * @param {JABS_Battler} foe The target.
-   * @param {RPG_Skill} skill The skill the mainhand holds.
+   * @param {number} distance How far away the target is, in tiles.
+   * @returns {boolean} True if a skill is being used on the target this frame.
    */
-  #strike(me, foe, skill)
+  #castSkill(me, foe, distance)
+  {
+    const actor = me.getBattler();
+    const skillIn = input => me.getSkill(actor.getEquippedSkillId(input.slot));
+
+    // an empty slot holds skill 0, which is nothing to cast.
+    const ready = Fighter.CombatButtons
+      .filter(input => actor.getEquippedSkillId(input.slot) !== 0)
+      .find(input =>
+      {
+        const skill = skillIn(input);
+        return Slotter.isHarmful(skill)
+          && distance <= this.#reachOf(skill)
+          && me.isSkillTypeCooldownReady(input.slot)
+          && actor.canPaySkillCost(skill);
+      });
+
+    if (ready === undefined) return false;
+
+    this.#strike(me, foe, skillIn(ready), ready);
+
+    return true;
+  }
+
+  /**
+   * Takes a swing or casts a skill, turning to face the target first if the skill cares about facing.
+   * @param {JABS_Battler} me The battler being played.
+   * @param {JABS_Battler} foe The target.
+   * @param {RPG_Skill} skill The skill being used.
+   * @param {{slot: string, button: string}} input The slot the skill sits in, and the input that uses it.
+   */
+  #strike(me, foe, skill, input)
   {
     const wanted = this.#directionTo(me, foe);
     const isFacing = me.getCharacter()
@@ -384,13 +521,21 @@ class Fighter
     this.#turningFor = 0;
 
     // pressing during a cast or a cooldown does nothing except make the journal lie.
-    if (me.isCastingOrChanneling() || me.isSkillTypeCooldownReady(JABS_Button.Mainhand) === false) return;
+    if (me.isCastingOrChanneling() || me.isSkillTypeCooldownReady(input.slot) === false) return;
 
     // the game will not swing with a pedestrian in front of it, so it pays to notice who it thinks that is.
     const refusedBy = Eyes.whatRefusesTheSwing(me);
     if (refusedBy !== '') this.#journal.complain('swing refused by event', refusedBy);
 
-    this.#thumbs.tap('ok');
+    // a cast waits on a cooldown, so it is rare enough to be worth a line; a swing is not.
+    if (input !== Fighter.Mainhand)
+    {
+      const target = foe.getBattler()
+        .name();
+      this.#journal.note(`casts ${skill.name} from ${input.slot} at ${target}`);
+    }
+
+    this.#thumbs.tap(input.button);
   }
 
   /**
@@ -452,13 +597,36 @@ class Fighter
    */
   #routeWithinReach(me, foe, reach)
   {
+    return this.#routeToNearest(me, tile => Math.hypot(tile.x - foe.getX(), tile.y - foe.getY()) <= reach);
+  }
+
+  /**
+   * Finds the way out of reach of everything pinning the bot: the closest tile, by walking distance, at least the
+   * pinned range from each of them.
+   * @param {JABS_Battler} me The battler being played.
+   * @param {JABS_Battler[]} pinning The enemies pinning it.
+   * @returns {{x: number, y: number}[]|null} The route to get there, or null if nowhere in reach is far enough.
+   */
+  #routeOutOfReach(me, pinning)
+  {
+    return this.#routeToNearest(me, tile => pinning
+      .every(foe => Math.hypot(tile.x - foe.getX(), tile.y - foe.getY()) >= Fighter.PinnedRange));
+  }
+
+  /**
+   * Finds the route to the closest tile, by walking distance, that a test picks out.
+   * @param {JABS_Battler} me The battler being played.
+   * @param {function({x: number, y: number}): boolean} isWanted Picks out the tiles worth walking to.
+   * @returns {{x: number, y: number}[]|null} The route to get there, or null if no tile in reach is wanted.
+   */
+  #routeToNearest(me, isWanted)
+  {
     const field = Cartographer.floodFrom(me.getCharacter());
     let best = null;
 
     field.forEach(tile =>
     {
-      const isInReach = Math.hypot(tile.x - foe.getX(), tile.y - foe.getY()) <= reach;
-      if (isInReach && (best === null || tile.distance < best.distance)) best = tile;
+      if (isWanted(tile) && (best === null || tile.distance < best.distance)) best = tile;
     });
 
     return best === null ? null : Cartographer.routeTo(best);
@@ -572,7 +740,7 @@ class Fighter
       // anything too far over the party gets walked past, and is sized up the first time it comes near.
       .filter(({ foe }) => this.#odds.judge(foe))
       // and anything found to have no way to it gets left be for a while.
-      .filter(({ foe }) => (this.#unreachableUntil.get(foe) ?? 0) <= Graphics.frameCount)
+      .filter(({ foe }) => this.isUnreachable(foe) === false)
       .sort((left, right) => left.distance - right.distance);
 
     if (nearby.length === 0) return false;
@@ -599,9 +767,12 @@ class Fighter
       return true;
     }
 
+    // whatever the assign screen slotted gets a turn before the mainhand does.
+    if (this.#castSkill(me, foe, distance)) return true;
+
     if (distance <= reach)
     {
-      this.#strike(me, foe, skill);
+      this.#strike(me, foe, skill, Fighter.Mainhand);
       return true;
     }
 
