@@ -19413,8 +19413,23 @@
         ]
       },
       {
-        "code": 357,
+        "code": 108,
         "indent": 2,
+        "parameters": [
+          "// only while the quest still wants her: walking into the basin first ticks past this step."
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 2,
+        "parameters": [
+          12,
+          "QuestManager.canDoObjective(\"main-004\", 2)"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 3,
         "parameters": [
           "j/omni/ext/J-OMNI-Quests",
           "progress-quest",
@@ -19426,10 +19441,20 @@
       },
       {
         "code": 657,
-        "indent": 2,
+        "indent": 3,
         "parameters": [
           "key = main-004"
         ]
+      },
+      {
+        "code": 0,
+        "indent": 3,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 2,
+        "parameters": []
       },
       {
         "code": 0,
