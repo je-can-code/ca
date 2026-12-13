@@ -12280,6 +12280,117 @@
         ]
       },
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the second tier of armor: Mail for Jerald, which Raving Lunatic still wears, and Cloth with a relic for"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "Rupert, which Lavos still wears."
+        ]
+      },
+      {
+        "code": 128,
+        "indent": 0,
+        "parameters": [
+          42,
+          0,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 128,
+        "indent": 0,
+        "parameters": [
+          72,
+          0,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 128,
+        "indent": 0,
+        "parameters": [
+          32,
+          0,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 128,
+        "indent": 0,
+        "parameters": [
+          62,
+          0,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 128,
+        "indent": 0,
+        "parameters": [
+          2,
+          0,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// onto them, body and feet, and Rupert's offhand; the old pieces go back in the bag."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameActors.actor(1).changeEquipById(3, 42);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameActors.actor(1).changeEquipById(4, 72);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameActors.actor(2).changeEquipById(3, 32);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameActors.actor(2).changeEquipById(4, 62);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameActors.actor(2).changeEquipById(2, 2);"
+        ]
+      },
+      {
         "code": 355,
         "indent": 0,
         "parameters": [
