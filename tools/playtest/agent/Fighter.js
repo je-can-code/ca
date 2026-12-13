@@ -83,6 +83,21 @@ class Fighter
   static ChaseRange = 5;
 
   /**
+   * How far away a chaser has to fall behind, in tiles, before the chase counts as over. Twice the range that
+   * starts one, so that a chaser stopping to swing, or losing a step, does not end it on that frame.
+   * @type {number}
+   */
+  static ChaseLostRange = 10;
+
+  /**
+   * How near an enemy the bot will not fight has to be, in tiles, for routes to give it a berth. Further away than
+   * that it is not in the way of anything being walked to yet, and sizing up the whole map would only crowd the
+   * journal.
+   * @type {number}
+   */
+  static ThreatRange = 8;
+
+  /**
    * The hands doing the pressing.
    * @type {Thumbs}
    */
@@ -161,6 +176,13 @@ class Fighter
   #lastFrame = 0;
 
   /**
+   * The enemy the bot will not fight that is coming after it, held from the moment it gives chase until the chase
+   * is over, or null with nothing coming.
+   * @type {JABS_Battler|null}
+   */
+  #chaser = null;
+
+  /**
    * @param {Thumbs} thumbs The hands doing the pressing.
    * @param {Walker} walker The legs getting into position.
    * @param {Journal} journal Where lines go.
@@ -183,26 +205,67 @@ class Fighter
   onMapEntered()
   {
     this.#foe = null;
+    this.#chaser = null;
     this.#routeAge = 0;
     this.#sidesteppingFor = 0;
   }
 
   /**
-   * Finds an enemy the bot will not fight that is coming after it: one that has picked a fight with the party,
-   * is on the move, and has got close. A plant that bites whatever walks past picks fights too, but it never
-   * moves, so it gets walked around instead of run from.
-   * @returns {JABS_Battler|null} The nearest one, or null if nothing like that is about.
+   * Keeps track of what is coming after the bot. An enemy it will not fight starts a chase by having picked a fight
+   * with the party, being on the move, and getting close; the chase then lasts until that enemy disengages, dies or
+   * falls well behind, so a chaser pausing to swing does not read as the chase being over. A plant that bites
+   * whatever walks past picks fights too, but it never moves, so it gets walked around instead of run from.
+   * @returns {JABS_Battler|null} The chaser, or null if nothing is coming after it.
    */
-  findChaser()
+  trackChaser()
   {
     const me = $jabsEngine.getPlayer1();
+
+    // a chase already on carries on for as long as that enemy keeps it up.
+    if (this.#chaser !== null && this.#isStillChasing(me, this.#chaser)) return this.#chaser;
+
     const [ chaser ] = this.#foesOf(me)
       .filter(foe => foe.isEngaged() && foe.getCharacter()
         .isMoving())
       .filter(foe => this.#distanceTo(me, foe) <= Fighter.ChaseRange && this.#odds.judge(foe) === false)
       .sort((left, right) => this.#distanceTo(me, left) - this.#distanceTo(me, right));
 
-    return chaser ?? null;
+    this.#chaser = chaser ?? null;
+
+    return this.#chaser;
+  }
+
+  /**
+   * Determines whether an enemy that gave chase is still at it: still on the map and alive, still engaged with the
+   * party, and not fallen too far behind.
+   * @param {JABS_Battler} me The battler being played.
+   * @param {JABS_Battler} chaser The enemy that gave chase.
+   * @returns {boolean}
+   */
+  #isStillChasing(me, chaser)
+  {
+    // dead or gone, it is chasing nobody.
+    if (this.#foesOf(me)
+      .includes(chaser) === false) return false;
+
+    // given up on the party, it is just an enemy again.
+    if (chaser.isEngaged() === false) return false;
+
+    return this.#distanceTo(me, chaser) <= Fighter.ChaseLostRange;
+  }
+
+  /**
+   * Gathers where every nearby enemy the bot will not fight stands, chasing or not, for routes to give a berth to.
+   * Walking round them is how a player keeps going the way they want past something they cannot beat.
+   * @returns {{x: number, y: number, distance: number}[]}
+   */
+  threats()
+  {
+    const me = $jabsEngine.getPlayer1();
+
+    return this.#foesOf(me)
+      .filter(foe => this.#distanceTo(me, foe) <= Fighter.ThreatRange && this.#odds.judge(foe) === false)
+      .map(foe => ({ x: foe.getX(), y: foe.getY(), distance: this.#distanceTo(me, foe) }));
   }
 
   /**

@@ -5,6 +5,7 @@ import Eyes from './Eyes.js';
 import Fighter from './Fighter.js';
 import Hints from './Hints.js';
 import Journal from './Journal.js';
+import Laps from './Laps.js';
 import Ledger from './Ledger.js';
 import Medic from './Medic.js';
 import Menus from './Menus.js';
@@ -72,13 +73,6 @@ class Brain
    * @type {number}
    */
   static StuckFrames = 5400;
-
-  /**
-   * How many arrivals in a row, between the same two maps and with nothing new found, make a bounce. Six is three
-   * trips each way, past anything a door that needs a second look explains.
-   * @type {number}
-   */
-  static BounceArrivals = 6;
 
   /**
    * How many other maps a map's doors have to lead to for it to count as a crossroads. Every route crosses a
@@ -640,6 +634,10 @@ class Brain
    */
   #decide()
   {
+    // whatever nearby it will not fight gets a berth on every route worked out this frame.
+    const threats = this.#fighter.threats();
+    this.#explorer.keepClearOf(threats);
+
     // on the way out through a door, running or turning back, nothing else gets a look in until it is through.
     if (this.#explorer.isLeaving() && this.#explorer.update(1)) return;
 
@@ -683,28 +681,53 @@ class Brain
   }
 
   /**
-   * Runs from an enemy it will not fight that has come after it: back out the door it came in by if that is in
-   * reach, since the map behind it is one it already got through, otherwise the nearest door back to anywhere
-   * already seen, and only then the nearest of any. Breaking away on foot is a race the bot loses to anything
-   * faster than it, and a door ends every chase.
-   * @returns {boolean} True if it is running.
+   * Gets away from an enemy it will not fight that has come after it. The first choice is to keep going the way it
+   * was going: on to the door it wanted, or the one the game's hints point to, by a way round the enemy. Only with
+   * no way round to any door ahead does it run back out the door it came in by, since the map behind it is one it
+   * already got through, and failing that the nearest door back to anywhere already seen, then the nearest of any.
+   * Breaking away on foot is a race the bot loses to anything faster than it, and a door ends every chase.
+   * @returns {boolean} True if it is getting away.
    */
   #runFromChaser()
   {
-    const chaser = this.#fighter.findChaser();
+    const chaser = this.#fighter.trackChaser();
     if (chaser === null) return false;
+
+    this.#lastFled = chaser.getBattler()
+      .name();
+    const chase = this.#describeChase(chaser);
+
+    // pressing on past it, the way it was already going, comes first.
+    if (this.#explorer.pressOn(`walks around: ${chase}`, this.#cameFrom)) return this.#explorer.update(1);
 
     // with no door in reach, there is nowhere to run, and the frame goes to whatever else is going on. a map it
     // only just ran from is the last place to run back to, since whatever chased it there is still there.
-    const enemy = chaser.getBattler();
-    const reason = `runs from: ${enemy.name()}, level ${enemy.level}`;
+    const reason = `runs from: ${chase}, with no way round it to a door ahead`;
     const avoid = this.#arrivedFleeing ? this.#cameFrom : 0;
     if (this.#explorer.leaveFor(this.#cameFrom, reason, avoid) === false) return false;
 
-    this.#lastFled = enemy.name();
     this.#isFleeing = true;
 
     return this.#explorer.update(1);
+  }
+
+  /**
+   * Describes a chase for the journal: who is chasing, and where each side stands and how fast it moves, which
+   * between them say whether a way round can win the race to a door.
+   * @param {JABS_Battler} chaser The enemy giving chase.
+   * @returns {string}
+   */
+  #describeChase(chaser)
+  {
+    const enemy = chaser.getBattler();
+    const character = chaser.getCharacter();
+    const leader = $gameParty.leader();
+    const at = who => `${who.x.toFixed(1)},${who.y.toFixed(1)}`;
+    const speed = who => who.realMoveSpeed()
+      .toFixed(1);
+
+    return `${enemy.name()}, level ${enemy.level}, at ${at(character)} moving at ${speed(character)}, `
+      + `to ${leader.name()} at ${at($gamePlayer)} moving at ${speed($gamePlayer)}`;
   }
 
   /**
@@ -835,7 +858,7 @@ class Brain
     }
 
     this.#sizeUpArrival(mapId, previousMapId, wasVisited);
-    this.#watchBounce();
+    this.#watchLoop();
   }
 
   /**
@@ -981,34 +1004,39 @@ class Brain
   #explorationMark()
   {
     // a way closed for being too dangerous is something learned too, which is what keeps a retreat from
-    // reading as a bounce.
-    return `${this.#explorer.discoveries()}|${this.#explorer.closedWays().length}|${this.#questMark}`;
+    // reading as a bounce, and so is a level gained, since growing is what reopens a way closed for now.
+    const levels = $gameParty.members()
+      .map(member => member.level)
+      .join(',');
+
+    return `${this.#explorer.discoveries()}|${this.#explorer.closedWays().length}|${this.#questMark}|${levels}`;
   }
 
   /**
-   * Calls the run stuck once it has gone back and forth between the same two maps without finding anything new.
-   * Every arrival counts as something happening, so a bounce never runs down the clock the rest of the run is
-   * judged by, and would otherwise burn the whole run.
+   * Calls the run stuck once it has gone round the same few maps without finding anything new: back and forth
+   * between two, or round a circle of three or more, the rule for which is {@link Laps}. Every arrival counts as
+   * something happening, so going round never runs down the clock the rest of the run is judged by, and would
+   * otherwise burn the whole run.
    */
-  #watchBounce()
+  #watchLoop()
   {
-    // a patient run only ends when time runs out, and too few arrivals cannot be a bounce yet.
-    if (this.#config.patient || this.#mapLog.length < Brain.BounceArrivals) return;
+    // a patient run only ends when time runs out.
+    if (this.#config.patient) return;
 
-    const recent = this.#mapLog.slice(-Brain.BounceArrivals);
-    const mapIds = Array.from(new Set(recent.map(({ mapId }) => mapId)));
-    const [ firstMark ] = this.#arrivalMarks.slice(-Brain.BounceArrivals);
+    const mapIds = this.#mapLog.map(({ mapId }) => mapId);
+    const circle = Laps.circleOf(mapIds, this.#arrivalMarks, this.#explorationMark());
+    if (circle.length === 0) return;
 
-    // a bounce is two maps and no more, with nothing new found since the first of those arrivals.
-    if (mapIds.length !== 2 || firstMark !== this.#explorationMark()) return;
-
-    const [ one, other ] = mapIds;
+    const maps = Array.from(new Set(circle));
+    const { at } = this.#mapLog[this.#mapLog.length - circle.length];
+    const going = maps.length === 2
+      ? `bouncing between map ${maps[0]} and map ${maps[1]}`
+      : `going round maps ${maps.join(', ')}`;
     const givenUp = this.#explorer.lastGivenUp();
     const lastTarget = givenUp === '' ? 'nothing' : givenUp;
     const lastFled = this.#lastFled === '' ? 'nothing' : this.#lastFled;
-    this.#finish('stuck', `bouncing between map ${one} and map ${other}: ${Brain.BounceArrivals} arrivals with `
-      + `no new map, event page or quest step since ${recent[0].at}; last gave up on ${lastTarget}; `
-      + `last ran from ${lastFled}; ${Eyes.situation()}`);
+    this.#finish('stuck', `${going}: ${circle.length} arrivals with no new map, event page, quest step or level `
+      + `since ${at}; last gave up on ${lastTarget}; last ran from ${lastFled}; ${Eyes.situation()}`);
   }
 
   /**

@@ -70,7 +70,8 @@ class Hints
 
   /**
    * What a warning to turn back sounds like when the game says it: a wrong turn, enemies too strong for this to be
-   * the way, bad vibes, or a bare "head back" that is not directions to somewhere in particular.
+   * the way, bad vibes, a bare "head back" that is not directions to somewhere in particular, or the spaced-out
+   * DANGER banner the game raises when a named monster turns up on the map.
    * @type {RegExp[]}
    */
   static Warnings = [
@@ -79,6 +80,7 @@ class Hints
     /nasty vibes/i,
     /\b(head|turn|go) back\b(?!\s+(to|toward|towards|in|into|here|with|and)\b)/i,
     /(not|n't)\b.{0,30}\b(the way to go|where we want to go)/i,
+    /D\s+A\s+N\s+G\s+E\s+R/,
   ];
 
   /**

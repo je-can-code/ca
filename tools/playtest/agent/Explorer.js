@@ -49,6 +49,27 @@ class Explorer
   static PassLimit = 2;
 
   /**
+   * The berth given to an enemy the bot will not fight, in tiles: routes keep their tile centers further away from
+   * it than this.
+   * @type {number}
+   */
+  static WideBerth = 2.5;
+
+  /**
+   * The berth tried when the wide one leaves no way round: closer than a player would like, but still not
+   * through it.
+   * @type {number}
+   */
+  static NarrowBerth = 1.5;
+
+  /**
+   * How many frames a route planned around enemies stays good for. They move, so the way round them is worked out
+   * again this often.
+   * @type {number}
+   */
+  static DetourFrames = 20;
+
+  /**
    * The hands doing the pressing.
    * @type {Thumbs}
    */
@@ -159,6 +180,18 @@ class Explorer
    * @type {Map<number, number>}
    */
   #lastSeen = new Map();
+
+  /**
+   * Where every nearby enemy the bot will not fight stands this frame, for routes to give a berth to.
+   * @type {{x: number, y: number, distance: number}[]}
+   */
+  #threats = [];
+
+  /**
+   * The frame the route to the current target was last worked out on.
+   * @type {number}
+   */
+  #plannedAt = 0;
 
   /**
    * @param {Thumbs} thumbs The hands doing the pressing.
@@ -313,14 +346,10 @@ class Explorer
    */
   leaveFor(mapId, reason, avoidMapId = 0)
   {
-    const field = this.#floodFromPlayer();
-    const doors = $gameMap.events()
-      .map(event => this.#candidateOf(event))
-      .filter(candidate => candidate !== null && candidate.destination !== 0)
-      .map(candidate => ({ ...candidate, isExit: true, approach: this.#approachTo(candidate, field) }))
-      .filter(candidate => candidate.approach !== null)
-      .map(door => ({ ...door, exitKeys: this.#exitKeysOf(door, mapId, avoidMapId) }))
-      .sort((left, right) => this.#exitOrder(left, right));
+    // round whatever it is keeping clear of if it can, and straight past it when that is the only way out.
+    const fields = this.#fields();
+    const around = this.#doorsOut(fields, mapId, avoidMapId);
+    const doors = around.length > 0 ? around : this.#doorsStraightOut(mapId, avoidMapId);
 
     if (doors.length === 0) return false;
 
@@ -328,7 +357,81 @@ class Explorer
 
     // a way out starts with a clean slate, whatever happened at that door on an earlier visit.
     this.#attempts.delete(this.#target.key);
-    this.#journal.note(`${reason}, for the door to map ${this.#target.destination}`);
+    const past = this.#target.goesStraight && this.#threats.length > 0 ? ', straight past what is in the way' : '';
+    this.#journal.note(`${reason}, for the door to map ${this.#target.destination}${past}`);
+    this.#setOff();
+
+    return true;
+  }
+
+  /**
+   * Lists the doors off this map that the floods reach, in the order for leaving.
+   * @param {Map<string, object>[]} fields The floor as flooded from where the player stands, most careful first.
+   * @param {number} mapId The map asked for, or 0 if none in particular.
+   * @param {number} avoidMapId A map to go back to only if nothing else is in reach, or 0 for none.
+   * @returns {object[]}
+   */
+  #doorsOut(fields, mapId, avoidMapId)
+  {
+    return $gameMap.events()
+      .map(event => this.#candidateOf(event))
+      .filter(candidate => candidate !== null && candidate.destination !== 0)
+      .map(candidate => ({ ...candidate, isExit: true, approach: this.#approachIn(candidate, fields) }))
+      .filter(candidate => candidate.approach !== null)
+      .map(door => ({ ...door, exitKeys: this.#exitKeysOf(door, mapId, avoidMapId) }))
+      .sort((left, right) => this.#exitOrder(left, right));
+  }
+
+  /**
+   * Lists the doors off this map on the plain floor, for when no way round the enemies it is keeping clear of
+   * reaches any of them. Each is marked as going straight, so the walk there is never worked out around them again.
+   * @param {number} mapId The map asked for, or 0 if none in particular.
+   * @param {number} avoidMapId A map to go back to only if nothing else is in reach, or 0 for none.
+   * @returns {object[]}
+   */
+  #doorsStraightOut(mapId, avoidMapId)
+  {
+    const plain = [ Cartographer.floodFrom($gamePlayer) ];
+
+    return this.#doorsOut(plain, mapId, avoidMapId)
+      .map(door => ({ ...door, goesStraight: true }));
+  }
+
+  /**
+   * Takes in where every nearby enemy the bot will not fight stands this frame. Every route worked out from here
+   * gives them a berth, and a route already being walked is worked out again every so often while they move.
+   * @param {{x: number, y: number, distance: number}[]} threats Where each enemy stands, and how far it is from
+   * the player.
+   */
+  keepClearOf(threats)
+  {
+    this.#threats = threats;
+  }
+
+  /**
+   * Keeps heading on through a door with something it will not fight coming after it, by a way round the enemy:
+   * the door it was already walking to if that is a door and there is a way round to it, otherwise the door it
+   * would pick next, somewhere new before somewhere seen and the way the game pointed first. The door back to where
+   * it came from is not pressing on, so it is left for running back. A door ends a chase, so whichever it is gets
+   * walked all the way through, as a way out.
+   * @param {string} reason Why, for the journal.
+   * @param {number} cameFromMapId The map it came in from, or 0 if it was loaded onto this one.
+   * @returns {boolean} True if there was a way round to a door ahead.
+   */
+  pressOn(reason, cameFromMapId)
+  {
+    const door = this.#doorAhead(cameFromMapId);
+    if (door === null) return false;
+
+    this.#target = { ...door, isExit: true };
+    this.#attempts.delete(door.key);
+
+    // how much longer the way round is than the straight walk says whether the berth cost it the race.
+    const plain = Cartographer.floodFrom($gamePlayer);
+    const straight = this.#approachTo(door, plain);
+    const straightTiles = straight === null ? 'no' : straight.tile.distance;
+    this.#journal.note(`${reason}; heads on for the door to map ${door.destination}, `
+      + `${door.approach.tile.distance} tiles round against ${straightTiles} straight`);
     this.#setOff();
 
     return true;
@@ -357,6 +460,7 @@ class Explorer
   {
     this.#visited.add(mapId);
     this.#target = null;
+    this.#threats = [];
     this.#lastSeen.set(mapId, Graphics.frameCount);
   }
 
@@ -505,7 +609,10 @@ class Explorer
     const destination = this.#doorDestinationOf(event);
     const isAction = event.isTriggerIn([ 0 ]);
 
-    return { event, eventId, key, name, destination, isAction, isExit: false, rank: this.#rankOf(destination) };
+    const rank = this.#rankOf(destination);
+
+    return { event, eventId, key, name, destination, isAction, isExit: false, goesStraight: false,
+      hasSteppedBack: false, rank };
   }
 
   /**
@@ -646,31 +753,117 @@ class Explorer
    */
   #pick(maxRank)
   {
-    const field = this.#floodFromPlayer();
+    const fields = this.#fields();
 
     // going back, the map seen longest ago comes first: the one just left comes last, and a hint pointing into a
     // dead end cannot walk the bot round the same few maps forever.
     const options = $gameMap.events()
       .map(event => this.#describe(event))
       .filter(candidate => candidate !== null && candidate.rank <= maxRank)
-      .map(candidate => ({ ...candidate, approach: this.#approachTo(candidate, field), lean: this.#leanOf(candidate),
-        seen: candidate.rank === 2 ? this.#lastSeen.get(candidate.destination) ?? 0 : 0 }))
+      .map(candidate => this.#rated(candidate, fields))
       .filter(candidate => candidate.approach !== null)
-      .sort((left, right) => left.rank - right.rank
-        || left.seen - right.seen
-        || right.lean - left.lean
-        || left.approach.tile.distance - right.approach.tile.distance);
+      .sort((left, right) => this.#pickOrder(left, right));
 
     return options[0] ?? null;
   }
 
   /**
-   * Floods the floor from where the player stands.
-   * @returns {Map<string, object>}
+   * Finds the door to press on to with something coming after it: the one already being walked to if there is a
+   * way round to it, otherwise the best of the rest that lead on. A door walked through before, or given up on,
+   * still leads on; a way into a map turned back from does not, and nor does the way back.
+   * @param {number} cameFromMapId The map it came in from, or 0 if none.
+   * @returns {object|null} The door with its approach worked out, or null if there is no way round to any.
    */
-  #floodFromPlayer()
+  #doorAhead(cameFromMapId)
   {
-    return Cartographer.floodFrom($gamePlayer);
+    const fields = this.#fields();
+    const leadsOn = candidate => candidate !== null && candidate.destination !== 0
+      && candidate.destination !== cameFromMapId && this.#isClosed(candidate.destination) === false;
+
+    // the door it was already walking to comes first, as long as there is a way round to it.
+    if (this.#target !== null && leadsOn(this.#target))
+    {
+      const approach = this.#approachIn(this.#target, fields);
+      if (approach !== null) return { ...this.#target, approach };
+    }
+
+    const [ door ] = $gameMap.events()
+      .map(event => this.#candidateOf(event))
+      .filter(leadsOn)
+      .map(candidate => this.#rated(candidate, fields))
+      .filter(candidate => candidate.approach !== null)
+      .sort((left, right) => this.#pickOrder(left, right));
+
+    return door ?? null;
+  }
+
+  /**
+   * Works out what choosing between candidates needs to know about one: how to reach it, how far it lies the way
+   * the game pointed, and, for a door back to somewhere already seen, when that was.
+   * @param {object} candidate The candidate.
+   * @param {Map<string, object>[]} fields The floor as flooded from where the player stands, most careful first.
+   * @returns {object} The candidate with its approach, lean and when its destination was last seen.
+   */
+  #rated(candidate, fields)
+  {
+    const approach = this.#approachIn(candidate, fields);
+    const lean = this.#leanOf(candidate);
+    const seen = candidate.rank === 2 ? this.#lastSeen.get(candidate.destination) ?? 0 : 0;
+
+    return { ...candidate, approach, lean, seen };
+  }
+
+  /**
+   * Orders two candidates for choosing: by rank, then, going back, the map seen longest ago, then the one lying
+   * furthest the way the game pointed, then the nearer walk.
+   * @param {object} left One candidate, rated.
+   * @param {object} right The other, rated.
+   * @returns {number} Negative if the left one comes first.
+   */
+  #pickOrder(left, right)
+  {
+    return left.rank - right.rank
+      || left.seen - right.seen
+      || right.lean - left.lean
+      || left.approach.tile.distance - right.approach.tile.distance;
+  }
+
+  /**
+   * Floods the floor from where the player stands, once for each berth worth trying around the enemies it is
+   * keeping clear of, widest first, so that whatever reads them takes the most careful way there is. With nothing
+   * to keep clear of, the plain floor is the only flood.
+   * @returns {Map<string, object>[]}
+   */
+  #fields()
+  {
+    if (this.#threats.length === 0) return [ Cartographer.floodFrom($gamePlayer) ];
+
+    return [ Explorer.WideBerth, Explorer.NarrowBerth ]
+      .map(radius => Cartographer.floodFrom($gamePlayer, Cartographer.berthOf(this.#threats, radius)));
+  }
+
+  /**
+   * Floods the floor for walking to a target: around the enemies it is keeping clear of, unless the way to it was
+   * chosen for going straight past them.
+   * @param {object} target The target.
+   * @returns {Map<string, object>[]}
+   */
+  #fieldsFor(target)
+  {
+    if (target.goesStraight) return [ Cartographer.floodFrom($gamePlayer) ];
+
+    return this.#fields();
+  }
+
+  /**
+   * Works out how to reach a candidate on the first of several floods with a way to it.
+   * @param {object} candidate The candidate to reach.
+   * @param {Map<string, object>[]} fields The floods, most careful first.
+   * @returns {{tile: object, bump: number}|null} Where to go, or null if no flood reaches it.
+   */
+  #approachIn(candidate, fields)
+  {
+    return fields.reduce((found, field) => found ?? this.#approachTo(candidate, field), null);
   }
 
   /**
@@ -679,7 +872,7 @@ class Explorer
    */
   #setOff()
   {
-    const approach = this.#approachTo(this.#target, this.#floodFromPlayer());
+    const approach = this.#approachIn(this.#target, this.#fieldsFor(this.#target));
 
     if (approach === null) return false;
 
@@ -687,8 +880,56 @@ class Explorer
     this.#walker.follow(Cartographer.routeTo(approach.tile));
     this.#phase = 'walking';
     this.#finishingFor = 0;
+    this.#plannedAt = Graphics.frameCount;
 
     return true;
+  }
+
+  /**
+   * Works the route to the current target out again, around enemies that have moved since. Standing still so far
+   * still counts, so a walk going nowhere is found out however often this runs.
+   * @returns {boolean} True if there is still a way round to it.
+   */
+  #reroute()
+  {
+    const approach = this.#approachIn(this.#target, this.#fields());
+    if (approach === null) return false;
+
+    this.#target.approach = approach;
+    this.#walker.reroute(Cartographer.routeTo(approach.tile));
+    this.#plannedAt = Graphics.frameCount;
+
+    return true;
+  }
+
+  /**
+   * Determines whether the route being walked is due to be worked out again around the enemies it is keeping
+   * clear of: only while there are some, only while walking, never on a way chosen for going straight past them,
+   * and then once every so often.
+   * @returns {boolean}
+   */
+  #isDetourDue()
+  {
+    if (this.#threats.length === 0 || this.#phase !== 'walking' || this.#target.goesStraight) return false;
+
+    return Graphics.frameCount - this.#plannedAt >= Explorer.DetourFrames;
+  }
+
+  /**
+   * Stops going for the current target once there is no way to it. With enemies about that it is keeping clear of,
+   * that only lasts until they move, so the target is let go and can be picked again; with none, the way is shut
+   * until the world changes, and the target is given up on.
+   */
+  #loseTarget()
+  {
+    if (this.#threats.length === 0)
+    {
+      this.refuseTarget();
+      return;
+    }
+
+    this.#journal.note(`no way round to: ${this.#target.name}`);
+    this.#target = null;
   }
 
   //endregion choosing
@@ -709,6 +950,11 @@ class Explorer
       this.#thumbs.hold(Thumbs.DirectionButtons[bump]);
     }
 
+    // pixel movement turns nobody already pressed against something solid, so a character a scene left facing away
+    // from the event it stands against never turns to it by pushing. stepping back a tile and walking in again does.
+    if (bump !== 0 && this.#finishingFor === Explorer.BumpFrames && $gamePlayer.direction() !== bump
+      && this.#stepBack(bump)) return;
+
     if (isAction && this.#finishingFor % Explorer.BumpFrames === 0)
     {
       this.#thumbs.tap('ok');
@@ -719,6 +965,32 @@ class Explorer
       this.#journal.note(`nothing happened at: ${this.#target.name}`);
       this.#settle();
     }
+  }
+
+  /**
+   * Steps back a tile from the event being pushed into and walks up to it again, so that the character arrives
+   * facing it. Only once per target, and only when the tile behind is one it can stand on.
+   * @param {number} bump The direction the event lies in.
+   * @returns {boolean} True if it is stepping back.
+   */
+  #stepBack(bump)
+  {
+    if (this.#target.hasSteppedBack) return false;
+
+    // the tile behind is the approach tile less one step toward the event.
+    const { tile } = this.#target.approach;
+    const toward = Cartographer.Steps.find(step => step.direction === bump);
+    const back = { x: tile.x - toward.x, y: tile.y - toward.y };
+    const field = Cartographer.floodFrom($gamePlayer);
+    if (field.has(Cartographer.keyOf(back.x, back.y)) === false) return false;
+
+    this.#target.hasSteppedBack = true;
+    this.#journal.note(`steps back to turn and face: ${this.#target.name}`);
+    this.#walker.follow([ back, { x: tile.x, y: tile.y } ]);
+    this.#phase = 'walking';
+    this.#finishingFor = 0;
+
+    return true;
   }
 
   /**
@@ -742,7 +1014,14 @@ class Explorer
       const attempts = (this.#attempts.get(key) ?? 0) + 1;
       this.#attempts.set(key, attempts);
 
-      if (attempts >= Explorer.StallLimit || this.#setOff() === false) this.refuseTarget();
+      // stalling again and again is a target that cannot be reached, whatever else is about.
+      if (attempts >= Explorer.StallLimit)
+      {
+        this.refuseTarget();
+        return;
+      }
+
+      if (this.#setOff() === false) this.#loseTarget();
     }
   }
 
@@ -760,7 +1039,16 @@ class Explorer
     // somebody else had the controls, so wherever the route was, the player no longer is.
     if (this.#target !== null && wasInterrupted && this.#setOff() === false)
     {
-      this.refuseTarget();
+      this.#loseTarget();
+    }
+
+    // enemies it is keeping clear of move, so the way round them is worked out again every so often. with no way
+    // round left the frame goes back to the brain, which may run for it instead.
+    if (this.#target !== null && this.#isDetourDue() && this.#reroute() === false)
+    {
+      this.#loseTarget();
+
+      return false;
     }
 
     if (this.#target === null)

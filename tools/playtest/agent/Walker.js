@@ -90,6 +90,16 @@ class Walker
   }
 
   /**
+   * Swaps the route for a fresh one to the same place, worked out again around something that moves. Standing still
+   * so far still counts: a route worked out every few frames must not hide a walk that is going nowhere.
+   * @param {{x: number, y: number}[]} route The tiles to walk through.
+   */
+  reroute(route)
+  {
+    this.#route = route;
+  }
+
+  /**
    * Determines whether a tile's center has been reached.
    * @param {{x: number, y: number}} tile The tile to check.
    * @returns {boolean}

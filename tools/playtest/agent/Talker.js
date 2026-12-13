@@ -51,6 +51,19 @@ class Talker
   #lastChoices = '';
 
   /**
+   * How many times each question has come up, by its choices written out. A question asked again gets the next
+   * answer down, so a menu that loops back to itself is worked through to its way out instead of forever.
+   * @type {Map<string, number>}
+   */
+  #timesAsked = new Map();
+
+  /**
+   * Whether a question was up last frame, which is how a question coming up again is told from one staying up.
+   * @type {boolean}
+   */
+  #isChoiceUp = false;
+
+  /**
    * A count of frames spent with a message open, which paces the tapping.
    * @type {number}
    */
@@ -155,8 +168,14 @@ class Talker
       .some(member => member.isDead());
     if (bed >= 0 && isAnyoneDown) return bed;
 
-    // a choice with no way to cancel it needs an actual answer, and the first one is as good as any.
-    return this.#takesEveryOffer === false && $gameMessage.choiceCancelType() >= 0 ? -1 : 0;
+    // a choice that can be cancelled is the game saying the rest is optional, unless every offer is being taken.
+    if (this.#takesEveryOffer === false && $gameMessage.choiceCancelType() >= 0) return -1;
+
+    // otherwise the first answer is as good as any, and asked again, the next one down gets its turn: the last
+    // answer of a menu that keeps coming back is nearly always the way out of it.
+    const asked = this.#timesAsked.get(choices.join(' / ')) ?? 1;
+
+    return Math.min(asked - 1, choices.length - 1);
   }
 
   /**
@@ -205,21 +224,40 @@ class Talker
 
     if ($gameMessage.isChoice())
     {
+      // each time a question comes up counts as asking it again, however many frames it stays up.
+      if (this.#isChoiceUp === false) this.#countAsking();
+      this.#isChoiceUp = true;
+
       // the list opens a moment after the question finishes, and presses before then go nowhere.
       if (list.active && list.isOpen() && this.#frames % 2 === 0) this.#answerChoice(list);
 
       return;
     }
 
+    this.#isChoiceUp = false;
     if (this.#frames % Talker.TapEvery === 0) this.#thumbs.tap('ok');
   }
 
   /**
-   * Forgets the last choice, so that a question asked again gets written down again.
+   * Counts the question now up as asked once more.
+   */
+  #countAsking()
+  {
+    const written = $gameMessage.choices()
+      .join(' / ');
+    const asked = this.#timesAsked.get(written) ?? 0;
+    this.#timesAsked.set(written, asked + 1);
+  }
+
+  /**
+   * Forgets the last choice, so that a question asked again gets written down again, and how often each question
+   * came up, so that only a menu looping within one scene gets worked through: an offer made again in a later scene,
+   * after a game over say, starts again from its first answer.
    */
   clearMemory()
   {
     this.#lastChoices = '';
+    this.#timesAsked.clear();
   }
 }
 
