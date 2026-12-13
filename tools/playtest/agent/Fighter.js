@@ -64,6 +64,27 @@ class Fighter
   static PinnedRange = 8;
 
   /**
+   * The shortest reach any skill is taken to have, in tiles: the next tile over from the target, which is the
+   * closest the bot can stand to anything.
+   * @type {number}
+   */
+  static MinimumReach = 1;
+
+  /**
+   * How long a combat skill may be pressed with nothing to show for it, no cast under way and no cooldown started,
+   * before its slot is left be and the mainhand gets its turn. It is long enough for a target picker to be answered
+   * and a cast to wind up, in frames.
+   * @type {number}
+   */
+  static CastPatience = 240;
+
+  /**
+   * How long a target picker may stay open before the bot backs out of it, in frames, since it holds the player still.
+   * @type {number}
+   */
+  static PickerPatience = 120;
+
+  /**
    * The slot the mainhand swings from, and the input that swings it.
    * @type {{slot: string, button: string}}
    */
@@ -192,6 +213,24 @@ class Fighter
    * @type {number}
    */
   #pinnedAt = 0;
+
+  /**
+   * The combat skill being pressed, since when, and when last, so a press the game never answers can be noticed.
+   * @type {{slot: string, since: number, lastFrame: number}|null}
+   */
+  #pendingCast = null;
+
+  /**
+   * The frame each combat slot that would not fire is left be until, by slot.
+   * @type {Map<string, number>}
+   */
+  #mutedUntil = new Map();
+
+  /**
+   * The frame the open target picker opened on, or -1 while none is open.
+   * @type {number}
+   */
+  #pickingSince = -1;
 
   /**
    * How many frames the way out of reach has been followed.
@@ -346,6 +385,31 @@ class Fighter
   }
 
   /**
+   * Answers a target picker. With J-ABS-Targeting, a skill tagged as targeted opens one when pressed, and holds the
+   * player still until a target is committed. The bot takes the target the picker offers first: the candidate it
+   * selects for a skill that locks on, and the caster's own spot for one aimed freely, which is fine because the bot
+   * only presses a skill like that with the target already inside its radius. A picker that will not close gets
+   * backed out of.
+   * @returns {boolean} True if a picker is open this frame.
+   */
+  confirmTarget()
+  {
+    // the picker is an extension, and a game without it never opens one.
+    if (globalThis.JABS_TargetingManager === undefined || JABS_TargetingManager.isActive() === false)
+    {
+      this.#pickingSince = -1;
+      return false;
+    }
+
+    if (this.#pickingSince === -1) this.#pickingSince = Graphics.frameCount;
+
+    const isPatient = Graphics.frameCount - this.#pickingSince < Fighter.PickerPatience;
+    this.#thumbs.tap(isPatient ? 'ok' : 'cancel');
+
+    return true;
+  }
+
+  /**
    * Walks out of reach of whatever has the bot pinned: an enemy in a fight with it, close enough to keep hitting it,
    * and with no way to it. There is nothing to do about such an enemy but leave, since stepping out of its every
    * attack wins nothing, and a partner down stays down for as long as the fight goes on.
@@ -357,7 +421,14 @@ class Fighter
     const pinning = this.#foesOf(me)
       .filter(foe => foe.isEngaged() && this.isUnreachable(foe) && this.#distanceTo(me, foe) < Fighter.PinnedRange);
 
-    if (pinning.length === 0)
+    // a fight it can have comes first, since walking off would only leave that enemy hitting its back as well.
+    const canFightBack = this.#foesOf(me)
+      .some(foe => foe.isEngaged()
+        && this.isUnreachable(foe) === false
+        && this.#distanceTo(me, foe) <= Fighter.EngageRange
+        && this.#odds.judge(foe));
+
+    if (pinning.length === 0 || canFightBack)
     {
       this.#retreatAge = 0;
       return false;
@@ -437,15 +508,20 @@ class Fighter
   }
 
   /**
-   * Works out how far away a target can be and still get hit by the mainhand.
-   * @param {RPG_Skill} skill The skill the mainhand holds.
+   * Works out how far away a target can be and still get hit by a skill. It is never less than the next tile over:
+   * the flood counts the target's own tile as taken, so a shorter reach could never be walked into, and every enemy
+   * would look like one with no way to it. A bolt's radius can be well under a tile: the one a wizard's rod fires is
+   * 0.4.
+   * @param {RPG_Skill} skill The skill being used.
    * @returns {number} The reach, in tiles.
    */
   #reachOf(skill)
   {
-    if (skill.jabsDirect) return skill.jabsProximity - Fighter.DirectReachMargin;
+    const reach = skill.jabsDirect
+      ? skill.jabsProximity - Fighter.DirectReachMargin
+      : skill.jabsRadius * this.#meleeReachShare;
 
-    return skill.jabsRadius * this.#meleeReachShare;
+    return Math.max(Fighter.MinimumReach, reach);
   }
 
   /**
@@ -476,11 +552,17 @@ class Fighter
   #castSkill(me, foe, distance)
   {
     const actor = me.getBattler();
+    const now = Graphics.frameCount;
     const skillIn = input => me.getSkill(actor.getEquippedSkillId(input.slot));
 
-    // an empty slot holds skill 0, which is nothing to cast.
+    // a press that took, its skill now cooling down, is done with.
+    const pending = this.#pendingCast;
+    if (pending !== null && me.isSkillTypeCooldownReady(pending.slot) === false) this.#pendingCast = null;
+
+    // an empty slot holds skill 0, which is nothing to cast, and a slot that would not fire is left be for a while.
     const ready = Fighter.CombatButtons
       .filter(input => actor.getEquippedSkillId(input.slot) !== 0)
+      .filter(input => (this.#mutedUntil.get(input.slot) ?? 0) <= now)
       .find(input =>
       {
         const skill = skillIn(input);
@@ -492,7 +574,50 @@ class Fighter
 
     if (ready === undefined) return false;
 
-    this.#strike(me, foe, skillIn(ready), ready);
+    const skill = skillIn(ready);
+    if (this.#timePress(me, foe, skill, ready)) return false;
+
+    this.#strike(me, foe, skill, ready);
+
+    return true;
+  }
+
+  /**
+   * Keeps the clock on pressing a combat skill, and gives its slot up for a while once the game has gone too long
+   * without answering. A cast under way or a cooldown started is an answer; anything else, pressed for long enough,
+   * means the press is going nowhere, and the mainhand would do more.
+   * @param {JABS_Battler} me The battler being played.
+   * @param {JABS_Battler} foe The target.
+   * @param {RPG_Skill} skill The skill being pressed.
+   * @param {{slot: string, button: string}} input The slot it sits in, and the input that uses it.
+   * @returns {boolean} True if the slot has just been given up on.
+   */
+  #timePress(me, foe, skill, input)
+  {
+    const now = Graphics.frameCount;
+    const pending = this.#pendingCast;
+
+    // the same press carries on through short gaps, such as the frames a target picker is open.
+    const isSamePress = pending !== null
+      && pending.slot === input.slot
+      && now - pending.lastFrame <= Fighter.CastPatience;
+
+    // the first press of a cast gets a line; the presses after it, while the game answers, do not.
+    if (isSamePress === false)
+    {
+      const target = foe.getBattler()
+        .name();
+      this.#journal.note(`casts ${skill.name} from ${input.slot} at ${target}`);
+      this.#pendingCast = { slot: input.slot, since: now, lastFrame: now };
+      return false;
+    }
+
+    this.#pendingCast = { ...pending, lastFrame: now };
+    if (now - pending.since < Fighter.CastPatience || me.isCastingOrChanneling()) return false;
+
+    this.#pendingCast = null;
+    this.#mutedUntil.set(input.slot, now + Fighter.UnreachableFrames);
+    this.#journal.complain('a combat skill does nothing when pressed', `${skill.name} from ${input.slot}`);
 
     return true;
   }
@@ -526,14 +651,6 @@ class Fighter
     // the game will not swing with a pedestrian in front of it, so it pays to notice who it thinks that is.
     const refusedBy = Eyes.whatRefusesTheSwing(me);
     if (refusedBy !== '') this.#journal.complain('swing refused by event', refusedBy);
-
-    // a cast waits on a cooldown, so it is rare enough to be worth a line; a swing is not.
-    if (input !== Fighter.Mainhand)
-    {
-      const target = foe.getBattler()
-        .name();
-      this.#journal.note(`casts ${skill.name} from ${input.slot} at ${target}`);
-    }
 
     this.#thumbs.tap(input.button);
   }

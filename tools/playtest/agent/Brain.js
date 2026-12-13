@@ -746,6 +746,10 @@ class Brain
       return;
     }
 
+    // a target picker holds the player still until it is answered, so it is answered before the stillness counts as a
+    // cutscene.
+    if (this.#fighter.confirmTarget()) return;
+
     // hands off during a cutscene: a move route has the character, not the player.
     if ($gameMap.isEventRunning() || $gamePlayer.canMove() === false) return;
 
@@ -816,7 +820,8 @@ class Brain
    */
   #decide()
   {
-    // a new class or weapon can change what the assign screen offers, so empty slots get filled before anything else.
+    // a new class, level, skill or piece of equipment can change what the loadout and assign screens offer, so empty
+    // slots get filled before anything else.
     this.#slotter.update();
 
     // whatever nearby it will not fight gets a berth on every route worked out this frame.
