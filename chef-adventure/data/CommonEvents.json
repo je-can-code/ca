@@ -9277,12 +9277,703 @@
     "id": 61,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "ready for: walking out of the Lair of Erocian Death, the slime down and Rupert along."
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "the first link of the chain. every later link runs the one before it first, so picking any area brings"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "everything before it along, and only the link that was picked heals the party and moves it."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link in, so the links it calls know they are part of a chain and leave the moving to it."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "Rupert joins and follows, and the ally HUD and party rotation come on, as the slime's fall does."
+        ]
+      },
+      {
+        "code": 129,
+        "indent": 0,
+        "parameters": [
+          2,
+          0,
+          false
+        ]
+      },
+      {
+        "code": 216,
+        "indent": 0,
+        "parameters": [
+          0
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/hud/J-HUD",
+          "showAllies",
+          "Show Allies",
+          {}
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/abs/J-ABS",
+          "Enable Party Rotation",
+          "Enable Party Rotation",
+          {}
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "both ambushes cleared and the slime down; the ally AI command shows; nothing is mid-scene."
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          2,
+          4,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          101,
+          101,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          25,
+          25,
+          1
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the slime's flesh, the whole reason they came down here."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          241,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the Lair's one-time scenes, marked as seen so none of them plays again behind the party."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 4, 1, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 4, 3, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 4, 9, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 5, 6, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 5, 8, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 6, 18, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 6, 19, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 7, 9, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 8, 5, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 9, 8, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 9, 9, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 10, 1, 'B' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 10, 3, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 10, 11, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 10, 11, 'B' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 11, 1, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 11, 3, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(key =\u003e $gameSelfSwitches.setValue(key, true));"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// walks each quest to where this stretch of the story leaves it, in the order the story reaches them: the"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// number is how many of its steps are done, and null means finished."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-000', null ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-001', 0 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ key, stepsDone ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // a quest the story has not opened yet gets opened first, the way its first step would."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  if (QuestManager.isQuestUnlocked(key) === false) QuestManager.unlockQuestByKey(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let guard = 0; guard \u003c 40; guard++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const isThere = (stepsDone === null)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      ? QuestManager.isQuestCompleted(key)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (isThere) return;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    QuestManager.progressQuest(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the quest log tracks only what the story is on right now."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-000', false);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-001', true);"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the cave's foes run levels 1 to 5, most of them 1 to 3."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "[ 1, 2 ].forEach(actorId =\u003e $gameActors.actor(actorId).changeLevel(3, false));"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "one kill of every foe in the cave pays 180 SDP; of its panels only the ghost's would likely have dropped."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Modify party SDP points",
+          "Add/Remove party's SDP points",
+          {
+            "sdpPoints": "180"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "sdpPoints = 180"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Unlock SDP",
+          "Unlock Panel(s)",
+          {
+            "keys": "[\"GHO_1\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"GHO_1\"]"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "a first taste of their weapons: Jerald's glaive, Rupert's tome."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"1\"]",
+            "skillIds": "[\"101\"]",
+            "amount": "30"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"1\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"101\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 30"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"2\"]",
+            "skillIds": "[\"141\"]",
+            "amount": "30"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"2\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"141\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 30"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link back out; back at zero means this is the link that was picked."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          1,
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "out the cave mouth onto the Fork, where the party and tools lesson plays the moment they arrive."
+        ]
+      },
+      {
+        "code": 314,
+        "indent": 1,
+        "parameters": [
+          0,
+          0
+        ]
+      },
+      {
+        "code": 201,
+        "indent": 1,
+        "parameters": [
+          0,
+          14,
+          49,
+          29,
+          2,
+          0
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "rdy4 post-intro",
     "switchId": 1,
     "trigger": 0
   },
@@ -9290,12 +9981,634 @@
     "id": 62,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "ready for: Raevula, having walked the road west from the Fork past the Riverside Stroll and Stone's Throw."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link in, so the links it calls know they are part of a chain and leave the moving to it."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "everything the story did before this stretch comes first."
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          61
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the hooded figure at the Fork shows the SDP command, and the Fork's lesson shows the loadout."
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          104,
+          104,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          110,
+          110,
+          0
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/abs/J-ABS",
+          "Refresh JABS Menu",
+          "Refresh JABS Menu",
+          {}
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the Fork's lesson, the hooded figure and Stone's Throw's jump, all seen."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 14, 2, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 14, 66, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 17, 19, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(key =\u003e $gameSelfSwitches.setValue(key, true));"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the Fork's lesson hands out the first potions and slots a Serum for each of them."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          1,
+          0,
+          0,
+          10
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          6,
+          0,
+          0,
+          10
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/abs/J-ABS",
+          "Set JABS Skill",
+          "Assign a JABS skill",
+          {
+            "actorId": "1",
+            "skillId": "0",
+            "itemId": "1",
+            "slot": "UsableItem",
+            "locked": "false"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Choose Actor = 1"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Choose Skill = 0"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Choose Item = 1"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Choose Slot = UsableItem"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "locked = false"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/abs/J-ABS",
+          "Set JABS Skill",
+          "Assign a JABS skill",
+          {
+            "actorId": "2",
+            "skillId": "0",
+            "itemId": "1",
+            "slot": "UsableItem",
+            "locked": "false"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Choose Actor = 2"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Choose Skill = 0"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Choose Item = 1"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Choose Slot = UsableItem"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "locked = false"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// walks each quest to where this stretch of the story leaves it, in the order the story reaches them: the"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// number is how many of its steps are done, and null means finished."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-001', 1 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ key, stepsDone ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // a quest the story has not opened yet gets opened first, the way its first step would."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  if (QuestManager.isQuestUnlocked(key) === false) QuestManager.unlockQuestByKey(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let guard = 0; guard \u003c 40; guard++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const isThere = (stepsDone === null)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      ? QuestManager.isQuestCompleted(key)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (isThere) return;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    QuestManager.progressQuest(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the quest log tracks only what the story is on right now."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-001', true);"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the road west runs levels 2 to 8, most of it 3 to 4."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "[ 1, 2 ].forEach(actorId =\u003e $gameActors.actor(actorId).changeLevel(5, false));"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the road pays 893 SDP, and three of its panels would likely have dropped."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Modify party SDP points",
+          "Add/Remove party's SDP points",
+          {
+            "sdpPoints": "893"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "sdpPoints = 893"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Unlock SDP",
+          "Unlock Panel(s)",
+          {
+            "keys": "[\"STG_1\",\"TRP_1\",\"HBR_1\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"STG_1\",\"TRP_1\",\"HBR_1\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"1\"]",
+            "skillIds": "[\"101\"]",
+            "amount": "70"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"1\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"101\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 70"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"2\"]",
+            "skillIds": "[\"141\"]",
+            "amount": "70"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"2\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"141\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 70"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link back out; back at zero means this is the link that was picked."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          1,
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "through Raevula's northeast gate from the bearcats' field, where the town's first lesson plays on arrival."
+        ]
+      },
+      {
+        "code": 314,
+        "indent": 1,
+        "parameters": [
+          0,
+          0
+        ]
+      },
+      {
+        "code": 201,
+        "indent": 1,
+        "parameters": [
+          0,
+          20,
+          34,
+          13,
+          4,
+          0
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "rdy4 raevula",
     "switchId": 1,
     "trigger": 0
   },
@@ -9303,12 +10616,1371 @@
     "id": 63,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "ready for: the Pearl Salt Mines, dropped through the West Wing's ominous statue with Raevula's whole chapter"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "behind them: the Academy, the inn and its bathroom, the bearcats and the pudding, the smiths, the engine room"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "and the mayor's mansion."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link in, so the links it calls know they are part of a chain and leave the moving to it."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "everything the story did before this stretch comes first."
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          62
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the bearcats hunted, cooking and smithing open, the pudding made, the smiths found, the wall broken, the"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "statue moved and the way out found; the Academy begun and concluded with its tests done; the omni, class,"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "passives and slots commands showing; difficulty, rng affixes and anomalies on; the first reflection seen."
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          6,
+          14,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          15,
+          15,
+          1
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          22,
+          22,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          32,
+          35,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          90,
+          90,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          94,
+          94,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          102,
+          103,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          107,
+          109,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          112,
+          112,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          148,
+          148,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          174,
+          174,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "all four bearcats chopped up."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          2,
+          2,
+          0,
+          0,
+          4
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          3,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// Raevula's one-time scenes and talks, the Academy's and the mansion's, all seen."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 20, 3, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 20, 4, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 20, 8, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 79, 2, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 90, 2, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 555, 5, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 555, 5, 'B' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 28, 10, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 28, 15, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 358, 3, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 18, 30, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 18, 31, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 22, 24, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 22, 24, 'B' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 32, 1, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 32, 1, 'B' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 32, 1, 'C' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 31, 10, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 238, 2, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 238, 2, 'B' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 43, 25, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 43, 26, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(key =\u003e $gameSelfSwitches.setValue(key, true));"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// walks each quest to where this stretch of the story leaves it, in the order the story reaches them: the"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// number is how many of its steps are done, and null means finished."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'train-000', null ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-001', null ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-002', null ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'side-001', null ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-003', 8 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'hunt-004', 0 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ key, stepsDone ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // a quest the story has not opened yet gets opened first, the way its first step would."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  if (QuestManager.isQuestUnlocked(key) === false) QuestManager.unlockQuestByKey(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let guard = 0; guard \u003c 40; guard++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const isThere = (stepsDone === null)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      ? QuestManager.isQuestCompleted(key)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (isThere) return;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    QuestManager.progressQuest(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the quest log tracks only what the story is on right now."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-001', false);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-002', false);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('side-001', false);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-003', true);"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the innkeeper's pot and first recipes, and Viskra's tools and smithing recipes."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          102,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          31
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          111,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          112,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          115,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          116,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          32
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "a top-up of potions."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          1,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          6,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the bathroom's reflection: their first classes, Fucking Oni for Jerald and Strategist for Rupert."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/class/J-Classes",
+          "unlock-classes",
+          "Unlock Classes",
+          {
+            "actorId": "1",
+            "classIds": "[\"2\",\"5\",\"9\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor = 1"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Classes = [\"2\",\"5\",\"9\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/class/J-Classes",
+          "unlock-classes",
+          "Unlock Classes",
+          {
+            "actorId": "2",
+            "classIds": "[\"14\",\"18\",\"21\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor = 2"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Classes = [\"14\",\"18\",\"21\"]"
+        ]
+      },
+      {
+        "code": 321,
+        "indent": 0,
+        "parameters": [
+          1,
+          2,
+          true
+        ]
+      },
+      {
+        "code": 321,
+        "indent": 0,
+        "parameters": [
+          2,
+          14,
+          true
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the forge's second tier, the first weapons worth crafting once Viskra opens smithing."
+        ]
+      },
+      {
+        "code": 127,
+        "indent": 0,
+        "parameters": [
+          102,
+          0,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 127,
+        "indent": 0,
+        "parameters": [
+          142,
+          0,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// into their hands, their old ones back in the bag."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameActors.actor(1).changeEquipById(1, 102);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameActors.actor(2).changeEquipById(1, 142);"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// Raevula's fights, the Academy's and the bearcats', run levels 1 to 5."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "[ 1, 2 ].forEach(actorId =\u003e $gameActors.actor(actorId).changeLevel(6, false));"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the town's fights pay 271 SDP, and the Academy hands out its first panel."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Modify party SDP points",
+          "Add/Remove party's SDP points",
+          {
+            "sdpPoints": "271"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "sdpPoints = 271"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Unlock SDP",
+          "Unlock Panel(s)",
+          {
+            "keys": "[\"TUT_1\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"TUT_1\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"1\"]",
+            "skillIds": "[\"101\"]",
+            "amount": "150"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"1\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"101\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 150"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"2\"]",
+            "skillIds": "[\"141\"]",
+            "amount": "150"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"2\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"141\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 150"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the AP this stretch's foes paid, which every kill pays to the whole party. it banks into the class being"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// worn and buys that class's skills cheapest first; a class with nothing left to sell banks nothing more, so"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// what is left over moves on: Jerald from Fucking Oni into Raving Lunatic, Rupert from Strategist into Lavos."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// each row is the actor, the class that comes next, and the weapon that class fights with when it cannot hold"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the one in hand: Raving Lunatic still swings a glaive, but Lavos fights with a rod and never a tome."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const earned = 50;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 1, 3, 0 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 2, 15, 133 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ actorId, nextClassId, nextWeaponId ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const actor = $gameActors.actor(actorId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  let left = earned;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // two passes at most: the class being worn, then the one after it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let pass = 0; left \u003e 0 \u0026\u0026 pass \u003c 2; pass++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // what the worn class still asks for everything it sells, less what it already has banked."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const classId = actor.currentClass().id;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const teachables = [ ...$dataClasses[classId].aptitudeTeachings ]"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .sort((one, other) =\u003e one.requiredAp - other.requiredAp);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const asking = teachables"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .filter(teachable =\u003e ClassAptitudeManager.isStillToLearn(actor, teachable.skillId))"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .reduce((total, teachable) =\u003e total + teachable.requiredAp, 0);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const banked = Math.min(left, Math.max(asking - actor.classAp(classId), 0));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // bank it and shop, the way a player spends a class's AP the moment it affords something."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.setClassAp(classId, actor.classAp(classId) + banked);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    teachables.forEach(teachable =\u003e ClassAptitudeManager.buyTeachable(actor, classId, teachable));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    left -= banked;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // nothing left over, or nowhere left to take it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (left === 0 || classId === nextClassId) break;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // this class is spent out, so the rest goes to the next one, and a class that will not take the weapon in"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // hand gets its own."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.unlockClass(nextClassId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.changeClass(nextClassId, true);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (actor.currentClass().id !== nextClassId) throw new Error(`rdy4: actor ${actorId} never became class ${nextClassId}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (nextWeaponId \u003e 0)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      $gameParty.gainItem($dataWeapons[nextWeaponId], 1);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      actor.changeEquipById(1, nextWeaponId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link back out; back at zero means this is the link that was picked."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          1,
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "down through the statue into the mines, where their first scene down there plays on arrival."
+        ]
+      },
+      {
+        "code": 314,
+        "indent": 1,
+        "parameters": [
+          0,
+          0
+        ]
+      },
+      {
+        "code": 201,
+        "indent": 1,
+        "parameters": [
+          0,
+          46,
+          6,
+          7,
+          2,
+          0
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "rdy4 mines",
     "switchId": 1,
     "trigger": 0
   },
@@ -9316,12 +11988,828 @@
     "id": 64,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "ready for: the Forest of Dreams, out of the Pearl Salt Mines at last."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link in, so the links it calls know they are part of a chain and leave the moving to it."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "everything the story did before this stretch comes first."
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          63
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "escaped the mines."
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          17,
+          17,
+          0
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// their first scene in the mines, seen."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 46, 2, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(key =\u003e $gameSelfSwitches.setValue(key, true));"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// walks each quest to where this stretch of the story leaves it, in the order the story reaches them: the"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// number is how many of its steps are done, and null means finished."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-003', 9 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ key, stepsDone ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // a quest the story has not opened yet gets opened first, the way its first step would."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  if (QuestManager.isQuestUnlocked(key) === false) QuestManager.unlockQuestByKey(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let guard = 0; guard \u003c 40; guard++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const isThere = (stepsDone === null)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      ? QuestManager.isQuestCompleted(key)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (isThere) return;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    QuestManager.progressQuest(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the quest log tracks only what the story is on right now."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-003', true);"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "a top-up of potions."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          1,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          6,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the mines run levels 3 to 42, but most of it is 6 to 10."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "[ 1, 2 ].forEach(actorId =\u003e $gameActors.actor(actorId).changeLevel(8, false));"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "every foe in the mines within nine levels of them, once each, pays 16,514 SDP; eight of its panels would"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "likely have dropped."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Modify party SDP points",
+          "Add/Remove party's SDP points",
+          {
+            "sdpPoints": "16514"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "sdpPoints = 16514"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Unlock SDP",
+          "Unlock Panel(s)",
+          {
+            "keys": "[\"WNG_1\",\"ORC_1\",\"REB_1\",\"GHO_2\",\"BUL_1\",\"ARM_1\",\"FRG_1\",\"SLI_2\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"WNG_1\",\"ORC_1\",\"REB_1\",\"GHO_2\",\"BUL_1\",\"ARM_1\",\"FRG_1\",\"SLI_2\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"1\"]",
+            "skillIds": "[\"101\"]",
+            "amount": "150"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"1\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"101\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 150"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"2\"]",
+            "skillIds": "[\"141\"]",
+            "amount": "150"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"2\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"141\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 150"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the AP this stretch's foes paid, which every kill pays to the whole party. it banks into the class being"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// worn and buys that class's skills cheapest first; a class with nothing left to sell banks nothing more, so"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// what is left over moves on: Jerald from Fucking Oni into Raving Lunatic, Rupert from Strategist into Lavos."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// each row is the actor, the class that comes next, and the weapon that class fights with when it cannot hold"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the one in hand: Raving Lunatic still swings a glaive, but Lavos fights with a rod and never a tome."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const earned = 1896;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 1, 3, 0 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 2, 15, 133 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ actorId, nextClassId, nextWeaponId ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const actor = $gameActors.actor(actorId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  let left = earned;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // two passes at most: the class being worn, then the one after it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let pass = 0; left \u003e 0 \u0026\u0026 pass \u003c 2; pass++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // what the worn class still asks for everything it sells, less what it already has banked."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const classId = actor.currentClass().id;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const teachables = [ ...$dataClasses[classId].aptitudeTeachings ]"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .sort((one, other) =\u003e one.requiredAp - other.requiredAp);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const asking = teachables"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .filter(teachable =\u003e ClassAptitudeManager.isStillToLearn(actor, teachable.skillId))"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .reduce((total, teachable) =\u003e total + teachable.requiredAp, 0);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const banked = Math.min(left, Math.max(asking - actor.classAp(classId), 0));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // bank it and shop, the way a player spends a class's AP the moment it affords something."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.setClassAp(classId, actor.classAp(classId) + banked);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    teachables.forEach(teachable =\u003e ClassAptitudeManager.buyTeachable(actor, classId, teachable));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    left -= banked;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // nothing left over, or nowhere left to take it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (left === 0 || classId === nextClassId) break;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // this class is spent out, so the rest goes to the next one, and a class that will not take the weapon in"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // hand gets its own."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.unlockClass(nextClassId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.changeClass(nextClassId, true);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (actor.currentClass().id !== nextClassId) throw new Error(`rdy4: actor ${actorId} never became class ${nextClassId}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (nextWeaponId \u003e 0)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      $gameParty.gainItem($dataWeapons[nextWeaponId], 1);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      actor.changeEquipById(1, nextWeaponId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link back out; back at zero means this is the link that was picked."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          1,
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "out of the mines into the forest's first clearing, where its first scene plays on arrival."
+        ]
+      },
+      {
+        "code": 314,
+        "indent": 1,
+        "parameters": [
+          0,
+          0
+        ]
+      },
+      {
+        "code": 201,
+        "indent": 1,
+        "parameters": [
+          0,
+          61,
+          4,
+          9,
+          2,
+          0
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "rdy4 forest",
     "switchId": 1,
     "trigger": 0
   },
@@ -9329,12 +12817,897 @@
     "id": 65,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "ready for: the Forlorn Basin, the mayor's wolf put down beneath the cabin and the way to the alchemist asked of"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "the innkeeper, the kid and the Nature-Lover."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link in, so the links it calls know they are part of a chain and leave the moving to it."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "everything the story did before this stretch comes first."
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          64
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the mayor turned out a wolf and went down; the alchemy stories asked after, and the cliffs pointed south."
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          23,
+          24,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          29,
+          31,
+          0
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the forest's first scene, the scene after the wolf and Raevula's welcome back, seen."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 61, 17, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 75, 8, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 20, 8, 'B' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(key =\u003e $gameSelfSwitches.setValue(key, true));"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// walks each quest to where this stretch of the story leaves it, in the order the story reaches them: the"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// number is how many of its steps are done, and null means finished."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-003', null ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-004', 3 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ key, stepsDone ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // a quest the story has not opened yet gets opened first, the way its first step would."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  if (QuestManager.isQuestUnlocked(key) === false) QuestManager.unlockQuestByKey(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let guard = 0; guard \u003c 40; guard++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const isThere = (stepsDone === null)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      ? QuestManager.isQuestCompleted(key)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (isThere) return;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    QuestManager.progressQuest(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the quest log tracks only what the story is on right now."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-003', false);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-004', true);"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the forge's third tier for Jerald; Rupert gets his as a rod instead, when he becomes Lavos below."
+        ]
+      },
+      {
+        "code": 127,
+        "indent": 0,
+        "parameters": [
+          103,
+          0,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// into his hands, his old one back in the bag."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameActors.actor(1).changeEquipById(1, 103);"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the stronger potions from here on."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          2,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          7,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the forest and its roads run levels 3 to 17, most of it 7 to 11; the basin's top floors start at 8."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "[ 1, 2 ].forEach(actorId =\u003e $gameActors.actor(actorId).changeLevel(13, false));"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the forest and its roads pay 19,700 SDP, and four of their panels would likely have dropped."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Modify party SDP points",
+          "Add/Remove party's SDP points",
+          {
+            "sdpPoints": "19700"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "sdpPoints = 19700"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Unlock SDP",
+          "Unlock Panel(s)",
+          {
+            "keys": "[\"FAE_1\",\"FUN_1\",\"JEL_1\",\"THF_1\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"FAE_1\",\"FUN_1\",\"JEL_1\",\"THF_1\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"1\"]",
+            "skillIds": "[\"101\"]",
+            "amount": "300"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"1\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"101\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 300"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"2\"]",
+            "skillIds": "[\"141\"]",
+            "amount": "300"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"2\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"141\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 300"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the AP this stretch's foes paid, which every kill pays to the whole party. it banks into the class being"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// worn and buys that class's skills cheapest first; a class with nothing left to sell banks nothing more, so"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// what is left over moves on: Jerald from Fucking Oni into Raving Lunatic, Rupert from Strategist into Lavos."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// each row is the actor, the class that comes next, and the weapon that class fights with when it cannot hold"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the one in hand: Raving Lunatic still swings a glaive, but Lavos fights with a rod and never a tome."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const earned = 1820;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 1, 3, 0 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 2, 15, 133 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ actorId, nextClassId, nextWeaponId ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const actor = $gameActors.actor(actorId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  let left = earned;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // two passes at most: the class being worn, then the one after it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let pass = 0; left \u003e 0 \u0026\u0026 pass \u003c 2; pass++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // what the worn class still asks for everything it sells, less what it already has banked."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const classId = actor.currentClass().id;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const teachables = [ ...$dataClasses[classId].aptitudeTeachings ]"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .sort((one, other) =\u003e one.requiredAp - other.requiredAp);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const asking = teachables"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .filter(teachable =\u003e ClassAptitudeManager.isStillToLearn(actor, teachable.skillId))"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .reduce((total, teachable) =\u003e total + teachable.requiredAp, 0);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const banked = Math.min(left, Math.max(asking - actor.classAp(classId), 0));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // bank it and shop, the way a player spends a class's AP the moment it affords something."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.setClassAp(classId, actor.classAp(classId) + banked);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    teachables.forEach(teachable =\u003e ClassAptitudeManager.buyTeachable(actor, classId, teachable));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    left -= banked;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // nothing left over, or nowhere left to take it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (left === 0 || classId === nextClassId) break;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // this class is spent out, so the rest goes to the next one, and a class that will not take the weapon in"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // hand gets its own."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.unlockClass(nextClassId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.changeClass(nextClassId, true);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (actor.currentClass().id !== nextClassId) throw new Error(`rdy4: actor ${actorId} never became class ${nextClassId}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (nextWeaponId \u003e 0)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      $gameParty.gainItem($dataWeapons[nextWeaponId], 1);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      actor.changeEquipById(1, nextWeaponId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link back out; back at zero means this is the link that was picked."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          1,
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "down into the basin from Triway Way."
+        ]
+      },
+      {
+        "code": 314,
+        "indent": 1,
+        "parameters": [
+          0,
+          0
+        ]
+      },
+      {
+        "code": 201,
+        "indent": 1,
+        "parameters": [
+          0,
+          94,
+          23,
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "rdy4 basin",
     "switchId": 1,
     "trigger": 0
   },
@@ -9342,12 +13715,917 @@
     "id": 66,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "ready for: the Outer Cliffs, Leo saved from the pudding at the bottom of the basin's fourth floor and his"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "Ukelele in hand, back out on Triway Way where a Spire blocks the road north."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link in, so the links it calls know they are part of a chain and leave the moving to it."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "everything the story did before this stretch comes first."
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          65
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "both of the basin's ambushes cleared and the creator's note read; the pudding dead and the alchemist saved."
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          36,
+          40,
+          0
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          25,
+          25,
+          1
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the basin's one-time scenes on floors 1 to 4, seen."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 94, 2, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 95, 30, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 98, 44, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 99, 17, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 100, 65, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 102, 101, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 103, 7, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 103, 13, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 105, 25, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(key =\u003e $gameSelfSwitches.setValue(key, true));"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// walks each quest to where this stretch of the story leaves it, in the order the story reaches them: the"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// number is how many of its steps are done, and null means finished."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-004', 5 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ key, stepsDone ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // a quest the story has not opened yet gets opened first, the way its first step would."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  if (QuestManager.isQuestUnlocked(key) === false) QuestManager.unlockQuestByKey(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let guard = 0; guard \u003c 40; guard++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const isThere = (stepsDone === null)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      ? QuestManager.isQuestCompleted(key)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (isThere) return;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    QuestManager.progressQuest(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the quest log tracks only what the story is on right now."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-004', true);"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "Leo's thanks."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          121,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "a top-up of potions."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          2,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          7,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the basin's floors 1 to 4 run levels 8 to 23, most of it 11 to 19."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "[ 1, 2 ].forEach(actorId =\u003e $gameActors.actor(actorId).changeLevel(19, false));"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the basin's top floors pay 9,970 SDP, and two of their panels would likely have dropped."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Modify party SDP points",
+          "Add/Remove party's SDP points",
+          {
+            "sdpPoints": "9970"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "sdpPoints = 9970"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Unlock SDP",
+          "Unlock Panel(s)",
+          {
+            "keys": "[\"AER_1\",\"WRM_1\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"AER_1\",\"WRM_1\"]"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "Rupert fights with a rod as Lavos, so the rod is what grows from here on."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"1\"]",
+            "skillIds": "[\"101\"]",
+            "amount": "300"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"1\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"101\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 300"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"2\"]",
+            "skillIds": "[\"131\"]",
+            "amount": "300"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"2\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"131\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 300"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the AP this stretch's foes paid, which every kill pays to the whole party. it banks into the class being"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// worn and buys that class's skills cheapest first; a class with nothing left to sell banks nothing more, so"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// what is left over moves on: Jerald from Fucking Oni into Raving Lunatic, Rupert from Strategist into Lavos."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// each row is the actor, the class that comes next, and the weapon that class fights with when it cannot hold"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the one in hand: Raving Lunatic still swings a glaive, but Lavos fights with a rod and never a tome."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const earned = 459;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 1, 3, 0 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 2, 15, 133 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ actorId, nextClassId, nextWeaponId ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const actor = $gameActors.actor(actorId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  let left = earned;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // two passes at most: the class being worn, then the one after it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let pass = 0; left \u003e 0 \u0026\u0026 pass \u003c 2; pass++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // what the worn class still asks for everything it sells, less what it already has banked."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const classId = actor.currentClass().id;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const teachables = [ ...$dataClasses[classId].aptitudeTeachings ]"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .sort((one, other) =\u003e one.requiredAp - other.requiredAp);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const asking = teachables"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .filter(teachable =\u003e ClassAptitudeManager.isStillToLearn(actor, teachable.skillId))"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .reduce((total, teachable) =\u003e total + teachable.requiredAp, 0);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const banked = Math.min(left, Math.max(asking - actor.classAp(classId), 0));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // bank it and shop, the way a player spends a class's AP the moment it affords something."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.setClassAp(classId, actor.classAp(classId) + banked);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    teachables.forEach(teachable =\u003e ClassAptitudeManager.buyTeachable(actor, classId, teachable));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    left -= banked;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // nothing left over, or nowhere left to take it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (left === 0 || classId === nextClassId) break;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // this class is spent out, so the rest goes to the next one, and a class that will not take the weapon in"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // hand gets its own."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.unlockClass(nextClassId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.changeClass(nextClassId, true);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (actor.currentClass().id !== nextClassId) throw new Error(`rdy4: actor ${actorId} never became class ${nextClassId}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (nextWeaponId \u003e 0)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      $gameParty.gainItem($dataWeapons[nextWeaponId], 1);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      actor.changeEquipById(1, nextWeaponId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link back out; back at zero means this is the link that was picked."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          1,
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "out of the basin onto Triway Way; the Spire in the way breaks to the Ukelele."
+        ]
+      },
+      {
+        "code": 314,
+        "indent": 1,
+        "parameters": [
+          0,
+          0
+        ]
+      },
+      {
+        "code": 201,
+        "indent": 1,
+        "parameters": [
+          0,
+          85,
+          2,
+          9,
+          8,
+          0
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "rdy4 cliffs",
     "switchId": 1,
     "trigger": 0
   },
@@ -9355,12 +14633,828 @@
     "id": 67,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "ready for: the Earthen Layer, through the Outer Cliffs and back at the Fork, where the Magic Fox waits to lead"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "them into it."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link in, so the links it calls know they are part of a chain and leave the moving to it."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "everything the story did before this stretch comes first."
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          66
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the cliffs' fork that looks familiar, which is what wakes the fox up."
+        ]
+      },
+      {
+        "code": 121,
+        "indent": 0,
+        "parameters": [
+          44,
+          44,
+          0
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the cliffs' first scene, seen."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 107, 19, 'A' ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(key =\u003e $gameSelfSwitches.setValue(key, true));"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// walks each quest to where this stretch of the story leaves it, in the order the story reaches them: the"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// number is how many of its steps are done, and null means finished."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 'main-004', 6 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ key, stepsDone ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // a quest the story has not opened yet gets opened first, the way its first step would."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  if (QuestManager.isQuestUnlocked(key) === false) QuestManager.unlockQuestByKey(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let guard = 0; guard \u003c 40; guard++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const isThere = (stepsDone === null)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      ? QuestManager.isQuestCompleted(key)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (isThere) return;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    QuestManager.progressQuest(key);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the quest log tracks only what the story is on right now."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "QuestManager.setQuestTrackingByKey('main-004', true);"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "a top-up of potions."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          2,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          7,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the cliffs run levels 20 to 25, most of it 24; the Earthen Layer's foes run about the same."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "[ 1, 2 ].forEach(actorId =\u003e $gameActors.actor(actorId).changeLevel(23, false));"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the cliffs pay 5,527 SDP, and one of their panels would likely have dropped."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Modify party SDP points",
+          "Add/Remove party's SDP points",
+          {
+            "sdpPoints": "5527"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "sdpPoints = 5527"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/sdp/J-SDP",
+          "Unlock SDP",
+          "Unlock Panel(s)",
+          {
+            "keys": "[\"BUL_2\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"BUL_2\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"1\"]",
+            "skillIds": "[\"101\"]",
+            "amount": "500"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"1\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"101\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 500"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/prof/J-Proficiency",
+          "modifyActorSkillProficiency",
+          "Modify Actor's Proficiency",
+          {
+            "actorIds": "[\"2\"]",
+            "skillIds": "[\"131\"]",
+            "amount": "500"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Actor Id = [\"2\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Skill Id = [\"131\"]"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Modifier = 500"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "// the AP this stretch's foes paid, which every kill pays to the whole party. it banks into the class being"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// worn and buys that class's skills cheapest first; a class with nothing left to sell banks nothing more, so"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// what is left over moves on: Jerald from Fucking Oni into Raving Lunatic, Rupert from Strategist into Lavos."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// each row is the actor, the class that comes next, and the weapon that class fights with when it cannot hold"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "// the one in hand: Raving Lunatic still swings a glaive, but Lavos fights with a rod and never a tome."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const earned = 154;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 1, 3, 0 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  [ 2, 15, 133 ],"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "].forEach(([ actorId, nextClassId, nextWeaponId ]) =\u003e"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "{"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  const actor = $gameActors.actor(actorId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  let left = earned;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  // two passes at most: the class being worn, then the one after it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  for (let pass = 0; left \u003e 0 \u0026\u0026 pass \u003c 2; pass++)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // what the worn class still asks for everything it sells, less what it already has banked."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const classId = actor.currentClass().id;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const teachables = [ ...$dataClasses[classId].aptitudeTeachings ]"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .sort((one, other) =\u003e one.requiredAp - other.requiredAp);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const asking = teachables"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .filter(teachable =\u003e ClassAptitudeManager.isStillToLearn(actor, teachable.skillId))"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      .reduce((total, teachable) =\u003e total + teachable.requiredAp, 0);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    const banked = Math.min(left, Math.max(asking - actor.classAp(classId), 0));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // bank it and shop, the way a player spends a class's AP the moment it affords something."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.setClassAp(classId, actor.classAp(classId) + banked);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    teachables.forEach(teachable =\u003e ClassAptitudeManager.buyTeachable(actor, classId, teachable));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    left -= banked;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // nothing left over, or nowhere left to take it."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (left === 0 || classId === nextClassId) break;"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // this class is spent out, so the rest goes to the next one, and a class that will not take the weapon in"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    // hand gets its own."
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.unlockClass(nextClassId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    actor.changeClass(nextClassId, true);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (actor.currentClass().id !== nextClassId) throw new Error(`rdy4: actor ${actorId} never became class ${nextClassId}.`);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    if (nextWeaponId \u003e 0)"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    {"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      $gameParty.gainItem($dataWeapons[nextWeaponId], 1);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "      actor.changeEquipById(1, nextWeaponId);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "    }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  }"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "});"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "counts this link back out; back at zero means this is the link that was picked."
+        ]
+      },
+      {
+        "code": 122,
+        "indent": 0,
+        "parameters": [
+          47,
+          47,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          1,
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "back onto the Fork from the cliffs, where the talk about the road east plays on arrival; the fox is at 27,27."
+        ]
+      },
+      {
+        "code": 314,
+        "indent": 1,
+        "parameters": [
+          0,
+          0
+        ]
+      },
+      {
+        "code": 201,
+        "indent": 1,
+        "parameters": [
+          0,
+          14,
+          16,
+          39,
+          8,
+          0
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "rdy4 earthen-layer",
     "switchId": 1,
     "trigger": 0
   },
