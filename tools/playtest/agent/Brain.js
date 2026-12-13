@@ -284,6 +284,12 @@ class Brain
   #fallen = new Set();
 
   /**
+   * The last enemy hit to land on each actor since they last fell, by actor id, as "attacker's skill for damage".
+   * @type {Map<number, string>}
+   */
+  #lastHits = new Map();
+
+  /**
    * How many times a party member has gone down.
    * @type {number}
    */
@@ -589,6 +595,7 @@ class Brain
    */
   #hookDamage()
   {
+    const brain = this;
     const ledger = this.#ledger;
     const reflexes = this.#reflexes;
     const originalApply = Game_Action.prototype.apply;
@@ -598,7 +605,23 @@ class Brain
       originalApply.call(this, target);
       ledger.record(this, target);
       reflexes.onHit(this, target);
+      brain.#noteHit(this, target);
     };
+  }
+
+  /**
+   * Remembers the last enemy hit to land on each actor, the partner as much as the one being played, so the line
+   * that notes someone falling can say what did it.
+   * @param {Game_Action} action The action just applied.
+   * @param {Game_Battler} target Whoever it was applied to.
+   */
+  #noteHit(action, target)
+  {
+    const subject = action.subject();
+    if (target.isActor() === false || subject.isEnemy() === false || target.result().isHit() === false) return;
+
+    const hit = `${subject.name()}'s ${action.item().name} for ${target.result().hpDamage}`;
+    this.#lastHits.set(target.actorId(), hit);
   }
 
   /**
@@ -857,11 +880,12 @@ class Brain
     // then everything on this map, and anywhere new.
     if (this.#explorer.update(1)) return;
 
+    // then a gate that only a field tool opens, with that tool in the bag. It comes before hunting, because a chain of
+    // Spires has to fall inside the two minutes the first one stays down, and a far-off fight would outlast that.
+    if (this.#tinker.update()) return;
+
     // then some rooms do not open until everything in them is dead.
     if (this.#fighter.hunt()) return;
-
-    // then a gate that only a field tool opens, with that tool in the bag.
-    if (this.#tinker.update()) return;
 
     // then a puzzle's boulder that is not on its mark yet.
     if (this.#pusher.update()) return;
@@ -894,6 +918,7 @@ class Brain
     this.#markProgress();
     this.#explorer.onWorldChanged();
     this.#pusher.onWorldChanged();
+    this.#tinker.onWorldChanged();
   }
 
   /**
@@ -1124,6 +1149,7 @@ class Brain
     this.#markProgress();
     this.#explorer.onWorldChanged();
     this.#pusher.onWorldChanged();
+    this.#tinker.onWorldChanged();
 
     // a switch flipping is one of the ways a goal gets met.
     this.#checkGoal();
@@ -1180,7 +1206,14 @@ class Brain
         {
           this.#fallen.add(id);
           this.#falls += 1;
-          this.#journal.note(`falls: ${member.name()}`);
+
+          // what did it is the last enemy hit to land since the last fall; anything else, a state or the ground,
+          // leaves nothing to name.
+          const lastHit = this.#lastHits.get(id);
+          const cause = lastHit === undefined ? 'with no enemy hit seen since the last fall' : `last hit by ${lastHit}`;
+          this.#lastHits.delete(id);
+
+          this.#journal.note(`falls: ${member.name()}, ${cause}`);
           this.#journal.snap(`fall-${member.name()}`);
         }
 
@@ -1288,6 +1321,9 @@ class Brain
   #noteGameOver()
   {
     if (this.#isOnGameOver) return;
+
+    // the fall that ends it all happens on the way to this screen, before the map shows it, so it is noted here.
+    this.#watchParty();
 
     this.#isOnGameOver = true;
     this.#gameOvers += 1;

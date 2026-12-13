@@ -74,7 +74,9 @@ class Tinker
   #job = null;
 
   /**
-   * The gates given up on for the rest of the run, as "mapId:eventId".
+   * The gates given up on for now, as "mapId:eventId". A give-up lasts only as long as what caused it: the next arrival
+   * on the map forgets it, a reload's included, and so does any field work or switch that changes the map, since a
+   * Spire in the way of another's spot stands again two minutes after it falls, and falls again just as easily.
    * @type {Set<string>}
    */
   #givenUp = new Set();
@@ -130,6 +132,30 @@ class Tinker
   {
     this.#job = null;
     this.#pulledTo.clear();
+
+    // every arrival looks at the map's gates afresh, and a game over's reload arrives like any other.
+    this.#forgetGiveUps();
+  }
+
+  /**
+   * Looks at the map's gates afresh once something has changed it, since a gate giving way can open the spot another
+   * one is used from.
+   */
+  onWorldChanged()
+  {
+    this.#forgetGiveUps();
+  }
+
+  /**
+   * Forgets the gates given up on for the map the party is on, so each of them gets tried again.
+   */
+  #forgetGiveUps()
+  {
+    const prefix = `${$gameMap.mapId()}:`;
+
+    Array.from(this.#givenUp)
+      .filter(key => key.startsWith(prefix))
+      .forEach(key => this.#givenUp.delete(key));
   }
 
   /**
