@@ -164,6 +164,17 @@ class Odds
   }
 
   /**
+   * Determines whether an enemy has been sized up and found too far over the party to fight. It sizes nothing up
+   * itself, so an enemy never asked about yet has not been turned down.
+   * @param {JABS_Battler} foe The enemy.
+   * @returns {boolean}
+   */
+  isRefused(foe)
+  {
+    return this.#verdicts.get(foe) === false;
+  }
+
+  /**
    * Decides whether an enemy is one to fight, sizing it up the first time it is asked about.
    * @param {JABS_Battler} foe The enemy.
    * @returns {boolean} True if it is to be fought.

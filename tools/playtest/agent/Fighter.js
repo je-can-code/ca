@@ -64,6 +64,14 @@ class Fighter
   static PinnedRange = 8;
 
   /**
+   * How long an enemy's attack reaching the duo keeps it counted as one that reaches them, in frames: a hit landed on
+   * either of them, or an attack the reflexes had to step out of. An enemy walled off from them never reaches them at
+   * all, however long it stays in a fight, so it never pins anything. Long enough to span one attack to the next.
+   * @type {number}
+   */
+  static ReachMemory = 600;
+
+  /**
    * The shortest reach any skill is taken to have, in tiles: the next tile over from the target, which is the
    * closest the bot can stand to anything.
    * @type {number}
@@ -215,6 +223,18 @@ class Fighter
   #pinnedAt = 0;
 
   /**
+   * The frame each enemy's attacks last reached the duo, by the enemy's battler.
+   * @type {Map<Game_Battler, number>}
+   */
+  #reachedAt = new Map();
+
+  /**
+   * Whether the run's first fight has started, which is the one moment the duo's health gets written down.
+   * @type {boolean}
+   */
+  #hasFought = false;
+
+  /**
    * The combat skill being pressed, since when, and when last, so a press the game never answers can be noticed.
    * @type {{slot: string, since: number, lastFrame: number}|null}
    */
@@ -311,6 +331,7 @@ class Fighter
   {
     this.#foe = null;
     this.#unreachableUntil.clear();
+    this.#reachedAt.clear();
     this.#chaser = null;
     this.#routeAge = 0;
     this.#sidesteppingFor = 0;
@@ -385,6 +406,38 @@ class Fighter
   }
 
   /**
+   * Determines whether an enemy is one the bot has no fight with: one found to have no way to it, or one sized up as
+   * too far over the party. It asks nothing new of the odds, so an enemy not sized up yet has not been turned down.
+   * @param {JABS_Battler} foe The enemy to ask about.
+   * @returns {boolean}
+   */
+  isLeftUnfought(foe)
+  {
+    return this.isUnreachable(foe) || this.#odds.isRefused(foe);
+  }
+
+  /**
+   * Notes an enemy's attack reaching the duo: a hit that landed on either of them, or one the reflexes stepped out of.
+   * @param {Game_Battler} battler The attacker.
+   */
+  noteReach(battler)
+  {
+    this.#reachedAt.set(battler, Graphics.frameCount);
+  }
+
+  /**
+   * Determines whether an enemy's attacks have reached the duo lately.
+   * @param {JABS_Battler} foe The enemy to ask about.
+   * @returns {boolean}
+   */
+  #isReaching(foe)
+  {
+    const lastReach = this.#reachedAt.get(foe.getBattler()) ?? -Fighter.ReachMemory;
+
+    return Graphics.frameCount - lastReach < Fighter.ReachMemory;
+  }
+
+  /**
    * Answers a target picker. With J-ABS-Targeting, a skill tagged as targeted opens one when pressed, and holds the
    * player still until a target is committed. The bot takes the target the picker offers first: the candidate it
    * selects for a skill that locks on, and the caster's own spot for one aimed freely, which is fine because the bot
@@ -410,16 +463,21 @@ class Fighter
   }
 
   /**
-   * Walks out of reach of whatever has the bot pinned: an enemy in a fight with it, close enough to keep hitting it,
-   * and with no way to it. There is nothing to do about such an enemy but leave, since stepping out of its every
-   * attack wins nothing, and a partner down stays down for as long as the fight goes on.
+   * Walks out of reach of whatever has the bot pinned: an enemy in a fight with it that it will not fight, for having
+   * no way to it or for being too far over the party, whose attacks are reaching the duo, and close enough to keep at
+   * it. There is nothing to do about such an enemy but leave, since stepping out of its every attack wins nothing, and
+   * a partner down stays down for as long as the fight goes on. An enemy whose attacks never reach the duo pins
+   * nothing, however engaged it is: one walled in behind the very gate the bot is there to break is the usual case.
    * @returns {boolean} True if it is walking away this frame.
    */
   stepOutOfReach()
   {
     const me = $jabsEngine.getPlayer1();
     const pinning = this.#foesOf(me)
-      .filter(foe => foe.isEngaged() && this.isUnreachable(foe) && this.#distanceTo(me, foe) < Fighter.PinnedRange);
+      .filter(foe => foe.isEngaged()
+        && this.isLeftUnfought(foe)
+        && this.#isReaching(foe)
+        && this.#distanceTo(me, foe) < Fighter.PinnedRange);
 
     // a fight it can have comes first, since walking off would only leave that enemy hitting its back as well.
     const canFightBack = this.#foesOf(me)
@@ -822,6 +880,9 @@ class Fighter
   {
     if (foe === this.#foe) return;
 
+    // the run's first fight says how the duo stood going into it, one look at their health at a moment that is known.
+    if (this.#hasFought === false) this.#noteFirstFight();
+
     const { hp } = foe.getBattler();
     this.#journal.note(`fights: ${foe.getBattler().name()} (${hp} hp)`);
 
@@ -830,6 +891,20 @@ class Fighter
     this.#turningFor = 0;
     this.#foeHealth = hp;
     this.#lastHitFrame = Graphics.frameCount;
+  }
+
+  /**
+   * Writes down the health of everyone in the party as the run's first fight starts, so a fall soon after it can be
+   * read against where each of them started from.
+   */
+  #noteFirstFight()
+  {
+    this.#hasFought = true;
+
+    const health = $gameParty.members()
+      .map(member => `${member.name()} ${member.hp}/${member.mhp}`)
+      .join(', ');
+    this.#journal.note(`first fight, with ${health}`);
   }
 
   /**

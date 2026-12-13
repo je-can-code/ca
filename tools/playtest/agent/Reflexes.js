@@ -234,18 +234,27 @@ class Reflexes
   #isWaitingToGo = false;
 
   /**
+   * Told of each attacker whose attack had to be stepped out of, the moment it is, since an attack worth stepping out
+   * of is one that reaches the duo, landed or not.
+   * @type {function(Game_Battler): void}
+   */
+  #onReach;
+
+  /**
    * @param {Thumbs} thumbs The hands doing the pressing.
    * @param {Walker} walker The legs.
    * @param {Journal} journal Where lines go.
    * @param {string} profileName How this bot reacts, one of {@link Reflexes.Profiles}.
+   * @param {function(Game_Battler): void} onReach Told of each attacker whose attack had to be stepped out of.
    */
-  constructor(thumbs, walker, journal, profileName)
+  constructor(thumbs, walker, journal, profileName, onReach)
   {
     this.#thumbs = thumbs;
     this.#walker = walker;
     this.#journal = journal;
     this.#profileName = profileName;
     this.#profile = Reflexes.Profiles[profileName];
+    this.#onReach = onReach;
   }
 
   //region seeing
@@ -692,6 +701,10 @@ class Reflexes
       hazard.hasBeenDodged = true;
       hazard.framesNeeded = framesNeeded;
       hazard.framesGiven = this.#framesUntilItLands(hazard);
+
+      // an attack that had to be stepped out of reached the duo, which is what tells a real pin from a walled-off one.
+      const caster = hazard.action.getCaster();
+      this.#onReach(caster.getBattler());
     });
 
     this.#dodges += fresh.length;

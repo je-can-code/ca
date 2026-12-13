@@ -74,6 +74,13 @@ class Brain
   static WatchEvery = 30;
 
   /**
+   * The fewest frames between two lines saying which branch of the decisions holds the character. Changes closer
+   * together than this are counted into the next line instead of each getting one.
+   * @type {number}
+   */
+  static HolderNoteGap = 120;
+
+  /**
    * How many frames of nothing changing to stand around for once the bot is out of ideas.
    * @type {number}
    */
@@ -290,6 +297,30 @@ class Brain
   #lastHits = new Map();
 
   /**
+   * The branch of the decisions that last held the character, or empty before the first.
+   * @type {string}
+   */
+  #holder = '';
+
+  /**
+   * The frame the branch holding the character took over.
+   * @type {number}
+   */
+  #holderSince = 0;
+
+  /**
+   * The frame the last line about which branch holds was written.
+   * @type {number}
+   */
+  #holderNotedAt = -Infinity;
+
+  /**
+   * How many changes of branch have gone by since that line without one of their own.
+   * @type {number}
+   */
+  #quickChanges = 0;
+
+  /**
    * How many times a party member has gone down.
    * @type {number}
    */
@@ -455,7 +486,8 @@ class Brain
 
     this.#odds = new Odds(journal);
     this.#fighter = new Fighter(this.#thumbs, walker, journal, meleeReachShare, this.#odds);
-    this.#reflexes = new Reflexes(this.#thumbs, walker, journal, config.reflexes);
+    this.#reflexes = new Reflexes(this.#thumbs, walker, journal, config.reflexes,
+      battler => this.#fighter.noteReach(battler));
     this.#explorer = new Explorer(this.#thumbs, walker, journal, this.#hints);
 
     // field work walks routes of its own, so that a walk the explorer left behind never gets taken over halfway.
@@ -611,7 +643,9 @@ class Brain
 
   /**
    * Remembers the last enemy hit to land on each actor, the partner as much as the one being played, so the line
-   * that notes someone falling can say what did it.
+   * that notes someone falling can say what did it, and what health it left them with: anything that hit left
+   * standing went some other way, to a state ticking or the ground. A hit landing is also an enemy reaching the duo,
+   * which is what the fighter's pin goes by.
    * @param {Game_Action} action The action just applied.
    * @param {Game_Battler} target Whoever it was applied to.
    */
@@ -620,8 +654,9 @@ class Brain
     const subject = action.subject();
     if (target.isActor() === false || subject.isEnemy() === false || target.result().isHit() === false) return;
 
-    const hit = `${subject.name()}'s ${action.item().name} for ${target.result().hpDamage}`;
+    const hit = `${subject.name()}'s ${action.item().name} for ${target.result().hpDamage}, leaving ${target.hp}`;
     this.#lastHits.set(target.actorId(), hit);
+    this.#fighter.noteReach(subject);
   }
 
   /**
@@ -821,7 +856,30 @@ class Brain
     const at = `${$gamePlayer.x.toFixed(1)},${$gamePlayer.y.toFixed(1)}`;
     this.#journal.note(`the start is done: map ${$gameMap.mapId()} at ${at}, with ${party}.`);
 
+    // what the start left them in, before the build gets its first visit and changes any of it.
+    this.#journal.note(`dressed by the start: ${this.#describeDress()}`);
+
     if (this.#isLinkTheGoal) this.#reachGoal(`the link "${this.#startEventName}" is done`);
+  }
+
+  /**
+   * Describes each of the party's class and what they wear, slot by slot with each piece's id, which is how a start
+   * that dresses the duo gets checked against what it was meant to put on them.
+   * @returns {string}
+   */
+  #describeDress()
+  {
+    return $gameParty.members()
+      .map(member =>
+      {
+        const slots = member.equipSlots();
+        const pieces = member.equips()
+          .map((item, slotId) => `${$dataSystem.equipTypes[slots[slotId]]} ${item ? `${item.id} ${item.name}` : 'empty'}`)
+          .join(', ');
+
+        return `${member.name()} class ${member.currentClass().id} [${pieces}]`;
+      })
+      .join('; ');
   }
 
   /**
@@ -832,7 +890,8 @@ class Brain
     // getting out of the way comes first, and whatever else was going on can wait a second.
     if (this.#reflexes.update()) return;
 
-    this.#decide();
+    const branch = this.#decide();
+    this.#noteHolder(branch);
 
     // and wherever that came to, nobody walks into a telegraph they can see.
     this.#reflexes.review();
@@ -840,6 +899,7 @@ class Brain
 
   /**
    * Picks the next thing to do with a character that is in no immediate danger.
+   * @returns {string} The name of the branch that took the frame, for the journal.
    */
   #decide()
   {
@@ -852,61 +912,93 @@ class Brain
     this.#explorer.keepClearOf(threats);
 
     // on the way out through a door, running or turning back, nothing else gets a look in until it is through.
-    if (this.#explorer.isLeaving() && this.#explorer.update(1)) return;
+    if (this.#explorer.isLeaving() && this.#explorer.update(1)) return 'leaving';
 
     // a map turned back from is only ever walked out of: a way out that got dropped is picked up again, rather than
     // exploring further into the place it decided to leave.
     if (this.#explorer.isClosedWay(this.#mapId) && this.#cameFrom !== 0
-      && this.#explorer.leaveFor(this.#cameFrom, `still heading back from map ${this.#mapId}`)) return;
+      && this.#explorer.leaveFor(this.#cameFrom, `still heading back from map ${this.#mapId}`)) return 'closed way';
 
     // a reload that put the party back outside its zone walks it back in, the way it first came.
-    if (this.#explorer.headBackToZone()) return;
+    if (this.#explorer.headBackToZone()) return 'back to zone';
 
     // something it will not fight coming after it is something to run from.
-    if (this.#runFromChaser()) return;
+    if (this.#runFromChaser()) return 'run from chaser';
 
-    // pinned by something it has no way to, it gets out of that thing's reach, since dodging it forever wins nothing.
-    if (this.#fighter.stepOutOfReach()) return;
+    // pinned by something it will not fight whose attacks keep reaching it, it gets out of that thing's reach, since
+    // dodging it forever wins nothing.
+    if (this.#fighter.stepOutOfReach()) return 'step out of reach';
 
     // a partner down gets brought back as soon as nothing is fighting.
-    if (this.#medic.update(this.#isInFight() === false)) return;
+    if (this.#medic.update(this.#isInFight() === false)) return 'medic';
 
     // a practice start is a tools drill, so the gates come before anything else the map has to offer.
-    if (this.#config.practice !== null && this.#tinker.update()) return;
+    if (this.#config.practice !== null && this.#tinker.update()) return 'practice tools';
 
     // an enemy in the way comes first.
-    if (this.#fighter.engage()) return;
+    if (this.#fighter.engage()) return 'engage';
 
     // then everything on this map, and anywhere new.
-    if (this.#explorer.update(1)) return;
+    if (this.#explorer.update(1)) return 'explore';
 
-    // then a gate that only a field tool opens, with that tool in the bag. It comes before hunting, because a chain of
-    // Spires has to fall inside the two minutes the first one stays down, and a far-off fight would outlast that.
-    if (this.#tinker.update()) return;
+    // then a gate that only a field tool opens, with that tool in the bag. A gate is a way on, and hunting is what the
+    // bot falls back on once it has run out of those, so a far-off fight never takes the party away from one.
+    if (this.#tinker.update()) return 'tinker';
 
     // then some rooms do not open until everything in them is dead.
-    if (this.#fighter.hunt()) return;
+    if (this.#fighter.hunt()) return 'hunt';
 
     // then a puzzle's boulder that is not on its mark yet.
-    if (this.#pusher.update()) return;
+    if (this.#pusher.update()) return 'push';
 
     // then going back the way it came, which may reveal something that changed.
-    if (this.#explorer.update(2)) return;
+    if (this.#explorer.update(2)) return 'explore again';
 
     // the last enemy falling and the door opening are not the same frame, so give the world a moment.
-    if (Graphics.frameCount - this.#lastProgressFrame < Brain.PauseFrames) return;
+    if (Graphics.frameCount - this.#lastProgressFrame < Brain.PauseFrames) return 'pause';
 
     // then starting over from the top, in case that is what it takes.
-    if (this.#explorer.startNextPass()) return;
+    if (this.#explorer.startNextPass()) return 'next pass';
 
     // a probe driving the story itself empties rooms and plays long scenes between its steps; a patient run
     // stands and waits for whatever it does next, and only the clock ends it.
-    if (this.#config.patient) return;
+    if (this.#config.patient) return 'patient wait';
 
     // a way shut for being too dangerous is still a way, so the reason names every one of them.
     const closed = this.#explorer.closedWays();
     const shut = closed.length === 0 ? '' : `; closed for now: ${closed.join(', ')}`;
     this.#finish('stuck', `every door, event and enemy within reach has been tried, and nothing moved${shut}`);
+
+    return 'stuck';
+  }
+
+  /**
+   * Writes down which branch of the decisions holds the character, whenever that changes, and for how long the one
+   * before it held. A change coming hard on the heels of the last line is counted rather than written, so two branches
+   * taking turns frame by frame read as one line every {@link Brain.HolderNoteGap} frames that carries the count.
+   * @param {string} branch The branch that took this frame.
+   */
+  #noteHolder(branch)
+  {
+    if (branch === this.#holder) return;
+
+    const now = Graphics.frameCount;
+    if (now - this.#holderNotedAt < Brain.HolderNoteGap)
+    {
+      this.#quickChanges += 1;
+    }
+    else
+    {
+      const was = this.#holder === '' ? 'nothing' : this.#holder;
+      const quick = this.#quickChanges === 0 ? '' : `, after ${this.#quickChanges} quicker changes`;
+      this.#journal.note(`holds: ${branch} (${was} held ${now - this.#holderSince} frames${quick})`);
+
+      this.#holderNotedAt = now;
+      this.#quickChanges = 0;
+    }
+
+    this.#holder = branch;
+    this.#holderSince = now;
   }
 
   /**
@@ -1050,11 +1142,13 @@ class Brain
     this.#watchEvents();
     this.#watchTiles();
 
+    // a fall is watched for every frame: a partner can bring the fallen back faster than one look in thirty.
+    this.#watchParty();
+
     if (Graphics.frameCount % Brain.WatchEvery === 0)
     {
       this.#watchWorld();
       this.#watchQuests();
-      this.#watchParty();
       this.#watchTally();
     }
 
@@ -1472,9 +1566,10 @@ class Brain
   }
 
   /**
-   * Determines whether any enemy on the map is in a fight with the party right now. One the bot has no way to does not
-   * count: there is no fighting it, only getting out of its reach, and a partner down would otherwise stay down for as
-   * long as it keeps attacking.
+   * Determines whether any enemy on the map is in a fight with the party right now. One the bot will not fight does
+   * not count, whether for having no way to it or for being too far over the party: there is no fighting it, only
+   * getting out of its reach, which the pin sees to before the medic gets a look, and a partner down would otherwise
+   * stay down for as long as it keeps attacking.
    * @returns {boolean}
    */
   #isInFight()
@@ -1482,7 +1577,7 @@ class Brain
     const me = $jabsEngine.getPlayer1();
 
     return JABS_AiManager.getOpposingBattlers(me)
-      .some(foe => foe.isEngaged() && this.#fighter.isUnreachable(foe) === false);
+      .some(foe => foe.isEngaged() && this.#fighter.isLeftUnfought(foe) === false);
   }
 
   /**

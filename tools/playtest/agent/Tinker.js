@@ -44,6 +44,14 @@ class Tinker
   static PulledRadius = 0.75;
 
   /**
+   * How long a gate whose walk got stuck is left be before it gets tried again, in frames. Whatever stood in the way
+   * may well have moved off, died or been walked out of by then, and nothing else may come along to clear it: a life
+   * with no reload, no new map and no field work keeps a give-up for good otherwise.
+   * @type {number}
+   */
+  static StalledRetryFrames = 3600;
+
+  /**
    * The hands doing the pressing.
    * @type {Thumbs}
    */
@@ -74,12 +82,13 @@ class Tinker
   #job = null;
 
   /**
-   * The gates given up on for now, as "mapId:eventId". A give-up lasts only as long as what caused it: the next arrival
-   * on the map forgets it, a reload's included, and so does any field work or switch that changes the map, since a
-   * Spire in the way of another's spot stands again two minutes after it falls, and falls again just as easily.
-   * @type {Set<string>}
+   * The gates given up on for now, as "mapId:eventId", each with the frame its give-up lapses on. A give-up lasts only
+   * as long as what caused it: the next arrival on the map forgets it, a reload's included, and so does any field work
+   * or switch that changes the map, since a gate giving way can open the spot another is used from. A walk that got
+   * stuck lapses sooner still, after {@link Tinker.StalledRetryFrames}.
+   * @type {Map<string, number>}
    */
-  #givenUp = new Set();
+  #givenUp = new Map();
 
   /**
    * The posts pulled to since arriving on this map, by event id. Each is crossed to once a visit, so two posts facing
@@ -153,9 +162,21 @@ class Tinker
   {
     const prefix = `${$gameMap.mapId()}:`;
 
-    Array.from(this.#givenUp)
+    Array.from(this.#givenUp.keys())
       .filter(key => key.startsWith(prefix))
       .forEach(key => this.#givenUp.delete(key));
+  }
+
+  /**
+   * Determines whether a gate is given up on right now: given up on, and not lapsed yet.
+   * @param {Game_Event} event The gate's event.
+   * @returns {boolean}
+   */
+  #isGivenUp(event)
+  {
+    const lapsesOn = this.#givenUp.get(this.#keyOf(event)) ?? 0;
+
+    return lapsesOn > Graphics.frameCount;
   }
 
   /**
@@ -216,11 +237,11 @@ class Tinker
   {
     if (job.isRouted === false && this.#setOff(job) === false)
     {
-      return this.#giveUp(job, 'there is no way to the spot it gets used from');
+      return this.#giveUp(job, 'there is no way to the spot it gets used from', Infinity);
     }
 
     const state = this.#walker.step();
-    if (state === 'stalled') return this.#giveUp(job, 'the walk to it got stuck');
+    if (state === 'stalled') return this.#giveUp(job, 'the walk to it got stuck', Tinker.StalledRetryFrames);
     if (state === 'arrived') job.phase = 'facing';
 
     return true;
@@ -303,7 +324,7 @@ class Tinker
   #watch(job)
   {
     if (Graphics.frameCount - job.usedAt < Tinker.WatchFrames) return true;
-    if (job.uses >= Tinker.UseLimit) return this.#giveUp(job, `still there after ${job.uses} uses`);
+    if (job.uses >= Tinker.UseLimit) return this.#giveUp(job, `still there after ${job.uses} uses`, Infinity);
 
     const isOnSpot = $gamePlayer.occupiedTileX() === job.stand.x && $gamePlayer.occupiedTileY() === job.stand.y;
     job.phase = isOnSpot ? 'facing' : 'walking';
@@ -358,16 +379,18 @@ class Tinker
   }
 
   /**
-   * Gives up on a gate for the rest of the run.
+   * Gives up on a gate for now: until the map changes under it, or for a while.
    * @param {object} job The gate being worked on.
    * @param {string} why What went wrong.
+   * @param {number} frames How long until it gets tried again, in frames; Infinity leaves it to the map changing.
    * @returns {boolean} Always false: there is no gate being worked on anymore.
    */
-  #giveUp(job, why)
+  #giveUp(job, why, frames)
   {
+    const retry = frames === Infinity ? '' : `, and tries again in ${Math.round(frames / 60)} seconds`;
     this.#journal.note(`gives up on ${job.name} with the ${job.tool.item.name}: ${why}, with the party at `
-      + `${this.#whereIsParty()}.`);
-    this.#givenUp.add(this.#keyOf(job.event));
+      + `${this.#whereIsParty()}${retry}.`);
+    this.#givenUp.set(this.#keyOf(job.event), Graphics.frameCount + frames);
     this.#record(job, `gave up: ${why}`);
     this.#job = null;
 
@@ -420,7 +443,7 @@ class Tinker
     return $gameMap.events()
       .filter(event => event.isErased() === false && event.isJabsBattler())
       .filter(event => named.length === 0 || named.includes(event.eventId()))
-      .filter(event => this.#givenUp.has(this.#keyOf(event)) === false && this.#pulledTo.has(event.eventId()) === false)
+      .filter(event => this.#isGivenUp(event) === false && this.#pulledTo.has(event.eventId()) === false)
       .map(event => ({ event, battler: event.getJabsBattler() }))
       .filter(({ battler }) => battler.isInanimate() && battler.getBattler()
         .isAlive());

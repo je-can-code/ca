@@ -8,9 +8,11 @@ import Journal from './Journal.js';
  * The game is not meant to be beatable by a party that never ranks a panel, so a run that never touches them
  * would be testing a game nobody plays. Jeremy's answer, 2026-12-11, is a deliberately simple strategy rather
  * than a clever one: each of the duo has an archetype, Jerald a Vanguard and Rupert a Wizard, and
- * `tools/playtest/archetypes.json` lists the panels each may rank. Nothing here grants anything. It spends only
- * points the run earned, only on panels the party found, through the same calls the panel and equip screens
- * make, and the elementals and anyone else without an archetype keep their points.
+ * `tools/playtest/archetypes.json` lists the panels each may rank. Points go down a spend order: their own
+ * archetype first, then the other families a tier at a time, and their partner's archetype last, so neither of the
+ * duo drifts into the other's build. Nothing here grants anything. It spends only points the run earned, only on
+ * panels the party found, through the same calls the panel and equip screens make, and the elementals and anyone
+ * else without an archetype keep their points.
  */
 class Builder
 {
@@ -71,10 +73,23 @@ class Builder
   #journal;
 
   /**
-   * The plan from `archetypes.json`: who plays which archetype, and what each archetype ranks and wears.
-   * @type {{actors: Object<string, string>, archetypes: Object<string, object>}}
+   * The plan from `archetypes.json`: who plays which archetype, the tiers each of them spends in, and what each
+   * archetype ranks and wears.
+   * @type {{actors: Object<string, string>, spendOrder: Object<string, string[][]>, archetypes: Object<string, object>}}
    */
   #plan;
+
+  /**
+   * Which archetype each panel belongs to, by panel key, read once from the plan.
+   * @type {Map<string, string>}
+   */
+  #archetypeOfPanel = new Map();
+
+  /**
+   * The points each character has spent over the run, by actor id, then by archetype.
+   * @type {Map<number, Object<string, number>>}
+   */
+  #spent = new Map();
 
   /**
    * Every spend and equip of the run, in order, for the report.
@@ -97,6 +112,10 @@ class Builder
   {
     this.#journal = journal;
     this.#plan = plan;
+
+    // a panel belongs to one subgroup, and a subgroup to one archetype, so each key is listed under one archetype.
+    Object.entries(plan.archetypes)
+      .forEach(([ archetype, { panels } ]) => panels.forEach(panel => this.#archetypeOfPanel.set(panel.key, archetype)));
   }
 
   /**
@@ -106,16 +125,17 @@ class Builder
   run(where)
   {
     this.#duo()
-      .forEach(({ actor, archetype, plan }) =>
+      .forEach(({ actor, order, plan }) =>
       {
-        this.#spendPoints(actor, archetype, plan, where);
+        this.#spendPoints(actor, order, where);
         this.#wearBest(actor, plan, where);
       });
   }
 
   /**
-   * Describes the build for the report: who plays what, everything that was done, and where each one ended up.
-   * @returns {{archetypes: Object<string, string>, log: object[], party: object[]}}
+   * Describes the build for the report: who plays what, everything that was done, what each one spent on which
+   * archetype, and where each one ended up.
+   * @returns {{archetypes: Object<string, string>, log: object[], spent: Object<string, object>, party: object[]}}
    */
   report()
   {
@@ -124,13 +144,14 @@ class Builder
     return {
       archetypes: Object.fromEntries(duo.map(({ actor, archetype }) => [ actor.name(), archetype ])),
       log: this.#log,
+      spent: Object.fromEntries(duo.map(({ actor }) => [ actor.name(), this.#spent.get(actor.actorId()) ?? {} ])),
       party: duo.map(({ actor }) => this.#buildOf(actor)),
     };
   }
 
   /**
-   * Finds everyone in the party who has an archetype, with that archetype's plan.
-   * @returns {{actor: Game_Actor, archetype: string, plan: object}[]}
+   * Finds everyone in the party who has an archetype, with that archetype's plan and the order they spend in.
+   * @returns {{actor: Game_Actor, archetype: string, order: string[][], plan: object}[]}
    */
   #duo()
   {
@@ -139,46 +160,89 @@ class Builder
       .map(actor =>
       {
         const archetype = this.#plan.actors[actor.actorId()];
+        const order = this.#plan.spendOrder[actor.actorId()];
 
-        return { actor, archetype, plan: this.#plan.archetypes[archetype] };
+        return { actor, archetype, order, plan: this.#plan.archetypes[archetype] };
       });
   }
 
   //region points
   /**
-   * Spends a character's points on the panels of their archetype the party holds, cheapest rank first, until
-   * nothing on the list is affordable.
+   * Spends a character's points down their spend order, a tier at a time, cheapest rank first inside a tier. A tier
+   * is only left behind once every panel of it the party holds is maxed: while one still has a rank to go, the points
+   * wait for it rather than spilling into the tiers after it, however long the wait.
    * @param {Game_Actor} actor The character.
-   * @param {string} archetype Their archetype's name.
-   * @param {object} plan Their archetype's plan.
+   * @param {string[][]} order Their tiers of archetypes, first to last.
    * @param {string} where Where it happened.
    */
-  #spendPoints(actor, archetype, plan, where)
+  #spendPoints(actor, order, where)
   {
-    const keys = new Set(plan.panels.map(panel => panel.key));
-
-    // read from the rankings the actor already has: asking for one by key would create it on the spot.
-    const held = actor.getAllSdpRankings()
-      .filter(ranking => keys.has(ranking.key) && ranking.isUnlocked());
-
-    // nothing from the list has been found yet, so the points wait for something that has.
-    if (held.length === 0)
-    {
-      this.#noteIdle(actor, `${actor.getSdpPoints()} points, no ${archetype} panel found yet`, where);
-      return;
-    }
-
     for (let bought = 0; bought < Builder.MostRanksPerVisit; bought += 1)
     {
-      const offer = this.#cheapestRank(actor, held);
+      const tier = this.#tierBeingSpentOn(actor, order);
 
-      // the wallet ran out, or everything held is maxed.
-      if (offer === null) return;
+      // nothing held anywhere down the order has a rank left to buy, found or not.
+      if (tier === null)
+      {
+        this.#noteIdle(actor, `${actor.getSdpPoints()} points, no panel held with a rank left to buy`, where);
+        return;
+      }
+
+      const offer = this.#cheapestRank(actor, tier.held);
+
+      // the tier has a rank to go that the wallet cannot cover yet, and nothing later gets the points meanwhile.
+      if (offer === null)
+      {
+        this.#noteIdle(actor, `${actor.getSdpPoints()} points, saving for the next ${tier.names.join('/')} rank`, where);
+        return;
+      }
 
       this.#rankUp(actor, offer, where);
     }
 
     this.#journal.complain('bot', `${actor.name()} bought ${Builder.MostRanksPerVisit} ranks at once; a panel is not counting up`);
+  }
+
+  /**
+   * Finds the tier a character's points go to now: the first in their order holding a panel with a rank left to buy.
+   * @param {Game_Actor} actor The character.
+   * @param {string[][]} order Their tiers of archetypes, first to last.
+   * @returns {{names: string[], held: PanelRanking[]}|null} Null once every panel held, in every tier, is maxed.
+   */
+  #tierBeingSpentOn(actor, order)
+  {
+    const tier = order
+      .map(names => ({ names, held: this.#heldIn(actor, names) }))
+      .find(({ held }) => held.some(ranking => this.#hasRankLeft(ranking)));
+
+    return tier ?? null;
+  }
+
+  /**
+   * Gathers the panels of some archetypes that a character holds: found by the party, and so unlocked.
+   * @param {Game_Actor} actor The character.
+   * @param {string[]} names The archetypes.
+   * @returns {PanelRanking[]}
+   */
+  #heldIn(actor, names)
+  {
+    const keys = new Set(names.flatMap(name => this.#plan.archetypes[name].panels.map(panel => panel.key)));
+
+    // read from the rankings the actor already has: asking for one by key would create it on the spot.
+    return actor.getAllSdpRankings()
+      .filter(ranking => keys.has(ranking.key) && ranking.isUnlocked());
+  }
+
+  /**
+   * Determines whether a panel still has a rank to buy.
+   * @param {PanelRanking} ranking The character's ranking in the panel.
+   * @returns {boolean}
+   */
+  #hasRankLeft(ranking)
+  {
+    const panel = J.SDP.Metadata.panelsMap.get(ranking.key);
+
+    return ranking.currentRank < panel.maxRank;
   }
 
   /**
@@ -221,8 +285,14 @@ class Builder
     actor.rankUpPanel(panel.key);
     actor.modAccumulatedSpentSdpPoints(cost);
 
+    // the tally the report reads, by archetype, so a drift into the wrong families shows at a glance.
+    const archetype = this.#archetypeOfPanel.get(panel.key);
+    const spent = this.#spent.get(actor.actorId()) ?? {};
+    spent[archetype] = (spent[archetype] ?? 0) + cost;
+    this.#spent.set(actor.actorId(), spent);
+
     this.#record(where, actor, 'rank', `${panel.key} ${panel.name} to ${ranking.currentRank}/${panel.maxRank} `
-      + `for ${cost} (${actor.getSdpPoints()} left)`);
+      + `for ${cost} (${actor.getSdpPoints()} left, ${archetype})`);
   }
 
   /**
