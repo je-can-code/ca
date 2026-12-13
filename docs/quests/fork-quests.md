@@ -1,8 +1,9 @@
 # Fork Quests
 
-Status as of 2026-11-22: **design in progress. Nothing is built: no quest data, no events, no dialogue in
-the game.** One quest per trunk is decided. Jerald's half is sketched and approved. Rupert's half has a direction and two proposed scenes,
-and five of his forks have nothing yet.
+Status as of 2026-12-13: **design in progress. Nothing quest-side is built: no quest data, no quest events, no
+dialogue in the game.** One quest per trunk is decided, each waiting on its trunk's mastery, with the fights
+starting around level 25. Jerald's half is sketched and approved. Rupert has three forks decided (Lavos, Methodical
+Dismantler, Equilibrium) and four with nothing yet.
 
 Labels used below: **Decided** is Jeremy's call. **Direction** is his idea, not pinned down yet.
 **Proposed** is written down and waiting on his read. **Open** has no answer yet. **Parked** is his to
@@ -36,11 +37,7 @@ a job. Each fork is one job, a fight shaped like the fork, and a witness says th
 told what he is.
 
 **Direction, Rupert's half (2026-11-06):** nobody hands Rupert his names. He goes somewhere fitting,
-something happens, and he declares the name himself. In Jeremy's words:
-
-> Maybe it is something he declares after saving someone from… something that happens in Volcanis Grotto
-> since it's a fiery place? And… the dismantler… perhaps it's something that happens as a result of…
-> hmm… idk, deconstructing robots somewhere?
+something happens, and he declares the name himself.
 
 The class docs already agree: Lavos is "Self-proclaimed", The Architect and The Debilitator are
 "Self-assigned", all of them "Completely unironic." Rupert tells you what he is.
@@ -96,37 +93,32 @@ to prove his mettle to... some random child who unexpectedly knows shit is ridic
   The bathroom mirror already opens the trunks with it, and it takes any list of classes, so each fork can
   unlock on its own with no plugin work. Actor 1 is Jerald, actor 2 is Rupert.
 - **The mastery check**, for any quest that wants one: `$gameActors.actor(1).isClassMastered(classId)`.
-- **Why the pointer can't fire on mastery:** AP runs in parallel. Every teachable in the active class gets
-  the full amount, so a class masters at its priciest row. Trunks master at 2,500 AP (Fucking Oni, Fate) or
-  3,250 (the other four), and every fork tops out at 10,000. One clear of every placed enemy at 1x pays about
-  3,800 AP by level 10, 5,100 by 20, 7,350 by 50 and 12,000 by the end. So a one-class player masters a trunk
-  around level 10, while a player rotating all three trunks can reach level 50 with none mastered, and that
-  second player is exactly who the pointer exists for.
-- **Recalculated (2026-12-13), superseding the AP figures above.** Jeremy doubted them: "I have a hard time believing
-  that if you can hit 10 with a mastered trunk that you could hit 50 with no trunk mastered." He asked for a run that
-  goes "precisely where you need to go and kill everything in your way without stopping to farm (as in empty the
-  map)": the story beats from [the main scenario walk](../main-scenario-walk.md), the shortest door path between them,
-  every map on the way emptied once, and the 48 superbosses and elites standing ten or more levels above their own
-  map's crowd left alone. On the flat `<ap:3>` every enemy paid then, a one-class Rupert mastered Fate around level 48
-  and the other two trunks around level 60, so Jeremy tiered enemy AP the same day: T1 5, T2 8, T3 12, T4 18, T5 25,
-  and 250 for every Named foe. Rupert's trunk AP on the tiers, counted from the inn's mirror, wearing no AP charms:
+- **Decided (2026-12-13): each trunk's quest waits for that trunk's mastery, and the fights start around level 25.**
+  Jeremy: "we should make all fork quests contingent on unlocking the corresponding trunk. That way you can't just
+  dive into a fork before you've mastered the trunk... I wager that'll incentivize folks to actually grind a little
+  to master their trunks lol" and "Let's just move the quests to after roughly 25+." The gate is mastery, since all
+  six trunks unlock together at the mirror, checked with the call above on the trunk's id.
+- **Why the pointer can't fire on mastery:** the pointer exists for the player who hasn't mastered a trunk yet,
+  someone rotating all three, and split three ways, the AP in the table below first masters a trunk near level 55.
+- **What mastery costs:** J-Classes-Aptitude runs with `buy-class-skills` on, so a class banks its own AP and
+  masters once every skill it sells is bought, which costs the sum of its rows: 2,500 for Fucking Oni and Fate,
+  3,250 for the other four trunks, 10,000 for each fork, and 79,000 for all ten of Rupert's classes.
+- **When it comes:** enemy AP is tiered at T1 5, T2 8, T3 12, T4 18 and T5 25, with 250 for every Named foe. On a
+  straight run (the story beats from [the main scenario walk](../main-scenario-walk.md), the shortest door path
+  between them, every map on the way emptied once, and the 48 superbosses and elites standing ten or more levels
+  above their own map's crowd left alone), Rupert's trunk AP, counted from the inn's mirror, wearing no AP charms:
 
   | Rupert's level | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 99 |
   |---|---:|---:|---:|---:|---:|---:|---:|---:|
   | Trunk AP | 741 | 955 | 2,740 | 4,970 | 6,163 | 8,367 | 11,279 | 19,442 |
 
   The chapters end with Rupert at level 10 (763 AP), 30 (2,932), 66 (11,135), 98 (19,406) and 116 (23,113). So a
-  one-class player masters Fate (2,500) around level 29, late in chapter 2, the other two trunks (3,250) around level
-  32, early in chapter 3, and a first fork (10,000) around level 63, still in chapter 3. The story bosses spawn by
-  script, so the run never meets them and their 250 apiece comes on top. The Pupil's charms (Armors 139-142, +50% to
-  +400% AP, crafted at Accessorizing) multiply all of it for a player who makes them. Kill XP comes from
-  J-Level-Flat's table, which ignores the row's exp and pays up to 1,000 for a foe fifteen levels up, while AP per
-  kill caps at 2x; chapter 2's crowd sits around level 25, so levels 10 to 20 go by for about 200 AP. Jerald's time
-  frame, chapter 1, is when the trunk holds 0 to about 750 AP. The costs above stand but not the reason given for
-  them: AP doesn't run in parallel here.
-  J-Classes-Aptitude runs with `buy-class-skills` on, so a class banks its own AP and masters once every skill it
-  sells is bought, which costs the sum of its rows: 3,250 for the Strategist and the Debilitator, 2,500 for Fate,
-  10,000 for each fork, and 79,000 for all ten of Rupert's classes.
+  one-class player masters Fate around level 29, late in chapter 2, the other two trunks around level 32, early in
+  chapter 3, and a first fork around level 63, still in chapter 3. The story bosses spawn by script, so the run
+  never meets them and their 250 apiece comes on top. The Pupil's charms (Armors 139-142, +50% to +400% AP, crafted
+  at Accessorizing) multiply all of it for a player who makes them. Kill XP comes from J-Level-Flat's table, which
+  ignores the row's exp and pays up to 1,000 for a foe fifteen levels up, while AP per kill caps at 2x; chapter 2's
+  crowd sits around level 25, so levels 10 to 20 go by for about 200 AP.
 
 | Trunk | id | Forks (id) |
 |---|---:|---|
@@ -143,7 +135,7 @@ The capstones are Transcendent (12) and Omniscient (24).
 
 **Decided (2026-11-06): approved as a set. "Jerald though? Gold."** Cecil was Jeremy's pick. Peter and
 Silver and Kayla came with the sketches, picked because they can't vanish mid-game the way Viktor or
-Vanderslop can. The scenes below are the approved draft, word for word.
+Vanderslop can. The dialogue below is the approved draft, word for word.
 
 ### Fucking Oni: Cecil, the city guard
 
@@ -154,7 +146,7 @@ Jerald: WHO THE FUCK IS CALLING ME A FUCKING ONI?
 Cecil:  ...it was me. Are you free Tuesday?
 ```
 
-**Raving Lunatic.** 40 Cave Bats down the hole on Cecil's street (`Map021` ev17, which drops into `Map134`
+**Raving Lunatic.** 40 Redeyes down the hole on Cecil's street (`Map021` ev17, which drops into `Map134`
 Blue Skies).
 
 ```text
@@ -163,8 +155,8 @@ Rupert: He hasn't noticed.
 Cecil:  That man is a raving lunatic.
 ```
 
-**Painbringer.** One Treant. Its Ironbark passive only comes back after 3 seconds without a hit, so "keep
-hitting it" is literally correct. Speakers aren't assigned yet.
+**Painbringer.** One Barkbarian. Its Ironbark passive only comes back after two and a half seconds without a hit,
+so "keep hitting it" is literally correct. Speakers aren't assigned yet.
 
 ```text
 "What if it doesn't die?"
@@ -182,7 +174,7 @@ Later:
 
 Peter stands outside the inn beside Vanderslop (NE Raevula).
 
-**Just Enough.** A Bandit steals his pouch.
+**Just Enough.** An Outlaw steals his pouch.
 
 ```text
 "How far did he get?"
@@ -206,13 +198,15 @@ lives.
 Peter:  Oh, it does that.
 ```
 
-Then it's 1v1 with a Rust Bucket.
+Then it's 1v1 with a Tsukumogami, an old object come to life, which is exactly what Peter's armor is.
 
 ```text
 Rupert: Forty-five seconds on a scarecrow. Try hard.
 ```
 
-**Contemptuous.** Vanderslop's hired Bandits, with him yelling prices as they die.
+**Contemptuous.** Vanderslop's hired sumo wrestlers, Komusubi and Sekiwake, with him yelling prices as they die.
+Those are real sumo ranks, so his prices come with a ladder built in, and the line starts at the Kappa, the folklore
+imp famous for picking sumo fights.
 
 ```text
 Vanderslop: THAT ONE HAD A PENSION!!
@@ -227,7 +221,7 @@ Peter:      I've never seen anyone look at him with so much contempt. And I've b
 
 They hang out outside their house in SW Raevula.
 
-**Orbiter.** Silver's training day at Bearcat Congregation. Jerald punts every bearcat before Silver lands
+**Orbiter.** Silver's training day at Bearcat Congregation. Jerald punts every Stonefur before Silver lands
 a hit.
 
 ```text
@@ -236,7 +230,7 @@ Rupert: The things going around him are the orbiters.
 Jerald: I'M THE ORBITER.
 ```
 
-**Malpractician.** A Rot Rat bites Silver and he turns purple. Jerald kills the rats and feeds him one. It
+**Malpractician.** A Plague Rat bites Silver and he turns purple. Jerald kills the rats and feeds him one. It
 works.
 
 ```text
@@ -245,81 +239,54 @@ Silver: Wow, you're a malpractician?!
 Rupert: That isn't a word.
 ```
 
-### Where each fight's enemy lives today
+### The fights
 
-| Fork | Enemy (row) | Where it stands now |
-|---|---|---|
-| Raving Lunatic | Cave Bat (361) | `Map134` Blue Skies holds 2, at row level |
-| Painbringer | Treant (331) | `Map162` Dreamy Expanse Core, 5 at row level |
-| Just Enough, Contemptuous | Bandit (471) | 18 rooms at row level, `Map162` among them |
-| Try-Hard | Rust Bucket (141) | the Mines Ground (`Map344` to `Map352`), levels 5 to 9 |
-| Orbiter | Bearcat (351) | `Map18` Bearcat Congregation, 4 at level 3 |
-| Malpractician | Rot Rat (381) | `Map47` Dungeon's Breadth and `Map53` Northwestern Depths, 3 each at row level |
+**Decided (2026-12-13).** The fights start around level 25. Jeremy, on the lineup: "Yeah go ahead that sounds good."
+
+| Fork | Enemy (row) | The fight | Where it lives |
+|---|---|---|---|
+| Raving Lunatic | Redeye (362) | 40 spawned at about 28 in `Map134` Blue Skies | Volcanis Grotto, at 39 |
+| Painbringer | Barkbarian (332) | one, with Ironbark | 2 on Highwater Way's Southern Way (`Map240`), at 32 |
+| Just Enough | Outlaw (472) | spawned in town at about 28 | the Erocia Isthmus and Highwater Way, at 38 |
+| Try-Hard | Tsukumogami (142) | spawned at about 28 | the Fallen Kingdom's castle, at 52 |
+| Contemptuous | Komusubi (202), Sekiwake (203) | spawned outside the inn | the Erocia Isthmus (16 Komusubi at 32) and Highwater Way (Sekiwake at 36) |
+| Orbiter | Stonefur (352) | spawned at about 26 in Bearcat Congregation (`Map18`) | `Map99` Passage - 5, at 23 |
+| Malpractician | Plague Rat (382) | spawned at 32 at Silver and Kayla's | Highwater Way's Northern Way and the Erocia Isthmus, at 32 |
+
+**Proposed (2026-12-13):** level the spawned fights to the player, as the Crossroads' sw44 pages already do, so a
+late arrival never stomps them.
 
 ## Rupert's half
 
 ### Lavos (15)
 
-**Direction (Jeremy):** something he declares after saving someone in Volcanis Grotto, "since it's a fiery
-place."
+**Decided (2026-12-13): Rupert burns Mantraps for Alice.** He walks up to Alice, the Withered Thorn's alchemy
+acolyte, and tells her he is Lavos, before the quest has unlocked it. Then he burns down 20 Mantraps (row 302,
+level 23), man-eating plants that take double damage from fire and from cuts. One Slay step, then he reports back to
+an alchemist who has just heard a man brag about incinerating a cliffside's worth of ingredients.
 
-**Superseded (2026-12-13):** Volcanis runs about level 39 to 43, some thirty levels after a one-class player
-finishes the trunk, and the 12-13 direction above puts Rupert's forks in Jerald's time frame. The Volcanis rescue
-below is out.
+Fifteen Mantraps stand across the Outer Cliffs: 4 on the Soaring Path (`Map107`), 4 on Terraced Cliffside
+(`Map108`), 3 on Scaling the Cliffs (`Map111`) and 4 on Two-way Way (`Map114`), which runs into the Crossroads.
+They respawn on the game's default, two minutes after dying.
 
-**Decided (2026-12-13): Rupert burns mushrooms for Alice.** He walks up to Alice, the Withered Thorn's alchemy
-acolyte, and tells her he is Lavos, before the quest has unlocked it. Then he burns down 20 Fungrowths (row 311,
-levels 10 to 12, all over the Forest of Dreams), which take double damage from fire, the only foe around that level
-that does. One Slay step, then he reports back to an alchemist who has just heard a man brag about incinerating a
-forest's worth of ingredients. Jeremy: "Yes Lavos burning mushrooms". The Fungrowths are also Equilibrium's proposed
-Entropy half; two of Jerald's forks already share the Bandit.
-
-**Proposed (2026-11-06), waiting on Jeremy's read:** Volcanis is the one place Jerald is useless. He's weak
-to heat and complains the whole way through, so it's Rupert's moment. The someone is Leo, who the main story
-already rescues once in the Forlorn Basin, and whose shipped line is "Can you folks not treat me like I'm
-some kind of side character or something?!"
-
-```text
-Jerald: IT'S SO FUCKING HOT.
-Leo:    What ARE you?!
-Rupert: I am Lavos.
-Jerald: You're WHO?
-```
-
-**Open:** what Leo needs saving from.
+**Open:** every Mantrap spot carries `<enemyIds:[302,303,304,305]>`, so it can roll a Beartrap or bigger.
+Proposed: the 20 count the whole trap line.
 
 ### Methodical Dismantler (19)
 
 **Direction (Jeremy):** "something that happens as a result of… deconstructing robots somewhere."
 
-**Decided (2026-12-13): the robots stay, and the audience is the bandito.** Rupert takes apart the Mines' security
-Bots (row 521, level 12) and lays the parts out on the bandito's table. The objective is their drops, not their deaths:
-"Not just 'kill 20' but 'get 20 of their drops'." A spar with the bandito himself was turned down as far more work.
-The Difficulty Lord below is out as the audience. The Bot drops four parts at 30% and 20% each (Vague Memory, Dead
-Cell, Bent Plate, Clogged Radiator), with a 5% rarer twin of each. The five spots are all on the Pearl Salt Mines'
-Basement Level (`Map046` ev74 and ev75, `Map047`, `Map051`, `Map142`), each `<level:12>`.
+**Decided (2026-12-13): Rupert takes Terminals apart and lays the parts out on the bandito's table.** The objective
+is their drops, not their deaths: "Not just 'kill 20' but 'get 20 of their drops'." Terminals (row 522, level 42)
+stand in the Pearl Salt Mines' Northern Caverns, 1 in `Map149` and 2 in `Map150`. Each drops Vague Memory, Dead
+Cell, Bent Plate and Clogged Radiator three times over at 70%, 65% and 60%, the next rung of each at 30% and 20%, and
+the rung after at 5%: about ten parts apiece, so three Terminals cover the 20 in one visit.
 
-**Open:** which parts count toward the 20. Every Bot spot carries `<enemyIds:[521,522,523,524,525]>`, so it can
-roll a Terminal, Mainframe, Supercomputer or Singularity instead. A Terminal drops the same four parts and more; a
-Mainframe or bigger drops only the higher tiers.
+The hook is already in the game: at the Metal Petal (`Map032` ev1) Rupert asks "How many OTHER robots are on it?
+And who put them here?", and nothing follows it up.
 
-**Proposed (2026-11-06), waiting on Jeremy's read:** the thread is already in the game and nothing pulls it.
-At the Metal Petal (`Map032` ev1) Rupert asks "How many OTHER robots are on it? And who put them here?", and
-no map or common event ever follows up. Five security Bots (row 521) stand in the Mines Basement at level 12
-(`Map46` x2, `Map47`, `Map51`, `Map142`). Rupert takes them apart to find out, then lays the pieces out in
-neat rows in front of the Difficulty Lord (`Map238`), whose shipped line is `ROLE AS DIFFICULTY LORD ENGAGED.`
-
-```text
-DIFFICULTY LORD: ROLE AS METHODICAL DISMANTLER ENGAGED.
-Jerald:          I don't think that's a compliment.
-```
-
-The Difficulty Lord's own title is one it assigned itself ([the lap doc](./tutorial-lap-lords.md)), the same
-habit as Rupert. More of the robot line waits further on: Terminals (`Map149`, `Map150`), a Mainframe
-(`Map271`), and !Segfault on Lakeside Road.
-
-**Open:** everywhere else Rupert names himself, and here the machine says it. Whether it's echoing him is
-undecided.
+**Open:** which parts count toward the 20. Every Terminal spot carries `<enemyIds:[522,523,524,525]>`, so it can
+roll a Mainframe, Supercomputer or Singularity instead, and those drop only the higher tiers.
 
 ### Equilibrium (20)
 
@@ -329,12 +296,10 @@ steps. Then he walks back into the inn and reports the tally to the bandito as i
 bandito answers with the first line he already ships with (`Map028` ev7): "What the fuck is your problem?" Jeremy:
 "Lmao that is ridiculous but fitting- perfectly balanced number of kills as the balanced world intended."
 
-**Proposed (2026-12-13), not yet confirmed:** Dryads (row 321, level 11) for Life and Fungrowths (row 311, levels
-10 to 12) for Entropy, the two equations Rebalance switches between. Both are all over the Forest of Dreams, well
-over a hundred of each. The first pitch, Will 'o' Wisps and Polliwogs on the Mines' Ground Level, sat at levels 7
-and 8, too low for a one-class player who masters the trunk around level 10. That figure came from the AP math the
-recalculation under How a fork unlocks corrected: on the tiers, the trunk masters around level 29 to 32, so this
-pair's levels need a second look too.
+**Decided (2026-12-13): Foxgloves for Life and Spookys for Entropy,** the two equations Rebalance switches between,
+both in the Earthen Layer. Foxglove (row 342, level 23) is the flower that is medicine and poison at once; Spooky
+(row 103, placed at 26) is Ghosty grown up. The Earthen Layer holds 18 Foxgloves and 15 Spookys, so ten of each
+fits in one pass.
 
 ### Melufa (16), The Architect (17), RNGesus (22), Hexagonal (23)
 
@@ -342,8 +307,7 @@ pair's levels need a second look too.
 
 ### Rupert's pointer
 
-**Open.** The first shape had a pointer quest for each of them. Whether Rupert's is Amy too, and what it
-says to someone who names himself, isn't settled.
+**Open.** Whether Rupert's pointer is Amy too, and what it says to someone who names himself.
 
 ## The capstones
 
@@ -374,45 +338,31 @@ Rupert: That's what people call you.
 Jerald: Yeah.
 ```
 
-**Spelling (2026-11-26):** Classes row 12 and the capstone lines in `content-complete.md` read Transcendent, under
-Jeremy's standing call to fix typos unless they are clearly on purpose; "Transcendant" was the old row name.
-
-## Retired
-
-- "A trainer offers a quest", the old unlock plan: superseded by the shape above.
-- Rupert putting up flyers, and the Skeptical Man judging Rupert's names: both retired 2026-11-06. Don't
-  bring them back.
+**Spelling:** Transcendent, in Classes row 12 and in the capstone lines of `content-complete.md`.
 
 ## What's left
 
-1. **Rupert's other five forks** need places and happenings.
+1. **Rupert's other four forks** need happenings.
 2. **Rupert's pointer.**
-3. **When Jerald's pointer fires.** Not on mastery (see the AP math above). One candidate, proposed: Amy's own
+3. **When Jerald's pointer fires.** Not on mastery (see How a fork unlocks). One candidate, proposed: Amy's own
    doc already has her flagging the duo down once `main-003` sets the town buzzing.
-4. ~~**Per trunk or per fork**~~ **settled 2026-11-22: per trunk** (see The shape).
-5. **Try-Hard is a 1v1, so Rupert has to sit out,** and no shipped event ever removes a party member.
-6. **Contemptuous needs Vanderslop rich and outside the inn, and `richpoor-007` ends both.** A player who got
+4. **Try-Hard is a 1v1, so Rupert has to sit out,** and no shipped event ever removes a party member.
+5. **Contemptuous needs Vanderslop rich and outside the inn, and `richpoor-007` ends both.** A player who got
    that far in his chain first needs a fallback.
-7. **The fights sit at chapter 1 levels, so a late arrival stomps them.** Painbringer suffers most, since it's
-   meant to be long. The Crossroads' sw44 pages are the precedent for levelling enemies to the player.
-8. **40 Cave Bats means spawning:** `Map134` holds 2 today.
-9. **Painbringer and Just Enough don't have the moment yet where someone says the name.** Every other Jerald
+6. **40 Redeyes means spawning:** `Map134` holds 2 Cave Bats today.
+7. **Painbringer and Just Enough don't have the moment yet where someone says the name.** Every other Jerald
    fork does.
-10. ~~**Lavos lands late.**~~ **settled 2026-12-13:** Rupert's forks share Jerald's time frame, so Volcanis is
-    out.
-11. **Orbiter is the same premise as `silverkayla-001` Training Montage,** where Silver asks the duo for coaching
-    and it goes catastrophically ([their doc](./SW-raevula/adventurous-duo.md)). One scene or two?
-12. **`story-canon.md` puts fork unlocks in chapter 4.** Its LOCKED phase intent for that chapter says "forks
-    unlock via Raevula NPC questlines". Meanwhile a one-class player masters a trunk around level 10, these
-    fights sit at chapter 1 levels, and reaching level 50 without a fork is meant to be a choice. One of them
-    has to give.
+8. **Orbiter is the same premise as `silverkayla-001` Training Montage,** where Silver asks the duo for coaching
+   and it goes catastrophically ([their doc](./SW-raevula/adventurous-duo.md)). One scene or two?
+9. **`story-canon.md` puts fork unlocks in chapter 4.** Its LOCKED phase intent for that chapter says "forks
+   unlock via Raevula NPC questlines", while the forks open on trunk mastery, around level 29 to 32 for a
+   one-class player, and reaching level 50 without a fork is meant to be a choice. One of them has to give.
 
 ## Canon rails
 
 - The party is exactly Jerald and Rupert.
 - Cecil calling Jerald a raving lunatic already lands on canon: RL is the alter-ego Jerald fused with
-  ([story canon](../story-canon.md)). Let the name land and leave it there; the RL-uncage proposal was
-  rejected on 2026-07-24, so RL stays light.
+  ([story canon](../story-canon.md)). Let the name land and leave it there; RL stays light.
 - Kore's death stays lost by decision ([origins](../origins-the-roleplay.md)): never named, never filled in.
 - Melissa and Angela never appear.
 
@@ -420,6 +370,6 @@ Jeremy's standing call to fix typos unless they are clearly on purpose; "Transce
 
 - `docs/content-complete.md`: the six fork quest lines and the three capstone lines. (Its per trunk or per
   fork question is ticked: per trunk.)
-- `docs/story-canon.md`, chapter 4's phase intent, if fork unlocks land earlier (item 12).
+- `docs/story-canon.md`, chapter 4's phase intent, if fork unlocks land earlier (item 9).
 - `docs/classes/main.md`, `quests/main.md` and the four giver docs (Amy, Cecil, Peter, Silver and Kayla) only
   point here. Keep the detail in this doc so there's one copy to update.

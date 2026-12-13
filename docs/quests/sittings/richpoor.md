@@ -48,7 +48,7 @@ kept in [fork-quests.md](../fork-quests.md), not in `config.quest.json` yet. The
 verbatim:
 
 ```text
-Just Enough. A Bandit steals his pouch.
+Just Enough. An Outlaw steals his pouch.
 "How far did he get?"
 "About a stone's throw."
 (One throw, fight over.)
@@ -58,10 +58,10 @@ Rupert: ...Who are you?
 
 Try-Hard. Peter asks Jerald to move an old suit of armor a little to the left. It hits him.
 Peter:  Oh, it does that.
-(Then it's 1v1 with a Rust Bucket.)
+(Then it's 1v1 with a Tsukumogami.)
 Rupert: Forty-five seconds on a scarecrow. Try hard.
 
-Contemptuous. Vanderslop's hired Bandits, with him yelling prices as they die.
+Contemptuous. Vanderslop's hired sumo wrestlers, Komusubi and Sekiwake, with him yelling prices as they die.
 Vanderslop: THAT ONE HAD A PENSION!!
 Vanderslop: LOOK AT ME WHEN I AM YELLING AT YOU.
             (Jerald looks.)

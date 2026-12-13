@@ -164,8 +164,8 @@ Objectives:
 
 ## Fork quests
 
-Peter gives Jerald's "Quicksilver" fork quest: Just Enough (a Bandit runs off with his pouch), Try-Hard (an old
-suit of armor that hits back) and Contemptuous (Vanderslop's hired Bandits). Approved as a draft 2026-11-06, not in
-`config.quest.json` yet. Contemptuous needs Vanderslop rich and outside the inn, which `richpoor-007` ends. The
-scenes live in [fork quests](../fork-quests.md).
+Peter gives Jerald's "Quicksilver" fork quest: Just Enough (an Outlaw runs off with his pouch), Try-Hard (an old
+suit of armor that hits back) and Contemptuous (Vanderslop's hired sumo wrestlers). Approved as a draft 2026-11-06,
+not in `config.quest.json` yet. Contemptuous needs Vanderslop rich and outside the inn, which `richpoor-007` ends.
+The scenes live in [fork quests](../fork-quests.md).
 - HIRE: Peter and/or Vanderslop (dialogue; availability per the Fork's outcome)

@@ -40,5 +40,5 @@ because somebody should.
 ## Fork quests
 
 Cecil gives Jerald's Fucking Oni fork quest. He's the one calling Jerald a fucking Oni, because he needs one:
-Raving Lunatic is the Cave Bats down the hole on his street, and Painbringer is a Treant that won't die. Approved
+Raving Lunatic is the Redeyes down the hole on his street, and Painbringer is a Barkbarian that won't die. Approved
 as a draft 2026-11-06, not in `config.quest.json` yet. The scenes live in [fork quests](../fork-quests.md).

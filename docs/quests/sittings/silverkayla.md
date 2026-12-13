@@ -55,12 +55,12 @@ Adventurous Guy:
 for word from `fork-quests.md`:
 
 ```text
-Orbiter (Silver's training day at Bearcat Congregation; Jerald punts every bearcat before Silver lands a hit)
+Orbiter (Silver's training day at Bearcat Congregation; Jerald punts every Stonefur before Silver lands a hit)
 Silver: Whoa, he isn't letting anyone get close. What is HIS problem?
 Rupert: The things going around him are the orbiters.
 Jerald: I'M THE ORBITER.
 
-Malpractician (a Rot Rat bites Silver and he turns purple; Jerald kills the rats and feeds him one; it works)
+Malpractician (a Plague Rat bites Silver and he turns purple; Jerald kills the rats and feeds him one; it works)
 Kayla:  That is the worst malpractice I have ever seen.
 Silver: Wow, you're a malpractician?!
 Rupert: That isn't a word.
