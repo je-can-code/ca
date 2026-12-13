@@ -1791,23 +1791,23 @@ class Brain
   //region goal
   /**
    * Determines whether the quest log shows the step this run is aiming for: `KEY` is reached once that quest
-   * shows up in the log at all, and `KEY:ID` once that objective of it is complete.
+   * shows up in the log at all, and `KEY:STEP` once that step of it is complete.
    * @param {object[]} entries The quests the log shows, each with at least one objective under way.
    * @returns {boolean}
    */
   #isQuestGoalMet(entries)
   {
-    const [ key, objectiveId ] = this.#config.goalQuest.split(':');
+    const [ key, objectiveKey ] = this.#config.goalQuest.split(':');
     const quest = entries.find(entry => entry.key === key);
 
     // a quest the log does not show yet has not been reached in any sense.
     if (quest === undefined) return false;
 
     // the quest alone is reached the moment it shows up.
-    if (objectiveId === undefined) return true;
+    if (objectiveKey === undefined) return true;
 
-    // an objective is reached once it is complete, which the quest log counts as state 2.
-    return quest.objectives.some(objective => objective.id === Number(objectiveId) && objective.state === 2);
+    // a step is reached once it is complete, which the quest log counts as state 2.
+    return quest.objectives.some(objective => objective.key === objectiveKey && objective.state === 2);
   }
 
   /**

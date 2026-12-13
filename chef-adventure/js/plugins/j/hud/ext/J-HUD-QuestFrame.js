@@ -121,13 +121,12 @@ TrackedOmniQuest.prototype.refreshState = function() {
 	$hudManager.requestQuestRefresh();
 };
 /**
-* Unlocks this quest and actives the target objective. If no objectiveId is provided, then the first objective will be
-* made {@link OmniObjective.States.Active}.
-* @param {number=} objectiveId The id of the objective to initialize as active; defaults to the immediate or first.
+* Extends {@link #unlock}.<br/>
+* Also starts tracking the quest it unlocked when the HUD has no other quest to show.
 */
 J.HUD.EXT.QUEST.Aliased.TrackedOmniQuest.set("unlock", TrackedOmniQuest.prototype.unlock);
-TrackedOmniQuest.prototype.unlock = function(objectiveId = null) {
-	J.HUD.EXT.QUEST.Aliased.TrackedOmniQuest.get("unlock").call(this, objectiveId);
+TrackedOmniQuest.prototype.unlock = function() {
+	J.HUD.EXT.QUEST.Aliased.TrackedOmniQuest.get("unlock").call(this);
 	const hasNoTrackedQuests = QuestManager.trackedQuests().length === 0;
 	if (hasNoTrackedQuests && this.state === OmniQuest.States.Active) {
 		this.toggleTracked();

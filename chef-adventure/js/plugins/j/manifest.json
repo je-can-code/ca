@@ -49,7 +49,7 @@
     "hud/ext/J-HUD-Food.js": "8bf5ae8e2f2cb32b09c59a7d6e9e77297b4b4c4678f2887b9e9ccc132224e8af",
     "hud/ext/J-HUD-InputFrame.js": "30baed4d6e334662b4bce8c0bb910c78bf3447df4254b6472ab5df734efaf424",
     "hud/ext/J-HUD-PartyFrame.js": "ebcc969cac4a8d5d15fe173be6de63daf22c970575eee84f1a20cfb3ff3fb124",
-    "hud/ext/J-HUD-QuestFrame.js": "49488352abf0dab5510e330b0793125060bfe0cb562ac3cbbd62abd8c7b99d87",
+    "hud/ext/J-HUD-QuestFrame.js": "483dbea2773d0ec1c35ed412c69c6312c21162647fe6d117fa7c784b6fdf2bac",
     "hud/ext/J-HUD-TargetFrame.js": "240a142219c40023787f266e2e9c649f856a13ac41c7823296c88da4d659e05c",
     "jafting/J-JAFTING.js": "2bfaf14f90904ff83c69b7afbfc5a2e5739fc4001232d220696791b2e742ead1",
     "jafting/ext/J-JAFTING-Creation.js": "399f9ce6cfb92637497cdcc91c7bae3a3eb79b79f6bfbdcf2aa11079f1574845",
@@ -70,7 +70,7 @@
     "natural/J-NaturalGrowth.js": "666ccfe5adbaf9fc7f635b0d98f0f8a950715b7a4b25afdaa18f78f9d90694da",
     "omni/J-Omnipedia.js": "72ac8fefe0d1ed2d684dc64531104e39cc1817e32e171224566f172828d24ed8",
     "omni/ext/J-OMNI-Monsters.js": "a8459f7f97aac05feb46a8bd3b40c32c9e67ff55cd70a8c5b36503b711149631",
-    "omni/ext/J-OMNI-Quests.js": "ad2767628880a4720d878facf77fe806dbe96737303f55ab997cffb047792f5f",
+    "omni/ext/J-OMNI-Quests.js": "d939254cbbf61488993735b2959eea4109805ed2c173d6690c0abdd26e197a5d",
     "omni/ext/J-OMNI-Stats.js": "7d662c477589720c1e43b310b40bc6c7f3e3de6ef3099c29c1c084ad805b8c85",
     "passive/J-Passive.js": "8d1fc0c896254f336df48b23a8640bacb47763827cd6839305641938115a2c22",
     "passive/ext/J-Passive-Affix.js": "08d0c886edf911bc4e2cd18f5684bf72e99c0902e4eb2ef3fa99970e9e90ac94",
@@ -5206,7 +5206,7 @@
       "names": [
         "choiceQuestCondition"
       ],
-      "pattern": "<choiceQuestCondition:[ ]?(\\[[\\w.-]+])>",
+      "pattern": "<choiceQuestCondition: ?\\[([\\w.-]+)]>",
       "flags": "i"
     },
     {
@@ -5214,7 +5214,7 @@
       "names": [
         "choiceQuestCondition"
       ],
-      "pattern": "<choiceQuestCondition:[ ]?(\\[([\\w.-]+),[ ]?\\d+])>",
+      "pattern": "<choiceQuestCondition: ?\\[([\\w.-]+), ?([\\w.-]+)]>",
       "flags": "i"
     },
     {
@@ -5222,7 +5222,15 @@
       "names": [
         "choiceQuestCondition"
       ],
-      "pattern": "<choiceQuestCondition:[ ]?(\\[([\\w.-]+),[ ]?(-?\\d+),[ ]?(inactive|active|completed|failed|missed)])>",
+      "pattern": "<choiceQuestCondition: ?\\[([\\w.-]+), ?([\\w.-]+), ?(inactive|active|completed|failed|missed)]>",
+      "flags": "i"
+    },
+    {
+      "label": "J.OMNI.EXT.QUEST.RegExp.ChoiceQuestState",
+      "names": [
+        "choiceQuestCondition"
+      ],
+      "pattern": "<choiceQuestCondition: ?\\[([\\w.-]+), ?(inactive|active|completed|failed|missed)]>",
       "flags": "i"
     },
     {
@@ -5230,7 +5238,7 @@
       "names": [
         "pageQuestCondition"
       ],
-      "pattern": "<pageQuestCondition:[ ]?(\\[[\\w.-]+])>",
+      "pattern": "<pageQuestCondition: ?\\[([\\w.-]+)]>",
       "flags": "i"
     },
     {
@@ -5238,7 +5246,7 @@
       "names": [
         "pageQuestCondition"
       ],
-      "pattern": "<pageQuestCondition:[ ]?(\\[([\\w.-]+),[ ]?\\d+])>",
+      "pattern": "<pageQuestCondition: ?\\[([\\w.-]+), ?([\\w.-]+)]>",
       "flags": "i"
     },
     {
@@ -5246,7 +5254,15 @@
       "names": [
         "pageQuestCondition"
       ],
-      "pattern": "<pageQuestCondition:[ ]?(\\[([\\w.-]+),[ ]?(-?\\d+),[ ]?(inactive|active|completed|failed|missed)])>",
+      "pattern": "<pageQuestCondition: ?\\[([\\w.-]+), ?([\\w.-]+), ?(inactive|active|completed|failed|missed)]>",
+      "flags": "i"
+    },
+    {
+      "label": "J.OMNI.EXT.QUEST.RegExp.EventQuestState",
+      "names": [
+        "pageQuestCondition"
+      ],
+      "pattern": "<pageQuestCondition: ?\\[([\\w.-]+), ?(inactive|active|completed|failed|missed)]>",
       "flags": "i"
     },
     {

@@ -9580,7 +9580,7 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "// number is how many of its steps are done, and null means finished."
+          "// step named is the one the story stands on, so every step before it is done, and null means finished."
         ]
       },
       {
@@ -9601,14 +9601,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  [ 'main-001', 0 ],"
+          "  [ 'main-001', 'leave-the-cave' ],"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "].forEach(([ key, stepsDone ]) =\u003e"
+          "].forEach(([ key, standsOn ]) =\u003e"
         ]
       },
       {
@@ -9643,63 +9643,28 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+          "  // the steps in list order; a step this quest lacks stops everything loudly."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  for (let guard = 0; guard \u003c 40; guard++)"
+          "  const steps = QuestManager.quest(key).objectives.map(objective =\u003e objective.key);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  {"
+          "  const doneCount = (standsOn === null) ? steps.length : steps.indexOf(standsOn);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "    const isThere = (stepsDone === null)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      ? QuestManager.isQuestCompleted(key)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    if (isThere) return;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    QuestManager.progressQuest(key);"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  }"
+          "  if (doneCount === -1) throw new Error(`rdy4: ${key} has no step ${standsOn}.`);"
         ]
       },
       {
@@ -9713,21 +9678,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+          "  // every step before the one the story stands on is done, by name; completing a done step is harmless."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+          "  steps.slice(0, doneCount).forEach(step =\u003e QuestManager.progressQuest(key, step));"
         ]
       },
       {
@@ -10236,7 +10194,7 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "// number is how many of its steps are done, and null means finished."
+          "// step named is the one the story stands on, so every step before it is done, and null means finished."
         ]
       },
       {
@@ -10250,14 +10208,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  [ 'main-001', 1 ],"
+          "  [ 'main-001', 'head-west' ],"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "].forEach(([ key, stepsDone ]) =\u003e"
+          "].forEach(([ key, standsOn ]) =\u003e"
         ]
       },
       {
@@ -10292,63 +10250,28 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+          "  // the steps in list order; a step this quest lacks stops everything loudly."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  for (let guard = 0; guard \u003c 40; guard++)"
+          "  const steps = QuestManager.quest(key).objectives.map(objective =\u003e objective.key);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  {"
+          "  const doneCount = (standsOn === null) ? steps.length : steps.indexOf(standsOn);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "    const isThere = (stepsDone === null)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      ? QuestManager.isQuestCompleted(key)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    if (isThere) return;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    QuestManager.progressQuest(key);"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  }"
+          "  if (doneCount === -1) throw new Error(`rdy4: ${key} has no step ${standsOn}.`);"
         ]
       },
       {
@@ -10362,21 +10285,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+          "  // every step before the one the story stands on is done, by name; completing a done step is harmless."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+          "  steps.slice(0, doneCount).forEach(step =\u003e QuestManager.progressQuest(key, step));"
         ]
       },
       {
@@ -11003,7 +10919,7 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "// number is how many of its steps are done, and null means finished."
+          "// step named is the one the story stands on, so every step before it is done, and null means finished."
         ]
       },
       {
@@ -11045,21 +10961,21 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  [ 'main-003', 8 ],"
+          "  [ 'main-003', 'escape-the-wing' ],"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  [ 'hunt-004', 0 ],"
+          "  [ 'hunt-004', 'eradicate-the-anomalies' ],"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "].forEach(([ key, stepsDone ]) =\u003e"
+          "].forEach(([ key, standsOn ]) =\u003e"
         ]
       },
       {
@@ -11094,63 +11010,28 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+          "  // the steps in list order; a step this quest lacks stops everything loudly."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  for (let guard = 0; guard \u003c 40; guard++)"
+          "  const steps = QuestManager.quest(key).objectives.map(objective =\u003e objective.key);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  {"
+          "  const doneCount = (standsOn === null) ? steps.length : steps.indexOf(standsOn);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "    const isThere = (stepsDone === null)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      ? QuestManager.isQuestCompleted(key)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    if (isThere) return;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    QuestManager.progressQuest(key);"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  }"
+          "  if (doneCount === -1) throw new Error(`rdy4: ${key} has no step ${standsOn}.`);"
         ]
       },
       {
@@ -11164,21 +11045,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+          "  // every step before the one the story stands on is done, by name; completing a done step is harmless."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+          "  steps.slice(0, doneCount).forEach(step =\u003e QuestManager.progressQuest(key, step));"
         ]
       },
       {
@@ -12081,7 +11955,7 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "// number is how many of its steps are done, and null means finished."
+          "// step named is the one the story stands on, so every step before it is done, and null means finished."
         ]
       },
       {
@@ -12095,14 +11969,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  [ 'main-003', 9 ],"
+          "  [ 'main-003', 'escape-the-mines' ],"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "].forEach(([ key, stepsDone ]) =\u003e"
+          "].forEach(([ key, standsOn ]) =\u003e"
         ]
       },
       {
@@ -12137,63 +12011,28 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+          "  // the steps in list order; a step this quest lacks stops everything loudly."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  for (let guard = 0; guard \u003c 40; guard++)"
+          "  const steps = QuestManager.quest(key).objectives.map(objective =\u003e objective.key);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  {"
+          "  const doneCount = (standsOn === null) ? steps.length : steps.indexOf(standsOn);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "    const isThere = (stepsDone === null)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      ? QuestManager.isQuestCompleted(key)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    if (isThere) return;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    QuestManager.progressQuest(key);"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  }"
+          "  if (doneCount === -1) throw new Error(`rdy4: ${key} has no step ${standsOn}.`);"
         ]
       },
       {
@@ -12207,21 +12046,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+          "  // every step before the one the story stands on is done, by name; completing a done step is harmless."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+          "  steps.slice(0, doneCount).forEach(step =\u003e QuestManager.progressQuest(key, step));"
         ]
       },
       {
@@ -13051,7 +12883,7 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "// number is how many of its steps are done, and null means finished."
+          "// step named is the one the story stands on, so every step before it is done, and null means finished."
         ]
       },
       {
@@ -13072,14 +12904,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  [ 'main-004', 3 ],"
+          "  [ 'main-004', 'descend-the-basin' ],"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "].forEach(([ key, stepsDone ]) =\u003e"
+          "].forEach(([ key, standsOn ]) =\u003e"
         ]
       },
       {
@@ -13114,63 +12946,28 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+          "  // the steps in list order; a step this quest lacks stops everything loudly."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  for (let guard = 0; guard \u003c 40; guard++)"
+          "  const steps = QuestManager.quest(key).objectives.map(objective =\u003e objective.key);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  {"
+          "  const doneCount = (standsOn === null) ? steps.length : steps.indexOf(standsOn);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "    const isThere = (stepsDone === null)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      ? QuestManager.isQuestCompleted(key)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    if (isThere) return;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    QuestManager.progressQuest(key);"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  }"
+          "  if (doneCount === -1) throw new Error(`rdy4: ${key} has no step ${standsOn}.`);"
         ]
       },
       {
@@ -13184,21 +12981,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+          "  // every step before the one the story stands on is done, by name; completing a done step is harmless."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+          "  steps.slice(0, doneCount).forEach(step =\u003e QuestManager.progressQuest(key, step));"
         ]
       },
       {
@@ -13991,7 +13781,7 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "// number is how many of its steps are done, and null means finished."
+          "// step named is the one the story stands on, so every step before it is done, and null means finished."
         ]
       },
       {
@@ -14005,14 +13795,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  [ 'main-004', 5 ],"
+          "  [ 'main-004', 'path-to-the-cliffs' ],"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "].forEach(([ key, stepsDone ]) =\u003e"
+          "].forEach(([ key, standsOn ]) =\u003e"
         ]
       },
       {
@@ -14047,63 +13837,28 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+          "  // the steps in list order; a step this quest lacks stops everything loudly."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  for (let guard = 0; guard \u003c 40; guard++)"
+          "  const steps = QuestManager.quest(key).objectives.map(objective =\u003e objective.key);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  {"
+          "  const doneCount = (standsOn === null) ? steps.length : steps.indexOf(standsOn);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "    const isThere = (stepsDone === null)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      ? QuestManager.isQuestCompleted(key)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    if (isThere) return;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    QuestManager.progressQuest(key);"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  }"
+          "  if (doneCount === -1) throw new Error(`rdy4: ${key} has no step ${standsOn}.`);"
         ]
       },
       {
@@ -14117,21 +13872,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+          "  // every step before the one the story stands on is done, by name; completing a done step is harmless."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+          "  steps.slice(0, doneCount).forEach(step =\u003e QuestManager.progressQuest(key, step));"
         ]
       },
       {
@@ -14844,7 +14592,7 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "// number is how many of its steps are done, and null means finished."
+          "// step named is the one the story stands on, so every step before it is done, and null means finished."
         ]
       },
       {
@@ -14858,14 +14606,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  [ 'main-004', 6 ],"
+          "  [ 'main-004', 'cross-the-cliffs' ],"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "].forEach(([ key, stepsDone ]) =\u003e"
+          "].forEach(([ key, standsOn ]) =\u003e"
         ]
       },
       {
@@ -14900,63 +14648,28 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // each push completes the step that is active; the guard stops a quest the data can never finish."
+          "  // the steps in list order; a step this quest lacks stops everything loudly."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  for (let guard = 0; guard \u003c 40; guard++)"
+          "  const steps = QuestManager.quest(key).objectives.map(objective =\u003e objective.key);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  {"
+          "  const doneCount = (standsOn === null) ? steps.length : steps.indexOf(standsOn);"
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "    const isThere = (stepsDone === null)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      ? QuestManager.isQuestCompleted(key)"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "      : (stepsDone === 0 || QuestManager.isObjectiveCompleted(key, stepsDone - 1));"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    if (isThere) return;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "    QuestManager.progressQuest(key);"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  }"
+          "  if (doneCount === -1) throw new Error(`rdy4: ${key} has no step ${standsOn}.`);"
         ]
       },
       {
@@ -14970,21 +14683,14 @@
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  // still short after all that means the quest changed under this link, which should stop everything loudly."
+          "  // every step before the one the story stands on is done, by name; completing a done step is harmless."
         ]
       },
       {
         "code": 655,
         "indent": 0,
         "parameters": [
-          "  const where = (stepsDone === null) ? 'the end' : `step ${stepsDone}`;"
-        ]
-      },
-      {
-        "code": 655,
-        "indent": 0,
-        "parameters": [
-          "  throw new Error(`rdy4: ${key} never reached ${where}.`);"
+          "  steps.slice(0, doneCount).forEach(step =\u003e QuestManager.progressQuest(key, step));"
         ]
       },
       {
@@ -19416,45 +19122,35 @@
         "code": 108,
         "indent": 2,
         "parameters": [
-          "// only while the quest still wants her: walking into the basin first ticks past this step."
-        ]
-      },
-      {
-        "code": 111,
-        "indent": 2,
-        "parameters": [
-          12,
-          "QuestManager.canDoObjective(\"main-004\", 2)"
+          "// completing a step already done is harmless, so walking into the basin first costs nothing here."
         ]
       },
       {
         "code": 357,
-        "indent": 3,
+        "indent": 2,
         "parameters": [
           "j/omni/ext/J-OMNI-Quests",
           "progress-quest",
           "Progress Quest",
           {
-            "key": "main-004"
+            "key": "main-004",
+            "objectiveKey": "ask-millie"
           }
         ]
       },
       {
         "code": 657,
-        "indent": 3,
+        "indent": 2,
         "parameters": [
           "key = main-004"
         ]
       },
       {
-        "code": 0,
-        "indent": 3,
-        "parameters": []
-      },
-      {
-        "code": 412,
+        "code": 657,
         "indent": 2,
-        "parameters": []
+        "parameters": [
+          "Objective Key = ask-millie"
+        ]
       },
       {
         "code": 0,

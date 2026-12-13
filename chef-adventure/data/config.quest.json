@@ -10,7 +10,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "divider-step",
           "type": "Indiscriminate",
           "description": "",
           "logs": {
@@ -66,7 +66,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "travel-deeper",
           "type": "Indiscriminate",
           "description": "The supposed slime is somewhere in the depths of the Lair of Erocian Death, travel deeper to find it!",
           "logs": {
@@ -108,7 +108,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "cave-tutorials",
           "type": "Indiscriminate",
           "description": "Tutorials aren't very exciting, but it seems this cave is full of them.",
           "logs": {
@@ -150,7 +150,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "more-tutorials",
           "type": "Indiscriminate",
           "description": "More tutorials? Well, get learning, bitch.",
           "logs": {
@@ -192,7 +192,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "melee-practice",
           "type": "Slay",
           "description": "\\N[1] is good at melee stuff, time to get some hands-on combat practice!",
           "logs": {
@@ -234,7 +234,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "necessary-evil",
           "type": "Indiscriminate",
           "description": "Tutorials are pretty boring but they are a necessary evil.",
           "logs": {
@@ -276,7 +276,7 @@
           "isOptional": false
         },
         {
-          "id": 5,
+          "key": "ranged-practice",
           "type": "Slay",
           "description": "\\N[2] is good at ranged stuff, time to get some more hands-on combat practice!",
           "logs": {
@@ -318,7 +318,7 @@
           "isOptional": false
         },
         {
-          "id": 6,
+          "key": "find-the-slime",
           "type": "Indiscriminate",
           "description": "Where is the slime? It has to be deeper yet...",
           "logs": {
@@ -360,7 +360,7 @@
           "isOptional": false
         },
         {
-          "id": 7,
+          "key": "take-its-flesh",
           "type": "Slay",
           "description": "It is pretty unlikely the \\Enemy[251] will willingly give you its flesh, so that means you get to take it by force.",
           "logs": {
@@ -416,7 +416,7 @@
       "recommendedLevel": 5,
       "objectives": [
         {
-          "id": 0,
+          "key": "leave-the-cave",
           "type": "Indiscriminate",
           "description": "If you hope to cook, you'll need a kitchen- and there isn't one in the cave. Get outta here!",
           "logs": {
@@ -458,7 +458,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "head-west",
           "type": "Indiscriminate",
           "description": "Apparently \\N[2] spotted a town to the \\C[1]West\\C[0]. Go forth!",
           "logs": {
@@ -500,7 +500,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "check-the-rift",
           "type": "Quest",
           "description": "A transdimensional rift, in a town that has never seen one. Both of them said out loud that they would go look.",
           "logs": {
@@ -544,7 +544,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "find-the-inn",
           "type": "Indiscriminate",
           "description": "Any respectable town has an inn, and where there is an inn, there is probably a kitchen. Check it out!",
           "logs": {
@@ -600,7 +600,7 @@
       "recommendedLevel": 6,
       "objectives": [
         {
-          "id": 0,
+          "key": "chop-up-bearcats",
           "type": "Slay",
           "description": "Before you're allowed to use the kitchen, you have to go chop up \\enemy[351]s.",
           "logs": {
@@ -642,7 +642,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "boast-about-it",
           "type": "Indiscriminate",
           "description": "Go back and boast about your amazing efforts chopping up \\enemy[351]s.",
           "logs": {
@@ -684,7 +684,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "make-the-pudding",
           "type": "Fetch",
           "description": "Go make the \\item[518].",
           "logs": {
@@ -740,7 +740,7 @@
       "recommendedLevel": 8,
       "objectives": [
         {
-          "id": 0,
+          "key": "blue-roofed-house",
           "type": "Indiscriminate",
           "description": "Check out the blue-roofed house- which probably belongs to the mayor in \\C[1]the Northwestern section of Raevula\\C[0].",
           "logs": {
@@ -782,7 +782,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "get-a-weapon",
           "type": "Indiscriminate",
           "description": "Gotta get a weapon somehow, might as well start at a smith.",
           "logs": {
@@ -826,7 +826,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "visit-the-pub",
           "type": "Indiscriminate",
           "description": "This really is a tutorial lap around Raevula- first the smith and now the pub...",
           "logs": {
@@ -870,7 +870,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "back-to-viskra",
           "type": "Indiscriminate",
           "description": "That smith is a hoot! Viskra is sure to appreciate your assistance.",
           "logs": {
@@ -914,7 +914,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "learn-the-forge",
           "type": "Quest",
           "description": "Have the smith teach you the forge.",
           "logs": {
@@ -958,7 +958,7 @@
           "isOptional": false
         },
         {
-          "id": 5,
+          "key": "find-the-metal-person",
           "type": "Indiscriminate",
           "description": "Viskra repaid the ore with gossip: a metal person wanders the strange building beside the inn. \\N[2] is the only one who finds that remarkable.",
           "logs": {
@@ -1000,7 +1000,7 @@
           "isOptional": false
         },
         {
-          "id": 6,
+          "key": "meet-the-hivemind",
           "type": "Indiscriminate",
           "description": "Registering got the attention of something that does not use doors. You are going to meet it whether or not you agree.",
           "logs": {
@@ -1042,7 +1042,7 @@
           "isOptional": false
         },
         {
-          "id": 7,
+          "key": "chat-with-the-mayor",
           "type": "Indiscriminate",
           "description": "Go have a chat with the mayor- he is waiting in the entry hall of his mansion.",
           "logs": {
@@ -1084,7 +1084,7 @@
           "isOptional": false
         },
         {
-          "id": 8,
+          "key": "escape-the-wing",
           "type": "Indiscriminate",
           "description": "You don't want to wait to see what the mayor has in store for you, so figure out how to escape the wing.",
           "logs": {
@@ -1126,7 +1126,7 @@
           "isOptional": false
         },
         {
-          "id": 9,
+          "key": "escape-the-mines",
           "type": "Indiscriminate",
           "description": "It is unclear why there were mines directly beneath the mayor's mansion, but you should escape those, too.",
           "logs": {
@@ -1168,7 +1168,7 @@
           "isOptional": false
         },
         {
-          "id": 10,
+          "key": "dungeon-in-a-dungeon",
           "type": "Indiscriminate",
           "description": "Going from one dungeon directly to another usually means there is something at the end... but what?",
           "logs": {
@@ -1210,7 +1210,7 @@
           "isOptional": false
         },
         {
-          "id": 11,
+          "key": "search-the-cabin",
           "type": "Indiscriminate",
           "description": "What could a cabin be doing so deep in such a deadly forest? Only one way to find out...",
           "logs": {
@@ -1252,7 +1252,7 @@
           "isOptional": false
         },
         {
-          "id": 12,
+          "key": "slay-the-mayor",
           "type": "Slay",
           "description": "Who would've guessed the mayor was hanging out in the basement of a busted up cabin? Take care of business.",
           "logs": {
@@ -1308,7 +1308,7 @@
       "recommendedLevel": 18,
       "objectives": [
         {
-          "id": 0,
+          "key": "ask-the-innkeeper",
           "type": "Indiscriminate",
           "description": "The innkeeper probably knows the directions to the Erocian Kingdom, so why not ask her?",
           "logs": {
@@ -1350,7 +1350,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "ask-the-kid",
           "type": "Indiscriminate",
           "description": "Apparently, the pink-haired kid knows about the alchemist??? Sure why not.",
           "logs": {
@@ -1392,7 +1392,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "ask-millie",
           "type": "Indiscriminate",
           "description": "So the Nature-Lover is acquainted with the Alchemist? The forest has the answer then.",
           "logs": {
@@ -1434,7 +1434,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "descend-the-basin",
           "type": "Indiscriminate",
           "description": "With the other fork blocked by a mysterious rock, you have no choice but to descend into the depths of \\C[2]The Forlorn Basin\\C[0].",
           "logs": {
@@ -1476,7 +1476,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "save-the-alchemist",
           "type": "Slay",
           "description": "The alchemist was located, and just in the nick of time- he was about to get his face melted by a stupid slime!",
           "logs": {
@@ -1518,7 +1518,7 @@
           "isOptional": false
         },
         {
-          "id": 5,
+          "key": "path-to-the-cliffs",
           "type": "Indiscriminate",
           "description": "With a new tool in-hand, the other path leading to \\C[1]The Outer Cliffs\\C[0] is available.",
           "logs": {
@@ -1560,7 +1560,7 @@
           "isOptional": false
         },
         {
-          "id": 6,
+          "key": "cross-the-cliffs",
           "type": "Indiscriminate",
           "description": "Physics aside, \\C[1]The Outer Cliffs\\C[0] are a nice breath of fresh air- now time to get through em.",
           "logs": {
@@ -1616,7 +1616,7 @@
       "recommendedLevel": 22,
       "objectives": [
         {
-          "id": 0,
+          "key": "onward-and-eastward",
           "type": "Indiscriminate",
           "description": "It feels like only yesterday you were here, but you must go forth- onward and Eastward!",
           "logs": {
@@ -1658,7 +1658,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "further-east",
           "type": "Indiscriminate",
           "description": "All signs point to going even further East.",
           "logs": {
@@ -1700,7 +1700,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "deal-with-the-flood",
           "type": "Quest",
           "description": "In order to proceed through to the Erocian Kingdom, the flooding needs to be dealt with, so go slap that water entity.",
           "logs": {
@@ -1744,7 +1744,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "report-to-treis",
           "type": "Indiscriminate",
           "description": "Report back to \\C[1]Treis\\C[0] at the Inn in Raevula to inform her that its time to proceed.",
           "logs": {
@@ -1800,7 +1800,7 @@
       "recommendedLevel": 48,
       "objectives": [
         {
-          "id": 0,
+          "key": "meet-up-with-treis",
           "type": "Indiscriminate",
           "description": "Now that the water levels have receded, time to head back to the isthmus and meet up with \\C[1]Treis\\C[0].",
           "logs": {
@@ -1842,7 +1842,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "cross-the-isthmus",
           "type": "Indiscriminate",
           "description": "The isthmus doesn't look very big, but you'll need to get across it to get to the kingdom.",
           "logs": {
@@ -1884,7 +1884,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "head-north",
           "type": "Indiscriminate",
           "description": "The kingdom is to the North and so North you shall go.",
           "logs": {
@@ -1926,7 +1926,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "navigate-the-grotto",
           "type": "Indiscriminate",
           "description": "It is unclear how deep or big this grotto is, but again you must navigate this dungeon to reach the kingdom.",
           "logs": {
@@ -1968,7 +1968,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "find-the-snake-rope",
           "type": "Indiscriminate",
           "description": "There are simply too many stakes to ignore- lets find that damn \\item[126] and get through this blazing grotto!",
           "logs": {
@@ -2010,7 +2010,7 @@
           "isOptional": false
         },
         {
-          "id": 5,
+          "key": "defeat-cynder",
           "type": "Slay",
           "description": "It seems you have no choice but to defeat yet another elemental entity- this time of \\element[4].",
           "logs": {
@@ -2052,7 +2052,7 @@
           "isOptional": false
         },
         {
-          "id": 6,
+          "key": "escape-the-molten-cave",
           "type": "Indiscriminate",
           "description": "Allies and tools gained, time to use your \\item[126] to get out of this molten cave; it fucking sucks in here.",
           "logs": {
@@ -2094,7 +2094,7 @@
           "isOptional": false
         },
         {
-          "id": 7,
+          "key": "keep-going-north",
           "type": "Indiscriminate",
           "description": "Supposedly the kingdom is only a bit further to the North, keep going!",
           "logs": {
@@ -2150,7 +2150,7 @@
       "recommendedLevel": 65,
       "objectives": [
         {
-          "id": 0,
+          "key": "dive-into-the-kingdom",
           "type": "Indiscriminate",
           "description": "The Erocian Kingdom is obviously rekt, so go dive in and see if you can figure out why.",
           "logs": {
@@ -2192,7 +2192,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "find-the-gate-key",
           "type": "Indiscriminate",
           "description": "Seems the gate won't open for anyone without the right \"key\".",
           "logs": {
@@ -2234,7 +2234,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "reach-the-castle",
           "type": "Indiscriminate",
           "description": "The ruins are vast, and the castle is in sight in the distance.",
           "logs": {
@@ -2276,7 +2276,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "follow-the-red-carpet",
           "type": "Indiscriminate",
           "description": "Fallen kingdom or not, there is a fancy red carpet that probably leads to the throne room- go forth!",
           "logs": {
@@ -2318,7 +2318,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "slay-the-vampire-king",
           "type": "Slay",
           "description": "Another sin or whatever- probably the one responsible for this busted up castle.",
           "logs": {
@@ -2360,7 +2360,7 @@
           "isOptional": false
         },
         {
-          "id": 5,
+          "key": "what-of-the-kingdom",
           "type": "Indiscriminate",
           "description": "The sin is defeated, but what of the kingdom?",
           "logs": {
@@ -2416,7 +2416,7 @@
       "recommendedLevel": 0,
       "objectives": [
         {
-          "id": 0,
+          "key": "reach-the-foothills",
           "type": "Indiscriminate",
           "description": "Head north of Raevula to reach the foothills of the peaks.",
           "logs": {
@@ -2458,7 +2458,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "ascend-the-mountain",
           "type": "Indiscriminate",
           "description": "Ascend the mountain to reach the summit!",
           "logs": {
@@ -2500,7 +2500,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "navigate-the-icy-caves",
           "type": "Indiscriminate",
           "description": "Navigate the icy caves to continue the ascent.",
           "logs": {
@@ -2542,7 +2542,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "continue-the-ascent",
           "type": "Indiscriminate",
           "description": "There is no choice but to continue the ascent to the summit.",
           "logs": {
@@ -2584,7 +2584,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "answer-the-sos",
           "type": "Indiscriminate",
           "description": "SOS just ahead! Which means the summit is, too.",
           "logs": {
@@ -2626,7 +2626,7 @@
           "isOptional": false
         },
         {
-          "id": 5,
+          "key": "defeat-skye",
           "type": "Slay",
           "description": "Defeat \\Enemy[554]!",
           "logs": {
@@ -2668,7 +2668,7 @@
           "isOptional": false
         },
         {
-          "id": 6,
+          "key": "talk-with-skye",
           "type": "Indiscriminate",
           "description": "Discuss the situation with \\Enemy[554].",
           "logs": {
@@ -2710,7 +2710,7 @@
           "isOptional": false
         },
         {
-          "id": 7,
+          "key": "learn-about-the-castle",
           "type": "Indiscriminate",
           "description": "With the four elementals, see what you can learn about the castle.",
           "logs": {
@@ -2752,7 +2752,7 @@
           "isOptional": false
         },
         {
-          "id": 8,
+          "key": "unlock-the-main-gate",
           "type": "Indiscriminate",
           "description": "Unlock the main gate by using the three technodisks.",
           "logs": {
@@ -2806,7 +2806,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "divider-step",
           "type": "Indiscriminate",
           "description": "",
           "logs": {
@@ -2860,7 +2860,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "check-the-portals",
           "type": "Indiscriminate",
           "description": "Why in the world are there transdimensional portals on such an obviously-not-that-advanced planet???",
           "logs": {
@@ -2902,7 +2902,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "accept-the-challenge",
           "type": "Indiscriminate",
           "description": "It seems you have no choice- if you want the loot, you must undertake this Lord's challenge.",
           "logs": {
@@ -2944,7 +2944,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "reach-the-bottom",
           "type": "Indiscriminate",
           "description": "Looks like you have to complete Trainer Lord's series of tests in and reach the bottom to acquire the loot.",
           "logs": {
@@ -3000,7 +3000,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "inspect-the-gadget",
           "type": "Indiscriminate",
           "description": "What is such a strange an advanced technological gadget doing in the depths of the basin?",
           "logs": {
@@ -3042,7 +3042,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "answer-the-call",
           "type": "Indiscriminate",
           "description": "The annoying voice of the Trainer Lord echoes in your head... guess you better answer the call.",
           "logs": {
@@ -3096,7 +3096,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "divider-step",
           "type": "Indiscriminate",
           "description": "",
           "logs": {
@@ -3152,7 +3152,7 @@
       "recommendedLevel": 5,
       "objectives": [
         {
-          "id": 0,
+          "key": "gather-the-ore",
           "type": "Fetch",
           "description": "Looks like Viktor and Viskra run the shop, and they are low on raw materials. You get the materials, they teach you how to smith.",
           "logs": {
@@ -3194,7 +3194,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "hand-in-the-ore",
           "type": "Indiscriminate",
           "description": "Such simple gestures all so you can unlock new systems like crafting weapons.",
           "logs": {
@@ -3236,7 +3236,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "smelt-four-ingots",
           "type": "Fetch",
           "description": "Viskra wants iron, not rocks. Five ore go in, two ingots come out, and she wants four of them.",
           "logs": {
@@ -3278,7 +3278,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "show-the-ingots",
           "type": "Indiscriminate",
           "description": "Show Viskra the ingots and collect your forge pass.",
           "logs": {
@@ -3320,7 +3320,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "craft-a-weapon",
           "type": "Indiscriminate",
           "description": "Craft any weapon off the bottom shelf and show Viskra.",
           "logs": {
@@ -3374,7 +3374,7 @@
       "recommendedLevel": 14,
       "objectives": [
         {
-          "id": 0,
+          "key": "find-the-nature-lover",
           "type": "Indiscriminate",
           "description": "Perhaps if you encounter the Nature-Lover in \\C[2]The Forest of Dreams\\C[0], you could ask more about what happened?",
           "logs": {
@@ -3416,7 +3416,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "craft-an-armor-piece",
           "type": "Indiscriminate",
           "description": "Craft any armor piece at Millie's station and show her.",
           "logs": {
@@ -3472,7 +3472,7 @@
       "recommendedLevel": 12,
       "objectives": [
         {
-          "id": 0,
+          "key": "find-all-four-bodies",
           "type": "Indiscriminate",
           "description": "If you want the free loot, you'll need to take some extra effort to find their bodies first- all four of em.",
           "logs": {
@@ -3528,7 +3528,7 @@
       "recommendedLevel": 22,
       "objectives": [
         {
-          "id": 0,
+          "key": "pull-the-sword",
           "type": "Indiscriminate",
           "description": "Get \\N[1] buff enough to rip the sword out of the stone it is embedded in!",
           "logs": {
@@ -3584,7 +3584,7 @@
       "recommendedLevel": 26,
       "objectives": [
         {
-          "id": 0,
+          "key": "follow-into-the-lair",
           "type": "Indiscriminate",
           "description": "Follow the Magic Fox into the Lair of Erocian Death once again and see what the heck is going on.",
           "logs": {
@@ -3626,7 +3626,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "follow-it-deeper",
           "type": "Indiscriminate",
           "description": "Follow the Magic Fox deeper into the Lair of Erocian Death.",
           "logs": {
@@ -3668,7 +3668,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "follow-into-the-hole",
           "type": "Indiscriminate",
           "description": "Follow the Magic Fox into the hole it just created.",
           "logs": {
@@ -3724,7 +3724,7 @@
       "recommendedLevel": 26,
       "objectives": [
         {
-          "id": 0,
+          "key": "explore-the-layers",
           "type": "Indiscriminate",
           "description": "The Earthen Layer is several floors deep and you get to explore it!",
           "logs": {
@@ -3766,7 +3766,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "unseal-the-gate",
           "type": "Indiscriminate",
           "description": "The ancient gate appears to be sealed by some power- probably classic boulder-moving puzzles.",
           "logs": {
@@ -3808,7 +3808,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "through-the-gate",
           "type": "Indiscriminate",
           "description": "There was a distinct \"computer-ey noise\" that probably indicated the ancient gate is open!",
           "logs": {
@@ -3850,7 +3850,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "elemental-statue",
           "type": "Indiscriminate",
           "description": "There was a statue of an elemental beyond the gate...?",
           "logs": {
@@ -3906,7 +3906,7 @@
       "recommendedLevel": 69,
       "objectives": [
         {
-          "id": 0,
+          "key": "get-inside-the-castle",
           "type": "Indiscriminate",
           "description": "Figure out a way to get inside the castle to discover its secrets.",
           "logs": {
@@ -3962,7 +3962,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "back-to-the-basin",
           "type": "Indiscriminate",
           "description": "Return to the bottom most floor of the \\C[2]Forlorn Basin\\C[0] and look for a way deeper.",
           "logs": {
@@ -4004,7 +4004,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "bomb-the-weak-wall",
           "type": "Indiscriminate",
           "description": "Enter the spire's base by blowing a hole in the wall with \\item[122] where the wall is weakest.",
           "logs": {
@@ -4046,7 +4046,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "find-the-water-entity",
           "type": "Indiscriminate",
           "description": "Descend deeper into the \\C[2]Forlorn Basin Depths\\C[0] to find the \\C[1]Water Entity\\C[0].",
           "logs": {
@@ -4088,7 +4088,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "defeat-aqualock",
           "type": "Slay",
           "description": "Defeat \\enemy[552] and normalize nature once again!",
           "logs": {
@@ -4130,7 +4130,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "entity-in-a-bubble",
           "type": "Indiscriminate",
           "description": "What is going on with the \\c[1]Water Entity\\C[0] being in a bubble?",
           "logs": {
@@ -4184,7 +4184,7 @@
       "recommendedLevel": 65,
       "objectives": [
         {
-          "id": 0,
+          "key": "first-page",
           "type": "Indiscriminate",
           "description": "Bring Leo a journal page (1/6).",
           "logs": {
@@ -4226,7 +4226,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "second-page",
           "type": "Indiscriminate",
           "description": "Bring Leo another page (2/6).",
           "logs": {
@@ -4268,7 +4268,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "third-page",
           "type": "Indiscriminate",
           "description": "Bring Leo another page (3/6).",
           "logs": {
@@ -4310,7 +4310,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "fourth-page",
           "type": "Indiscriminate",
           "description": "Bring Leo another page (4/6).",
           "logs": {
@@ -4352,7 +4352,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "fifth-page",
           "type": "Indiscriminate",
           "description": "Bring Leo another page (5/6).",
           "logs": {
@@ -4394,7 +4394,7 @@
           "isOptional": false
         },
         {
-          "id": 5,
+          "key": "last-page",
           "type": "Indiscriminate",
           "description": "Bring Leo the last page (6/6).",
           "logs": {
@@ -4448,7 +4448,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "divider-step",
           "type": "Indiscriminate",
           "description": "",
           "logs": {
@@ -4504,7 +4504,7 @@
       "recommendedLevel": 10,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-kappa",
           "type": "Slay",
           "description": "Find the kappa anomaly and defeat it!",
           "logs": {
@@ -4560,7 +4560,7 @@
       "recommendedLevel": 15,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-wraith",
           "type": "Slay",
           "description": "Find the wraith anomaly and defeat it!",
           "logs": {
@@ -4616,7 +4616,7 @@
       "recommendedLevel": 20,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-faerie",
           "type": "Slay",
           "description": "Find the faerie anomaly and defeat it!",
           "logs": {
@@ -4672,7 +4672,7 @@
       "recommendedLevel": 20,
       "objectives": [
         {
-          "id": 0,
+          "key": "eradicate-the-anomalies",
           "type": "Quest",
           "description": "A few anomalies around Raevula need eradication- take care of business.",
           "logs": {
@@ -4732,7 +4732,7 @@
       "recommendedLevel": 25,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-wisp",
           "type": "Slay",
           "description": "Find the wisp anomaly and defeat it!",
           "logs": {
@@ -4792,7 +4792,7 @@
       "recommendedLevel": 30,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-goobat",
           "type": "Slay",
           "description": "Find the goobat anomaly and defeat it!",
           "logs": {
@@ -4852,7 +4852,7 @@
       "recommendedLevel": 35,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-cobra",
           "type": "Slay",
           "description": "Find the cobra anomaly and defeat it!",
           "logs": {
@@ -4912,7 +4912,7 @@
       "recommendedLevel": 35,
       "objectives": [
         {
-          "id": 0,
+          "key": "eradicate-the-anomalies",
           "type": "Quest",
           "description": "A few anomalies around Raevula need eradication- take care of business.",
           "logs": {
@@ -4972,7 +4972,7 @@
       "recommendedLevel": 45,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-thief",
           "type": "Slay",
           "description": "Find the thief anomaly and defeat it!",
           "logs": {
@@ -5032,7 +5032,7 @@
       "recommendedLevel": 55,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-crab",
           "type": "Slay",
           "description": "Find the crab anomaly and defeat it!",
           "logs": {
@@ -5092,7 +5092,7 @@
       "recommendedLevel": 65,
       "objectives": [
         {
-          "id": 0,
+          "key": "defeat-the-bear",
           "type": "Slay",
           "description": "Find the bear anomaly and defeat it!",
           "logs": {
@@ -5152,7 +5152,7 @@
       "recommendedLevel": 65,
       "objectives": [
         {
-          "id": 0,
+          "key": "eradicate-the-anomalies",
           "type": "Quest",
           "description": "A few anomalies around Raevula need eradication- take care of business.",
           "logs": {
@@ -5210,7 +5210,7 @@
       "recommendedLevel": 1,
       "objectives": [
         {
-          "id": 0,
+          "key": "divider-step",
           "type": "Indiscriminate",
           "description": "",
           "logs": {
@@ -5266,7 +5266,7 @@
       "recommendedLevel": 18,
       "objectives": [
         {
-          "id": 0,
+          "key": "yelenas-new-plan",
           "type": "Indiscriminate",
           "description": "Yelena has a new plan for the bearcat problem, and somehow it involves you.",
           "logs": {
@@ -5308,7 +5308,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "cull-the-progenitors",
           "type": "Slay",
           "description": "The progenitors of the bearcat rabble must be culled so their hides can ward off the rest.",
           "logs": {
@@ -5350,7 +5350,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "string-up-the-hides",
           "type": "Indiscriminate",
           "description": "The hides won't string themselves up around the gates.",
           "logs": {
@@ -5406,7 +5406,7 @@
       "recommendedLevel": 65,
       "objectives": [
         {
-          "id": 0,
+          "key": "a-weirder-request",
           "type": "Indiscriminate",
           "description": "The innkeeper has a request that is somehow weirder than the last one.",
           "logs": {
@@ -5448,7 +5448,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "reach-the-overlook",
           "type": "Indiscriminate",
           "description": "A safe overlook in the Fallen Kingdom has been designated for the viewing.",
           "logs": {
@@ -5490,7 +5490,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "dispatch-the-grimfangs",
           "type": "Slay",
           "description": "The voidal bearcats of the Fallen Kingdom, dispatched for an audience of one.",
           "logs": {
@@ -5532,7 +5532,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "the-critics-notes",
           "type": "Indiscriminate",
           "description": "The show is over; the critic has notes.",
           "logs": {
@@ -5588,7 +5588,7 @@
       "recommendedLevel": 80,
       "objectives": [
         {
-          "id": 0,
+          "key": "a-sudden-cookbook",
           "type": "Indiscriminate",
           "description": "A cookbook that has never once been mentioned before is suddenly very important.",
           "logs": {
@@ -5630,7 +5630,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "tidal-ingredients",
           "type": "Indiscriminate",
           "description": "The tide decides when some of these ingredients even exist.",
           "logs": {
@@ -5672,7 +5672,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "new-cookbook-entries",
           "type": "Indiscriminate",
           "description": "The family cookbook gets its first new entries in years.",
           "logs": {
@@ -5728,7 +5728,7 @@
       "recommendedLevel": 90,
       "objectives": [
         {
-          "id": 0,
+          "key": "waiting-ends-today",
           "type": "Indiscriminate",
           "description": "A lifetime of waiting ends today, apparently.",
           "logs": {
@@ -5770,7 +5770,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "follow-the-trail",
           "type": "Indiscriminate",
           "description": "Whatever raised the Stonefurs lives at the end of this trail.",
           "logs": {
@@ -5812,7 +5812,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "cleaver-and-tenderizer",
           "type": "Indiscriminate",
           "description": "Cleaver and tenderizer- chef-verbs as combat verbs.",
           "logs": {
@@ -5854,7 +5854,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "too-far-for-once",
           "type": "Indiscriminate",
           "description": "For once, the duo watches someone ELSE go too far.",
           "logs": {
@@ -5910,7 +5910,7 @@
       "recommendedLevel": 95,
       "objectives": [
         {
-          "id": 0,
+          "key": "bloodlust-heritage",
           "type": "Indiscriminate",
           "description": "The bloodlust was never random. It was heritage.",
           "logs": {
@@ -5952,7 +5952,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-master-volume",
           "type": "Indiscriminate",
           "description": "The master volume the field journals were always excerpts of.",
           "logs": {
@@ -6008,7 +6008,7 @@
       "recommendedLevel": 65,
       "objectives": [
         {
-          "id": 0,
+          "key": "staying-needs-a-lab",
           "type": "Indiscriminate",
           "description": "The scientist has decided she's staying, and staying requires a lab.",
           "logs": {
@@ -6050,7 +6050,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "choose-the-ore",
           "type": "Indiscriminate",
           "description": "Different ores make for different foundations- the choice will define the look.",
           "logs": {
@@ -6092,7 +6092,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "overnight-foundation",
           "type": "Indiscriminate",
           "description": "How one woman turned loose ore into a level foundation overnight is not a question worth asking.",
           "logs": {
@@ -6148,7 +6148,7 @@
       "recommendedLevel": 66,
       "objectives": [
         {
-          "id": 0,
+          "key": "wood-and-instructions",
           "type": "Indiscriminate",
           "description": "The next phase of construction requires wood, and you require instructions.",
           "logs": {
@@ -6190,7 +6190,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "choose-the-lumber",
           "type": "Indiscriminate",
           "description": "Different lumber makes for a different lab- the choice will define the building.",
           "logs": {
@@ -6232,7 +6232,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "overnight-building",
           "type": "Indiscriminate",
           "description": "As if overnight, the building was built.",
           "logs": {
@@ -6288,7 +6288,7 @@
       "recommendedLevel": 68,
       "objectives": [
         {
-          "id": 0,
+          "key": "one-last-list",
           "type": "Indiscriminate",
           "description": "One last list of materials, and the lab becomes operational.",
           "logs": {
@@ -6330,7 +6330,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "precision-instruments",
           "type": "Indiscriminate",
           "description": "Precision instruments, born from a pile of rocks.",
           "logs": {
@@ -6372,7 +6372,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "moved-in-for-good",
           "type": "Indiscriminate",
           "description": "The lab is complete, and its keeper has moved in for good.",
           "logs": {
@@ -6428,7 +6428,7 @@
       "recommendedLevel": 10,
       "objectives": [
         {
-          "id": 0,
+          "key": "demanding-tribute",
           "type": "Indiscriminate",
           "description": "The rich one is demanding tribute from the normal one, at volume.",
           "logs": {
@@ -6470,7 +6470,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "assemble-the-salads",
           "type": "Fetch",
           "description": "Peter has the materials; the salads won't assemble themselves.",
           "logs": {
@@ -6512,7 +6512,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "deliver-the-tribute",
           "type": "Indiscriminate",
           "description": "The leafy tribute must be delivered to its demander.",
           "logs": {
@@ -6568,7 +6568,7 @@
       "recommendedLevel": 10,
       "objectives": [
         {
-          "id": 0,
+          "key": "a-humble-request",
           "type": "Indiscriminate",
           "description": "A humble request from a humble man, for once.",
           "logs": {
@@ -6610,7 +6610,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "restore-the-tunic",
           "type": "Fetch",
           "description": "The tunic's lost gloss must be replenished.",
           "logs": {
@@ -6652,7 +6652,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "return-the-tunic",
           "type": "Indiscriminate",
           "description": "A farmer without his tunic is a farmer at the mercy of the elements.",
           "logs": {
@@ -6708,7 +6708,7 @@
       "recommendedLevel": 20,
       "objectives": [
         {
-          "id": 0,
+          "key": "flawed-logic",
           "type": "Indiscriminate",
           "description": "The logic is flawed, but the volume is impressive.",
           "logs": {
@@ -6750,7 +6750,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "fruits-of-labor",
           "type": "Fetch",
           "description": "The fruits of Peter's labor, apparently, are \\item[775].",
           "logs": {
@@ -6792,7 +6792,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "proof-of-happiness",
           "type": "Indiscriminate",
           "description": "Proof of happiness, served in a bowl.",
           "logs": {
@@ -6848,7 +6848,7 @@
       "recommendedLevel": 25,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-simplest-request",
           "type": "Indiscriminate",
           "description": "The simplest request in the game, from the most normal man in it.",
           "logs": {
@@ -6890,7 +6890,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "normal-shoes",
           "type": "Fetch",
           "description": "The most normal shoes that money can barely buy.",
           "logs": {
@@ -6932,7 +6932,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "deliver-the-shoes",
           "type": "Indiscriminate",
           "description": "A farmer runs on his feet; the feet deserve better.",
           "logs": {
@@ -6988,7 +6988,7 @@
       "recommendedLevel": 80,
       "objectives": [
         {
-          "id": 0,
+          "key": "banquet-commission",
           "type": "Indiscriminate",
           "description": "A banquet commission from the pettiest man alive.",
           "logs": {
@@ -7030,7 +7030,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "tribute-menu-again",
           "type": "Fetch",
           "description": "The full tribute menu rides again, one last time.",
           "logs": {
@@ -7072,7 +7072,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "the-vanity-course",
           "type": "Fetch",
           "description": "No vanity banquet is complete without the \\item[775] course.",
           "logs": {
@@ -7114,7 +7114,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "crown-jewel-dish",
           "type": "Indiscriminate",
           "description": "The banquet needs a crown jewel worthy of the occasion, whatever this occasion is.",
           "logs": {
@@ -7156,7 +7156,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "what-it-celebrates",
           "type": "Indiscriminate",
           "description": "Mid-prep, it becomes very clear exactly what this party is celebrating.",
           "logs": {
@@ -7212,7 +7212,7 @@
       "recommendedLevel": 82,
       "objectives": [
         {
-          "id": 0,
+          "key": "better-crop",
           "type": "Indiscriminate",
           "description": "Not more crop. Better crop. The man has one move and it's the right one.",
           "logs": {
@@ -7254,7 +7254,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "clear-the-plots",
           "type": "Slay",
           "description": "The plots are infested, and the potatoes deserve better.",
           "logs": {
@@ -7296,7 +7296,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "nastier-ones",
           "type": "Slay",
           "description": "A couple of nastier ones burrowed in too, for the thorough.",
           "logs": {
@@ -7338,7 +7338,7 @@
           "isOptional": true
         },
         {
-          "id": 3,
+          "key": "dig-the-field",
           "type": "Fetch",
           "description": "Two experts, one field, zero words exchanged. They simply dig.",
           "logs": {
@@ -7380,7 +7380,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "best-harvest",
           "type": "Indiscriminate",
           "description": "Same market. Same day. Best harvest of his life.",
           "logs": {
@@ -7436,7 +7436,7 @@
       "recommendedLevel": 85,
       "objectives": [
         {
-          "id": 0,
+          "key": "something-is-wrong",
           "type": "Indiscriminate",
           "description": "No ranting. No raving. Something is wrong.",
           "logs": {
@@ -7478,7 +7478,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "where-he-went",
           "type": "Indiscriminate",
           "description": "The town that spent years dodging his rants has no idea where he went.",
           "logs": {
@@ -7534,7 +7534,7 @@
       "recommendedLevel": 85,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-tormented-worries",
           "type": "Indiscriminate",
           "description": "The tormented worries for the tormentor. Naturally.",
           "logs": {
@@ -7576,7 +7576,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "food-given-freely",
           "type": "Indiscriminate",
           "description": "The first food in this entire saga that is given, not demanded.",
           "logs": {
@@ -7618,7 +7618,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "rock-bottom",
           "type": "Indiscriminate",
           "description": "Rock bottom has a location, and someone is at it.",
           "logs": {
@@ -7674,7 +7674,7 @@
       "recommendedLevel": 88,
       "objectives": [
         {
-          "id": 0,
+          "key": "ends-with-a-gift",
           "type": "Indiscriminate",
           "description": "The chain's tribute economy ends with a gift.",
           "logs": {
@@ -7716,7 +7716,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "redemption-or-ruin",
           "type": "Indiscriminate",
           "description": "Redemption or ruin- his call, with nothing left to spend on the answer.",
           "logs": {
@@ -7772,7 +7772,7 @@
       "recommendedLevel": 100,
       "objectives": [
         {
-          "id": 0,
+          "key": "a-gently-used-farm",
           "type": "Indiscriminate",
           "description": "An entire farm operation, gently used, one previous owner (bankrupt).",
           "logs": {
@@ -7814,7 +7814,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "buy-the-farm",
           "type": "Indiscriminate",
           "description": "Twenty hours of monster wallets finally have somewhere to go.",
           "logs": {
@@ -7856,7 +7856,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "hire-the-hands",
           "type": "Indiscriminate",
           "description": "A farm needs hands, and two candidates exist. One is having a very humbling year.",
           "logs": {
@@ -7912,7 +7912,7 @@
       "recommendedLevel": 8,
       "objectives": [
         {
-          "id": 0,
+          "key": "he-has-questions",
           "type": "Indiscriminate",
           "description": "The man watched you save your game and now has QUESTIONS.",
           "logs": {
@@ -7954,7 +7954,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "first-sigil",
           "type": "Indiscriminate",
           "description": "One of three mysterious sigils surrounding Raevula.",
           "logs": {
@@ -7996,7 +7996,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "second-sigil",
           "type": "Indiscriminate",
           "description": "The second of the three sigils.",
           "logs": {
@@ -8038,7 +8038,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "last-sigil",
           "type": "Indiscriminate",
           "description": "The last of the three sigils.",
           "logs": {
@@ -8080,7 +8080,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "worldview-renovations",
           "type": "Indiscriminate",
           "description": "The archaeologist's worldview is about to need renovations.",
           "logs": {
@@ -8136,7 +8136,7 @@
       "recommendedLevel": 78,
       "objectives": [
         {
-          "id": 0,
+          "key": "move-to-the-ravine",
           "type": "Indiscriminate",
           "description": "The old man packed up his whole life and moved it into a ravine.",
           "logs": {
@@ -8178,7 +8178,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "mostly-hauling",
           "type": "Indiscriminate",
           "description": "Archaeology is mostly hauling. Nobody tells you that part.",
           "logs": {
@@ -8220,7 +8220,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "deep-sigil-script",
           "type": "Indiscriminate",
           "description": "Sigil-script, deep beneath everything, matching the Save Shrine's.",
           "logs": {
@@ -8276,7 +8276,7 @@
       "recommendedLevel": 85,
       "objectives": [
         {
-          "id": 0,
+          "key": "touch-all-four",
           "type": "Indiscriminate",
           "description": "'Go touch all four. That's the whole job.'",
           "logs": {
@@ -8318,7 +8318,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-four-monuments",
           "type": "Indiscriminate",
           "description": "Four monuments no one built, in a graveyard no one visits.",
           "logs": {
@@ -8360,7 +8360,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "four-apparitions",
           "type": "Indiscriminate",
           "description": "Four brief apparitions. Seconds each. No names.",
           "logs": {
@@ -8402,7 +8402,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "the-shrine-lock",
           "type": "Indiscriminate",
           "description": "The stones were keys. The shrine is the lock.",
           "logs": {
@@ -8444,7 +8444,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "his-lifes-answer",
           "type": "Indiscriminate",
           "description": "He witnessed the answer to his life's question. Nobody will ever believe him.",
           "logs": {
@@ -8500,7 +8500,7 @@
       "recommendedLevel": 12,
       "objectives": [
         {
-          "id": 0,
+          "key": "where-stock-comes-from",
           "type": "Indiscriminate",
           "description": "Where does the stock come from when everything outside the walls wants to eat everyone?",
           "logs": {
@@ -8542,7 +8542,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "find-the-shipment",
           "type": "Indiscriminate",
           "description": "Somewhere in the mines, a shipment waits for a braver courier.",
           "logs": {
@@ -8584,7 +8584,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "clear-the-monsters",
           "type": "Indiscriminate",
           "description": "The local monsters have formed opinions about the crates.",
           "logs": {
@@ -8626,7 +8626,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "carry-the-goods",
           "type": "Indiscriminate",
           "description": "The goods won't carry themselves home.",
           "logs": {
@@ -8668,7 +8668,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "back-to-the-stall",
           "type": "Indiscriminate",
           "description": "One stall, always open, awaiting its goods.",
           "logs": {
@@ -8724,7 +8724,7 @@
       "recommendedLevel": 28,
       "objectives": [
         {
-          "id": 0,
+          "key": "oddly-specific-directions",
           "type": "Indiscriminate",
           "description": "The directions are oddly specific for a route nobody sane would use.",
           "logs": {
@@ -8766,7 +8766,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-far-mines",
           "type": "Indiscriminate",
           "description": "The far half of the mines, where the tunnels stop pretending to be safe.",
           "logs": {
@@ -8808,7 +8808,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "daylight-in-the-rock",
           "type": "Indiscriminate",
           "description": "Daylight, where there should be rock.",
           "logs": {
@@ -8850,7 +8850,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "salvage-the-supplies",
           "type": "Indiscriminate",
           "description": "Whatever this place was, its supplies shouldn't rot.",
           "logs": {
@@ -8892,7 +8892,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "tell-the-old-man",
           "type": "Indiscriminate",
           "description": "The old man will want to know what you found. Or maybe he won't.",
           "logs": {
@@ -8948,7 +8948,7 @@
       "recommendedLevel": 85,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-old-road",
           "type": "Indiscriminate",
           "description": "The road is old, the markings older, and it ends somewhere nobody goes.",
           "logs": {
@@ -8990,7 +8990,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-lost-caravan",
           "type": "Indiscriminate",
           "description": "What is left of the caravan is exactly what a graveyard holds.",
           "logs": {
@@ -9032,7 +9032,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "the-empty-stall",
           "type": "Indiscriminate",
           "description": "The first time in the entire game that the stall stands empty.",
           "logs": {
@@ -9074,7 +9074,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "the-quiet-road-back",
           "type": "Indiscriminate",
           "description": "The road back is quiet.",
           "logs": {
@@ -9130,7 +9130,7 @@
       "recommendedLevel": 88,
       "objectives": [
         {
-          "id": 0,
+          "key": "two-men-one-bet",
           "type": "Indiscriminate",
           "description": "Two men, one bet, zero chance either accepts the outcome.",
           "logs": {
@@ -9172,7 +9172,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-immaculate-trail",
           "type": "Indiscriminate",
           "description": "The trail is immaculate. Suspiciously immaculate.",
           "logs": {
@@ -9214,7 +9214,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "the-truth-found",
           "type": "Indiscriminate",
           "description": "The truth has been found. It changes absolutely nothing.",
           "logs": {
@@ -9270,7 +9270,7 @@
       "recommendedLevel": 10,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-exclusive",
           "type": "Indiscriminate",
           "description": "The town switchboard wants an exclusive, and you're the source.",
           "logs": {
@@ -9312,7 +9312,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "something-new-to-tell",
           "type": "Indiscriminate",
           "description": "Something she doesn't already know- which is a shockingly short list.",
           "logs": {
@@ -9354,7 +9354,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "knowledge-for-knowledge",
           "type": "Indiscriminate",
           "description": "Knowledge for knowledge- the switchboard pays its debts.",
           "logs": {
@@ -9410,7 +9410,7 @@
       "recommendedLevel": 14,
       "objectives": [
         {
-          "id": 0,
+          "key": "her-favorite-mystery",
           "type": "Indiscriminate",
           "description": "Of all the mysteries in town, this is the one that keeps her up at night.",
           "logs": {
@@ -9452,7 +9452,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "ask-the-source",
           "type": "Indiscriminate",
           "description": "Only the source knows why she abandoned a perfectly good house.",
           "logs": {
@@ -9494,7 +9494,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "stranger-than-rumor",
           "type": "Indiscriminate",
           "description": "The truth is stranger and more validating than any rumor.",
           "logs": {
@@ -9550,7 +9550,7 @@
       "recommendedLevel": 70,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-locked-drawer",
           "type": "Indiscriminate",
           "description": "The switchboard has a drawer it keeps locked. Today it opens.",
           "logs": {
@@ -9592,7 +9592,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-deep-entrance",
           "type": "Indiscriminate",
           "description": "Where the old-timers say the deep entrance is, and why nobody strings lights down there anymore.",
           "logs": {
@@ -9648,7 +9648,7 @@
       "recommendedLevel": 10,
       "objectives": [
         {
-          "id": 0,
+          "key": "enter-the-abode",
           "type": "Indiscriminate",
           "description": "Four chapters of 'you may not enter my abode', and now: entry.",
           "logs": {
@@ -9690,7 +9690,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-precise-list",
           "type": "Indiscriminate",
           "description": "The list is precise. The list is practiced.",
           "logs": {
@@ -9732,7 +9732,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "for-when-dads-back",
           "type": "Indiscriminate",
           "description": "Everything has a place, and every place is 'for when dad's back'.",
           "logs": {
@@ -9788,7 +9788,7 @@
       "recommendedLevel": 45,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-heavy-lamp",
           "type": "Indiscriminate",
           "description": "The lamp is small, well-kept, and heavier than it should be.",
           "logs": {
@@ -9830,7 +9830,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "carry-the-lamp",
           "type": "Indiscriminate",
           "description": "The deep entrance waits, and the lamp must reach it.",
           "logs": {
@@ -9872,7 +9872,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "the-way-back",
           "type": "Indiscriminate",
           "description": "What do you even say on the way back?",
           "logs": {
@@ -9928,7 +9928,7 @@
       "recommendedLevel": 8,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-laminated-program",
           "type": "Indiscriminate",
           "description": "The audition has a program. The program is laminated.",
           "logs": {
@@ -9970,7 +9970,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "someone-must-tell-her",
           "type": "Indiscriminate",
           "description": "Someone has to tell her. Rupert won't let Jerald do it.",
           "logs": {
@@ -10026,7 +10026,7 @@
       "recommendedLevel": 20,
       "objectives": [
         {
-          "id": 0,
+          "key": "a-longer-program",
           "type": "Indiscriminate",
           "description": "She has TRAINED. The program is longer now.",
           "logs": {
@@ -10068,7 +10068,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-confident-pounce",
           "type": "Indiscriminate",
           "description": "The pounce is sixty percent accurate. The confidence is one hundred.",
           "logs": {
@@ -10124,7 +10124,7 @@
       "recommendedLevel": 50,
       "objectives": [
         {
-          "id": 0,
+          "key": "third-times-the-charm",
           "type": "Indiscriminate",
           "description": "Third time's the charm. For someone. Possibly.",
           "logs": {
@@ -10166,7 +10166,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "mid-verdict",
           "type": "Indiscriminate",
           "description": "She's walking away. Mid-verdict. She lost interest.",
           "logs": {
@@ -10208,7 +10208,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "she-teaches-you",
           "type": "Indiscriminate",
           "description": "She has decided to teach YOU something, 'since you clearly need it more'.",
           "logs": {
@@ -10264,7 +10264,7 @@
       "recommendedLevel": 12,
       "objectives": [
         {
-          "id": 0,
+          "key": "he-needs-witnesses",
           "type": "Indiscriminate",
           "description": "The page kept a dead monster's estate for three chapters. Now he needs witnesses.",
           "logs": {
@@ -10306,7 +10306,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "set-foot-inside",
           "type": "Indiscriminate",
           "description": "Nobody else will set foot in here. Understandably.",
           "logs": {
@@ -10348,7 +10348,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "what-he-was-before",
           "type": "Indiscriminate",
           "description": "How long was he the Sin of Gluttony? What was he before?",
           "logs": {
@@ -10390,7 +10390,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "the-answers-there-are",
           "type": "Indiscriminate",
           "description": "The town wanted answers. These are the ones there are.",
           "logs": {
@@ -10446,7 +10446,7 @@
       "recommendedLevel": 82,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-unsaid-thing",
           "type": "Indiscriminate",
           "description": "The town finally addresses the thing nobody has said since chapter one.",
           "logs": {
@@ -10488,7 +10488,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-lineage-claim",
           "type": "Indiscriminate",
           "description": "A lineage claim from a man whose lineage was a monster.",
           "logs": {
@@ -10530,7 +10530,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "eyes-open",
           "type": "Indiscriminate",
           "description": "Whatever the town decides, it decides with its eyes open this time.",
           "logs": {
@@ -10586,7 +10586,7 @@
       "recommendedLevel": 85,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-offered-room",
           "type": "Indiscriminate",
           "description": "The room you were locked in, offered as a gift.",
           "logs": {
@@ -10628,7 +10628,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "prison-becomes-home",
           "type": "Indiscriminate",
           "description": "The prison becomes the home.",
           "logs": {
@@ -10684,7 +10684,7 @@
       "recommendedLevel": 22,
       "objectives": [
         {
-          "id": 0,
+          "key": "three-pieces",
           "type": "Indiscriminate",
           "description": "Three pieces, his choosing, his standards.",
           "logs": {
@@ -10726,7 +10726,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "forge-the-set",
           "type": "Indiscriminate",
           "description": "The assigned set, forged and delivered to the master's bench.",
           "logs": {
@@ -10768,7 +10768,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "loud-and-unsparing",
           "type": "Indiscriminate",
           "description": "Loud. Unsparing. Weirdly devoid of actual instruction.",
           "logs": {
@@ -10824,7 +10824,7 @@
       "recommendedLevel": 50,
       "objectives": [
         {
-          "id": 0,
+          "key": "draft-and-crumple",
           "type": "Indiscriminate",
           "description": "Draft. Crumple. Draft. Crumple.",
           "logs": {
@@ -10866,7 +10866,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-unlabeled-diagram",
           "type": "Indiscriminate",
           "description": "One note just says 'GOOD'. The diagram has no labels.",
           "logs": {
@@ -10908,7 +10908,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "out-of-patience",
           "type": "Indiscriminate",
           "description": "The counter is twenty feet away, and Jerald is out of patience.",
           "logs": {
@@ -10964,7 +10964,7 @@
       "recommendedLevel": 80,
       "objectives": [
         {
-          "id": 0,
+          "key": "lay-the-relic",
           "type": "Indiscriminate",
           "description": "Lay a relic of the old way on his bench and watch his face change.",
           "logs": {
@@ -11006,7 +11006,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-true-cost",
           "type": "Indiscriminate",
           "description": "Full history. True cost. Said plainly, to her face.",
           "logs": {
@@ -11048,7 +11048,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "more-talking",
           "type": "Indiscriminate",
           "description": "More talking than this forge has heard in years.",
           "logs": {
@@ -11104,7 +11104,7 @@
       "recommendedLevel": 90,
       "objectives": [
         {
-          "id": 0,
+          "key": "without-the-sacrifice",
           "type": "Indiscriminate",
           "description": "Synthesize the essence without the sacrifice. Reform, at a forge.",
           "logs": {
@@ -11146,7 +11146,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "far-flung-components",
           "type": "Indiscriminate",
           "description": "The components come from the far corners of the continent.",
           "logs": {
@@ -11188,7 +11188,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "the-first-soulcrystal",
           "type": "Indiscriminate",
           "description": "The first Smith's Soulcrystal ever made without a death.",
           "logs": {
@@ -11230,7 +11230,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "still-profane",
           "type": "Indiscriminate",
           "description": "Still profane. But a teacher.",
           "logs": {
@@ -11286,7 +11286,7 @@
       "recommendedLevel": 20,
       "objectives": [
         {
-          "id": 0,
+          "key": "her-own-mark",
           "type": "Indiscriminate",
           "description": "Her own mark, on her own steel.",
           "logs": {
@@ -11328,7 +11328,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "mid-tier-materials",
           "type": "Indiscriminate",
           "description": "Mid-tier materials for a first-tier moment.",
           "logs": {
@@ -11370,7 +11370,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "two-hammers",
           "type": "Indiscriminate",
           "description": "Two hammers, one forge, zero doubts.",
           "logs": {
@@ -11412,7 +11412,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "genuinely-good",
           "type": "Indiscriminate",
           "description": "It's good. It's genuinely good.",
           "logs": {
@@ -11468,7 +11468,7 @@
       "recommendedLevel": 30,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-apprentice-presents",
           "type": "Indiscriminate",
           "description": "The apprentice presents; the master weighs.",
           "logs": {
@@ -11510,7 +11510,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "eight-out-of-ten",
           "type": "Indiscriminate",
           "description": "8/10 from the master is 8/10.",
           "logs": {
@@ -11566,7 +11566,7 @@
       "recommendedLevel": 55,
       "objectives": [
         {
-          "id": 0,
+          "key": "better-materials",
           "type": "Indiscriminate",
           "description": "Better materials, from farther away- she's going hard. All the way.",
           "logs": {
@@ -11608,7 +11608,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "sharper-technique",
           "type": "Indiscriminate",
           "description": "The technique is sharper. The intent is total.",
           "logs": {
@@ -11650,7 +11650,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "says-the-word",
           "type": "Indiscriminate",
           "description": "He weighs it, and says the word.",
           "logs": {
@@ -11706,7 +11706,7 @@
       "recommendedLevel": 90,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-exotic-list",
           "type": "Indiscriminate",
           "description": "The list is exotic. The tablet is specific. Nobody thinks anything of it.",
           "logs": {
@@ -11748,7 +11748,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-stone-tablet",
           "type": "Indiscriminate",
           "description": "Late-zone exotics and one very old stone tablet.",
           "logs": {
@@ -11790,7 +11790,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "back-to-the-petal",
           "type": "Indiscriminate",
           "description": "Back to the Metal Petal, haul in hand.",
           "logs": {
@@ -11846,7 +11846,7 @@
       "recommendedLevel": 20,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-guard-wants-lessons",
           "type": "Indiscriminate",
           "description": "The town's only guard wants lessons from the town's biggest menaces.",
           "logs": {
@@ -11888,7 +11888,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "goes-badly",
           "type": "Indiscriminate",
           "description": "It goes badly. Then less badly.",
           "logs": {
@@ -11930,7 +11930,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "teaching-the-teacher",
           "type": "Indiscriminate",
           "description": "Teaching teaches the teacher.",
           "logs": {
@@ -11986,7 +11986,7 @@
       "recommendedLevel": 25,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-full-circuit",
           "type": "Indiscriminate",
           "description": "The full circuit of Raevula, after dark.",
           "logs": {
@@ -12028,7 +12028,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-night-rounds",
           "type": "Indiscriminate",
           "description": "Treis at the pub. The piano man playing to nobody. Lights in Silia's window.",
           "logs": {
@@ -12070,7 +12070,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "because-somebody-should",
           "type": "Indiscriminate",
           "description": "One man, every night, unpaid and unasked. Because somebody should.",
           "logs": {
@@ -12126,7 +12126,7 @@
       "recommendedLevel": 30,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-judging-cat",
           "type": "Indiscriminate",
           "description": "The cat outside of the Metal Petal is judging you.",
           "logs": {
@@ -12168,7 +12168,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "better-than-kibble",
           "type": "Fetch",
           "description": "Standard kibble need not apply.",
           "logs": {
@@ -12210,7 +12210,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "serve-the-dish",
           "type": "Indiscriminate",
           "description": "Serve the dish. Brace for the review.",
           "logs": {
@@ -12266,7 +12266,7 @@
       "recommendedLevel": 45,
       "objectives": [
         {
-          "id": 0,
+          "key": "no-going-back",
           "type": "Indiscriminate",
           "description": "Now the cat knows what you're capable of. There's no going back.",
           "logs": {
@@ -12308,7 +12308,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "risen-standards",
           "type": "Fetch",
           "description": "The standards have risen. They will never come back down.",
           "logs": {
@@ -12350,7 +12350,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "serve-the-dish",
           "type": "Indiscriminate",
           "description": "Serve the dish. Endure the review.",
           "logs": {
@@ -12406,7 +12406,7 @@
       "recommendedLevel": 55,
       "objectives": [
         {
-          "id": 0,
+          "key": "a-cats-opinion",
           "type": "Indiscriminate",
           "description": "The food chain system meets its highest-stakes deployment: a cat's opinion.",
           "logs": {
@@ -12448,7 +12448,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "the-finest-dish",
           "type": "Fetch",
           "description": "The finest dish you can craft.",
           "logs": {
@@ -12490,7 +12490,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "the-judgment",
           "type": "Indiscriminate",
           "description": "The sit. The stare. The judgment.",
           "logs": {
@@ -12546,7 +12546,7 @@
       "recommendedLevel": 65,
       "objectives": [
         {
-          "id": 0,
+          "key": "carry-a-letter-home",
           "type": "Indiscriminate",
           "description": "The simplest favor in the game: carry a letter home.",
           "logs": {
@@ -12588,7 +12588,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "tell-him-or-not",
           "type": "Indiscriminate",
           "description": "Tell him now, or take the letter in silence.",
           "logs": {
@@ -12644,7 +12644,7 @@
       "recommendedLevel": 70,
       "objectives": [
         {
-          "id": 0,
+          "key": "no-way-back",
           "type": "Indiscriminate",
           "description": "He planned to go back the way he came. The way he came no longer exists.",
           "logs": {
@@ -12686,7 +12686,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "witness-the-goodbye",
           "type": "Indiscriminate",
           "description": "Some goodbyes need a witness.",
           "logs": {
@@ -12728,7 +12728,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "what-remains",
           "type": "Indiscriminate",
           "description": "A memorial? A decision to stay? Something else?",
           "logs": {
@@ -12784,7 +12784,7 @@
       "recommendedLevel": 8,
       "objectives": [
         {
-          "id": 0,
+          "key": "an-unbreakable-spirit",
           "type": "Indiscriminate",
           "description": "The dream is level 44. The reality is level 4. The spirit is unbreakable.",
           "logs": {
@@ -12826,7 +12826,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "going-catastrophically",
           "type": "Indiscriminate",
           "description": "It is going catastrophically. He is having the time of his life.",
           "logs": {
@@ -12868,7 +12868,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "kayla-watches",
           "type": "Indiscriminate",
           "description": "Kayla watches from the porch with a very specific smile.",
           "logs": {
@@ -12924,7 +12924,7 @@
       "recommendedLevel": 25,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-bearcat-soloist",
           "type": "Indiscriminate",
           "description": "Someone is out here soloing bearcats with terrifying efficiency.",
           "logs": {
@@ -12966,7 +12966,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "night-grinding",
           "type": "Indiscriminate",
           "description": "She grinds at night and sandbags in public- because the dream is HIS.",
           "logs": {
@@ -13008,7 +13008,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "dont-ruin-this",
           "type": "Indiscriminate",
           "description": "Jerald is dangerously close to ruining this.",
           "logs": {
@@ -13064,7 +13064,7 @@
       "recommendedLevel": 80,
       "objectives": [
         {
-          "id": 0,
+          "key": "level-44-reached",
           "type": "Indiscriminate",
           "description": "LEVEL 44. The dream has a date now.",
           "logs": {
@@ -13106,7 +13106,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "two-demigods-one-picnic",
           "type": "Indiscriminate",
           "description": "Two demigods, one picnic, zero visibility.",
           "logs": {
@@ -13148,7 +13148,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "not-the-view",
           "type": "Indiscriminate",
           "description": "He's showing her the view. She's not looking at the view.",
           "logs": {
@@ -13204,7 +13204,7 @@
       "recommendedLevel": 30,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-attic-note",
           "type": "Indiscriminate",
           "description": "The note has been up there the whole time, patient as paper.",
           "logs": {
@@ -13246,7 +13246,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "somewhere-i-couldnt-follow",
           "type": "Indiscriminate",
           "description": "'He went somewhere I couldn't follow.'",
           "logs": {
@@ -13302,7 +13302,7 @@
       "recommendedLevel": 90,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-new-world",
           "type": "Indiscriminate",
           "description": "The master's 'new world' has a name now, and it isn't a planet.",
           "logs": {
@@ -13344,7 +13344,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "back-to-the-bench",
           "type": "Indiscriminate",
           "description": "The shadow is gone. The bench is still there.",
           "logs": {
@@ -13386,7 +13386,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "students-experiment",
           "type": "Indiscriminate",
           "description": "Pride performs. Students experiment.",
           "logs": {
@@ -13442,7 +13442,7 @@
       "recommendedLevel": 25,
       "objectives": [
         {
-          "id": 0,
+          "key": "reagent-standards",
           "type": "Indiscriminate",
           "description": "Her opinions on reagent quality border on the religious.",
           "logs": {
@@ -13484,7 +13484,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "cliff-reagent",
           "type": "Indiscriminate",
           "description": "The cliffs hold the first entry on the list.",
           "logs": {
@@ -13526,7 +13526,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "forest-reagent",
           "type": "Indiscriminate",
           "description": "The forest keeps its best reagents deep.",
           "logs": {
@@ -13568,7 +13568,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "open-ended-reagent",
           "type": "Indiscriminate",
           "description": "The final entry is open-ended, on purpose.",
           "logs": {
@@ -13610,7 +13610,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "stock-the-thorn",
           "type": "Indiscriminate",
           "description": "The Withered Thorn is about to have STANDARDS.",
           "logs": {
@@ -13666,7 +13666,7 @@
       "recommendedLevel": 60,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-hanging-question",
           "type": "Indiscriminate",
           "description": "The question has been hanging in the shop for two chapters.",
           "logs": {
@@ -13708,7 +13708,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "rupert-respects-it",
           "type": "Indiscriminate",
           "description": "Rupert, of all people, respects it completely.",
           "logs": {
@@ -13764,7 +13764,7 @@
       "recommendedLevel": 12,
       "objectives": [
         {
-          "id": 0,
+          "key": "price-and-weight-checks",
           "type": "Indiscriminate",
           "description": "Price checks, weight checks, one discreet appraisal.",
           "logs": {
@@ -13806,7 +13806,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "audit-the-prices",
           "type": "Indiscriminate",
           "description": "Gilbert's prices, audited at last.",
           "logs": {
@@ -13848,7 +13848,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "weights-and-measures",
           "type": "Indiscriminate",
           "description": "Weights and measures, measured.",
           "logs": {
@@ -13890,7 +13890,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "quiet-appraisal",
           "type": "Indiscriminate",
           "description": "One item, appraised quietly, no questions asked.",
           "logs": {
@@ -13932,7 +13932,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "paid-to-the-coin",
           "type": "Indiscriminate",
           "description": "She counts it out to the coin.",
           "logs": {
@@ -13988,7 +13988,7 @@
       "recommendedLevel": 85,
       "objectives": [
         {
-          "id": 0,
+          "key": "the-equation-reopens",
           "type": "Indiscriminate",
           "description": "The constraints just changed. The whole equation is open again.",
           "logs": {
@@ -14030,7 +14030,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "strong-enough",
           "type": "Indiscriminate",
           "description": "'What did YOU do, when you got strong enough that nobody could make you do anything?'",
           "logs": {
@@ -14086,7 +14086,7 @@
       "recommendedLevel": 88,
       "objectives": [
         {
-          "id": 0,
+          "key": "not-rescued-recalculated",
           "type": "Indiscriminate",
           "description": "Not rescued. Not won. Recalculated.",
           "logs": {
@@ -14128,7 +14128,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "toward-the-potatoes",
           "type": "Indiscriminate",
           "description": "Free, unowed, unpressured- and walking toward the potatoes.",
           "logs": {
@@ -14170,7 +14170,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "see-the-value",
           "type": "Indiscriminate",
           "description": "She can't grant discounts. She can teach you to see value where nobody's pricing it.",
           "logs": {
@@ -14226,7 +14226,7 @@
       "recommendedLevel": 8,
       "objectives": [
         {
-          "id": 0,
+          "key": "first-catch",
           "type": "Indiscriminate",
           "description": "He's FAST. This is going to be embarrassing for somebody.",
           "logs": {
@@ -14268,7 +14268,7 @@
           "isOptional": false
         },
         {
-          "id": 1,
+          "key": "second-catch",
           "type": "Indiscriminate",
           "description": "He's learned your tricks.",
           "logs": {
@@ -14310,7 +14310,7 @@
           "isOptional": false
         },
         {
-          "id": 2,
+          "key": "third-catch",
           "type": "Indiscriminate",
           "description": "The routes get weirder. So do the facts.",
           "logs": {
@@ -14352,7 +14352,7 @@
           "isOptional": false
         },
         {
-          "id": 3,
+          "key": "fourth-catch",
           "type": "Indiscriminate",
           "description": "At this point it's a rivalry.",
           "logs": {
@@ -14394,7 +14394,7 @@
           "isOptional": false
         },
         {
-          "id": 4,
+          "key": "fifth-catch",
           "type": "Indiscriminate",
           "description": "Nobody has ever caught him five times.",
           "logs": {

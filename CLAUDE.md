@@ -209,7 +209,7 @@ report. Everything lands in the gitignored `dist/playtest/<stamp>/`: `journal.lo
 | `--minutes 5` | Stop after this much real time, default 30 |
 | `--build` | Build the duo between fights: on each map, spend Jerald's and Rupert's SDP points on their archetype's panels from `tools/playtest/archetypes.json`, cheapest rank first, and wear the owned gear that scores best on the archetype's leans. Every spend and equip lands in `journal.log` and under `build` in `report.json` |
 | `--goal-map 20` | End the run on arriving at this map instead of the Crossroads |
-| `--goal-quest train-000` | End the run once this quest shows up in the log, or with `KEY:ID` once that objective is complete. Replaces the map goal |
+| `--goal-quest train-000` | End the run once this quest shows up in the log, or with `KEY:STEP` once that step is complete. Replaces the map goal |
 | `--checkpoint crossroads` | At the goal, save through the game's own save into the playthrough's slot, and copy that slot to `dist/playtest/checkpoints/crossroads/`, along with what the bot had explored |
 | `--from crossroads` | Start from that checkpoint instead of a New Game: its slot is copied into the frozen copy and loaded through Continue, and the bot carries on from what the leg that wrote it explored. Any slot a checkpoint run leaves behind is removed afterwards |
 

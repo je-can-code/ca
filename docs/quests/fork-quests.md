@@ -25,8 +25,8 @@ the forks. Jerald's pointer is Amy: "Amy points Jerald to someone, one person pe
 **Decided (2026-11-22): one quest per trunk,** six in all, plus the two pointers. Each fork still gets its own
 scene, so a trunk's quest has one objective per fork. In Jeremy's words: "One quest unlocks two different
 people perceiving Jerald as either a Raving Lunatic or a Painbringer." The forks don't have to land in order:
-J-OMNI-Quests has no plugin command for a single objective, but a script call,
-`QuestManager.quest(key).flagObjectiveAsCompleted(id)`, completes any objective by its id. The quest only completes
+`progress-quest` names the step it completes (`objectiveKey`), wherever it sits in the list, and completing a
+step twice is harmless. The quest only completes
 once every objective is completed or missed, and an unfinished objective stays listed in the Questopedia unless it is
 marked hidden, so a skipped fork keeps showing.
 
@@ -54,6 +54,41 @@ Jerald answers each one. Jeremy's sketch:
 > J: "You do make it rain fire sometimes."
 > R: "I shall Methodically Dismantle your soul."
 > J: "Are you threatening me?"
+
+**Direction (2026-12-13):** Rupert's forks land in the same time frame as Jerald's, and Rupert is the one who
+walks up to people. In Jeremy's words:
+
+> for Rupert they should be in the same time frame as Jerald but he should be approaching them and it will seem
+> uncomfortably like a one-sided conversation volunteering to prove his X-class-ness lmao.
+
+So the two halves mirror each other: Raevula comes to Jerald to tell him what he is, and Rupert goes to Raevula to
+tell it what he is, unasked.
+
+**Decided (2026-12-13): one victim per trunk,** the mirror of Jerald's one giver per trunk. In Jeremy's words: "It
+should be a mirror of Jerald in the sense that it's one ~~giver~~ **victim** per trunk." The same person gets
+cornered again for each of that trunk's forks.
+
+**Decided (2026-12-13): who can be a victim.** "They should be people basically with only one other job or none at
+all." Anyone with story purpose is out: "Neither Leo nor Yelena are candidates. They have story purpose. Leo isn't
+even available until later and Yelena is already engaged multiple times in story quests." Nameless locals qualify.
+
+**Strategist's victim: Alice,** the hooded acolyte ([her doc](./SW-raevula/alchemy-acolyte.md)), picked 2026-12-13:
+"Alice is a great example (she WAS a hard ass mage in a previous iteration of chef adventure...)". Before Leo is home
+she stands outside the Withered Thorn's locked door (`Map023` ev21); after, she runs its counter (`Map033` ev2).
+
+**Debilitator's victim: the Unnecessarily Angry Bandito,** the eyepatched patron in the Comfy Bear's common room
+(`Map028` ev7, sprite `$Evil-1`), picked 2026-12-13: "Debilitate should DEFINITELY be the questionable looking bar
+patron lmao". His whole shipped bit: "What the fuck is your problem? / What? / You wish you could chop me up ABS
+style? / Well maybe you'll find me later at some important story event or something." The only story event he ever
+gets is Rupert, twice.
+
+**Decided (2026-12-13): Rupert proves himself in fights,** the same as Jerald's forks: "Yeah it should probably be
+fights. Definitely. Yes." The victim's part can change with each class: "Bandito can be a ... hmm, something related
+to each class perhaps."
+
+**Fate's victim: Fortuitus,** the random-facts kid ([his doc](./SW-raevula/random-facts-kid.md), `Map023` ev24),
+picked 2026-12-13: "The kid running at random who knows things- Fortuitous! His random facts and the need for Rupert
+to prove his mettle to... some random child who unexpectedly knows shit is ridiculous in the best way".
 
 ## How a fork unlocks
 
@@ -203,6 +238,10 @@ Rupert: That isn't a word.
 **Direction (Jeremy):** something he declares after saving someone in Volcanis Grotto, "since it's a fiery
 place."
 
+**Superseded (2026-12-13):** Volcanis runs about level 39 to 43, some thirty levels after a one-class player
+finishes the trunk, and the 12-13 direction above puts Rupert's forks in Jerald's time frame. The Volcanis rescue
+below is out.
+
 **Proposed (2026-11-06), waiting on Jeremy's read:** Volcanis is the one place Jerald is useless. He's weak
 to heat and complains the whole way through, so it's Rupert's moment. The someone is Leo, who the main story
 already rescues once in the Forlorn Basin, and whose shipped line is "Can you folks not treat me like I'm
@@ -220,6 +259,17 @@ Jerald: You're WHO?
 ### Methodical Dismantler (19)
 
 **Direction (Jeremy):** "something that happens as a result of… deconstructing robots somewhere."
+
+**Decided (2026-12-13): the robots stay, and the audience is the bandito.** Rupert takes apart the Mines' security
+Bots (row 521, level 12) and lays the parts out on the bandito's table. The objective is their drops, not their deaths:
+"Not just 'kill 20' but 'get 20 of their drops'." A spar with the bandito himself was turned down as far more work.
+The Difficulty Lord below is out as the audience. The Bot drops four parts at 30% and 20% each (Vague Memory, Dead
+Cell, Bent Plate, Clogged Radiator), with a 5% rarer twin of each. The five spots are all on the Pearl Salt Mines'
+Basement Level (`Map046` ev74 and ev75, `Map047`, `Map051`, `Map142`), each `<level:12>`.
+
+**Open:** which parts count toward the 20. Every Bot spot carries `<enemyIds:[521,522,523,524,525]>`, so it can
+roll a Terminal, Mainframe, Supercomputer or Singularity instead. A Terminal drops the same four parts and more; a
+Mainframe or bigger drops only the higher tiers.
 
 **Proposed (2026-11-06), waiting on Jeremy's read:** the thread is already in the game and nothing pulls it.
 At the Metal Petal (`Map032` ev1) Rupert asks "How many OTHER robots are on it? And who put them here?", and
@@ -239,9 +289,19 @@ habit as Rupert. More of the robot line waits further on: Terminals (`Map149`, `
 **Open:** everywhere else Rupert names himself, and here the machine says it. Whether it's echoing him is
 undecided.
 
-### Melufa (16), The Architect (17), Equilibrium (20), RNGesus (22), Hexagonal (23)
+### Equilibrium (20)
 
-**Open.** No direction yet. Each needs a place and a happening.
+**Decided (2026-12-13): two even kill counts, reported to the bandito.** Rupert decides some corner of the field is
+out of balance and fixes it: exactly 10 of one creature and exactly 10 of another from the same zone, two Slay
+steps. Then he walks back into the inn and reports the tally to the bandito as if he'd done the man a favor, and the
+bandito answers with the first line he already ships with (`Map028` ev7): "What the fuck is your problem?" Jeremy:
+"Lmao that is ridiculous but fitting- perfectly balanced number of kills as the balanced world intended."
+
+**Open:** which two creatures, and where.
+
+### Melufa (16), The Architect (17), RNGesus (22), Hexagonal (23)
+
+**Open.** Each needs a happening: what Rupert does to prove himself to his trunk's victim (see The shape).
 
 ### Rupert's pointer
 
@@ -301,8 +361,8 @@ Jeremy's standing call to fix typos unless they are clearly on purpose; "Transce
 8. **40 Cave Bats means spawning:** `Map134` holds 2 today.
 9. **Painbringer and Just Enough don't have the moment yet where someone says the name.** Every other Jerald
    fork does.
-10. **Lavos lands late.** Volcanis runs about level 39 to 44, and a Strategist player can master the trunk
-    around level 10, so Lavos would arrive about 30 levels after its trunk.
+10. ~~**Lavos lands late.**~~ **settled 2026-12-13:** Rupert's forks share Jerald's time frame, so Volcanis is
+    out.
 11. **Orbiter is the same premise as `silverkayla-001` Training Montage,** where Silver asks the duo for coaching
     and it goes catastrophically ([their doc](./SW-raevula/adventurous-duo.md)). One scene or two?
 12. **`story-canon.md` puts fork unlocks in chapter 4.** Its LOCKED phase intent for that chapter says "forks

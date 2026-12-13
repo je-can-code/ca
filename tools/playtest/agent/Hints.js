@@ -114,7 +114,7 @@ class Hints
   #interests = new Set();
 
   /**
-   * The quest objectives already read, by quest key and objective id, so each is only read once.
+   * The quest objectives already read, by quest key and step key, so each is only read once.
    * @type {Set<string>}
    */
   #objectivesRead = new Set();
@@ -231,7 +231,7 @@ class Hints
     active.forEach(quest => quest.activeObjectives()
       .forEach(objective =>
       {
-        const key = `${quest.key}:${objective.id}`;
+        const key = `${quest.key}:${objective.key}`;
         if (this.#objectivesRead.has(key)) return;
 
         this.#objectivesRead.add(key);

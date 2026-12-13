@@ -16,6 +16,7 @@ import { checkMapTree } from './checks/maptree.js';
 import { checkNotetags } from './checks/notetags.js';
 import { checkParse } from './checks/parse.js';
 import { checkPlugins } from './checks/plugins.js';
+import { checkQuests } from './checks/quests.js';
 import { checkScripts } from './checks/scripts.js';
 import { checkSprites } from './checks/sprites.js';
 import { checkStart, REAL_START } from './checks/start.js';
@@ -201,6 +202,59 @@ const findBlankRowId = rows =>
  */
 const findRealRowId = rows => rows.findIndex((row, id) => id > 0 && row && row.name !== '' && row.name.startsWith('===') === false);
 
+/**
+ * A copy of the project whose config.quest.json declares one more quest, keyed "planted", with steps of
+ * the given keys. No event names it, so its keys are the only thing about it a check can report.
+ * @param {object} project The loaded project.
+ * @param {string[]} stepKeys The planted quest's step keys, in order.
+ * @returns {object}
+ */
+const withPlantedQuest = (project, stepKeys) =>
+{
+  const questConfig = project.configs.get('quest');
+  const [ template ] = questConfig.quests;
+  const objectives = stepKeys.map(key => ({ ...template.objectives[0], key }));
+  const quests = [ ...questConfig.quests, { ...template, key: 'planted', objectives } ];
+
+  return withConfig(project, 'quest', { ...questConfig, quests });
+};
+
+/**
+ * A copy of the project with one J-OMNI-Quests command added to the first page of a map event.
+ * @param {object} project The loaded project.
+ * @param {number} mapId The map holding the event.
+ * @param {number} eventId The event to add the command to.
+ * @param {string} name The command's name.
+ * @param {object} args Its arguments, as MZ stores them.
+ * @returns {object}
+ */
+const withQuestCommand = (project, mapId, eventId, name, args) =>
+  withFirstPageCommand(project, mapId, eventId, { code: 357, indent: 0, parameters: [ 'j/omni/ext/J-OMNI-Quests', name, '', args ] });
+
+/**
+ * A copy of the project with one script line added to the first page of a map event.
+ * @param {object} project The loaded project.
+ * @param {number} mapId The map holding the event.
+ * @param {number} eventId The event to add the line to.
+ * @param {string} line The script.
+ * @returns {object}
+ */
+const withScriptLine = (project, mapId, eventId, line) =>
+  withFirstPageCommand(project, mapId, eventId, { code: 355, indent: 0, parameters: [ line ] });
+
+/**
+ * The second step of the first quest that has more than one, named the way progress-quest's arguments
+ * name it: a reference that resolves, for the near misses.
+ * @param {object} project The loaded project.
+ * @returns {{ key: string, objectiveKey: string }}
+ */
+const findRealStep = project =>
+{
+  const quest = project.configs.get('quest').quests.find(entry => entry.objectives.length > 1);
+
+  return { key: quest.key, objectiveKey: quest.objectives[1].key };
+};
+
 //endregion planting
 
 /**
@@ -234,6 +288,9 @@ const buildControls = project =>
   const dropper = tables.Enemies.find(enemy => enemy && ARMOR_DROP.test(enemy.note));
   const [ dropTag, droppedId ] = ARMOR_DROP.exec(dropper.note);
   const reaim = armorId => ({ ...dropper, note: dropper.note.replace(dropTag, dropTag.replace(droppedId, String(armorId))) });
+
+  // the quest controls' near misses name a real step of a real quest.
+  const realStep = findRealStep(project);
 
   // the crafting control needs an exact-row armor output, the shape of four hundred real slots.
   const crafting = project.configs.get('crafting');
@@ -844,6 +901,102 @@ const buildControls = project =>
       check: checkParse,
       planted: { ...project, parseFailures: [ { file: 'Planted.json', error: parseJson('{"truncated": [1, 2').error } ] },
       expect: [ 'Planted.json does not parse' ],
+    },
+    {
+      label: 'a quest step keyed like a state (Active)',
+      check: checkQuests,
+      planted: withPlantedQuest(project, [ 'Active' ]),
+      expect: [ 'quest "planted" objective "Active"', 'is a state word' ],
+    },
+    {
+      label: 'a quest step keyed by a number (7)',
+      check: checkQuests,
+      planted: withPlantedQuest(project, [ '7' ]),
+      expect: [ 'quest "planted" objective "7"', 'is a number' ],
+    },
+    {
+      label: 'a quest step keyed with a space in it (two words)',
+      check: checkQuests,
+      planted: withPlantedQuest(project, [ 'two words' ]),
+      expect: [ 'quest "planted" objective "two words"', 'is not a key a tag can spell' ],
+    },
+    {
+      label: 'two steps of one quest sharing a key (twice)',
+      check: checkQuests,
+      planted: withPlantedQuest(project, [ 'twice', 'twice' ]),
+      expect: [ 'objective "twice" (number 2)', 'repeats the key of an earlier step' ],
+    },
+    {
+      label: 'steps keyed close to every rule without breaking one (actively-searching, v1.2_final)',
+      check: checkQuests,
+      planted: withPlantedQuest(project, [ 'actively-searching', 'v1.2_final' ]),
+      expect: null,
+    },
+    {
+      label: `progress-quest completing a step its quest does not declare (Map #${gateMapId} event #${gateEvent.id})`,
+      check: checkQuests,
+      planted: withQuestCommand(project, gateMapId, gateEvent.id, 'progress-quest', { ...realStep, objectiveKey: 'planted-step' }),
+      expect: [ `Map #${gateMapId}`, `event #${gateEvent.id}`, '(progress-quest) names step "planted-step"' ],
+    },
+    {
+      label: `the same command completing a step its quest declares (${realStep.key}, ${realStep.objectiveKey})`,
+      check: checkQuests,
+      planted: withQuestCommand(project, gateMapId, gateEvent.id, 'progress-quest', realStep),
+      expect: null,
+    },
+    {
+      label: 'progress-quest naming no step at all',
+      check: checkQuests,
+      planted: withQuestCommand(project, gateMapId, gateEvent.id, 'progress-quest', { ...realStep, objectiveKey: '' }),
+      expect: [ '(progress-quest) names no step of quest' ],
+    },
+    {
+      label: 'unlock-quests opening a quest the config does not declare (planted-quest)',
+      check: checkQuests,
+      planted: withQuestCommand(project, gateMapId, gateEvent.id, 'unlock-quests', { keys: '["planted-quest"]' }),
+      expect: [ '(unlock-quests) names quest "planted-quest"' ],
+    },
+    {
+      label: 'a page tag naming a step by its position (3)',
+      check: checkQuests,
+      planted: withEventComment(project, gateMapId, gateEvent.id, `<pageQuestCondition:[${realStep.key}, 3, active]>`),
+      expect: [ 'names step 3 of quest', 'a number where a step key belongs' ],
+    },
+    {
+      label: 'the same tag naming its step by key',
+      check: checkQuests,
+      planted: withEventComment(project, gateMapId, gateEvent.id, `<pageQuestCondition:[${realStep.key}, ${realStep.objectiveKey}, active]>`),
+      expect: null,
+    },
+    {
+      label: 'a page tag asking after the quest itself, its second slot a state and never a step (active)',
+      check: checkQuests,
+      planted: withEventComment(project, gateMapId, gateEvent.id, `<pageQuestCondition:[${realStep.key}, active]>`),
+      expect: null,
+    },
+    {
+      label: 'a choice tag spaced inside its brackets, which no shape the plugin reads allows',
+      check: checkQuests,
+      planted: withEventComment(project, gateMapId, gateEvent.id, `<choiceQuestCondition:[ ${realStep.key} ]>`),
+      expect: [ 'which is no shape J-OMNI-Quests reads' ],
+    },
+    {
+      label: 'a script asking after a step its quest does not declare',
+      check: checkQuests,
+      planted: withScriptLine(project, gateMapId, gateEvent.id, `QuestManager.canDoObjective('${realStep.key}', 'planted-step');`),
+      expect: [ 'names step "planted-step"' ],
+    },
+    {
+      label: 'the same script asking after a step its quest declares',
+      check: checkQuests,
+      planted: withScriptLine(project, gateMapId, gateEvent.id, `QuestManager.canDoObjective('${realStep.key}', '${realStep.objectiveKey}');`),
+      expect: null,
+    },
+    {
+      label: 'a script naming its quest and step only at runtime, which is counted and left alone',
+      check: checkQuests,
+      planted: withScriptLine(project, gateMapId, gateEvent.id, 'QuestManager.progressQuest(key, step);'),
+      expect: null,
     },
     {
       label: `a message line naming a blank item row (Map #${gateMapId} event #${gateEvent.id}, \\Item[${blankItemId}])`,

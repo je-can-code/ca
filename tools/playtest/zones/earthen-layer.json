@@ -20,7 +20,7 @@
   "maps": [ 164, 165, 166, 167, 168, 169, 170, 171, 172 ],
   "finish": {
     "switch": 64,
-    "quest": "side-006:3"
+    "quest": "side-006:elemental-statue"
   },
   "answers": [
     { "answer": "Touch the orb.", "page": 0, "why": "Every orb on these floors is a switch the way on needs. Touching one again from its second page switches it back off, so only the first page gets touched." }

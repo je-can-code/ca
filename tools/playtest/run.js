@@ -39,7 +39,7 @@
  *                                         gear that suits that archetype best. Every spend and equip is logged.
  *   bun tools/playtest/run.js --goal-map 20       end the run on arriving at this map instead of the Crossroads.
  *   bun tools/playtest/run.js --goal-quest train-000  end the run once this quest shows up in the log, or with
- *                                         KEY:ID once that objective of it is complete. Replaces the map goal.
+ *                                         KEY:STEP once that step of it is complete. Replaces the map goal.
  *   bun tools/playtest/run.js --checkpoint crossroads  at the goal, save through the game's own save and copy the
  *                                         slot to dist/playtest/checkpoints/crossroads/.
  *   bun tools/playtest/run.js --from crossroads  start from that checkpoint instead of a new game: its slot is

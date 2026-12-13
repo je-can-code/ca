@@ -133,7 +133,7 @@ const checkQuests = (project, quest, findings) =>
 {
   quest.quests.forEach(entry => entry.objectives.forEach(objective =>
   {
-    const where = `config.quest.json quest "${entry.key}" objective #${objective.id}`;
+    const where = `config.quest.json quest "${entry.key}" objective "${objective.key}"`;
     const { fetch, slay, destination } = objective.fulfillment;
 
     switch (objective.type)

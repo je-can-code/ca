@@ -21,7 +21,7 @@ final scene nor the credits exist (#17, #18).
 | # | Ch | Where | What's missing | Kind | Whose |
 |---|---|---|---|---|---|
 | 1 | 1 | Map004, the start | The Seashell Shores opener (story-canon: premise locked, staging open, waits on the Shores' polish). Not on the content-complete list, so whether it is a 1.0.0 must is his call | Soft | His |
-| 2 | 1 | Map020 ev1 (inn door), Map028 ev10 p1 | ~~If the player enters the inn before finishing the Academy, ev10's unconditional `progress-quest main-001` completes objective 2 early (the one waiting on `train-000`) and leaves objective 3 active with nothing left to progress it. The quest-completion hook only heals active objectives, so `main-001` "Trekking to Town" sits in progress all game~~ | ~~Soft~~ | ~~Ours~~ |
+| 2 | 1 | Map020 ev1 (inn door), Map028 ev10 p1 | ~~If the player enters the inn before finishing the Academy, ev10's unconditional `progress-quest main-001` completes `check-the-rift` early (the step waiting on `train-000`) and leaves `find-the-inn` active with nothing left to progress it. The quest-completion hook only heals active objectives, so `main-001` "Trekking to Town" sits in progress all game~~ | ~~Soft~~ | ~~Ours~~ |
 | | | | **False positive:** the inn can't be entered early. Map020 ev4 "go get TRAINED" at (14,7), the tile in front of the inn door, turns the player back while `train-000` isn't complete. His catch | | |
 | 3 | 3 | Map240 ev22 "story: north to the kingdom" | ~~Page 1 (switch 123, player touch) has no self switch, and page 2 waits on switch 131 "north to the kingdom", which nothing sets. The chatter, with the elementals popping out (CE114/CE115), replays every time the player crosses (11,5). Its quest progress is harmless after the first time~~ | ~~Soft~~ | ~~Ours~~ |
 | | | | **False positive:** switch 131 is set by the last step of Treis's walk-off route in page 1 (a move-route Switch ON). Page 1 runs once, then ev22 flips to its empty page 2 and Treis (ev17) to her blank one. Nothing needed changing | | |
@@ -36,7 +36,7 @@ final scene nor the credits exist (#17, #18).
 | | | | **Fixed 2026-12-11:** Map238 ev10 "fusion pedestal" at (17,8), a stand-in console on the dais across the engine pillar from the difficulty lord. With all three disks it takes 171, 172 and 173 and gives item 174 the way the disks arrive (Chime2, "Pocketed the \Item[174].", +1) after a fusion-scene TODO, then goes inert for good. With fewer it shows one neutral line, "A console with three disk-shaped slots.", which is his to reword. Map116 ev1 p2 opens on item 174 as above | | |
 | | | | **Fixed 2026-12-11:** every disk gate also opens on item 174, so fusing early locks nothing. Map235 ev5, Map260 ev12, Map267 ev28 and Map280 ev1 each gained a copy of their disk page conditioned on the hypercube, placed between the disk page and the opened page so the opened page still wins once its switch is on. No gate takes item 174. Map280 ev1 still opens for neither key: its transfer and switch 137 sit inside his Skip block ("Implement this door and beyond after the bleu disk is put together") | | |
 | 9 | 4 | Map116 ev5, ev1 | `side-007`'s last objective ("Unlock the main gate by using the three technodisks") is never progressed, since the gate's page doesn't call it, and its text predates the hypercube | Soft | Ours, text his |
-| | | | **Wired 2026-12-12:** that objective is `main-008`'s last step now, and the gate's "Go in" (Map116 ev1 p2) completes it on the first trip in only, behind a `canDoObjective` check, since the way out before the trap leads back to the gate. Its text still predates the hypercube | | |
+| | | | **Wired 2026-12-12:** that objective is `main-008`'s last step now, and the gate's "Go in" (Map116 ev1 p2) completes it by name. The way out before the trap leads back to the gate, and a second trip in completes nothing new, since completing a done step is harmless. Its text still predates the hypercube | | |
 | 10 | 4 | Anywhere before ch5 | The Sabre cameo (story-canon: must land before chapter 5) is not built | Soft | His |
 | 11 | 5 | Map116 to Map444 | No main quest for chapter 5 | Soft | His text, our wiring |
 | 12 | 5 | Map443 ev3, ev4, ev5 (Lust) | His scene is a stack of TODO comments: the clown-thing line, the ship, castle and crater flashback, the approach, the post-amble, the elevator remark and thought bubble. The fight runs | Soft | His |
@@ -56,8 +56,9 @@ chapter 5: 5, the ending: 3 (2 hard). Rows 2 and 3 were false positives and stay
   (switches, variables, self switches, items, party, transfers, quest and boss plugin commands, scripts), plus any
   comment or line carrying TODO, stand-in or placeholder.
 - Switch gates were matched to setters, including the boss defeat switches `config.jabs.json` flips. Quest
-  objectives were matched to what completes them: `progress-quest` completes the one active objective and activates
-  the next (an implicit unlock on a quest nobody unlocked), and Slay, Fetch and Quest objectives complete themselves.
+  objectives were matched to what completes them: `progress-quest`, which named no step before 2026-12-13,
+  completed the one active objective and activated the next (an implicit unlock on a quest nobody unlocked), and
+  Slay, Fetch and Quest objectives complete themselves.
 - Item gates for the technodisks, hypercube and Technokey were checked against every source: event gives, scripts,
   enemy drops and drop tags, crafting outputs (ids 172-175 there are weapons), boss config, and shops.
 - `bun tools/map-atlas.js links` on the Fortress (410), Nimbus (122) and the Subterranean (290): each is one connected
@@ -82,14 +83,14 @@ chapter 5: 5, the ending: 3 (2 hard). Rows 2 and 3 were false positives and stay
 | Out of the cave | Map011 ev3 p2 | switch 4 | unlocks `main-001`, party rotation on | wired |
 | The Crossroads | Map004 ev3 to Map014, ev2 (autorun) | | tools tutorial, progress `main-001` | wired (the bot gets here) |
 | Raevula, NE | Map020 ev8 (autorun) | | progress `main-001`, unlocks `train-000` | wired |
-| The Academy | Map079 ev2, Map092 ev4 | | `train-000` done, TUT_1 panel; completes `main-001` objective 2 | wired |
+| The Academy | Map079 ev2, Map092 ev4 | | `train-000` done, TUT_1 panel; completes `main-001`'s `check-the-rift` | wired |
 | The inn | Map020 ev1, Map028 ev10 p1 (autorun) | `train-000` done (Map020 ev4 turns the player back before then) | completes `main-001`, unlocks `main-002`, then the bathroom (Map358) | wired |
 | Four bearcats | Map018 ev2, ev12-14 | switch 6 | variable 2 counts them | wired |
 | Report, kitchen | Map028 ev10 p3 | variable 2 >= 4 | cooking on (switch 7) | wired |
 | The pudding | Map028 ev15 p1 (parallel), p2 | item 518 | switch 11, unlocks `main-003` | wired |
 | NW guard, Viskra, Viktor, Viskra | Map022 ev24 p2, Map032 ev1 p2, Map031 ev10, Map032 ev1 p4 | switches 11, 8, 8, 9 | switches 8, 9; `side-001` starts | wired |
-| The forge (`side-001`) | Map032 ev1 p5, p6, p8 | switch 10 | ore, ingots, a weapon; completes objective 4 | wired |
-| The engine, the Hivemind | Map020 ev3 (opens once objective 4 is done), Map238 ev2, Map300 ev5 | | progress `main-003` | wired |
+| The forge (`side-001`) | Map032 ev1 p5, p6, p8 | switch 10 | ore, ingots, a weapon; completes `main-003`'s `learn-the-forge` | wired |
+| The engine, the Hivemind | Map020 ev3 (opens once `learn-the-forge` is done), Map238 ev2, Map300 ev5 | | progress `main-003` | wired |
 | The mayor, the West Wing | Map037 ev10, Map043 ev4 | | switches 12, 15 | wired |
 | The mines, the forest, the cabin | Map046 ev2, Map061 ev17, Map072 ev38 | | progress `main-003` | wired |
 | Wyatt | Map075 ev5, then ev8 | ev8: switch 24 (config) | the recap quiz; unlocks `main-004` | wired |
