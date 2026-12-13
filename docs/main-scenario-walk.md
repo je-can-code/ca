@@ -26,6 +26,7 @@ final scene nor the credits exist (#17, #18).
 | 3 | 3 | Map240 ev22 "story: north to the kingdom" | ~~Page 1 (switch 123, player touch) has no self switch, and page 2 waits on switch 131 "north to the kingdom", which nothing sets. The chatter, with the elementals popping out (CE114/CE115), replays every time the player crosses (11,5). Its quest progress is harmless after the first time~~ | ~~Soft~~ | ~~Ours~~ |
 | | | | **False positive:** switch 131 is set by the last step of Treis's walk-off route in page 1 (a move-route Switch ON). Page 1 runs once, then ev22 flips to its empty page 2 and Treis (ev17) to her blank one. Nothing needed changing | | |
 | 4 | 4 | After Map320 ev14 | Chapter 4's opening beat and main quest: nothing unlocks a main quest after `main-008`. The only pointer is `side-007` at the Fortress (Map116 ev5, "need more keys"), which says three technodisks but not where they are | Soft | His beat, our wiring |
+| | | | **Wired 2026-12-12, his shape:** `main-008` carries chapter 4 now. Skye's talk (Map320 ev14) moves it on to the castle and completes `side-007`, "need more keys" (Map116 ev5) moves it on to the three technodisks, and the gate's "Go in" completes it. Its two new steps are `side-007`'s last two, moved over word for word. The opening beat and the last quest stay his | | |
 | 5 | 4 | Map380 ev5, ev6 (Gloria) | Pre-amble and post-amble are TODO comments, and her fall gives no **Verte Technodisk** (item 173). Nothing in the game supplies item 173; its description still reads "This is not yet implemented." | **Hard** | Disk ours, scenes his |
 | | | | **Fixed 2026-12-11:** Map380 ev6 p2 now gives item 173 the way chapter 3 gives the Rouge disk (Chime2, "Pocketed the \Item[173].", +1), after his post-amble TODO and before the page's self switch. The scenes stay his | | |
 | 6 | 4 | Raevula; Map393 | The Subterranean's signposting: the whisper network after Nimbus (miners, the boarded shaft) and the tonal pivot where the jokes stop (drafted in story-canon) are not built. The entrance itself works | Soft | His |
@@ -35,6 +36,7 @@ final scene nor the credits exist (#17, #18).
 | | | | **Fixed 2026-12-11:** Map238 ev10 "fusion pedestal" at (17,8), a stand-in console on the dais across the engine pillar from the difficulty lord. With all three disks it takes 171, 172 and 173 and gives item 174 the way the disks arrive (Chime2, "Pocketed the \Item[174].", +1) after a fusion-scene TODO, then goes inert for good. With fewer it shows one neutral line, "A console with three disk-shaped slots.", which is his to reword. Map116 ev1 p2 opens on item 174 as above | | |
 | | | | **Fixed 2026-12-11:** every disk gate also opens on item 174, so fusing early locks nothing. Map235 ev5, Map260 ev12, Map267 ev28 and Map280 ev1 each gained a copy of their disk page conditioned on the hypercube, placed between the disk page and the opened page so the opened page still wins once its switch is on. No gate takes item 174. Map280 ev1 still opens for neither key: its transfer and switch 137 sit inside his Skip block ("Implement this door and beyond after the bleu disk is put together") | | |
 | 9 | 4 | Map116 ev5, ev1 | `side-007`'s last objective ("Unlock the main gate by using the three technodisks") is never progressed, since the gate's page doesn't call it, and its text predates the hypercube | Soft | Ours, text his |
+| | | | **Wired 2026-12-12:** that objective is `main-008`'s last step now, and the gate's "Go in" (Map116 ev1 p2) completes it on the first trip in only, behind a `canDoObjective` check, since the way out before the trap leads back to the gate. Its text still predates the hypercube | | |
 | 10 | 4 | Anywhere before ch5 | The Sabre cameo (story-canon: must land before chapter 5) is not built | Soft | His |
 | 11 | 5 | Map116 to Map444 | No main quest for chapter 5 | Soft | His text, our wiring |
 | 12 | 5 | Map443 ev3, ev4, ev5 (Lust) | His scene is a stack of TODO comments: the clown-thing line, the ship, castle and crater flashback, the approach, the post-amble, the elevator remark and thought bubble. The fight runs | Soft | His |
@@ -124,7 +126,7 @@ chapter 5: 5, the ending: 3 (2 hard). Rows 2 and 3 were false positives and stay
 | Lucian | Map280 ev25, Map284 ev10, ev35 | switch 146 (config) | switch 147, unlocks `main-008` | wired |
 | Into the peaks | Map235 ev5 p2, p3 | item 171 (or 174) | switch 160 | wired |
 | The climb | Map301 ev1, Map306 ev33, ev34, Map317 ev13 | | progress `main-008` | wired |
-| Garuda, then Skye | Map320 ev9, ev7, ev14 | switches 159, 166 (config) | switch 168, ELE_4, completes `main-008` | wired |
+| Garuda, then Skye | Map320 ev9, ev7, ev14 | switches 159, 166 (config) | switch 168, ELE_4, moves `main-008` on to the castle, completes `side-007` | wired |
 
 `main-008` is tagged `ch4` in `config.quest.json` while story-canon puts the Peaks in chapter 3. On the summit, the
 HP-watcher pages (Map320 ev4, ev6, ev8, ev7 p3) wait on switches nothing sets. They are empty leftovers from before
@@ -138,8 +140,8 @@ over their disks, and the Engine Room fuses them. Seven breaks (#4 to #10), thre
 
 | Step | Where | Gate | Sets / does | Mark |
 |---|---|---|---|---|
-| The opening beat, the main quest | | | none exist | broken (#4) |
-| "Need more keys" | Map116 ev5 | switch 168 | progresses `side-007`, switch 169 | wired, see #9 |
+| The opening beat, the main quest | | | no beat yet; `main-008` carries on from Skye's talk | quest wired, beat his (#4) |
+| "Need more keys" | Map116 ev5 | switch 168 | moves `main-008` on to the technodisks, switch 169 | wired |
 | The Room of Sacrifice | Map322 ev7 p2, ev11 | switch 171 and Droopy Gelatin (item 241) | switch 231, to Map363 | wired |
 | Nimbus, the split, the palace | Map363 to Map379 | | one connected island; the sigils' Jerald is a deliberate stand-in sprite | wired |
 | Gloria | Map380 ev5, ev6 | switch 190 (config) | the fight; then end-encounter, a TODO and the Verte disk (item 173) | stand-in scene (#5), disk fixed |
@@ -160,7 +162,7 @@ list, but the dungeon is connected without it.
 
 | Step | Where | Gate | Sets / does | Mark |
 |---|---|---|---|---|
-| The gate | Map116 ev1 p2 | item 174 | to Map411 (a TODO threshold line, if wanted) | wired, reachable since #8's fix |
+| The gate | Map116 ev1 p2 | item 174 | completes `main-008` on the first trip in, then to Map411 (TODOs for a threshold line and the last quest) | wired, reachable since #8's fix |
 | The trap, who to follow | Map411 ev2 | | switch 113 (the split), variables 32-40 (lane targets), CE20 | wired, lines TODO (#14) |
 | The dead button | CE25 (parallel on switch 113) | | | wired, beat TODO (#14) |
 | Jerald's tower | Map413 to Map425 | | rafters, crumbling floor (CE36), dead elevator (switch 116 from CE29), Bolt Gallery, Needless Hazards, mini-boss, elevator ride, care package | wired, lines TODO (#14) |

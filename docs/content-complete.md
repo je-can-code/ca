@@ -138,7 +138,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] Main quest for chapter 5, its objectives and logs
 - [ ] The teleportal hub reckoning, and the Nimbus and Subterranean doors (Map194)
 - [ ] RGB Technohypercube: the fusion at the Spacial Flux Engine
-- [ ] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
+- [~] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
 - [ ] The Bleu disk gate: what it opens (Map280)
 - [~] The Greed reveal: its thresholds, Trainer Lord's lounge line, and the mirror battle he throws the duo into
 - [ ] The Sabre cameo, somewhere before chapter 5

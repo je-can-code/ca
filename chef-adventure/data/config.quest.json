@@ -2708,6 +2708,90 @@
           },
           "hiddenByDefault": true,
           "isOptional": false
+        },
+        {
+          "id": 7,
+          "type": "Indiscriminate",
+          "description": "With the four elementals, see what you can learn about the castle.",
+          "logs": {
+            "inactive": "",
+            "active": "The castle is still locked, but can you unlock it?",
+            "completed": "So you just need some more keys. Easy.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Visit the misplaced castle with the four elementals."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "id": 8,
+          "type": "Indiscriminate",
+          "description": "Unlock the main gate by using the three technodisks.",
+          "logs": {
+            "inactive": "",
+            "active": "Seems more keys are needed, so we gotta find em.",
+            "completed": "Three keys to open one door seems a bit excessive.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Gather all three technodisks to open the Frozen Fortress's front gate."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
         }
       ],
       "iconIndex": 0
@@ -3851,90 +3935,6 @@
             "slay": {
               "id": 0,
               "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "id": 1,
-          "type": "Indiscriminate",
-          "description": "With the four elementals, see what you can learn about the castle.",
-          "logs": {
-            "inactive": "",
-            "active": "The castle is still locked, but can you unlock it?",
-            "completed": "So you just need some more keys. Easy.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Visit the misplaced castle with the four elementals."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": -1,
-              "amount": -1
-            },
-            "slay": {
-              "id": -1,
-              "amount": -1,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "id": 2,
-          "type": "Indiscriminate",
-          "description": "Unlock the main gate by using the three technodisks.",
-          "logs": {
-            "inactive": "",
-            "active": "Seems more keys are needed, so we gotta find em.",
-            "completed": "Three keys to open one door seems a bit excessive.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Gather all three technodisks to open the Frozen Fortress's front gate."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": -1,
-              "amount": -1
-            },
-            "slay": {
-              "id": -1,
-              "amount": -1,
               "minTier": 0,
               "mutant": false,
               "stateIds": [],
