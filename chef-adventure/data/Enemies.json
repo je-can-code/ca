@@ -1948,7 +1948,7 @@
   {
     "id": 31,
     "name": "@Spire",
-    "note": "\u003cknockbackResist:100\u003e\n\u003cstrictElements:[25,26]\u003e\n\u003cproficiencyGivingBlock\u003e\n\u003ctargetFrameText:Requires tools.\u003e\n\u003ctargetFrameIcon:200\u003e\nThis is an enemy designed to be\ninvincible except for using the\n\"x shatter\" tool.\n\u003cno-rng-passives\u003e\n\u003cdrops:[a,401,15]\u003e\n\u003cdrops:[a,401,15]\u003e\n\u003cdrops:[a,402,15]\u003e\n\u003cjabsConfig:inanimate\u003e\n\u003cnoRewardPoints\u003e\n\u003cmonsterType:destructible\u003e",
+    "note": "\u003cknockbackResist:100\u003e\n\u003cstrictElements:[25,26]\u003e\n\u003cproficiencyGivingBlock\u003e\n\u003ctargetFrameText:Requires tools.\u003e\n\u003ctargetFrameIcon:200\u003e\nThis is an enemy designed to be\ninvincible except for using the\n\"x shatter\" tool.\n\u003cno-rng-passives\u003e\n\u003cdrops:[a,401,15]\u003e\n\u003cdrops:[a,401,15]\u003e\n\u003cdrops:[a,402,15]\u003e\n\u003cjabsConfig:inanimate\u003e\n\u003cnoRewardPoints\u003e\n\u003cnoRespawn\u003e\n\u003cmonsterType:destructible\u003e",
     "battlerName": "Earthspirit",
     "traits": [
       {
@@ -2147,7 +2147,7 @@
   {
     "id": 32,
     "name": "@Suspicious Crack",
-    "note": "\u003cknockbackResist:100\u003e\n\u003cstrictElements:[26]\u003e\n\u003cproficiencyGivingBlock\u003e\n\u003ctargetFrameText:Requires Explosive.\u003e\n\u003ctargetFrameIcon:218\u003e\nThis is an enemy designed to be invincible\nexcept for using the tool designed for\ndestroying cracked walls.\n\u003cno-rng-passives\u003e\n\u003cjabsConfig:inanimate\u003e\n\u003cnoRewardPoints\u003e\n\u003cmonsterType:destructible\u003e",
+    "note": "\u003cknockbackResist:100\u003e\n\u003cstrictElements:[26]\u003e\n\u003cproficiencyGivingBlock\u003e\n\u003ctargetFrameText:Requires Explosive.\u003e\n\u003ctargetFrameIcon:218\u003e\nThis is an enemy designed to be invincible\nexcept for using the tool designed for\ndestroying cracked walls.\n\u003cno-rng-passives\u003e\n\u003cjabsConfig:inanimate\u003e\n\u003cnoRewardPoints\u003e\n\u003cnoRespawn\u003e\n\u003cmonsterType:destructible\u003e",
     "battlerName": "Earthspirit",
     "traits": [
       {
