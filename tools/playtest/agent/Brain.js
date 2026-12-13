@@ -10,9 +10,11 @@ import Ledger from './Ledger.js';
 import Medic from './Medic.js';
 import Menus from './Menus.js';
 import Odds from './Odds.js';
+import Pusher from './Pusher.js';
 import Reflexes from './Reflexes.js';
 import Talker from './Talker.js';
 import Thumbs from './Thumbs.js';
+import Tinker from './Tinker.js';
 import Walker from './Walker.js';
 
 const fs = globalThis.require('fs');
@@ -37,6 +39,12 @@ class Brain
    * @type {number}
    */
   static GoalMapId = 14;
+
+  /**
+   * The common event a practice start runs: the debug grant of every field tool in the game.
+   * @type {string}
+   */
+  static PracticeEventName = 'DEBUG: get tools';
 
   /**
    * How many game overs a run takes before the bot stops trying.
@@ -108,7 +116,8 @@ class Brain
    * @type {{runDirectory: string, doneMarker: string, minutes: number, speed: number, draw: boolean,
    * story: boolean, reflexes: string, patient: boolean, build: boolean, archetypes: object|null,
    * checkpoint: string, checkpointDirectory: string, from: string, fromSlot: number, goalMap: number,
-   * goalQuest: string, explored: object|null}}
+   * goalQuest: string, goalSwitch: number, ready: string, zone: string, practice: number[]|null,
+   * knowhow: {answers: object[], boulders: object[], gates: object[], maps: number[]}|null, explored: object|null}}
    */
   #config;
 
@@ -361,6 +370,39 @@ class Brain
   #arrivedFleeing = false;
 
   /**
+   * The common event a new game runs before anything else, to put the party where this run starts: a link from
+   * `--ready`, or the debug tool grant for `--practice`; empty when the run starts the ordinary way.
+   * @type {string}
+   */
+  #startEventName = '';
+
+  /**
+   * Whether the start event has yet to finish putting the party in place. Nothing is played or watched until it has,
+   * so the run, its clock and its map log all begin where the start leaves the party.
+   * @type {boolean}
+   */
+  #isStarting = false;
+
+  /**
+   * Whether finishing the link is this run's goal, which it is for a link run told to write a checkpoint and given no
+   * other goal: that is how a link gets played once and reused.
+   * @type {boolean}
+   */
+  #isLinkTheGoal = false;
+
+  /**
+   * The part that uses field tools on the gates only they open.
+   * @type {Tinker}
+   */
+  #tinker;
+
+  /**
+   * The part that pushes a puzzle's boulder onto its mark.
+   * @type {Pusher}
+   */
+  #pusher;
+
+  /**
    * @param {object} config What this run was told.
    * @param {Journal} journal Where lines go.
    */
@@ -368,20 +410,18 @@ class Brain
   {
     this.#config = config;
     this.#journal = journal;
-
-    // a quest step as the goal replaces the map, and no goal at all keeps the one every run has always had.
-    if (config.goalQuest === '')
-    {
-      this.#goalMapId = config.goalMap === 0 ? Brain.GoalMapId : config.goalMap;
-    }
+    this.#setUpGoal(config);
+    this.#setUpStart(config);
 
     if (config.build) this.#builder = new Builder(journal, config.archetypes);
 
     const walker = new Walker(this.#thumbs);
+    const knowhow = config.knowhow ?? { answers: [], boulders: [], gates: [], maps: [] };
     this.#hints = new Hints(journal);
     this.#medic = new Medic(journal);
     this.#menus = new Menus(this.#thumbs, journal, config.fromSlot);
-    this.#talker = new Talker(this.#thumbs, journal, () => this.#wantsToSave(), config.story, this.#hints);
+    this.#talker = new Talker(this.#thumbs, journal, () => this.#wantsToSave(), config.story, this.#hints,
+      knowhow.answers);
     const { meleeReachShare } = Reflexes.Profiles[config.reflexes];
 
     this.#odds = new Odds(journal);
@@ -389,8 +429,48 @@ class Brain
     this.#reflexes = new Reflexes(this.#thumbs, walker, journal, config.reflexes);
     this.#explorer = new Explorer(this.#thumbs, walker, journal, this.#hints);
 
+    // field work walks routes of its own, so that a walk the explorer left behind never gets taken over halfway.
+    const onFieldWork = () => this.#onFieldWork();
+    this.#tinker = new Tinker(this.#thumbs, new Walker(this.#thumbs), journal, onFieldWork, knowhow.gates);
+    this.#pusher = new Pusher(this.#thumbs, new Walker(this.#thumbs), journal, onFieldWork, knowhow.boulders);
+
+    // a puzzle's boulder is the pusher's to move: pressing on it to see what it does shoves it somewhere at random,
+    // and one shove into a corner can leave the puzzle unsolvable until the map is left and come back to.
+    knowhow.boulders.forEach(({ map, boulder }) => this.#explorer.leaveAlone(map, boulder));
+
+    // a zone is one area's job: once inside it, nothing outside it is worth a step, chases included.
+    this.#explorer.confineTo(knowhow.maps);
+
     // a leg from a checkpoint carries on from what the leg that wrote it explored.
     if (config.explored !== null) this.#explorer.restore(config.explored);
+  }
+
+  /**
+   * Works out what ends the run. Every goal given has to be met together, and a run given none at all aims for the
+   * Crossroads, as every run always has; a run from a link or a practice start is given no such default, since the
+   * Crossroads means nothing to wherever it starts.
+   * @param {object} config What this run was told.
+   */
+  #setUpGoal(config)
+  {
+    const { goalMap, goalQuest, goalSwitch, ready, practice, checkpoint } = config;
+    const hasGoal = goalMap !== 0 || goalQuest !== '' || goalSwitch !== 0;
+    const isOrdinaryStart = ready === '' && practice === null;
+
+    this.#goalMapId = hasGoal || isOrdinaryStart === false ? goalMap : Brain.GoalMapId;
+    this.#isLinkTheGoal = ready !== '' && checkpoint !== '' && hasGoal === false;
+  }
+
+  /**
+   * Works out which common event a new game runs first, if any.
+   * @param {object} config What this run was told.
+   */
+  #setUpStart(config)
+  {
+    if (config.ready !== '') this.#startEventName = `rdy4 ${config.ready}`;
+    if (config.practice !== null) this.#startEventName = Brain.PracticeEventName;
+
+    this.#isStarting = this.#startEventName !== '';
   }
 
   //region install
@@ -404,6 +484,7 @@ class Brain
     this.#hookPacing();
     this.#hookLighting();
     this.#hookDamage();
+    this.#hookNewGame();
 
     // the odds read the danger indicator's power level, which a switched-off plugin leaves undefined.
     if (Odds.ensurePowerLevel() === 'lifted')
@@ -497,6 +578,50 @@ class Brain
   }
 
   /**
+   * Hooks the start of a new game, for a run that begins somewhere other than the beginning. The start event is
+   * reserved the moment the game objects exist, and a reserved common event is the first thing a map's interpreter
+   * takes on, ahead of every autorun on the opening map, so the intro never gets a frame.
+   */
+  #hookNewGame()
+  {
+    if (this.#isStarting === false) return;
+
+    const brain = this;
+    const originalSetupNewGame = DataManager.setupNewGame;
+
+    DataManager.setupNewGame = function()
+    {
+      originalSetupNewGame.call(this);
+      brain.#reserveStart();
+    };
+  }
+
+  /**
+   * Reserves the start event for the game just set up, found by its name so that ids can move under it. A practice
+   * start also opens the game where the practice is, rather than at the intro.
+   */
+  #reserveStart()
+  {
+    const startEvent = $dataCommonEvents.find(event => event !== null && event.name === this.#startEventName);
+
+    // a start that is not there would quietly play the intro instead, and report on the wrong thing.
+    if (startEvent === undefined)
+    {
+      this.#finish('no start', `there is no common event named "${this.#startEventName}"`);
+      return;
+    }
+
+    $gameTemp.reserveCommonEvent(startEvent.id);
+    this.#journal.note(`starts from common event ${startEvent.id}, "${this.#startEventName}".`);
+
+    if (this.#config.practice === null) return;
+
+    const [ mapId, x, y ] = this.#config.practice;
+    $gamePlayer.reserveTransfer(mapId, x, y, 2, 0);
+    this.#journal.note(`a practice start, on map ${mapId} at ${x},${y}. Never a finding about the game.`);
+  }
+
+  /**
    * Stops the darkness being repainted every game frame. A graphics card does that in nothing flat, and
    * a software renderer spends most of a frame on it, which would put the whole run at its mercy. All it
    * changes is how often the picture of the light is refreshed, never anything a character can touch.
@@ -569,6 +694,13 @@ class Brain
     // between maps there is nothing to see and nothing to press, and a checkpoint being saved has the game alone.
     if (scene.isActive() === false || $gamePlayer.isTransferring() || this.#isSavingCheckpoint) return;
 
+    // a run from a start event plays nothing until that event has put the party where the run begins.
+    if (this.#isStarting)
+    {
+      this.#watchStart(scene);
+      return;
+    }
+
     this.#watch();
     if (this.#isFinished) return;
 
@@ -616,6 +748,32 @@ class Brain
   }
 
   /**
+   * Waits out the start event, getting through anything it says on the way. It is done once it has come off the
+   * reserve and nothing is running: wherever the party stands then is where the run begins, and with a link as the
+   * goal, that is the goal reached.
+   * @param {Scene_Map} scene The map scene.
+   */
+  #watchStart(scene)
+  {
+    if ($gameMessage.isBusy())
+    {
+      this.#talker.update(scene);
+      return;
+    }
+
+    if ($gameTemp.isCommonEventReserved() || $gameMap.isEventRunning()) return;
+
+    this.#isStarting = false;
+    const party = $gameParty.members()
+      .map(member => `${member.name()} level ${member.level}`)
+      .join(', ');
+    const at = `${$gamePlayer.x.toFixed(1)},${$gamePlayer.y.toFixed(1)}`;
+    this.#journal.note(`the start is done: map ${$gameMap.mapId()} at ${at}, with ${party}.`);
+
+    if (this.#isLinkTheGoal) this.#reachGoal(`the link "${this.#startEventName}" is done`);
+  }
+
+  /**
    * Does the next thing a player would do, with the character free to move.
    */
   #takeAction()
@@ -652,6 +810,9 @@ class Brain
     // a partner down gets brought back as soon as nothing is fighting.
     if (this.#medic.update(this.#isInFight() === false)) return;
 
+    // a practice start is a tools drill, so the gates come before anything else the map has to offer.
+    if (this.#config.practice !== null && this.#tinker.update()) return;
+
     // an enemy in the way comes first.
     if (this.#fighter.engage()) return;
 
@@ -660,6 +821,12 @@ class Brain
 
     // then some rooms do not open until everything in them is dead.
     if (this.#fighter.hunt()) return;
+
+    // then a gate that only a field tool opens, with that tool in the bag.
+    if (this.#tinker.update()) return;
+
+    // then a puzzle's boulder that is not on its mark yet.
+    if (this.#pusher.update()) return;
 
     // then going back the way it came, which may reveal something that changed.
     if (this.#explorer.update(2)) return;
@@ -678,6 +845,17 @@ class Brain
     const closed = this.#explorer.closedWays();
     const shut = closed.length === 0 ? '' : `; closed for now: ${closed.join(', ')}`;
     this.#finish('stuck', `every door, event and enemy within reach has been tried, and nothing moved${shut}`);
+  }
+
+  /**
+   * Takes note of field work changing the map: a gate gone, a gap crossed or a boulder moved all open ground the
+   * explorer has not looked at yet, and every bit of it counts as getting somewhere.
+   */
+  #onFieldWork()
+  {
+    this.#markProgress();
+    this.#explorer.onWorldChanged();
+    this.#pusher.onWorldChanged();
   }
 
   /**
@@ -835,6 +1013,8 @@ class Brain
     this.#markProgress();
     this.#explorer.onMapEntered(mapId);
     this.#fighter.onMapEntered();
+    this.#tinker.onMapEntered();
+    this.#pusher.onMapEntered();
     this.#odds.forget();
     this.#hints.fade();
 
@@ -848,14 +1028,8 @@ class Brain
     this.#shotDueAt = Graphics.frameCount + Brain.ShotDelay;
     if (this.#builder !== null) this.#isBuildDue = true;
 
-    // a run from a checkpoint starts on a map rather than arriving at it, so its first map never counts.
-    const isStartOfLoadedRun = this.#config.fromSlot > 0 && this.#mapLog.length === 1;
-
-    if (mapId === this.#goalMapId && isStartOfLoadedRun === false)
-    {
-      this.#reachGoal(`made it to ${name}`);
-      return;
-    }
+    // arriving somewhere is one of the ways a goal gets met.
+    if (this.#checkGoal()) return;
 
     this.#sizeUpArrival(mapId, previousMapId, wasVisited);
     this.#watchLoop();
@@ -872,6 +1046,7 @@ class Brain
     {
       this.#markProgress();
       this.#explorer.onEventStarted($gameMap._interpreter.eventId());
+      this.#pusher.onEventStarted($gameMap._interpreter.eventId());
     }
 
     this.#wasRunningEvent = isRunning;
@@ -902,6 +1077,10 @@ class Brain
     this.#worldMark = mark;
     this.#markProgress();
     this.#explorer.onWorldChanged();
+    this.#pusher.onWorldChanged();
+
+    // a switch flipping is one of the ways a goal gets met.
+    this.#checkGoal();
   }
 
   /**
@@ -909,8 +1088,7 @@ class Brain
    */
   #watchQuests()
   {
-    const entries = Array.from($gameParty.getQuestopediaEntriesCache().values())
-      .filter(quest => quest.objectives.some(objective => objective.state !== 0));
+    const entries = this.#questEntries();
 
     const mark = entries
       .map(quest => `${quest.key}:${quest.objectives.map(objective => objective.state).join('')}`)
@@ -925,10 +1103,18 @@ class Brain
     // a player reads the quest log too, and an objective saying which way the town is counts as being told.
     this.#hints.readQuests(entries);
 
-    if (this.#config.goalQuest !== '' && this.#isQuestGoalMet(entries))
-    {
-      this.#reachGoal(`the quest log reached ${this.#config.goalQuest}`);
-    }
+    // the quest log moving is one of the ways a goal gets met.
+    this.#checkGoal();
+  }
+
+  /**
+   * Gathers the quests the log shows: every one with at least one objective under way.
+   * @returns {object[]}
+   */
+  #questEntries()
+  {
+    return Array.from($gameParty.getQuestopediaEntriesCache().values())
+      .filter(quest => quest.objectives.some(objective => objective.state !== 0));
   }
 
   /**
@@ -1105,6 +1291,81 @@ class Brain
   }
 
   /**
+   * Reaches the goal if every part of it is met right now.
+   * @returns {boolean} True if the goal was reached.
+   */
+  #checkGoal()
+  {
+    if (this.#isGoalMet() === false) return false;
+
+    this.#reachGoal(`met ${this.#goalDescription()}`);
+
+    return true;
+  }
+
+  /**
+   * Determines whether every part of the goal is met at once: the quest step, the switch and the map, whichever of
+   * them this run was given.
+   * @returns {boolean}
+   */
+  #isGoalMet()
+  {
+    const { goalQuest, goalSwitch } = this.#config;
+    const parts = [];
+
+    if (goalQuest !== '') parts.push(this.#isQuestGoalMet(this.#questEntries()));
+    if (goalSwitch !== 0) parts.push($gameSwitches.value(goalSwitch));
+    if (this.#goalMapId !== 0) parts.push(this.#isOnGoalMap());
+
+    // a run with nothing to aim for never gets there, however true "all of nothing" may be.
+    return parts.length > 0 && parts.every(Boolean);
+  }
+
+  /**
+   * Determines whether the party stands on the goal map, having got there rather than started there.
+   * @returns {boolean}
+   */
+  #isOnGoalMap()
+  {
+    // a run from a checkpoint starts on a map rather than arriving at it, so its first map never counts.
+    const isStartOfLoadedRun = this.#config.fromSlot > 0 && this.#mapLog.length === 1;
+
+    return $gameMap.mapId() === this.#goalMapId && isStartOfLoadedRun === false;
+  }
+
+  /**
+   * Describes what ends this run, for the report and the journal.
+   * @returns {string}
+   */
+  #goalDescription()
+  {
+    const { goalQuest, goalSwitch } = this.#config;
+    const parts = [];
+
+    if (goalQuest !== '') parts.push(`quest ${goalQuest}`);
+    if (goalSwitch !== 0) parts.push(`switch ${goalSwitch}`);
+    if (this.#goalMapId !== 0) parts.push(`map ${this.#goalMapId}`);
+    if (this.#isLinkTheGoal) parts.push(`the link "${this.#startEventName}"`);
+
+    return parts.length === 0 ? 'none' : parts.join(' and ');
+  }
+
+  /**
+   * Describes where this run started, for the report.
+   * @returns {string}
+   */
+  #startDescription()
+  {
+    const { from, ready, practice } = this.#config;
+
+    if (from !== '') return `checkpoint ${from}`;
+    if (ready !== '') return `link "rdy4 ${ready}"`;
+    if (practice !== null) return `practice on map ${practice.join(',')}`;
+
+    return 'new game';
+  }
+
+  /**
    * Ends the run at its goal or, with a checkpoint to write, holds it there until the scene around it settles.
    * @param {string} reason How the goal was reached.
    */
@@ -1250,9 +1511,11 @@ class Brain
     this.#journal.writeReport({
       outcome,
       reason,
-      start: this.#config.from === '' ? 'new game' : `checkpoint ${this.#config.from}`,
-      goal: this.#config.goalQuest === '' ? `map ${this.#goalMapId}` : `quest ${this.#config.goalQuest}`,
+      start: this.#startDescription(),
+      goal: this.#goalDescription(),
+      zone: this.#config.zone,
       checkpoint: this.#config.checkpoint,
+      fieldWork: [ ...this.#tinker.report(), ...this.#pusher.report() ],
       gameTime: Journal.formatFrames(this.#gameFrames()),
       realSeconds: Math.round((Date.now() - this.#startedAt) / 1000),
       frames: this.#gameFrames(),

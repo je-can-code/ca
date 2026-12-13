@@ -148,6 +148,13 @@ class Explorer
   #pagesTried = 0;
 
   /**
+   * The events that are some other part's business, as "mapId:eventId": a puzzle's boulder moves one step every time
+   * it is pressed on, so trying it to see what it does is exactly what must never happen to it.
+   * @type {Set<string>}
+   */
+  #leftAlone = new Set();
+
+  /**
    * Every event page ever tried, which no new pass forgets. A page only counts as something found the first time.
    * @type {Set<string>}
    */
@@ -166,6 +173,21 @@ class Explorer
    * @type {Map<number, number>}
    */
   #closed = new Map();
+
+  /**
+   * The maps a zone run is confined to, or none when the run is not playing a zone. The way there usually passes
+   * through maps outside it, so the confinement only starts once the party has stood in one of them.
+   * @type {Set<number>}
+   */
+  #zone = new Set();
+
+  /**
+   * Whether the party has stood in its zone yet. From then on every door out of the zone stays shut, running
+   * included: the job is this area, and a chase run out of it ends with the bot exploring somewhere it was never
+   * asked to be.
+   * @type {boolean}
+   */
+  #isInZone = false;
 
   /**
    * What the game has said about which way to go, which decides between doors that are otherwise as good as each
@@ -282,6 +304,16 @@ class Explorer
   }
 
   /**
+   * Leaves an event alone for the whole run, because another part handles it.
+   * @param {number} mapId The map the event is on.
+   * @param {number} eventId The event.
+   */
+  leaveAlone(mapId, eventId)
+  {
+    this.#leftAlone.add(`${mapId}:${eventId}`);
+  }
+
+  /**
    * Determines whether the bot is on its way out through a door, running from something or turning back.
    * @returns {boolean}
    */
@@ -376,6 +408,7 @@ class Explorer
     return $gameMap.events()
       .map(event => this.#candidateOf(event))
       .filter(candidate => candidate !== null && candidate.destination !== 0)
+      .filter(candidate => this.#isOutOfZone(candidate.destination) === false)
       .map(candidate => ({ ...candidate, isExit: true, approach: this.#approachIn(candidate, fields) }))
       .filter(candidate => candidate.approach !== null)
       .map(door => ({ ...door, exitKeys: this.#exitKeysOf(door, mapId, avoidMapId) }))
@@ -458,6 +491,9 @@ class Explorer
    */
   onMapEntered(mapId)
   {
+    // the first step inside the zone is the one that shuts every door out of it.
+    if (this.#zone.has(mapId)) this.#isInZone = true;
+
     this.#visited.add(mapId);
     this.#target = null;
     this.#threats = [];
@@ -600,6 +636,9 @@ class Explorer
     // enemies are the fighter's business, and what a battle leaves lying around is nobody's.
     if (event.isJabsBattler() || event.isJabsAction() || event.isJabsLoot()) return null;
 
+    // and a puzzle's boulder is the pusher's.
+    if (this.#leftAlone.has(`${$gameMap.mapId()}:${event.eventId()}`)) return null;
+
     // autorun and parallel pages start themselves, so walking up to them does nothing.
     if (event.isTriggerIn([ 0, 1, 2 ]) === false || this.#hasContent(event) === false) return null;
 
@@ -633,12 +672,37 @@ class Explorer
   }
 
   /**
-   * Determines whether a door leads into a map the party turned back from, and has not yet outgrown.
+   * Confines the run to a zone's maps, from the moment the party first stands in one of them.
+   * @param {number[]} mapIds The maps the zone spans, or none to roam freely.
+   */
+  confineTo(mapIds)
+  {
+    this.#zone = new Set(mapIds);
+  }
+
+  /**
+   * Determines whether a door leads out of the zone the party is confined to, once it has stood inside it. Unlike a
+   * map turned back from, which a chase may still run into, nothing ever goes through one of these: a chase run out
+   * of the zone leaves the job there half done, and the bot comes back to whatever chased it out.
+   * @param {number} destination The map the door leads to, or 0 if it is not a door.
+   * @returns {boolean}
+   */
+  #isOutOfZone(destination)
+  {
+    // 0 is not a door, so it never counts.
+    return this.#isInZone && destination !== 0 && this.#zone.has(destination) === false;
+  }
+
+  /**
+   * Determines whether a door leads somewhere shut: out of the zone the party is confined to, or into a map it
+   * turned back from and has not yet outgrown.
    * @param {number} destination The map the door leads to, or 0 if it is not a door.
    * @returns {boolean}
    */
   #isClosed(destination)
   {
+    if (this.#isOutOfZone(destination)) return true;
+
     if (this.#closed.has(destination) === false) return false;
 
     return $gameParty.leader().level < this.#closed.get(destination);

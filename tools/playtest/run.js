@@ -44,6 +44,17 @@
  *                                         slot to dist/playtest/checkpoints/crossroads/.
  *   bun tools/playtest/run.js --from crossroads  start from that checkpoint instead of a new game: its slot is
  *                                         copied into the frozen copy and loaded from the title screen.
+ *   bun tools/playtest/run.js --goal-switch 64  end the run once this switch is on. Every goal given has to be met
+ *                                         together; with none at all, the goal is the Crossroads.
+ *   bun tools/playtest/run.js --ready earthen-layer  start a new game from a link: the common event named
+ *                                         "rdy4 earthen-layer" runs before any map event does, and play starts wherever
+ *                                         it leaves the party. With --checkpoint and no goal, the link finishing is the
+ *                                         goal, so a link is played once and reused with --from.
+ *   bun tools/playtest/run.js --zone earthen-layer  play one area from its script in zones/: its link, its finish
+ *                                         line, and the know-how a player would bring to it. With --from, the link is
+ *                                         the checkpoint instead.
+ *   bun tools/playtest/run.js --practice 1,10,12  a debug start for practicing field tools: a new game that begins
+ *                                         on map 1 at 10,12 holding every tool. Never part of a zone script.
  */
 //region playtest
 const { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require('fs');
@@ -104,36 +115,80 @@ const GRACE_MS = 3000;
  * Reads the command line into the handful of options a run takes.
  * @returns {{fresh: boolean, film: boolean, story: boolean, minutes: number, speed: number, probe: string,
  * reflexes: string, patient: boolean, build: boolean, checkpoint: string, from: string, goalMap: number,
- * goalQuest: string}}
+ * goalQuest: string, goalSwitch: number, ready: string, zone: string, practice: number[]|null}}
  */
 const readOptions = () =>
 {
   const args = process.argv.slice(2);
-  const minutesAt = args.indexOf('--minutes');
-  const speedAt = args.indexOf('--speed');
-  const probeAt = args.indexOf('--probe');
-  const reflexesAt = args.indexOf('--reflexes');
-  const checkpointAt = args.indexOf('--checkpoint');
-  const fromAt = args.indexOf('--from');
-  const goalMapAt = args.indexOf('--goal-map');
-  const goalQuestAt = args.indexOf('--goal-quest');
-  const speed = speedAt === -1 ? 1 : Number(args[speedAt + 1]);
+  const valueOf = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback;
+  const speed = Number(valueOf('--speed', 1));
+  const practice = valueOf('--practice', '');
 
   return {
     fresh: args.includes('--fresh'),
     film: speed === 1 && args.includes('--no-film') === false,
     story: args.includes('--story'),
-    minutes: minutesAt === -1 ? 30 : Number(args[minutesAt + 1]),
+    minutes: Number(valueOf('--minutes', 30)),
     speed,
-    probe: probeAt === -1 ? '' : args[probeAt + 1],
-    reflexes: reflexesAt === -1 ? 'sharp' : args[reflexesAt + 1],
+    probe: valueOf('--probe', ''),
+    reflexes: valueOf('--reflexes', 'sharp'),
     patient: args.includes('--patient'),
     build: args.includes('--build'),
-    checkpoint: checkpointAt === -1 ? '' : args[checkpointAt + 1],
-    from: fromAt === -1 ? '' : args[fromAt + 1],
-    goalMap: goalMapAt === -1 ? 0 : Number(args[goalMapAt + 1]),
-    goalQuest: goalQuestAt === -1 ? '' : args[goalQuestAt + 1],
+    checkpoint: valueOf('--checkpoint', ''),
+    from: valueOf('--from', ''),
+    goalMap: Number(valueOf('--goal-map', 0)),
+    goalQuest: valueOf('--goal-quest', ''),
+    goalSwitch: Number(valueOf('--goal-switch', 0)),
+    ready: valueOf('--ready', ''),
+    zone: valueOf('--zone', ''),
+    practice: practice === '' ? null : practice.split(',').map(Number),
   };
+};
+
+/**
+ * Where zone scripts live: one per area, each naming the link to start from, the finish line, and the know-how a
+ * player brings that the bot cannot work out for itself.
+ * @type {string}
+ */
+const ZONES = join(import.meta.dir, 'zones');
+
+/**
+ * Folds a zone script into the options, which is all a zone is: a link to start from, a finish line, and know-how.
+ * A goal given on the command line beats the script's, and so does a checkpoint to start from, which is how a link
+ * played once gets reused. A zone never starts from the practice start, whatever the command line says.
+ * @param {object} options The options read from the command line.
+ * @returns {object} The options to run with, and the know-how to hand the bot.
+ */
+const applyZone = options =>
+{
+  if (options.zone === '') return { ...options, knowhow: null };
+
+  const path = join(ZONES, `${options.zone}.json`);
+  if (existsSync(path) === false) throw new Error(`there is no zone script at ${path}`);
+  if (options.practice !== null) throw new Error('a zone never starts from the practice start');
+
+  const zone = JSON.parse(readFileSync(path, 'utf8'));
+  const { finish } = zone;
+  const hasOwnGoal = options.goalMap !== 0 || options.goalQuest !== '' || options.goalSwitch !== 0;
+
+  return {
+    ...options,
+    ready: options.from === '' ? zone.ready : '',
+    goalMap: hasOwnGoal ? options.goalMap : finish.map ?? 0,
+    goalQuest: hasOwnGoal ? options.goalQuest : finish.quest ?? '',
+    goalSwitch: hasOwnGoal ? options.goalSwitch : finish.switch ?? 0,
+    knowhow: { answers: zone.answers ?? [], boulders: zone.boulders ?? [], gates: zone.gates ?? [], maps: zone.maps },
+  };
+};
+
+/**
+ * Refuses the combinations that would quietly play something other than what was asked: two different starts.
+ * @param {object} options The options to run with.
+ */
+const checkStarts = options =>
+{
+  const starts = [ options.from !== '', options.ready !== '', options.practice !== null ].filter(Boolean);
+  if (starts.length > 1) throw new Error('a run starts from one of --from, --ready or --practice, never two');
 };
 
 /**
@@ -239,6 +294,7 @@ const restoreSlots = slotsBefore =>
  * @param {{runDirectory: string, doneMarker: string, minutes: number, speed: number, story: boolean,
  * draw: boolean, reflexes: string, patient: boolean, build: boolean, archetypes: object|null, checkpoint: string,
  * checkpointDirectory: string, from: string, fromSlot: number, goalMap: number, goalQuest: string,
+ * goalSwitch: number, ready: string, zone: string, practice: number[]|null, knowhow: object|null,
  * explored: object|null}} config What the bot needs to know about this run.
  * @param {string} probe The path of a script to inject alongside the bot, or nothing.
  */
@@ -472,9 +528,10 @@ const closeOnStop = children =>
  */
 const main = async () =>
 {
-  const options = readOptions();
+  const options = applyZone(readOptions());
+  checkStarts(options);
   const { fresh, film, story, minutes, speed, probe, reflexes, patient, build, checkpoint, from } = options;
-  const { goalMap, goalQuest } = options;
+  const { goalMap, goalQuest, goalSwitch, ready, zone, practice, knowhow } = options;
 
   if (fresh || existsSync(FROZEN_GAME) === false) freezeGame();
 
@@ -492,7 +549,8 @@ const main = async () =>
 
   const doneMarker = join(runDirectory, 'done');
   const config = { runDirectory, doneMarker, minutes, speed, story, draw: film, reflexes, patient, build, archetypes,
-    checkpoint, checkpointDirectory, from, fromSlot, goalMap, goalQuest, explored };
+    checkpoint, checkpointDirectory, from, fromSlot, goalMap, goalQuest, goalSwitch, ready, zone, practice, knowhow,
+    explored };
   await injectAgent(config, probe);
 
   // the profile goes every run, so that nothing one run did leaks into the next.

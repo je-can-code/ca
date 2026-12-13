@@ -76,19 +76,49 @@ class Talker
   #hints;
 
   /**
+   * The answers a zone script knows that the bot could never work out, like a quiz's: each names the answer to take,
+   * and optionally the map, the event and the event's page asking, for a question only one place asks that way. The
+   * page is what tells an orb not yet touched from one that touching again would switch back off.
+   * @type {{answer: string, map: number|undefined, event: number|undefined, page: number|undefined}[]}
+   */
+  #knownAnswers;
+
+  /**
    * @param {Thumbs} thumbs The hands doing the pressing.
    * @param {Journal} journal Where lines go.
    * @param {function(): boolean} wantsToSave Whether the bot wants to save when offered.
    * @param {boolean} takesEveryOffer Whether to take the story branch of a choice instead of skipping.
    * @param {Hints} hints What listens to everything said for which way to go, and for when to turn back.
+   * @param {{answer: string, map: number|undefined, event: number|undefined, page: number|undefined}[]} knownAnswers
+   * The answers a zone script knows.
    */
-  constructor(thumbs, journal, wantsToSave, takesEveryOffer, hints)
+  constructor(thumbs, journal, wantsToSave, takesEveryOffer, hints, knownAnswers)
   {
     this.#thumbs = thumbs;
     this.#journal = journal;
     this.#wantsToSave = wantsToSave;
     this.#takesEveryOffer = takesEveryOffer;
     this.#hints = hints;
+    this.#knownAnswers = knownAnswers;
+  }
+
+  /**
+   * Finds the answer a zone script knows for the choice up now: one that is among the choices, asked on its map, by
+   * its event and from its page, for whichever of those it names.
+   * @param {string[]} choices The choices on offer.
+   * @returns {number} The index of the known answer, or -1 if none is known here.
+   */
+  #knownAnswerTo(choices)
+  {
+    const eventId = $gameMap._interpreter.eventId();
+    const pageIndex = eventId > 0 ? $gameMap.event(eventId)._pageIndex : -1;
+    const plain = choices.map(choice => Talker.plainTextOf(choice));
+    const known = this.#knownAnswers.find(({ answer, map, event, page }) => plain.includes(answer)
+      && (map === undefined || map === $gameMap.mapId())
+      && (event === undefined || event === eventId)
+      && (page === undefined || page === pageIndex));
+
+    return known === undefined ? -1 : plain.indexOf(known.answer);
   }
 
   /**
@@ -167,6 +197,10 @@ class Talker
     const isAnyoneDown = $gameParty.members()
       .some(member => member.isDead());
     if (bed >= 0 && isAnyoneDown) return bed;
+
+    // an answer the zone script knows beats any guess, and it is taken even where backing out was allowed.
+    const known = this.#knownAnswerTo(choices);
+    if (known >= 0) return known;
 
     // a choice that can be cancelled is the game saying the rest is optional, unless every offer is being taken.
     if (this.#takesEveryOffer === false && $gameMessage.choiceCancelType() >= 0) return -1;

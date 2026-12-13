@@ -1,0 +1,29 @@
+{
+  "name": "The Earthen Layer",
+  "notes": [
+    "The hole the Magic Fox opens in the Lair of Erocian Death, five floors down to Earthie in the Earthen Tomb (map 172).",
+    "Starts from the link rdy4 earthen-layer, which puts the duo at the hole's door, propped up to where a player would be.",
+    "Finish line: Earthie down, which is switch 64 (config.jabs.json's defeatSwitch), and side-006's last step done. The switch monitor on map 172 (event 7) progresses side-006 once the switch is on.",
+    "maps is the whole of the area, floors one to five and the four Reaches. Once the duo stands in any of them, every door out stays shut, chases included: the first pilot ran from a chase on map 164 back to map 5 and spent the rest of the run in the Lair.",
+    "Map 164's way on is shut twice over. The door to map 165 (event 39) only opens once switch 48 is on, and the orb that turns it on (event 37, at 41,16) sits behind the floor's Spires, as does the door itself: four of them (events 12, 13, 21 and 22) stand across the way to it, and no one Spire alone opens the way to either. So every Spire on the floor is worth the Ukelele, and gates names none for it.",
+    "The ancient gate on map 167 (event 1) stays sealed until all four boulder puzzles are solved, one in each of the Reaches (maps 168 to 171). Each boulder moves one tile away from whoever presses on it and turns its switch on once it rests on its mark. Which boulder goes onto which mark is listed under boulders; the bot works out the pushes itself.",
+    "Four more Spires (enemy 31, events 5 to 8) stand across the Northern Reaches' corridor on map 171, the only way the boulder can go, so the duo needs the Ukelele or a Time Bomb. The bot uses whichever it carries.",
+    "The Southern Reaches' boulder (map 170) goes west, past the foxglove monsters, because the two doors on its straight line open only once it has landed."
+  ],
+  "ready": "earthen-layer",
+  "maps": [ 164, 165, 166, 167, 168, 169, 170, 171, 172 ],
+  "finish": {
+    "switch": 64,
+    "quest": "side-006:3"
+  },
+  "answers": [
+    { "answer": "Touch the orb.", "page": 0, "why": "Every orb on these floors is a switch the way on needs. Touching one again from its second page switches it back off, so only the first page gets touched." }
+  ],
+  "boulders": [
+    { "map": 168, "boulder": 2, "to": 6, "switch": 54 },
+    { "map": 169, "boulder": 2, "to": 3, "switch": 56 },
+    { "map": 170, "boulder": 2, "to": 5, "switch": 58 },
+    { "map": 171, "boulder": 2, "to": 4, "switch": 60 }
+  ],
+  "gates": []
+}
