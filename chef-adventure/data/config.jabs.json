@@ -2748,7 +2748,7 @@
               "verb": "dialogue",
               "speaker": "\\C[10]Grudj\\C[0]",
               "lines": [
-                "TODO: his opening line"
+                "HAHAHA I OWN YOUR POWER, FEEBLE PEASANTS"
               ]
             },
             {
@@ -2767,6 +2767,20 @@
               "speaker": "\\C[10]Grudj\\C[0]",
               "lines": [
                 "WHAT, THIS CAN'T BE"
+              ]
+            },
+            {
+              "verb": "dialogue",
+              "speaker": "\\C[10]Grudj\\C[0]",
+              "lines": [
+                "Wait why aren't you guys falling over to my overwhelming strength?"
+              ]
+            },
+            {
+              "verb": "dialogue",
+              "speaker": "\\C[10]Grudj\\C[0]",
+              "lines": [
+                "\\}What is this power\\..\\..\\.."
               ]
             }
           ]

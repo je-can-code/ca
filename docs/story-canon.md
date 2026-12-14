@@ -801,10 +801,10 @@ limiter, "precisely like your Node Junction": see *The Elementals*.) *"She just.
 could be utilized like the duo have utilized it. Grudj told them. Grudj did not tell anyone else- he scrambles them
 directly without SDPs or anything."*
 
-**Why he never scrambled her** `PROPOSED (Jeremy, 2026-11-14: "leaning towards")`: in her dying moment, the gent
-explains that he was preserving her, because he valued who she was and what she contributed in her time, and that
-he is disappointed she unleashed anyway and was promptly defeated. See *The gent's voice after each fall*, below.
-(If it lands, "was never deemed good enough" above is her reading, not his.)
+**Why he never scrambled her** `SHIPPED (2026-12-14)`: in her dying moment, the gent tells her he was preserving
+her: *"I've kept you at my side all these centuries, and protected you, kept you close... Only for you to run off
+and kill yourself like this."* His scene (Jeremy, 2026-12-14), in *The gent's voice after each fall*, below. So "was
+never deemed good enough" above is her reading, not his.
 
 **The four elementals** `OPEN`: *"I wonder if we can tie that to the four elementals getting scrambled?"*
 (Jeremy, 2026-11-14). See *The Elementals*.
@@ -826,16 +826,25 @@ released her voidal overgasm into the world. Boom, explained."*
 *(Geometry note `LOCKED`: tower/basement deliberately rhyme with the limiter axis — throughput maxed above,
 zeroed below — the failure spectrum rendered as architecture.)*
 
-### The gent's voice after each fall `PROPOSED (Jeremy, 2026-11-14: "leaning towards")`
+### The gent's voice after each fall `SHIPPED (2026-12-14)`
 
-The gent says something after the player defeats Lust, and again after the player defeats Envy. For Lust, he
-becomes further enraged at the duo for slaying yet one more of his kin. For Envy, in her dying moment, he tells
-her why he never scrambled her (see *The Tower — Envy*, above). Delivery `OPEN`: *"like via some intercom
-system? Maybe a haunting image? idk"*. *(Constraint: he "has not watched them since" scene one, which the
-courtyard's patch-notes gag rests on, so he knows each of them fell without having watched how.)*
+The gent says something after the player defeats Lust, and again after the player defeats Envy. *(Constraint: he
+"has not watched them since" scene one, which the courtyard's patch-notes gag rests on, so he knows each of them
+fell without having watched how.)*
 
-His opening line to her, drafted (Jeremy, 2026-11-14): *"Voidella... my darling. It truly is unfortunate what has
-befallen you..."*
+**How he knows, and how he says it** (Jeremy, 2026-12-14): a voice from offscreen, with no cutaway. He keeps a
+monitor on each of them, sees wild fluctuations in the energy readings and then less than before, or nothing, and
+deduces the death from that.
+
+**Envy**: in her dying moment he tells her why he never scrambled her (see *The Tower — Envy*, above), and having
+never seen the fight, he blames her for it, not Jerald. His scene
+(`Map426` e4) opens on the readings: *"It seems there are some wild energy readings up in this tower- this was the
+tower you were staying in, was it not, my dear Voidella?"* It supersedes his 11-14 opener (*"Voidella... my darling.
+It truly is unfortunate what has befallen you..."*).
+
+**Lust**: he turns on his own kind rather than on the duo (`Map443` e4). Lust can't answer, and the gent cuts out
+on *"Worthless fucking Babagens... maybe evolution wasn't even enough to save them..."*, which sets up his dying
+words in the courtyard. He calls him Lust, never Pyur. Neither scene names the other, so they play in either order.
 
 ### The Courtyard — the red-eyed gent `LOCKED`
 
@@ -943,6 +952,11 @@ stage directions are his, in backticks only so they render. The walk-in that lea
 > R: definitely wasn't.
 >
 > `<Grudj roars, snaps, and flips the switch and kicks off the first round>`
+
+**The fight's opening** `SHIPPED (2026-12-14)`: his 09-17 sketch stacks onto this (*"i mean that can probably stack
+onto the stuff I just wrote over the weekend, yeah?"*). The flip is the scramble, so the fight opens on his gloat,
+*"HAHAHA I OWN YOUR POWER, FEEBLE PEASANTS"*, and once the scramble fails to drop them, his disbelief and the
+mumble. The sketch is quoted in [`maps/fortress.md`](maps/fortress.md), *What Jeremy has*.
 
 *After the fight.* His preface, on time: *"To be clear about scope of time, it's definitely not 400 years of time
 passing between when the duo meet him in the intro scene and when they meet him in the fortress lmao. No where close
