@@ -178,7 +178,7 @@ fourteen each.
 
 | # | Jerald's lane (tower) | Rupert's lane (basement) |
 |---|---|---|
-| 1 | balancing on the beams at the top of the entry hall, which Jerald does NOT want to go back down | the trapdoor's output room, with a fun slide you cannot walk back up |
+| 1 | balancing on the fine mesh catwalk at the top of the entry hall, which Jerald does NOT want to go back down | the trapdoor's output room, with a fun slide you cannot walk back up |
 | 2 | a boring floor, hazard trap enemies probably | a boring dark floor, environmental hazard floors probably |
 | 3 | **first "how convenient"**: the ground that falls away below gives Rupert his bridge. Evented; he cannot skip walking over it | **first "how convenient"**: the lever that gives Jerald power for the elevator. Evented; he will not skip engaging with it |
 | 4 | switcher room | switcher room |
@@ -617,11 +617,12 @@ timer or on damage.
 
 ## The courtyard: the gent
 
-No dialogue drafted beyond the sketch below. Canon's [Courtyard section](../story-canon.md#the-courtyard--the-red-eyed-gent-locked)
-carries the shape: the reveal, the scramble (the core JABS ailments plus a 15-second SDP disable),
-the Treis gate that defangs it, the thesis said out loud with no verdict, and the spoils `OPEN`. What
-this page needs from it is the **fight**, because the fight decides the room and the room is the last
-map; the dialogue can land whenever Jeremy wants to write it.
+Canon's [Courtyard section](../story-canon.md#the-courtyard--the-red-eyed-gent-locked) carries the shape:
+the reveal, the scramble (the core JABS ailments plus a 15-second SDP disable), the Treis gate that defangs
+it, the thesis said out loud with no verdict, and the spoils `OPEN`. What this page needs from it is the
+**fight**, because the fight decides the room and the room is the last map. The dialogue is Jeremy's and is
+in (2026-12-14): his 2026-12-11 scene plays before the fight (`Map444` e3), the 09-17 sketch below opens it,
+and his after-fight scene follows it (e4).
 
 ### The room `LOCKED (Jeremy, 2026-10-25)`
 
@@ -664,6 +665,12 @@ all. First sketch:
 > Grudj: Wait why aren't you guys falling over to my overwhelming strength?
 > *(Jerald and Rupert look at each other and grin)*
 > Grudj: *(mumbles)* what is this power...
+
+**Where the sketch plays** `SHIPPED (2026-12-14)`: it stacks onto his 12-11 scene ("that can probably
+stack onto the stuff I just wrote over the weekend"), so it opens the fight. The fight's opening reaction (the
+grudj encounter in `data/config.jabs.json`) says the gloat, scrambles, and after the scramble's eleven seconds
+says "WHAT, THIS CAN'T BE", the disbelief and the mumble. The grin stays in the sketch: nothing stages the two
+of them mid-fight.
 
 ### The fight `PROPOSED (Jeremy, 2026-09-17)`
 
@@ -889,31 +896,32 @@ and golems around 130 for Rupert.
       Raise with Jeremy first; see Open items.
 - [ ] Entry hall: the mundane-castle exchange, the spring trap and trapdoor, the moogle-style pick. **Wired
       2026-11-23** (`Map411` e2 "the trap", four steps in at row 40, across the whole hall): the spring, the trapdoor
-      and the pick; the exchange's lines are Jeremy's TODO, with canon's pre-swap ambush draft quoted in the event's
-      comments. His 2026-12-11 draft of the exchange is canon for now: story-canon, *The ambush*.
+      and the pick. The exchange is his 2026-12-11 draft (story-canon, *The ambush*), in since 2026-12-14: Jerald's
+      last line is cut off mid-word as the spring fires.
 - [x] **The split's machinery, wired and walked in engine 2026-11-23.** A party of one: common event 20 "fortress:
       follow" (the followed man joins, the other leaves, transfer to his kept spot) and 23 "fortress: switch lanes"
       (keep the leaving man's spot, follow the other). Switch 113 is the split; variable 32 is who is followed, 33-36
       Jerald's spot and 37-40 Rupert's. Sigils (save-platform look) on `Map416`, `421`, `425`, `432`, `436` and `441`
       call common event 26: Save, Switch to the other man, Not now. Common event 25 notices the first dead cycle
-      press (switch 114) for the beat, whose lines are Jeremy's TODO. Providence (common event 59) refuses while the
-      split is on.
+      press (switch 114) for the beat: whoever pressed says his half, and the other man's half plays over black,
+      since it can fire anywhere in the split; the double ellipsis lands one in each lane. Providence (common event
+      59) refuses while the split is on.
 - [ ] Both lanes room by room, with switcher rooms enemy-free and a sigil at every block. (Both lanes' beats
       are wired; see the next two entries. What is left is each room's one encounter, for the roster pass.)
-- [x] **Jerald's tower, wired and walked in engine 2026-11-23.** Every line the docs draft is Jeremy's TODO, quoted
-      in the event's comments. Enemy rows, counts and levels here are placeholders for the roster pass.
-  - Rafters: `Map413` e10 marks his beat on the bottom beam, which he does not want to go back down.
+- [x] **Jerald's tower, wired and walked in engine 2026-11-23.** Jeremy's lines are in (2026-12-14). Enemy rows,
+      counts and levels here are placeholders for the roster pass.
+  - Rafters: `Map413` e10 marks his beat on the catwalk, which he does not want to go back down.
   - Crumbling floor: `Map415` e12 on the crossing (x 14-16, row 11). The edge breaks off, e11 being a boulder that
     drops into the dark, and switch 115 "fortress: floor fell" goes on.
   - Dead elevator: `Map418` e10 turns on switch 117 "fortress: jerald at the elevator" the first time he arrives
-    without power, or plays the variant line's TODO if the power got there first. e11 is the car: without power,
-    "The elevator has no power." and a step back out; with it, up to the Bolt Gallery. e12 is the call panel that
-    lights with the power.
+    without power, or plays the variant line if the power got there first. e11 is the car: without power,
+    "The elevator has no power.", his "Oh." answering it, and a step back out; with it, up to the Bolt Gallery. e12
+    is the call panel that lights with the power.
   - Common event 29 "fortress: power comes on" is what the basement lever calls. It turns on switch 116, and if
     switch 117 is on it cuts up to Jerald in front of the car to watch it wake, then back down, leaving him kept at
     the elevator.
   - Bolt Gallery: seven ignihazard bolt traps in the niches (`Map419` e10-e16, level 115, the hazards' turret
-    route), Jerald's old-castle remark as a TODO (e17), and the car back down (e18).
+    route), Jerald's old-castle remark (e17), and the car back down (e18).
   - Needless Hazards: ten hazards (`Map420` e3-e12, the two roster homes plus eight), all `<noRespawn>`. Each has a
     second page on switch 119 "fortress: hazards disarmed": inanimate, with no turret route, so it stops shooting
     but can still be destroyed. The switch on the block's south face (e13) charges once all ten are down, and
@@ -925,18 +933,21 @@ and golems around 130 for Rupert.
     (E525, sized 2, 2, 3 and 3) come through the Spawn Enemy command with animation 154, each wave once the last is
     down, for at most 150 seconds. Clearing three turns on switch 120 "fortress: rupert's care package".
     Variables 41-43 hold the waves cleared, the ride's frames and the wave.
-  - Grand Staircase: `Map424` e10 rides back down to `Map422`.
+  - Grand Staircase: `Map424` e10 rides back down to `Map422`. e33 plays his sigh once, as the first ride lets
+    him off (switch 127).
   - Jerald's care package: `Map425` e4 appears on switch 126 "fortress: jerald's care package", which the dome
     button below turns on. It's a supply crate holding two Serum V and two Ether V, as placeholder contents.
 - [x] **Rupert's basement, wired and walked in engine 2026-11-23.** Same conventions as the tower: his lines are
-      TODOs with the drafts quoted, and the encounters wait for the roster pass.
+      in (2026-12-14), and the encounters wait for the roster pass.
   - The slide: `Map429` e10 at the top (x 7-11, row 10) carries him down and out in one go, and e11 on row 18
-    turns him back with "It's too steep to climb back up."
+    turns him back with "It's too steep to climb back up." His yell plays during the first ride, then the dark
+    line in one of two versions, by whether the leader wears light gear (any Armor with a `<light:...>` tag). A
+    chest at the foot, e12 at (9, 21), always holds a Reinforced Lantern (Armors 128), in case he came without.
   - The lever: `Map431` e11, standing against the nook's back wall at (36, 17), so he uses it from (36, 18). After
     its beat it calls common event 29, which powers the castle and cuts up to Jerald if he waits at the elevator.
     e12 on x 41 across the passage turns him back toward the lever until the power is on, so he cannot pass it.
   - The goop: `Map433` e39 turns on switch 179 "fortress: rupert at the goop" the first time he arrives before
-    the rock, with his goop line as a TODO, or plays the variant's TODO if the rock beat him there. Six boulders
+    the rock, with his goop line, or plays the variant if the rock beat him there. Six boulders
     (e33-e38) fill the channel on row 19 once switch 115 is on, and e40 and e41 carry him across and back.
   - The floor falls: the crumbling floor's e12 now calls common event 36 "fortress: the floor falls". If switch 179
     is on, it cuts down to Rupert on the shore at (8, 19), and common event 39 "fortress: the rock lands" drops the
@@ -956,36 +967,40 @@ and golems around 130 for Rupert.
     contents.
 - [x] The two mandatory causes (floor collapse, lever), evented so they cannot be skipped, with the
       cross-cut and the variant line for each order. (Common events 29 and 36 hold the cross-cuts; the variant
-      lines are TODOs on `Map418` and `Map433`.)
+      lines are on `Map418` and `Map433`.)
 - [x] Room 7's mutual optional help, both triggers live, first-arriver-helps-second. (The reverse-charge turns on
       switch 118 for the light bridge; the field's puzzle turns on switch 119 to disarm the tower's hazards.)
 - [x] The two care packages in the final switcher rooms. (`Map425` on switch 126, `Map441` on switch 120.)
 - [x] **Lane exits, wired and walked in engine 2026-11-24, in both orders.** The fall, the elevator, the forced flip
-      to the unfinished lane and the reunion; the two duration lines are Jeremy's TODOs, with the drafts quoted. A lane
-      is done when its man leaves (into the hole, into the car), never when its boss falls, because the boss rooms reopen
-      their way down after a fight. Switch 180 "fortress: jerald's lane done" and 181 "fortress: rupert's lane done" mark
+      to the unfinished lane and the reunion, with Jeremy's lines in (2026-12-14). A lane is done when its man leaves
+      (into the hole, into the car). Neither boss room reopens its way down after the fight, because nobody goes back
+      to save after a boss (Jeremy, 2026-12-14: "you defeat the boss and then you fall down the hole which forces the
+      final switch"): Jerald goes over the edge straight from Envy's post-boss scene, and after Lust the car is
+      Rupert's only way on. Switch 180 "fortress: jerald's lane done" and 181 "fortress: rupert's lane done" mark
       the exits, variable 45 "fortress: first lane done" holds who left first (1 Jerald, 2 Rupert), and switch 182
       "fortress: reunited" marks the end of the split.
   - The key: Envy's post-boss (`Map426` e4) hands over item 175 "Technokey" as it ends, so it can never be missed.
     The name, description and icon (195) are placeholders.
-  - The hole: `Map426` e5 covers the whole hole (`<areaEvent:[8,13]>` from (31, 5)), so facing it from any side and
-    pressing the button sends him over: a slip, a tumble and a shrink into the dark.
+  - The hole: the post-boss scene ends with Jerald peering at the key too close to the edge. It fades to him at
+    (27, 11), walks him three slow steps east, and over he goes: a slip, a tumble and a shrink into the dark. The
+    hole's own event (`Map426` e5, at (31, 5)) has nothing to press.
   - The fall: `Map417` e1 turns him end over end (J-Motion's `flip`, one turn a second) down the looping shaft, with
-    the wind blowing, for as long as the monologue (a TODO) lasts. With Rupert still in his lane, the thought bubble's
-    TODO plays and control flips to Rupert, forced; with Rupert out, the fall ends at the reunion. e2 lifts him back
+    the wind blowing, for as long as his monologue lasts. With Rupert still in his lane, his thought bubble plays and
+    control flips to Rupert, forced; with Rupert out, the fall ends at the reunion. e2 lifts him back
     one shaft height whenever he passes the bottom, because J-Pixelistics does not wrap a position on a looping map
     the way vanilla movement does.
   - The elevator: `Map443` e5 and e6 (the right panel) open, take Rupert in and shut. With Jerald still in his lane,
-    the thought bubble's TODO plays and control flips to Jerald, forced; with Jerald out, the car rides up to the
+    his thought bubble plays and control flips to Jerald, forced; with Jerald out, the car rides up to the
     reunion.
   - Common event 40 "fortress: player back to normal" undoes whatever an exit put on the player before he is handed
     on: the tumble, the wind, the forced route, being see-through or invisible. Both men are the same player.
   - The sigils (common event 26) stop offering the other man once his lane is done, and only save.
   - The reunion: `Map411` e7, an autorun once both lanes are done. Rupert's elevator (e3 and e4, the basement's
     sliding door) dings open as Jerald (stand-in e6) drops out of the rafters and lands in front of it, Rupert
-    (stand-in e5) steps out, and whoever left first gets his duration line's TODO (his 2026-12-11 lines for it are
-    canon for now, in story-canon's drafted scene under *The Courtyard*). Then both men join the party, the
-    split switch goes off, the follower is shown, and the hall's elevator stays shut for good. With the split off,
+    (stand-in e5) steps out, and whoever left first opens the exchange: Jerald first plays Jeremy's 2026-12-11 lines
+    (story-canon, *The Courtyard*), Rupert first his stalled-elevator lines (2026-12-13). Then both men join the
+    party, the split switch goes off, the follower is shown, and the hall's elevator stays shut for good. With the
+    split off,
     the way out (`Map411` e1) and Providence (common event 59) work again, and the gate outside lets them back in
     without its warning (`Map116` e1's third page, on item 174 and switch 182); the trap stays sprung. Walked in
     engine 2026-11-24.
@@ -997,11 +1012,15 @@ and golems around 130 for Rupert.
 - [ ] Lust's approach scene on proximity thresholds, and his fight (immune while lurching, open on
       the reach, an avoidable grab).
 - [x] The point of no return: signposting at the entry hall, and no teleportal anywhere inside. (Signposted at the
-      gate, `Map116` e1's hypercube page, with "Go in" / "Not yet"; Providence refuses mid-split.)
+      gate, `Map116` e1's hypercube page, with "Go in" / "Not yet"; Providence refuses mid-split.) Each choice gets a
+      scene of Jeremy's (2026-12-14): "Not yet" every time, and "Go in" on the first trip in only, since the hall's
+      way out lets them step back out before the trap.
 - [ ] Envy's scene with the chatter stream, the two flashbacks, and her fight.
 - [x] The courtyard gate needing both the key and the power. `Map411` e12 covers the doors (x 18-21 on row 7,
       drawn by the four door panels e8-e11). Without both, "The doors are sealed."; the first time with both, the key
-      goes in, the power wakes the doors and they slide open; after that they just open. Through them is the courtyard
+      goes in, the two of them talk it over, and Rupert makes the call. "Readiness Maximus." and the power wakes the
+      doors and they slide open; Treis howling about a missed quest objective leaves them shut, and the scene plays
+      again next time. After that they just open. Through them is the courtyard
       on row 37, relative, where the gent's pre-boss opens.
 - [ ] The scrambler machine (cooldown, wind-up, interruptible), Grudj's Meltima as an enemy skill
       with a ten-second cast, his arsenal, the desperation CDR, and the Treis-gated paralysis.

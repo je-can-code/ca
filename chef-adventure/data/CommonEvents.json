@@ -2198,43 +2198,279 @@
         "code": 108,
         "indent": 1,
         "parameters": [
-          "TODO: the dead cycle button, his to voice. The press already does nothing; this is the beat after it."
+          "The press already did nothing. Whoever pressed it says his half; the other half plays over black, since this"
         ]
       },
       {
         "code": 408,
         "indent": 1,
         "parameters": [
-          "Canon drafted it before the lanes swapped (Rupert is below and Jerald above now, so read the halves reversed):"
+          "can fire anywhere in the split, mid-ride and mid-boss included."
         ]
       },
       {
-        "code": 408,
+        "code": 111,
         "indent": 1,
         "parameters": [
-          "  (basement, dark and quiet) J: hey uhh... Rupert? (tries to party cycle; nothing happens)"
+          1,
+          32,
+          0,
+          1,
+          0
         ]
       },
       {
-        "code": 408,
-        "indent": 1,
+        "code": 101,
+        "indent": 2,
         "parameters": [
-          "  J: hmm... okay... (visibly nervous)"
+          "face_je",
+          6,
+          0,
+          2,
+          "\\N[1]"
         ]
       },
       {
-        "code": 408,
-        "indent": 1,
+        "code": 401,
+        "indent": 2,
         "parameters": [
-          "  (a hundred meters up) R: *pant pant...* Jerald? Shit. (tries to party cycle; nothing happens)"
+          "\\pop[a1]Hey uhh\\..\\..\\.. \\N[2]?"
         ]
       },
       {
-        "code": 408,
-        "indent": 1,
+        "code": 101,
+        "indent": 2,
         "parameters": [
-          "  J \u0026 R: ..."
+          "face_je",
+          6,
+          0,
+          2,
+          "\\N[1]"
         ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "\\pop[a1]Hmm\\..\\..\\.. okay\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 2,
+        "parameters": [
+          -1,
+          6,
+          true
+        ]
+      },
+      {
+        "code": 221,
+        "indent": 2,
+        "parameters": []
+      },
+      {
+        "code": 101,
+        "indent": 2,
+        "parameters": [
+          "face_rp",
+          5,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "\\_pant pant\\..\\..\\..\\_ \\N[1]?\\. Shit."
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 2,
+        "parameters": [
+          {
+            "name": "Buzzer1",
+            "volume": 60,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 2,
+        "parameters": [
+          "face_rp",
+          7,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 222,
+        "indent": 2,
+        "parameters": []
+      },
+      {
+        "code": 101,
+        "indent": 2,
+        "parameters": [
+          "face_je",
+          0,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "\\pop[a1]\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 2,
+        "parameters": []
+      },
+      {
+        "code": 411,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 101,
+        "indent": 2,
+        "parameters": [
+          "face_rp",
+          5,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "\\pop[a2]\\_pant pant\\..\\..\\..\\_ \\N[1]?\\. Shit."
+        ]
+      },
+      {
+        "code": 221,
+        "indent": 2,
+        "parameters": []
+      },
+      {
+        "code": 101,
+        "indent": 2,
+        "parameters": [
+          "face_je",
+          6,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "Hey uhh\\..\\..\\.. \\N[2]?"
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 2,
+        "parameters": [
+          {
+            "name": "Buzzer1",
+            "volume": 60,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 2,
+        "parameters": [
+          "face_je",
+          6,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "Hmm\\..\\..\\.. okay\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 2,
+        "parameters": [
+          "face_je",
+          0,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 222,
+        "indent": 2,
+        "parameters": []
+      },
+      {
+        "code": 101,
+        "indent": 2,
+        "parameters": [
+          "face_rp",
+          7,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 2,
+        "parameters": [
+          "\\pop[a2]\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 2,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 1,
+        "parameters": []
       },
       {
         "code": 0,
@@ -2899,31 +3135,21 @@
         ]
       },
       {
-        "code": 108,
+        "code": 101,
         "indent": 1,
         "parameters": [
-          "TODO: Jerald at the elevator as it wakes, his to voice. The draft was written before the lanes swapped"
+          "face_je",
+          1,
+          0,
+          2,
+          "\\N[1]"
         ]
       },
       {
-        "code": 408,
+        "code": 401,
         "indent": 1,
         "parameters": [
-          "(it was Rupert's line):"
-        ]
-      },
-      {
-        "code": 408,
-        "indent": 1,
-        "parameters": [
-          "  (sees the elevator come to life before him) how convenient! Now I can ascend without having to cheat by"
-        ]
-      },
-      {
-        "code": 408,
-        "indent": 1,
-        "parameters": [
-          "  casting float magic!"
+          "\\pop[a1]Finally, I was afraid I'd have to take the stairs."
         ]
       },
       {
@@ -3315,24 +3541,101 @@
         ]
       },
       {
-        "code": 108,
+        "code": 250,
         "indent": 1,
         "parameters": [
-          "TODO: Rupert as the rock lands, his to voice. The draft was written before the lanes swapped (it was Jerald's):"
+          {
+            "name": "Splash",
+            "volume": 90,
+            "pitch": 80,
+            "pan": 0
+          }
         ]
       },
       {
-        "code": 408,
+        "code": 101,
         "indent": 1,
         "parameters": [
-          "  (as if blessed by the heavens, a gigantic rock plummets from the sky and thunks into the purple sludge,"
+          "face_rp",
+          5,
+          0,
+          2,
+          "\\N[2]"
         ]
       },
       {
-        "code": 408,
+        "code": 401,
         "indent": 1,
         "parameters": [
-          "  forming a makeshift bridge) how convenient! Now I can keep my shoes clean..."
+          "\\pop[a2]Holy crap!"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          7,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          2,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]Well, that was suspiciously convenient that it fell when"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "I needed it\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          6,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]But I won't turn down holy blessings- not in this toxic"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "sludge-laden basement!"
         ]
       },
       {
