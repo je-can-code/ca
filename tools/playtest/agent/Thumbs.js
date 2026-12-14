@@ -13,7 +13,8 @@
 class Thumbs
 {
   /**
-   * Every button the bot can reach. These are the game's own symbols rather than physical keys.
+   * Every button the bot can reach. These are the game's own symbols rather than physical keys, and the last four are
+   * J-ABS-InputManager's shortcuts for the combat slots, which a player reaches with the number keys.
    * @type {string[]}
    */
   static Buttons = [
@@ -21,6 +22,7 @@ class Thumbs
     'up', 'down', 'left', 'right',
     'pageup', 'pagedown', 'l2', 'r2',
     'start', 'select',
+    'combat-skill-1', 'combat-skill-2', 'combat-skill-3', 'combat-skill-4',
   ];
 
   /**

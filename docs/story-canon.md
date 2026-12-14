@@ -428,7 +428,7 @@ side-quest-driven passive grind may raise real-world numbers. Map sizes and enem
 **Phase intent** `LOCKED — protect this on re-read`: Ch4 is deliberately **wrapperless and open**. The player
 knows the what and the why; this chapter is execution *in an open continent* — forks unlock via Raevula NPC
 questlines, hunts run, and the optional continent opens: the **Crystalline Ravine** (Erocian Isthmus), the
-**Deluge Plains** and **Windward Tunnels** (cavern route from Deluge to the Pearlsalt Mines), the
+**Deluge Plains**, the
 **Seashell Shores** (from the Outer Cliffs — a *Disaster Of Time* throwback), the **Desolate Graves** (purpose
 `OPEN`), and the Subterranean waiting to be *whispered about*. The
 two technodisk retrievals are the only mandatory beats, and they should feel like **expeditions the player
@@ -596,6 +596,19 @@ insultingly mundane. A trapdoor and a spring trap, sprung mid-sentence, before a
 > J: hey so... this is a pretty spacious entry hall.
 > R: yeah, I think I see a gate over th- `<BOING>`
 > J: Rupert? *(looks up, realizes he is falling)* AHH FUUUUUUUuuuuu.....
+
+**The walk-in, Jeremy's draft** `CANON FOR NOW (Jeremy, 2026-12-12)`: written on his phone in Victoria on
+2026-12-11, and made canon the next morning: *"yeah make the Grudj drafts canon for now"*. It fills the entry hall's
+exchange (`Map411` e2); the three lines above are the earlier draft. Word for word, typos and all:
+
+> J: what IS this place? Fuck it's cold as balls I'm here.
+> R: no idea, but I have to say it sure does seem out of place...
+> J: yeah wtf is a frozen castle doing here in the middle of-
+>
+> `<trap springs and they get separated>`
+> `<they each do their sections and reunite>`
+
+The reunion, the courtyard and what comes after the fight are drafted under *The Courtyard*, below.
 
 **Why the stupidest possible trap is the right one:**
 
@@ -831,6 +844,7 @@ The final fight of the main story. The shape:
 1. **The reveal**: the shady dude's cloak comes off. The armorer, the warner, the saboteur, the castle thief,
    the kingdom's executioner — one being, the last free Babagen, at a level no Babagen has ever reached
    (~150, ballpark), at the end of a 400-year revenge epic. `PROPOSED` callback: *"I gave you your power. I TOLD you I was coming. You laughed."*
+   *(An earlier idea, from before his drafted scene below.)*
 2. **The scramble** `LOCKED (mechanics) / mechanism revised 2026-09-17`: the ailments and the Treis gate
    stand; the delivery is now a machine in the room on a repeating cycle, per
    [`maps/fortress.md`](maps/fortress.md). He attacks what he believes is their one true source of power —
@@ -871,9 +885,81 @@ The final fight of the main story. The shape:
    exam does for a full fight — the escalation ladder stands on its own.)*
 4. **The thesis, out loud**: from his side, righteous vengeance for a genocide. From their side, Tuesday, and
    he's between them and the recipes. **The game never says who's right.** Rupert's eulogy from Chapter 1 was
-   the moral all along.
+   the moral all along. Drafted: his dying words, in the scene below.
 5. **The spoils**: whether his **regression power transfers to the party** is `OPEN` — the old farming
    rationale is void (see Postgame item 1 and Open Threads).
+
+**The scene, Jeremy's draft** `CANON FOR NOW (Jeremy, 2026-12-12)`: written on his phone in Victoria on 2026-12-11,
+and made canon the next morning: *"yeah make the Grudj drafts canon for now"*. Word for word, typos and all; the
+stage directions are his, in backticks only so they render. The walk-in that leads here is under *The ambush*, above.
+
+*The reunion* (`Map411` e7, the two duration lines; Jerald's long fall is the tower's tumble down the hole):
+
+> J: Rupert that was fucking nuts! I literally fell for several minutes even though logically it should've been like a 15 second drop max.
+> R: yeah I only fell for a few seconds, but also encountered a creeper down there. What a weird place to hide your science experiments.
+> J: same with up there! Ran into some bitch experiencing unimaginable amounts of angst and had to put her down.
+> R: damn, sucks for her. Now that we know definitely NOT to step on that stairwell since it is booby-trapped, wanna go check out the courtyard?
+> J: yeah sure I guess, went through all this effort, and this place definitely has "final dungeon" vibes, might as well see it through.
+>
+> `<they push forward carefully avoiding the traps and arrive in the courtyard>`
+
+*The courtyard* (`Map444` e3: the pre-amble, the cloak and the monologue):
+
+> J: wow as predictable as the weather, there is some cloaked dude.
+> G: YOU TWO HAVE FINALLY ARRIVED
+> R: wow man, no need to yell we are right here and there isn't even any BGM playing.
+> J: why does he sound like he not only was expecting us, but knows us?
+> R: not sure, Jerald.
+> G: WHAT? HOW CAN YOU POSSIBLY FORGET ME!?
+>
+> `<jerald and Rupert look at each other and shrug>`
+>
+> J: idk, I guess you look like "Just Another Cloaked Guy". You guys are a dime a dozen, especially of the evil variety which you clearly are.
+>
+> `<Grudj is practically exploding with rage at this point and throws off his cloak, revealing his full height and stature>`
+>
+> G: now do you recognize me?
+> J: ...
+> R: ...
+> G: ...
+> R: oh hey are you that "faceless red-eyed gent" everyone talks about?
+> J: oh yeah I guess his face IS kinda ... featureless.
+> R: rather unremarkable.
+>
+> `<Grudj is exploding with rage at this point>`
+>
+> G: ENOUGH. PREPARE YOURSELVES, JERALD AND RUPERT.
+>
+> `<Grudj starts to monologue, but the duo don't actually care and it basically comes across to the player as "blah blah blah" like Charlie Brown teachers>`
+>
+> G: AND FOR THOSE GRIEVANCES, YOU SHALL DIE HERE TODAY.
+>
+> J: okay so in summary you wanna fight?
+> R: `<sighs as he unsheathes his weapon>`
+>
+> G: WERE YOU EVEN LISTENING!?
+>
+> J: should we have been?
+> R: definitely wasn't.
+>
+> `<Grudj roars, snaps, and flips the switch and kicks off the first round>`
+
+*After the fight.* His preface, on time: *"To be clear about scope of time, it's definitely not 400 years of time
+passing between when the duo meet him in the intro scene and when they meet him in the fortress lmao. No where close
+😂. The game has a time system and at most possibly a year? Probably much less lmao."* (The ~400 years are Grudj's
+leveling before scene one.) Then: *"And yeah, after you beat his ass, I assumed you'd get a proper exchange:"*
+
+> G: `<huff huff>`
+> R: still not as strong as Majik.
+> J: or even as strong as Lucian. I mean those self-spawning bats were a pain 🦇 🔂
+> R: so what really was your problem with us? We don't even know you.
+> G: `<pants as he is bleeding out with bones crushed and limbs missing>` you... destroyed us. My species. The babagen... we are now going to be completely extinct thanks to you, when all I wanted was to find a way to keep us going and keep us strong...
+> J: ... oh. Huh. That's actually a pretty good reason to go to arms. 😳
+> R: yeah. Hmm. 🤔
+> G: `<expires>`
+> J: ...so... do you think we can take a break now? We've gotten so many recipes.
+> R: yeah, I think so.
+> J: I remember seeing an onsen over to the north. Wanna check that out?
 
 **END OF MAIN STORY.** And the ending is **DECIDED** `LOCKED (2026-07-24)`: no gods, no Lords —
 **they finish their fucking vacation in peace and FINALLY eat something good on this god-forsaken

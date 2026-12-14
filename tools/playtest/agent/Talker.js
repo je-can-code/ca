@@ -51,51 +51,130 @@ class Talker
   #lastChoices = '';
 
   /**
+   * How many times each question has come up, by its choices written out. A question asked again gets the next
+   * answer down, so a menu that loops back to itself is worked through to its way out instead of forever.
+   * @type {Map<string, number>}
+   */
+  #timesAsked = new Map();
+
+  /**
+   * Whether a question was up last frame, which is how a question coming up again is told from one staying up.
+   * @type {boolean}
+   */
+  #isChoiceUp = false;
+
+  /**
    * A count of frames spent with a message open, which paces the tapping.
    * @type {number}
    */
   #frames = 0;
 
   /**
+   * What listens to everything said for which way to go, and for when to turn back.
+   * @type {Hints}
+   */
+  #hints;
+
+  /**
+   * The answers a zone script knows that the bot could never work out, like a quiz's: each names the answer to take,
+   * and optionally the map, the event and the event's page asking, for a question only one place asks that way. The
+   * page is what tells an orb not yet touched from one that touching again would switch back off.
+   * @type {{answer: string, map: number|undefined, event: number|undefined, page: number|undefined}[]}
+   */
+  #knownAnswers;
+
+  /**
    * @param {Thumbs} thumbs The hands doing the pressing.
    * @param {Journal} journal Where lines go.
    * @param {function(): boolean} wantsToSave Whether the bot wants to save when offered.
    * @param {boolean} takesEveryOffer Whether to take the story branch of a choice instead of skipping.
+   * @param {Hints} hints What listens to everything said for which way to go, and for when to turn back.
+   * @param {{answer: string, map: number|undefined, event: number|undefined, page: number|undefined}[]} knownAnswers
+   * The answers a zone script knows.
    */
-  constructor(thumbs, journal, wantsToSave, takesEveryOffer)
+  constructor(thumbs, journal, wantsToSave, takesEveryOffer, hints, knownAnswers)
   {
     this.#thumbs = thumbs;
     this.#journal = journal;
     this.#wantsToSave = wantsToSave;
     this.#takesEveryOffer = takesEveryOffer;
+    this.#hints = hints;
+    this.#knownAnswers = knownAnswers;
   }
 
   /**
-   * Strips the control codes out of a line of dialogue, leaving what a player reads.
+   * Finds the answer a zone script knows for the choice up now: one that is among the choices, asked on its map, by
+   * its event and from its page, for whichever of those it names.
+   * @param {string[]} choices The choices on offer.
+   * @returns {number} The index of the known answer, or -1 if none is known here.
+   */
+  #knownAnswerTo(choices)
+  {
+    const eventId = $gameMap._interpreter.eventId();
+    const pageIndex = eventId > 0 ? $gameMap.event(eventId)._pageIndex : -1;
+    const plain = choices.map(choice => Talker.plainTextOf(choice));
+    const known = this.#knownAnswers.find(({ answer, map, event, page }) => plain.includes(answer)
+      && (map === undefined || map === $gameMap.mapId())
+      && (event === undefined || event === eventId)
+      && (page === undefined || page === pageIndex));
+
+    return known === undefined ? -1 : plain.indexOf(known.answer);
+  }
+
+  /**
+   * Strips the control codes out of a line of dialogue, leaving what a player reads. A name code becomes the name,
+   * since stripping it would leave a gap where somebody is being spoken to.
    * @param {string} text The raw line.
    * @returns {string}
    */
-  #plainTextOf(text)
+  static plainTextOf(text)
   {
     return text
+      .replace(/\\N\[(\d+)\]/gi, (code, actorId) => $gameActors.actor(Number(actorId))
+        .name())
       .replace(/\\[A-Za-z]+\[[^\]]*\]/g, '')
       .replace(/\\[.|^!<>{}$*_]/g, '')
       .trim();
   }
 
   /**
-   * Copies the current message into the journal, once.
+   * Determines whether the message up came from the game speaking up on its own: a parallel event, a common event,
+   * or an event that starts by itself, rather than something the bot walked up to and set off.
+   * @returns {boolean}
+   */
+  #isUnprompted()
+  {
+    const interpreter = $gameMap._interpreter;
+
+    // the map's own interpreter sitting idle means a parallel event is talking, and nobody sets one of those off.
+    if (interpreter.isRunning() === false) return true;
+
+    // an event that has since carried the party to another map is not one to read anything into.
+    if (interpreter.isOnCurrentMap() === false) return false;
+
+    const eventId = interpreter.eventId();
+
+    // a common event has no page to have been set off by, and an autorun or parallel page sets itself off.
+    return eventId === 0 || $gameMap.event(eventId)
+      .isTriggerIn([ 3, 4 ]);
+  }
+
+  /**
+   * Copies the current message into the journal, once, with who is speaking, and lets the hints hear it.
    */
   #writeDownMessage()
   {
     const lines = $gameMessage._texts
-      .map(text => this.#plainTextOf(text))
+      .map(text => Talker.plainTextOf(text))
       .join(' ');
 
     if (lines === '' || lines === this.#lastLines) return;
 
     this.#lastLines = lines;
-    this.#journal.note(`says: ${lines}`);
+    const speaker = Talker.plainTextOf($gameMessage.speakerName());
+    const said = speaker === '' ? lines : `${speaker}: ${lines}`;
+    this.#journal.note(`says: ${said}`);
+    this.#hints.hear($gameMessage._texts, lines, this.#isUnprompted());
   }
 
   /**
@@ -113,8 +192,24 @@ class Talker
       return this.#wantsToSave() ? choices.indexOf('Save') : -1;
     }
 
-    // a choice with no way to cancel it needs an actual answer, and the first one is as good as any.
-    return this.#takesEveryOffer === false && $gameMessage.choiceCancelType() >= 0 ? -1 : 0;
+    // with somebody down, a bed for the night is a way to bring them back, so an inn's offer gets taken.
+    const bed = choices.findIndex(choice => /^stay\b/i.test(choice));
+    const isAnyoneDown = $gameParty.members()
+      .some(member => member.isDead());
+    if (bed >= 0 && isAnyoneDown) return bed;
+
+    // an answer the zone script knows beats any guess, and it is taken even where backing out was allowed.
+    const known = this.#knownAnswerTo(choices);
+    if (known >= 0) return known;
+
+    // a choice that can be cancelled is the game saying the rest is optional, unless every offer is being taken.
+    if (this.#takesEveryOffer === false && $gameMessage.choiceCancelType() >= 0) return -1;
+
+    // otherwise the first answer is as good as any, and asked again, the next one down gets its turn: the last
+    // answer of a menu that keeps coming back is nearly always the way out of it.
+    const asked = this.#timesAsked.get(choices.join(' / ')) ?? 1;
+
+    return Math.min(asked - 1, choices.length - 1);
   }
 
   /**
@@ -163,21 +258,40 @@ class Talker
 
     if ($gameMessage.isChoice())
     {
+      // each time a question comes up counts as asking it again, however many frames it stays up.
+      if (this.#isChoiceUp === false) this.#countAsking();
+      this.#isChoiceUp = true;
+
       // the list opens a moment after the question finishes, and presses before then go nowhere.
       if (list.active && list.isOpen() && this.#frames % 2 === 0) this.#answerChoice(list);
 
       return;
     }
 
+    this.#isChoiceUp = false;
     if (this.#frames % Talker.TapEvery === 0) this.#thumbs.tap('ok');
   }
 
   /**
-   * Forgets the last choice, so that a question asked again gets written down again.
+   * Counts the question now up as asked once more.
+   */
+  #countAsking()
+  {
+    const written = $gameMessage.choices()
+      .join(' / ');
+    const asked = this.#timesAsked.get(written) ?? 0;
+    this.#timesAsked.set(written, asked + 1);
+  }
+
+  /**
+   * Forgets the last choice, so that a question asked again gets written down again, and how often each question
+   * came up, so that only a menu looping within one scene gets worked through: an offer made again in a later scene,
+   * after a game over say, starts again from its first answer.
    */
   clearMemory()
   {
     this.#lastChoices = '';
+    this.#timesAsked.clear();
   }
 }
 

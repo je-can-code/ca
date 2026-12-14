@@ -13,6 +13,12 @@ const ROOT = `${import.meta.dir}/../..`;
 export const DATA = `${ROOT}/chef-adventure/data`;
 
 /**
+ * The game's images, for a recipe that needs to know how many squares a sprite stands across.
+ * @type {string}
+ */
+export const IMG = `${ROOT}/chef-adventure/img`;
+
+/**
  * Where generated maps land before anyone looks at them. Staging exists so a bad run costs a
  * re-run rather than a `git checkout` over hand-authored data.
  * @type {string}

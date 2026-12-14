@@ -121,6 +121,21 @@ class Reflexes
   static BraveFrames = 120;
 
   /**
+   * How many times running the character steps out of the same trap's attack before it stops waiting for the
+   * lane to come clear. A trap fires on a clock for as long as anybody stands near it, so a lane it shoots down
+   * never does, and a person learns that after a few shots and runs it, taking the odd hit.
+   * @type {number}
+   */
+  static RepeatLimit = 3;
+
+  /**
+   * How many frames of walking with nothing in the way it takes for the traps behind to count as behind, and
+   * for the count of times running anything was stepped out of to start again.
+   * @type {number}
+   */
+  static ClearFrames = 90;
+
+  /**
    * The hands doing the pressing.
    * @type {Thumbs}
    */
@@ -200,18 +215,46 @@ class Reflexes
   #braveUntil = 0;
 
   /**
+   * How many times running each trap's attack has been stepped out of, by its row of the score.
+   * @type {Map<object, number>}
+   */
+  #stepOutsRunning = new Map();
+
+  /**
+   * How many frames in a row the character has walked with nothing in the way.
+   * @type {number}
+   */
+  #clearFor = 0;
+
+  /**
+   * Whether the character has stopped waiting for a trap's lane to clear, and goes for it the moment the shot in
+   * front of it has passed.
+   * @type {boolean}
+   */
+  #isWaitingToGo = false;
+
+  /**
+   * Told of each attacker whose attack had to be stepped out of, the moment it is, since an attack worth stepping out
+   * of is one that reaches the duo, landed or not.
+   * @type {function(Game_Battler): void}
+   */
+  #onReach;
+
+  /**
    * @param {Thumbs} thumbs The hands doing the pressing.
    * @param {Walker} walker The legs.
    * @param {Journal} journal Where lines go.
    * @param {string} profileName How this bot reacts, one of {@link Reflexes.Profiles}.
+   * @param {function(Game_Battler): void} onReach Told of each attacker whose attack had to be stepped out of.
    */
-  constructor(thumbs, walker, journal, profileName)
+  constructor(thumbs, walker, journal, profileName, onReach)
   {
     this.#thumbs = thumbs;
     this.#walker = walker;
     this.#journal = journal;
     this.#profileName = profileName;
     this.#profile = Reflexes.Profiles[profileName];
+    this.#onReach = onReach;
   }
 
   //region seeing
@@ -577,6 +620,10 @@ class Reflexes
       return true;
     }
 
+    // a run down a trap's lane starts the moment the shot just stepped out of has gone by, which is the
+    // longest the lane is ever going to be clear for.
+    if (this.#isWaitingToGo && covering.length === 0) this.#goBrave('goes for it, with the shot it dodged gone by');
+
     // with nowhere safe in reach there is nothing to gain by stopping, so whatever was going on carries on.
     if (wayOut === null)
     {
@@ -590,6 +637,7 @@ class Reflexes
     }
 
     this.#countDodges(covering, wayOut.frames);
+    this.#clearFor = 0;
     this.#heading = wayOut.heading;
     wayOut.heading.buttons.forEach(button => this.#thumbs.hold(button));
     this.#walker.dashIfSafe();
@@ -653,10 +701,49 @@ class Reflexes
       hazard.hasBeenDodged = true;
       hazard.framesNeeded = framesNeeded;
       hazard.framesGiven = this.#framesUntilItLands(hazard);
+
+      // an attack that had to be stepped out of reached the duo, which is what tells a real pin from a walled-off one.
+      const caster = hazard.action.getCaster();
+      this.#onReach(caster.getBattler());
     });
 
     this.#dodges += fresh.length;
     this.#journal.note(`steps out of: ${this.#describe(fresh)}`);
+    this.#countRepeats(fresh);
+  }
+
+  /**
+   * Keeps count of how many times running each trap's attack has been stepped out of. Only something the fighter
+   * will not fight counts, a trap or anything invincible: an enemy that can be fought is the fighter's business,
+   * and its wind-up has a gap after it, which the patience with refused steps is there to wait for.
+   * @param {object[]} hazards The hazards just stepped out of, each for the first time.
+   */
+  #countRepeats(hazards)
+  {
+    hazards
+      .filter(({ action }) => this.#isUnfightable(action.getCaster()))
+      .forEach(hazard =>
+      {
+        const times = (this.#stepOutsRunning.get(hazard.score) ?? 0) + 1;
+        this.#stepOutsRunning.set(hazard.score, times);
+
+        // the trap has had its chances to leave a gap, so the next lull is the one to go in.
+        if (times < Reflexes.RepeatLimit || this.#isWaitingToGo) return;
+
+        this.#isWaitingToGo = true;
+        this.#journal.note(`stops waiting for a gap in ${this.#describe([ hazard ])} after stepping out of it `
+          + `${times} times running`);
+      });
+  }
+
+  /**
+   * Determines whether an attacker is one the fighter leaves alone, which is the same test it uses to pick a foe.
+   * @param {JABS_Battler} caster The attacker.
+   * @returns {boolean}
+   */
+  #isUnfightable(caster)
+  {
+    return caster.isInanimate() || caster.isInvincible();
   }
 
   /**
@@ -711,6 +798,7 @@ class Reflexes
     if (this.#isWalkingIntoTrouble(pushed) === false)
     {
       this.#refusedFor = 0;
+      this.#walkClear();
       return;
     }
 
@@ -718,11 +806,36 @@ class Reflexes
     this.#walker.excuse();
     this.#refusedFor += 1;
     this.#refusedSteps += 1;
+    this.#clearFor = 0;
 
     if (this.#refusedFor < Reflexes.RefusalPatience) return;
 
-    this.#journal.note(`gets tired of waiting and goes for it: ${this.#describe(this.#noticed())}`);
+    this.#goBrave(`gets tired of waiting and goes for it: ${this.#describe(this.#noticed())}`);
+  }
+
+  /**
+   * Counts a frame of walking with nothing in the way. A long enough stretch of it means the traps are behind,
+   * and the count of times running anything was stepped out of starts again.
+   */
+  #walkClear()
+  {
+    this.#clearFor += 1;
+    if (this.#clearFor < Reflexes.ClearFrames) return;
+
+    this.#stepOutsRunning.clear();
+  }
+
+  /**
+   * Stops caring about anything it can see for a while, which is how a person gets past something that is never
+   * going to stop: they pick a moment and go.
+   * @param {string} reason What made it go, for the journal.
+   */
+  #goBrave(reason)
+  {
+    this.#journal.note(reason);
     this.#refusedFor = 0;
+    this.#isWaitingToGo = false;
+    this.#stepOutsRunning.clear();
     this.#braveUntil = Graphics.frameCount + Reflexes.BraveFrames;
   }
 

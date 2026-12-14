@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v4.0.0 ABS-ALLYAI] Grants your allies AI to fight alongside the player.
+ * [v4.1.0 ABS-ALLYAI] Grants your allies AI to fight alongside the player.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -326,7 +326,7 @@ globalThis.J ||= {};
 	if (!hasBaseRequirement) {
 		throw new Error(`Either missing J-Base or has a lower version than the required: ${requiredBaseVersion}`);
 	}
-	const requiredJabsVersion = "4.13.0";
+	const requiredJabsVersion = "4.31.0";
 	const hasJabsRequirement = J.BASE.Helpers.satisfies(J.ABS.Metadata.version.version(), requiredJabsVersion);
 	if (!hasJabsRequirement) {
 		throw new Error(`Either missing J-ABS or has a lower version than the required: ${requiredJabsVersion}`);
@@ -339,7 +339,7 @@ J.ABS.EXT.ALLYAI = {};
 /**
 * The metadata associated with this plugin.
 */
-J.ABS.EXT.ALLYAI.Metadata = new J_AllyAiPluginMetadata("J-ABS-AllyAI", "4.0.0");
+J.ABS.EXT.ALLYAI.Metadata = new J_AllyAiPluginMetadata("J-ABS-AllyAI", "4.1.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -1143,8 +1143,22 @@ JABS_Battler.prototype.shouldAllyEngage = function(target, distance) {
 	if (this.isPullingBack()) return false;
 	if (!this.inSightRange(target, distance)) return false;
 	if (this.isAlerted()) return true;
-	if (this.isLeaderFighting()) return true;
+	if (this.isLeaderFightWorthJoining()) return true;
 	return $gameParty.getPartyStanceType().engagesFirst;
+};
+/**
+* Determines whether the leader is in a fight this ally would join of its own accord.
+*
+* A leader swatting at something this ally ignores is not a fight to this ally, so it does not pull it
+* into combat with whatever else is in sight. An order to charge is different: that is the player asking
+* for help with what the leader is fighting, so {@link #findChargeTarget} consults the leader's fight
+* directly and goes after it regardless.
+* @returns {boolean} True if the leader is fighting something this ally is not ignoring, false otherwise.
+*/
+JABS_Battler.prototype.isLeaderFightWorthJoining = function() {
+	if (this.isLeaderFighting() === false) return false;
+	const leaderTarget = $jabsEngine.getPlayer1().lastHit();
+	return this.isIgnoring(leaderTarget) === false;
 };
 /**
 * Determines whether the leader is fighting something right now.
@@ -2037,6 +2051,7 @@ JABS_Engine.prototype.rallyAlliesToward = function(foe) {
 */
 JABS_Engine.prototype.rallyAllyToward = function(ally, foe) {
 	if (!this.canBeAlerted(foe, ally)) return;
+	if (ally.isIgnoring(foe)) return;
 	ally.setAlertedCoordinates(foe.getX(), foe.getY());
 	ally.setAlertedCounter(ally.getAlertDuration());
 };

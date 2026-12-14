@@ -1,8 +1,9 @@
 # Content complete
 
 Content complete means every event is built and theoretically works (Jeremy, 2026-11-05). The target is December 20,
-2026. Minimal testing is fine along the way, and one full playthrough comes before the game is called done. Tile polish
-is not on this list.
+2026. Minimal testing is fine along the way, and one full playthrough comes before the game is called done. Polish is on
+this list too (Jeremy, 2026-12-04): the quests send the player into these maps, and a map with everything standing on it
+can still look rough or play badly, so a polish line is ticked only when Jeremy calls the map done.
 
 This file is the denominator behind the burndown. Tick a box when the thing exists in the data: `- [x]` is done and
 `- [~]` is started. Add a line when something new turns up, and delete a line that stops mattering. A line can wrap onto
@@ -19,7 +20,8 @@ an indented second line. `bun tools/burndown.js` counts this file; the usage is 
 | Things nothing supplies | every ingredient and tool a recipe asks for | a drop, chest, shop, event or recipe provides it |
 | Named gear recipes | the recipe outputs in `config.crafting.json` | the line's upper rungs each have a recipe |
 
-Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the enemy lane; `AREAS` in the tool names them.
+Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed by hand owe nothing to the enemy lane;
+`AREAS` in the tool names them.
 **After the line** is listed so it isn't forgotten, and never counts toward the target.
 
 ## Nimbus
@@ -43,12 +45,15 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [x] Respite: save platform and teleportal (Map406)
 - [ ] Cavern 2d: the snakerope crossing onto teal ground (Map390)
 - [ ] The Basin mouth: pick the floor, build the way in, land it on Dark 5b (Map405)
-- [ ] Darkness pass: the torches thin out, bioluminescent props, a light on every save sigil
-- [ ] The glowing butterflies on their own team, so the worms eat them
+- [~] Darkness pass: the torches thin out, bioluminescent props, a light on every save sigil (the torches and wall
+      lamps thin out with depth since Jeremy's 2026-12-03 polish, and both save sigils, at the entrance (Map331) and
+      Respite (Map406), glow a faint blue since 2026-12-10; nothing bioluminescent glows yet)
+- [x] The glowing butterflies on their own team, so the worms eat them
 - [x] The heartbeat BGS, its volume by depth, and the theme fading out as it rises
 - [ ] The tonal pivot: the jokes stop (Map393)
 - [ ] The inert voidal figures on the way down, if they stay
-- [ ] Treasure in the ribs and the dead-end pockets
+- [x] Treasure in the ribs and the dead-end pockets (2026-12-11: a lost miner's remains in Rib 1c and Flux Drive:
+      Aqua in Rib 2b; the pockets keep their nodes and ambushes)
 - [x] Absolute Solitude and its neighbours: already the Vampire King's kit, all four in use (Map284)
 
 ## The Frozen Fortress
@@ -63,8 +68,9 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [~] Rafters: the spring lands Jerald on the beam, with the hall as parallax (Map413; the landing is wired and
       his beat on the beam is Jeremy's TODO; the parallax waits for the polished hall)
 - [x] Landing and slide: Rupert's fall, and no climbing back up (Map429; the slide's line is Jeremy's TODO)
-- [ ] What the hazard grate does to Rupert (Map430, Map434, Map435; the grate is plain passable floor today, so
-      the field's hops and bridge save nothing until this is decided)
+- [ ] What the hazard grate does to Rupert (Map430, Map434, Map435; decided 2026-12-10: it shreds 5% of max HP off
+      the top per second he stands on it, through a region skill, with an animation; until that's built the grate is
+      plain passable floor, so the field's hops and bridge save nothing)
 - [x] The floor collapse: unskippable, with its cross-cut and variant line (Map415; the cut into the goop is CE36,
       and the variant line is Jeremy's TODO)
 - [x] The lever: unskippable, with its cross-cut and variant line (Map431; the cut up to the elevator is CE29)
@@ -132,7 +138,7 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] Main quest for chapter 5, its objectives and logs
 - [ ] The teleportal hub reckoning, and the Nimbus and Subterranean doors (Map194)
 - [ ] RGB Technohypercube: the fusion at the Spacial Flux Engine
-- [ ] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
+- [~] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
 - [ ] The Bleu disk gate: what it opens (Map280)
 - [~] The Greed reveal: its thresholds, Trainer Lord's lounge line, and the mirror battle he throws the duo into
 - [ ] The Sabre cameo, somewhere before chapter 5
@@ -144,7 +150,12 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 
 ## What the quests need built
 
-- [ ] `yelena-004`: the Matriarch's name, venue and row, and Yelena as a temporary ally
+- [x] `yelena-004`: Bera's enemy row, Yelena's actor as a level 100 ally, and the duo's Observing state (enemy 359,
+      actor 3, state 644)
+- [x] `yelena-004`: Bera's den at the top of Northeastern Valley's canyon road (`Map557`-`Map562`; polished and
+      populated by Jeremy, 2026-12-08)
+- [x] `yelena-004`: treasure in Bera's den, in its offshoot (`Map562`; Flux Drive: Royal in its north alcove,
+      2026-12-11)
 - [ ] `yelena-005`: the Family Cookbook and Nana's Ledger
 - [ ] `treis-003`: the lab going up on the vacant lot in visible stages
 - [ ] `treis-003`: the invention crafting unlock
@@ -155,9 +166,11 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] `cerak-001`: the three sigils placed around Raevula
 - [ ] `cerak-002`: the dig camp and the sigil-script (Map330, Map449)
 - [ ] `cerak-002`: the Red Wand between its two ever-lit torches (Map449)
-- [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache
+- [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache (decided 2026-12-10:
+      the stones open the shrine onto the catacombs, and the cache is an SSR panel down in the catacombs)
 - [ ] `gilbert-002`: the waystation camp map
-- [ ] `gilbert-003`: the caravan graves and Gilbert's one line (Map461)
+- [~] `gilbert-003`: the caravan graves and Gilbert's one line (Map461; the graves are the West Stone's stoneless
+      ones, and Gilbert's placement there and his line are still to build)
 - [ ] `gilbert-003`: Naren Imports' stock
 - [ ] `gilbert-004`: the loop trail
 - [ ] `amy-001` and `amy-003`: the map secrets and the deep-entrance mark
@@ -169,7 +182,7 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] `cecil-002`: the night patrol route
 - [ ] `viktor` and `viskra`: the race, its order tracking, the closure and Viktor's exit
 - [ ] `viskra-004`: the exotics, the stone tablet and her masterwork
-- [ ] `mittens`: the tribute tiers, Feline Favor and the follow behavior
+- [x] `mittens`: the tribute tiers, Feline Favor and the follow behavior
 - [ ] `satoru-002`: his outcome
 - [ ] `silverkayla-003`: the destination and the Promise Ring
 - [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)
@@ -245,19 +258,118 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 
 ## Optional areas
 
-- [ ] Crystalline Ravine: loot on the thirteen islands
+- [x] Crystalline Ravine: loot on the thirteen islands (2026-12-11: a chest of materials on each island, 13 of
+      13: the top rung of what its guards or coral drop, a Seal, or an elemental Essence)
 - [ ] Crystalline Ravine: decide when the door opens
 - [ ] Seashell Shores: the tide spawns as time pages
 - [ ] Seashell Shores: treasure
 - [ ] Desolate Graves: the ghost and the legendary rite (Map478)
-- [ ] Desolate Graves: treasure
-- [ ] Windward Tunnels: loot in the pockets
-- [ ] Windward Tunnels: lights for the ambient dark
+- [x] Desolate Graves: treasure (2026-12-11: Flux Drive: Viridian in the Catacombs' west ossuary and a grave
+      robber's remains in South Graves; the West Stone's caravan waits on `gilbert-003`)
+- [ ] Deluge Valley: the three access caves as drain holes, 2-3 maps each (`Map325`-`Map327`)
+
+## Polish
+
+- [x] Nimbus: Arrival Island (Map363)
+- [x] Nimbus: Cloudbreak (Map364)
+- [x] Nimbus: Whispering Fall (Map365)
+- [x] Nimbus: The Long Span (Map366)
+- [x] Nimbus: Sunlit Terrace (Map367)
+- [x] Nimbus: Goldenmist Fall (Map368)
+- [x] Nimbus: The Aerie (Map369)
+- [x] Nimbus: Gilded Causeway (Map370)
+- [x] Nimbus: The Approach (Map371)
+- [x] Nimbus: West Gatehouse (Map372)
+- [x] Nimbus: East Gatehouse (Map373)
+- [x] Nimbus: Approach Rest (Map374)
+- [x] Nimbus: Grand Entry Hall (Map375)
+- [x] Nimbus: Pillared Hall (Map376)
+- [x] Nimbus: Gilded Stair (Map377)
+- [x] Nimbus: Hall of Repose (Map378)
+- [x] Nimbus: The Final Door (Map379)
+- [x] Nimbus: Throne of Glory (Map380)
+- [x] The Subterranean: Shaft 1b (Map385)
+- [x] The Subterranean: Shaft 1c (Map386)
+- [x] The Subterranean: Shaft 2a (Map387)
+- [x] The Subterranean: Shaft 2b (Map388)
+- [x] The Subterranean: Shaft 2c (Map389)
+- [x] The Subterranean: Cavern 2d (Map390)
+- [x] The Subterranean: Rib 1c (Map391)
+- [x] The Subterranean: Rib 2b (Map392)
+- [x] The Subterranean: Snake 3a (Map393)
+- [x] The Subterranean: Snake 3b (Map394)
+- [x] The Subterranean: Snake 3c (Map395)
+- [x] The Subterranean: Islands 4a (Map400)
+- [x] The Subterranean: Islands 4b (Map401)
+- [x] The Subterranean: Islands 4c (Map402)
+- [x] The Subterranean: Dark 5a (Map404)
+- [x] The Subterranean: Dark 5b (Map405)
+- [x] The Subterranean: Respite (Map406)
+- [x] The Subterranean: Prelude (Map408)
+- [x] The Subterranean: Arena (Map409)
+- [x] The Frozen Fortress: Entry Hall (Map411)
+- [x] The Frozen Fortress: Tower 1: Rafters (Map413)
+- [x] The Frozen Fortress: Tower 2: Boring Floor (Map414)
+- [x] The Frozen Fortress: Tower 3: Crumbling Floor (Map415)
+- [x] The Frozen Fortress: Tower 4: Switcher Room (Map416)
+- [ ] The Frozen Fortress: Tower 14: The Fall (Map417)
+- [x] The Frozen Fortress: Tower 5: Dead Elevator (Map418)
+- [x] The Frozen Fortress: Tower 6: Bolt Gallery (Map419)
+- [x] The Frozen Fortress: Tower 7: Needless Hazards (Map420)
+- [x] The Frozen Fortress: Tower 8: Switcher Room (Map421)
+- [x] The Frozen Fortress: Tower 9: Mini-Boss (Map422)
+- [x] The Frozen Fortress: Tower 10: Elevator Ride (Map423)
+- [x] The Frozen Fortress: Tower 11: Grand Staircase (Map424)
+- [x] The Frozen Fortress: Tower 12: Switcher Room (Map425)
+- [x] The Frozen Fortress: Tower 13: Envy (Map426)
+- [ ] The Frozen Fortress: Basement 1: Landing (Map429)
+- [ ] The Frozen Fortress: Basement 2: Dark Floor (Map430)
+- [ ] The Frozen Fortress: Basement 3: The Lever (Map431)
+- [ ] The Frozen Fortress: Basement 4: Switcher Room (Map432)
+- [ ] The Frozen Fortress: Basement 5: Goop Ocean (Map433)
+- [ ] The Frozen Fortress: Basement 6: Hazard Floors (Map434)
+- [ ] The Frozen Fortress: Basement 7: Hazard Field (Map435)
+- [ ] The Frozen Fortress: Basement 8: Switcher Room (Map436)
+- [ ] The Frozen Fortress: Basement 9: The Horde (Map438)
+- [ ] The Frozen Fortress: Basement 10: Cultists' Lair (Map439)
+- [ ] The Frozen Fortress: Basement 11: Dome Approach (Map440)
+- [ ] The Frozen Fortress: Basement 12: Switcher Room (Map441)
+- [ ] The Frozen Fortress: Basement 13: Lust (Map443)
+- [ ] The Frozen Fortress: The Courtyard (Map444)
+- [x] Crystalline Ravine: Great Chasm (Map445)
+- [x] Crystalline Ravine: Yawning Maw (Map446)
+- [x] Crystalline Ravine: Crystallized Emptiness (Map447)
+- [x] Crystalline Ravine: Blanket of Fear (Map448)
+- [x] Crystalline Ravine: The Oldest Structure (Map449)
+- [x] Seashell Shores: The Way Down (Map451)
+- [x] Seashell Shores: Little Slice of Heaven (Map452)
+- [x] Seashell Shores: Beachside Paradise (Map453)
+- [x] Seashell Shores: The Cove (high tide) (Map454)
+- [x] Seashell Shores: The Cove (low tide) (Map455)
+- [x] Seashell Shores: Gloryhole (Map456)
+- [x] Seashell Shores: Pool of Wonder (Map457)
+- [x] Desolate Graves: The Heart (Map458)
+- [x] Desolate Graves: North Stone (Map459)
+- [x] Desolate Graves: East Stone (Map460)
+- [x] Desolate Graves: West Stone (Map461)
+- [x] Desolate Graves: The Smith's Crypt (Map462)
+- [x] Desolate Graves: The Catacombs (Map463)
+- [x] Desolate Graves: South Graves (Map464)
+- [x] Desolate Graves: North Graves (Map465)
+- [x] Desolate Graves: East Graves (Map466)
+- [x] Desolate Graves: West Graves (Map467)
+- [x] Desolate Graves: The Lower Catacombs (Map468)
+- [x] Desolate Graves: The Burial Chamber (Map478)
+- [x] Bera's den: The Open Maw (Map558)
+- [x] Bera's den: Bloody Swallow (Map559)
+- [x] Bera's den: Gore Tract (Map560)
+- [x] Bera's den: The Hoard (Map562)
+- [x] Bera's den: Seat of Carnage (Map561)
 
 ## Loose ends
 
 - [ ] Northwestern Depths: its rope posts connect to nothing yet
-- [ ] Dangerous Oneway: what the rope chest holds
+- [x] Dangerous Oneway: what the rope chest holds (Serum II and Ether II, two of each, 2026-12-11)
 - [ ] Northern Caverns: a reason to go there
 - [ ] Marshy Secret: a secret
 - [ ] Terraced Cliffside: a way to drop down to the crack
@@ -280,7 +392,8 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
 - [ ] Giga Deflect and Giga Protect still say TBD in their descriptions, until Jeremy decides what they become: "they are
   expected to radically change and enhance their respective guard types" (2026-11-22). Iris Threads' "TBD" is part of
   its joke ("yet to be determined") and stays
-- [ ] The Whisk's real icon
+- [x] The Whisk's real icon (2026-12-10: the whisk from Caz's "Pixel Fantasy Icons PACK 17", spliced into IconSet.png
+  at 2110 beside the wooden spoon, ticked at Jeremy's word)
 - [ ] Yelena's line about a utensil merchant who never existed
 - [x] Icons for the folk quests, their category and the ch5 tag (2026-11-22: each line got its own icon, picked for who
   they are and what they do, at Jeremy's word. The folk category already had icon 82, and the ch5 tag icon 2060, the
@@ -289,14 +402,14 @@ Rest rooms, arenas and rooms whose fight is listed by hand owe nothing to the en
   461-463 were already blank, and CE31 "Recipes init" is live, the innkeeper's five starter recipes, called from Map28,
   Map1 and Map221, so it stays)
 - [ ] J&R's lines that say they wiped out Majik's whole species (Map172, Map284, Map320)
-- [ ] The HUD redesign (in 1.0.0, Jeremy 2026-11-22; what it covers is still being decided)
 - [x] Every character sheet a `$` single (in 1.0.0, Jeremy 2026-11-22: "everything", objects and unused sheets too). Cut the same day: 155 sheets into 1,060 singles, every event repointed; the two unused off-grid sheets (`m_bats-sm`, `m_slimeMedium`) deleted at his word
 - [x] Onboarding: the P1 and P2 beats (in 1.0.0, Jeremy 2026-11-22: "I can't have an incomplete tutorial"). Settled the same day: the save talk, the Monsterpedia lines and the parry corner built; the lap and the weapon blurbs already covered; the rest dropped (see `tutorials/onboarding-backlog.md`)
 
 ## Calls to make
 
 - [x] Is the style picker, and the family prep line behind it, in 1.0? (No: parked for 1.1.0, Jeremy 2026-11-22)
-- [x] Is the HUD redesign in 1.0?
+- [x] Is the HUD redesign in 1.0? (Yes on 2026-11-22, then shelved by Jeremy on 2026-11-23: the current HUD ships
+  in 1.0.0 as it is)
 - [x] Are spawner enemies in 1.0?
 - [x] One fork quest per trunk, or one per fork? (Per trunk, Jeremy 2026-11-22: six quests plus the two pointers, one objective per fork; see `quests/fork-quests.md`)
 - [x] Names for Sloth and Lust

@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v2.1.0 OMNI-QUEST] Extends the Omnipedia with a Questopedia entry.
+ * [v3.0.0 OMNI-QUEST] Extends the Omnipedia with a Questopedia entry.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -39,10 +39,14 @@
  *
  * @command progress-quest
  * @text Progress Quest
- * @desc Progresses a given quest through by completing its current objective.
+ * @desc Progresses a given quest by completing the objective of a given key.
  * @arg key
  * @type string
  * @desc The unique key for the quest to progress.
+ * @arg objectiveKey
+ * @type string
+ * @text Objective Key
+ * @desc The key of the objective to complete, unique within its quest.
  *
  * @command finalize-quest
  * @text Finalize Quest
@@ -348,10 +352,15 @@ var OmniObjective = class OmniObjective {
 		Armor: 2
 	};
 	/**
-	* The id of this objective. This is typically used to indicate order between objectives within a single quest.
-	* @type {number}
+	* The key naming this objective within its quest, like `ask-millie`. Events, scripts and tags name an objective by
+	* this key, so it is unique within its quest, made only of letters, digits, underscores, dots and dashes, and never
+	* one of the five state words (`inactive`, `active`, `completed`, `failed`, `missed`), since a tag naming a state
+	* word in that slot means the quest's own state.<br/>
+	* The key only names the objective. Where it sits in its quest's list of objectives is what orders it, so moving an
+	* objective in the list never changes what anything that names it points at.
+	* @type {string}
 	*/
-	id = -1;
+	key = String.empty;
 	/**
 	* The type of objective this is, defining how the fulfillment criteria is monitored.
 	* @type {number}
@@ -386,7 +395,7 @@ var OmniObjective = class OmniObjective {
 	isOptional = false;
 	/**
 	* Constructor.
-	* @param {number} id The id of this objective.
+	* @param {string} key The key naming this objective within its quest.
 	* @param {number} type The common classification of this objective.
 	* @param {string} description The contextural description of this objective.
 	* @param {OmniObjectiveLogs} logs The log information associated with the different states of this objective.
@@ -394,8 +403,8 @@ var OmniObjective = class OmniObjective {
 	* @param {boolean=} hiddenByDefault Whether or not this objective will be hidden upon activating the parent quest.
 	* @param {boolean=} isOptional Whether or not this objective is optional for its parent quest.
 	*/
-	constructor(id, type, description, logs, fulfillment, hiddenByDefault = true, isOptional = false) {
-		this.id = id;
+	constructor(key, type, description, logs, fulfillment, hiddenByDefault = true, isOptional = false) {
+		this.key = key;
 		this.type = type;
 		this.description = description;
 		this.logs = logs;
@@ -692,13 +701,35 @@ var OmniQuest = class OmniQuest {
 
 //#endregion
 //#region src/plugins/omni/ext/quest/__models/OmniConditional.js
+/**
+* A condition read from a quest conditional tag, gating an event page or a single choice behind the state of a quest,
+* or of one of its objectives named by its key.
+*/
 var OmniConditional = class {
+	/**
+	* The key of the quest this condition waits on.
+	* @type {string}
+	*/
 	questKey = String.empty;
-	objectiveId = null;
-	state = 0;
-	constructor(questKey, objectiveId = null, state = OmniQuest.States.Active) {
+	/**
+	* The key of the objective this condition waits on, or an empty string when it waits on the quest itself.
+	* @type {string}
+	*/
+	objectiveKey = String.empty;
+	/**
+	* The state the quest, or the named objective, has to be in for this condition to be met.
+	* @type {number}
+	*/
+	state = OmniQuest.States.Inactive;
+	/**
+	* Constructor.
+	* @param {string} questKey The key of the quest this condition waits on.
+	* @param {string} objectiveKey The key of the objective this condition waits on, or an empty string for the quest.
+	* @param {number} state The state the quest or the objective has to be in, one of {@link OmniQuest.States}.
+	*/
+	constructor(questKey, objectiveKey, state) {
 		this.questKey = questKey;
-		this.objectiveId = objectiveId;
+		this.objectiveKey = objectiveKey;
 		this.state = state;
 	}
 };
@@ -805,14 +836,14 @@ var QuestManager = class {
 	}
 	/**
 	* A script-friendly "if" conditional function that can be used in events to check if a particular objective on a
-	* particular quest can be executed. If no objective id is provided, the fallback will be used (immediate >> first).
+	* particular quest can be executed, which is to say the player is working on it right now.
 	* @param {string} questKey The key of the quest to check the objective of.
-	* @param {?number} objectiveId The objective id to interrogate.
+	* @param {string} objectiveKey The key of the objective to interrogate.
 	* @returns {boolean}
 	*/
-	static canDoObjective(questKey, objectiveId = null) {
+	static canDoObjective(questKey, objectiveKey) {
 		const quest = this.quest(questKey);
-		return quest.canExecuteObjectiveById(objectiveId);
+		return quest.canExecuteObjective(objectiveKey);
 	}
 	/**
 	* Checks if a quest is active.
@@ -843,24 +874,25 @@ var QuestManager = class {
 	}
 	/**
 	* A script-friendly "if" conditional function that can be used in events to check if a particular objective on a
-	* particular quest is already completed. If no objective id is provided, the fallback will be used
-	* (immediate >> first).
+	* particular quest is already completed.
 	* @param {string} questKey The key of the quest to check the objective of.
-	* @param {?number} objectiveId The objective id to interrogate.
+	* @param {string} objectiveKey The key of the objective to interrogate.
 	* @returns {boolean}
 	*/
-	static isObjectiveCompleted(questKey, objectiveId = null) {
+	static isObjectiveCompleted(questKey, objectiveKey) {
 		const quest = this.quest(questKey);
-		return quest.isObjectiveCompleted(objectiveId);
+		return quest.isObjectiveCompleted(objectiveKey);
 	}
 	/**
-	* Progresses the quest through its current objective and activates the next. If there is no "next" objective, then
-	* the quest will be completed instead.
-	* @param {string} questKey the key of the quest to progress.
+	* Progresses a quest by completing the objective named by the given key, wherever it sits in the quest's list. The
+	* quest then moves along on its own: to the first objective not yet done once nothing else is in progress, or to
+	* completion when none is left. An objective already done stays as it is, so progressing it twice is harmless.
+	* @param {string} questKey The key of the quest to progress.
+	* @param {string} objectiveKey The key of the objective to complete.
 	*/
-	static progressQuest(questKey) {
+	static progressQuest(questKey, objectiveKey) {
 		const quest = this.quest(questKey);
-		quest.progressObjectives();
+		quest.completeObjective(objectiveKey);
 	}
 	/**
 	* Gets all valid destination objectives currently available to be progressed.
@@ -935,7 +967,7 @@ var QuestManager = class {
 			const validObjectives = quest.objectives.filter((objective) => {
 				if (!objective.isValid(OmniObjective.Types.Quest)) return false;
 				if (objective.questCompletionData().length === 0) {
-					const objectiveRef = `quest of ${objective.questKey} has objective of id ${objective.id}`;
+					const objectiveRef = `quest of ${objective.questKey} has objective of key ${objective.key}`;
 					const problem = `set to "quest completion", but lacks 'fulfillmentQuestKeys'.`;
 					Diagnostics.warn("J-OMNI-Quests", `${objectiveRef} ${problem}`);
 					return false;
@@ -1112,23 +1144,25 @@ var TrackedOmniObjective = class {
 	}
 	/**
 	* Initialize an objective tracker for an quest.
-	* @param {number} id The id of this objective.
 	* @param {string} questKey The key of the quest that owns this objective.
+	* @param {string} key The key naming this objective within its quest.
 	* @param {OmniFulfillmentData} omniFulfillmentData The extraneous data on how this objective is to be fulfilled.
 	* @param {boolean} hidden Whether or not this objective is hidden.
 	* @param {boolean} optional Whether or not this objective is optional for its parent quest.
 	*/
-	constructor(questKey, id, omniFulfillmentData, hidden, optional) {
+	constructor(questKey, key, omniFulfillmentData, hidden, optional) {
 		/**
 		* The key of the quest that owns this objective. This is mostly used for metadata lookup.
 		* @type {string}
 		*/
 		this.questKey = questKey;
 		/**
-		* The id of this objective. This is typically used to indicate order between objectives within a single quest.
-		* @type {number}
+		* The key naming this objective within its quest, the same key its {@link OmniObjective} carries in the config.
+		* It is how everything finds this objective, its own metadata included, and it is what carries this objective's
+		* progress across a load. Its order among its siblings is its quest's to keep, not this objective's.
+		* @type {string}
 		*/
-		this.id = id;
+		this.key = key;
 		/**
 		* Whether or not this objective is currently hidden.
 		* @type {boolean}
@@ -1338,11 +1372,14 @@ var TrackedOmniObjective = class {
 		return J.OMNI.EXT.QUEST.Metadata.questsMap.get(this.questKey);
 	}
 	/**
-	* Gets the metadata for this objective.
+	* Gets the metadata for this objective, found in its quest's config by this objective's key.<br/>
+	* The key is the lookup rather than the position, because the position is only where the objective sits in the
+	* list, and the list is free to change around it.
 	* @returns {OmniObjective}
 	*/
 	objectiveMetadata() {
-		return this.parentQuestMetadata().objectives.at(this.id);
+		const { objectives } = this.parentQuestMetadata();
+		return objectives.find((objective) => objective.key === this.key);
 	}
 	/**
 	* Gets the description of this objective.
@@ -1614,7 +1651,7 @@ var TrackedOmniQuest = class {
 	* Initialize a tracker for a quest.
 	* @param {string} key The primary key of this quest.
 	* @param {string} categoryKey The category key of this quest.
-	* @param {TrackedOmniObjective[]} objectives The various objectives required to complete this quest.
+	* @param {TrackedOmniObjective[]} objectives The objectives of this quest, in the order its config lists them.
 	*/
 	constructor(key, categoryKey, objectives) {
 		/**
@@ -1628,11 +1665,12 @@ var TrackedOmniQuest = class {
 		*/
 		this.categoryKey = categoryKey;
 		/**
-		* The various objectives that can/must be fulfilled in order to complete the quest. These are sorted by id from
-		* lowest to highest, indicating sequence.
+		* The various objectives that can/must be fulfilled in order to complete the quest, in the order the quest's config
+		* lists them. That order is the sequence the quest resolves in: the next objective is always the first one from the
+		* top that has not started yet. Each objective's key only names it, so nothing here is sorted.
 		* @type {TrackedOmniObjective[]}
 		*/
-		this.objectives = objectives.sort((a, b) => a.id - b.id);
+		this.objectives = objectives;
 		this.initMembers();
 	}
 	/**
@@ -1732,39 +1770,47 @@ var TrackedOmniQuest = class {
 		return overview;
 	}
 	/**
-	* Check if the target objective by its id is completed already. This falls back to the immediate, or the first if no
-	* objective id was provided.
-	* @param {?number} objectiveId The objective id to check for completion.
-	* @returns {boolean}
+	* Gets the objective of this quest named by the given key.<br/>
+	* A key this quest has no objective for is a mistake in whatever named it, an event or a script or a tag, so it stops
+	* the game loudly rather than quietly answering as though the objective were simply not there yet.
+	* @param {string} objectiveKey The key of the objective to find.
+	* @returns {TrackedOmniObjective}
 	*/
-	isObjectiveCompleted(objectiveId = null) {
-		return this.isObjectiveInState(OmniObjective.States.Completed, objectiveId);
+	objectiveByKey(objectiveKey) {
+		const objective = this.objectives.find((trackedObjective) => trackedObjective.key === objectiveKey);
+		if (objective === undefined) {
+			Diagnostics.error("J-OMNI-Quests", `the quest ${this.key} has no objective with the key of ${objectiveKey}.`);
+			throw new Error(`Attempted to leverage a non-existent objective of the quest ${this.key}: ${objectiveKey}.`);
+		}
+		return objective;
 	}
 	/**
-	* Check if an objective is the specified state.
+	* Check if the objective named by the given key is completed already.
+	* @param {string} objectiveKey The key of the objective to check for completion.
+	* @returns {boolean}
+	*/
+	isObjectiveCompleted(objectiveKey) {
+		return this.isObjectiveInState(OmniObjective.States.Completed, objectiveKey);
+	}
+	/**
+	* Check if the objective named by the given key is in the specified state.
 	* @param {number} targetState The state from {@link OmniObjective.States} to check if the objective is in.
-	* @param {?number} objectiveId The objective id to check the state of; falls back to immediate >> first.
+	* @param {string} objectiveKey The key of the objective to check the state of.
 	* @returns {boolean} True if the objective is in the specified state, false otherwise.
 	*/
-	isObjectiveInState(targetState, objectiveId = null) {
-		const actualObjectiveId = this.getFallbackObjectiveId(objectiveId);
-		const objective = this.objectives.find((o) => o.id === actualObjectiveId);
-		if (objective) {
-			return objective.state === targetState;
-		}
-		return false;
+	isObjectiveInState(targetState, objectiveKey) {
+		const objective = this.objectiveByKey(objectiveKey);
+		return objective.state === targetState;
 	}
 	/**
-	* Determines whether or not an objective is able to be executed. This does not consider the state of the quest itself,
-	* only the objective. If no objective id is provided, then the fallback will be referred to.
-	* @param {?number} objectiveId The id of the objective to interrogate.
+	* Determines whether or not the objective named by the given key is able to be executed, which is to say the player
+	* is working on it right now. This does not consider the state of the quest itself, only the objective.
+	* @param {string} objectiveKey The key of the objective to interrogate.
 	* @returns {boolean}
 	*/
-	canExecuteObjectiveById(objectiveId = null) {
-		const actualObjectiveId = this.getFallbackObjectiveId(objectiveId);
-		const objective = this.objectives.find((o) => o.id === actualObjectiveId);
-		if (objective === undefined) return false;
-		return objective.state === OmniObjective.States.Active;
+	canExecuteObjective(objectiveKey) {
+		const objective = this.objectiveByKey(objectiveKey);
+		return objective.isActive();
 	}
 	/**
 	* A "known" quest is one that is no longer undiscovered/inactive. This includes completed/failed/missed quests.
@@ -1832,18 +1878,17 @@ var TrackedOmniQuest = class {
 		return this.state === targetState;
 	}
 	/**
-	* Unlocks this quest and actives the target objective. If no objectiveId is provided, then the first objective will be
-	* made {@link OmniObjective.States.Active}.
-	* @param {?number} objectiveId The id of the objective to initialize as active; defaults to the immediate or first.
+	* Unlocks this quest by opening the first objective in its list that has not been done yet, the same walk the quest
+	* takes whenever the objective in progress is finished. An objective already done before the quest was unlocked stays
+	* done, and the walk passes over it rather than opening it again.
 	*/
-	unlock(objectiveId = null) {
+	unlock() {
 		if (!this.canBeUnlocked()) {
 			const attempt = `attempted to unlock quest with key ${this.key}`;
 			Diagnostics.warn("J-OMNI-Quests", `${attempt}, but it cannot be unlocked from state ${this.state}.`);
 			return;
 		}
-		this.flagObjectiveAsActive(objectiveId);
-		this.refreshState();
+		this._fastForwardToNextObjective();
 	}
 	/**
 	* Resets this quest back to being completely unknown.<br/>
@@ -1862,25 +1907,31 @@ var TrackedOmniQuest = class {
 		return true;
 	}
 	/**
-	* Automatically progress the current objective to complete and active the next objective in the list. If no objectives
-	* are active, then the next objective in the sequence will be activated. If there are no other objectives to activate,
-	* then the quest will be completed.
-	*
-	* If multiple objectives are active, this function will not work- multiple active objectives must be handled manually
-	* and individually.
-	*
-	* Normally, this is triggered as a result of programmatic detection of an objective being achieved, but can also be a
-	* manual action if desiring to move a quest along.
+	* Completes the objective named by the given key, then moves the quest along. This is the one way an objective gets
+	* completed: the plugin command, scripts, and the slay, fetch, destination and quest-completion checks all come
+	* through here, so they all agree on what completing a step does.
+	* <pre>
+	* 1. An objective already done (completed, failed or missed) stays as it is, and nothing else happens.
+	* 2. Otherwise the objective is completed, wherever it sits in the list.
+	* 3. If another objective is still in progress, the quest stays on that one and nothing new opens.
+	* 4. If the quest was still locked, it unlocks, which opens the first objective not yet done.
+	* 5. Otherwise the quest walks on to the first objective not yet done, or completes if none is left.
+	* </pre>
+	* Completing an objective twice is therefore harmless, which is what lets an event complete its step without first
+	* asking whether it already has.
+	* @param {string} objectiveKey The key of the objective to complete.
 	*/
-	progressObjectives() {
-		const activeObjectives = this.activeObjectives();
-		if (activeObjectives.length > 1) {
-			Diagnostics.warn("J-OMNI-Quests", "multiple quest objectives are currently active and must be finalized manually by id.");
+	completeObjective(objectiveKey) {
+		const objective = this.objectiveByKey(objectiveKey);
+		if (objective.isFinalized()) return;
+		objective.setState(OmniObjective.States.Completed);
+		if (this.activeObjectives().length > 0) {
+			this.refreshState();
 			return;
 		}
-		if (activeObjectives.length === 1) {
-			const objectiveId = activeObjectives.at(0).id;
-			this.flagObjectiveAsCompleted(objectiveId);
+		if (this.canBeUnlocked()) {
+			this.unlock();
+			return;
 		}
 		this._fastForwardToNextObjective();
 	}
@@ -1896,10 +1947,10 @@ var TrackedOmniQuest = class {
 			const nextObjective = this.objectives.find((objective) => objective.state === OmniObjective.States.Inactive);
 			if (nextObjective) {
 				if (nextObjective.isFulfilled()) {
-					this.flagObjectiveAsCompleted(nextObjective.id);
+					this._changeObjectiveState(nextObjective, OmniObjective.States.Completed);
 					needsNextObjective = true;
 				} else {
-					this.flagObjectiveAsActive(nextObjective.id);
+					this._changeObjectiveState(nextObjective, OmniObjective.States.Active);
 					needsNextObjective = false;
 				}
 			} else {
@@ -1925,55 +1976,25 @@ var TrackedOmniQuest = class {
 		return this.activeObjectives().at(0);
 	}
 	/**
-	* Flags the given objective by its id as {@link OmniObjective.States.Active}. If no objectiveId is provided, then the
-	* immediate objective will be flagged instead (that being the lowest-id active objective, if any), or the very first
-	* objective will be flagged.
-	* @param {?number} objectiveId The id of the objective to flag as missed; defaults to the immediate or first.
+	* Flags the objective named by the given key as {@link OmniObjective.States.Missed}, and refreshes the quest's state
+	* to match. Nothing moves along: missing an objective opens no other one.
+	* @param {string} objectiveKey The key of the objective to flag as missed.
 	*/
-	flagObjectiveAsActive(objectiveId = null) {
-		this.changeTargetObjectiveState(objectiveId, OmniObjective.States.Active);
+	flagObjectiveAsMissed(objectiveKey) {
+		const objective = this.objectiveByKey(objectiveKey);
+		this._changeObjectiveState(objective, OmniObjective.States.Missed);
 	}
 	/**
-	* Completes the objective matching the objectiveId.
-	* @param {?number} objectiveId The id of the objective to complete.
-	*/
-	flagObjectiveAsCompleted(objectiveId = null) {
-		this.changeTargetObjectiveState(objectiveId, OmniObjective.States.Completed);
-	}
-	/**
-	* Flags the given objective by its id as {@link OmniObjective.States.Missed}. If no objectiveId is provided, then the
-	* immediate objective will be flagged instead (that being the lowest-id active objective, if any), or the very first
-	* objective will be flagged.
-	* @param {?number} objectiveId The id of the objective to flag as missed; defaults to the immediate or first.
-	*/
-	flagObjectiveAsMissed(objectiveId = null) {
-		this.changeTargetObjectiveState(objectiveId, OmniObjective.States.Missed);
-	}
-	/**
-	* Change the target objective by its id to a new state.
-	* @param {number} objectiveId The objective id driving this step.
+	* Changes one of this quest's objectives to a new state and refreshes the quest's state to match. This is the raw
+	* change, with none of the moving along that {@link #completeObjective} does, which is why only this quest's own
+	* walk and its manual flags use it.
+	* @param {TrackedOmniObjective} objective The objective of this quest to change.
 	* @param {number} newState The new {@link OmniObjective.States} to change the objective to.
 	*/
-	changeTargetObjectiveState(objectiveId, newState) {
-		const actualObjectiveId = this.getFallbackObjectiveId(objectiveId);
-		const objective = this.objectives.find((o) => o.id === actualObjectiveId);
-		if (objective && objective.state !== newState) {
-			objective.setState(newState);
-			this.refreshState();
-		}
-	}
-	/**
-	* Captures an objectiveId provided (if provided) and provides fallback options if there was no provided id. If there
-	* is no id provided, then the immediate objective's id will be provided. If there is no immediate objective, then the
-	* quest's first objective will be provided.
-	* @param {?number} objectiveId The objective id to provide fallback options for.
-	* @returns {number}
-	*/
-	getFallbackObjectiveId(objectiveId = null) {
-		if (objectiveId !== null) return objectiveId;
-		const immediate = this.immediateObjective() ?? null;
-		if (immediate !== null) return immediate.id;
-		return 0;
+	_changeObjectiveState(objective, newState) {
+		if (objective.state === newState) return;
+		objective.setState(newState);
+		this.refreshState();
 	}
 	/**
 	* Flags this quest as missed, which automatically miss all active and inactive objectives and miss the quest.
@@ -2021,8 +2042,7 @@ var TrackedOmniQuest = class {
 		activeQuestCompletionObjectives.forEach((objective) => {
 			if (!objective.hasCompletedAllQuests()) return;
 			const questToProgress = QuestManager.quest(objective.questKey);
-			questToProgress.flagObjectiveAsCompleted(objective.id);
-			questToProgress.progressObjectives();
+			questToProgress.completeObjective(objective.key);
 		}, this);
 	}
 	/**
@@ -2307,7 +2327,7 @@ J.OMNI.EXT.QUEST = {};
 /**
 * The metadata associated with this plugin.
 */
-J.OMNI.EXT.QUEST.Metadata = new J_QUEST_PluginMetadata("J-OMNI-Quests", "2.1.0");
+J.OMNI.EXT.QUEST.Metadata = new J_QUEST_PluginMetadata("J-OMNI-Quests", "3.0.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -2327,12 +2347,140 @@ J.OMNI.EXT.QUEST.Aliased.Window_JabsRemapActions = new Map();
 * All regular expressions used by this plugin.
 */
 J.OMNI.EXT.QUEST.RegExp = {};
-J.OMNI.EXT.QUEST.RegExp.EventQuest = /<pageQuestCondition:[ ]?(\[[\w.-]+])>/i;
-J.OMNI.EXT.QUEST.RegExp.EventQuestObjective = /<pageQuestCondition:[ ]?(\[([\w.-]+),[ ]?\d+])>/i;
-J.OMNI.EXT.QUEST.RegExp.EventQuestObjectiveForState = /<pageQuestCondition:[ ]?(\[([\w.-]+),[ ]?(-?\d+),[ ]?(inactive|active|completed|failed|missed)])>/i;
-J.OMNI.EXT.QUEST.RegExp.ChoiceQuest = /<choiceQuestCondition:[ ]?(\[[\w.-]+])>/i;
-J.OMNI.EXT.QUEST.RegExp.ChoiceQuestObjective = /<choiceQuestCondition:[ ]?(\[([\w.-]+),[ ]?\d+])>/i;
-J.OMNI.EXT.QUEST.RegExp.ChoiceQuestObjectiveForState = /<choiceQuestCondition:[ ]?(\[([\w.-]+),[ ]?(-?\d+),[ ]?(inactive|active|completed|failed|missed)])>/i;
+/**
+* Gates an event page behind a quest being active.
+*
+* <pre>
+* Structure:
+*  <pageQuestCondition:[QUEST_KEY]>
+*
+* Example:
+*  <pageQuestCondition:[main-004]>
+*
+* Translation:
+*  This page is valid while the quest "main-004" is active.
+* </pre>
+* @type {RegExp}
+*/
+J.OMNI.EXT.QUEST.RegExp.EventQuest = /<pageQuestCondition: ?\[([\w.-]+)]>/i;
+/**
+* Gates an event page behind a quest being in a given state.<br/>
+* A state word in the second slot always means the quest's own state, never an objective: no objective key may be one
+* of the five state words, and the tag parser tries this shape before {@link EventQuestObjective}, which would match
+* a state word as well.
+*
+* <pre>
+* Structure:
+*  <pageQuestCondition:[QUEST_KEY, STATE]>
+*
+* Example:
+*  <pageQuestCondition:[main-004, completed]>
+*
+* Translation:
+*  This page is valid while the quest "main-004" is completed.
+* </pre>
+* @type {RegExp}
+*/
+J.OMNI.EXT.QUEST.RegExp.EventQuestState = /<pageQuestCondition: ?\[([\w.-]+), ?(inactive|active|completed|failed|missed)]>/i;
+/**
+* Gates an event page behind one of a quest's objectives being active, the objective named by its key.
+*
+* <pre>
+* Structure:
+*  <pageQuestCondition:[QUEST_KEY, OBJECTIVE_KEY]>
+*
+* Example:
+*  <pageQuestCondition:[main-004, ask-millie]>
+*
+* Translation:
+*  This page is valid while the objective "ask-millie" of the quest "main-004" is active.
+* </pre>
+* @type {RegExp}
+*/
+J.OMNI.EXT.QUEST.RegExp.EventQuestObjective = /<pageQuestCondition: ?\[([\w.-]+), ?([\w.-]+)]>/i;
+/**
+* Gates an event page behind one of a quest's objectives being in a given state, the objective named by its key.
+*
+* <pre>
+* Structure:
+*  <pageQuestCondition:[QUEST_KEY, OBJECTIVE_KEY, STATE]>
+*
+* Example:
+*  <pageQuestCondition:[main-004, ask-millie, completed]>
+*
+* Translation:
+*  This page is valid while the objective "ask-millie" of the quest "main-004" is completed.
+* </pre>
+* @type {RegExp}
+*/
+J.OMNI.EXT.QUEST.RegExp.EventQuestObjectiveForState = /<pageQuestCondition: ?\[([\w.-]+), ?([\w.-]+), ?(inactive|active|completed|failed|missed)]>/i;
+/**
+* Gates a single "Show Choices" branch behind a quest being active.
+*
+* <pre>
+* Structure:
+*  <choiceQuestCondition:[QUEST_KEY]>
+*
+* Example:
+*  <choiceQuestCondition:[main-004]>
+*
+* Translation:
+*  This choice is shown while the quest "main-004" is active.
+* </pre>
+* @type {RegExp}
+*/
+J.OMNI.EXT.QUEST.RegExp.ChoiceQuest = /<choiceQuestCondition: ?\[([\w.-]+)]>/i;
+/**
+* Gates a single "Show Choices" branch behind a quest being in a given state.<br/>
+* As with {@link EventQuestState}, a state word in the second slot always means the quest's own state, and the tag
+* parser tries this shape before {@link ChoiceQuestObjective}.
+*
+* <pre>
+* Structure:
+*  <choiceQuestCondition:[QUEST_KEY, STATE]>
+*
+* Example:
+*  <choiceQuestCondition:[main-004, completed]>
+*
+* Translation:
+*  This choice is shown while the quest "main-004" is completed.
+* </pre>
+* @type {RegExp}
+*/
+J.OMNI.EXT.QUEST.RegExp.ChoiceQuestState = /<choiceQuestCondition: ?\[([\w.-]+), ?(inactive|active|completed|failed|missed)]>/i;
+/**
+* Gates a single "Show Choices" branch behind one of a quest's objectives being active, the objective named by its key.
+*
+* <pre>
+* Structure:
+*  <choiceQuestCondition:[QUEST_KEY, OBJECTIVE_KEY]>
+*
+* Example:
+*  <choiceQuestCondition:[main-004, ask-millie]>
+*
+* Translation:
+*  This choice is shown while the objective "ask-millie" of the quest "main-004" is active.
+* </pre>
+* @type {RegExp}
+*/
+J.OMNI.EXT.QUEST.RegExp.ChoiceQuestObjective = /<choiceQuestCondition: ?\[([\w.-]+), ?([\w.-]+)]>/i;
+/**
+* Gates a single "Show Choices" branch behind one of a quest's objectives being in a given state, the objective named
+* by its key.
+*
+* <pre>
+* Structure:
+*  <choiceQuestCondition:[QUEST_KEY, OBJECTIVE_KEY, STATE]>
+*
+* Example:
+*  <choiceQuestCondition:[main-004, ask-millie, completed]>
+*
+* Translation:
+*  This choice is shown while the objective "ask-millie" of the quest "main-004" is completed.
+* </pre>
+* @type {RegExp}
+*/
+J.OMNI.EXT.QUEST.RegExp.ChoiceQuestObjectiveForState = /<choiceQuestCondition: ?\[([\w.-]+), ?([\w.-]+), ?(inactive|active|completed|failed|missed)]>/i;
 
 //#endregion
 //#region src/plugins/omni/ext/quest/managers/DataManager.js
@@ -2859,7 +3007,7 @@ var Window_QuestopediaObjectives = class extends Window_Command {
 	*/
 	buildCommand(questObjective) {
 		const description = this.modFontSizeForText(-4, questObjective.description());
-		return new WindowCommandBuilder(description).setSymbol(questObjective.id).setExtensionData(questObjective).setIconIndex(questObjective.iconIndexByState()).addTextLine(questObjective.fulfillmentText()).addTextLine(questObjective.log()).build();
+		return new WindowCommandBuilder(description).setSymbol(questObjective.key).setExtensionData(questObjective).setIconIndex(questObjective.iconIndexByState()).addTextLine(questObjective.fulfillmentText()).addTextLine(questObjective.log()).build();
 	}
 	/**
 	* Builds the single row shown when the quest has no objectives the player knows about.
@@ -3349,7 +3497,7 @@ Game_Party.prototype.populateQuestopediaTrackings = function() {
 * @returns {TrackedOmniQuest}
 */
 Game_Party.prototype.toTrackedOmniQuest = function(omniquest) {
-	const objectivesMapper = (omniObjective) => new TrackedOmniObjective(omniquest.key, omniObjective.id, omniObjective.fulfillment, omniObjective.hiddenByDefault, omniObjective.isOptional);
+	const objectivesMapper = (omniObjective) => new TrackedOmniObjective(omniquest.key, omniObjective.key, omniObjective.fulfillment, omniObjective.hiddenByDefault, omniObjective.isOptional);
 	const trackedObjectives = omniquest.objectives.map(objectivesMapper, this);
 	return new TrackedOmniQuest(omniquest.key, omniquest.categoryKey, trackedObjectives);
 };
@@ -3365,23 +3513,34 @@ Game_Party.prototype.updateTrackedOmniQuestsFromConfig = function() {
 		const newTracking = this.toTrackedOmniQuest(omniquest);
 		if (foundTracking) {
 			foundTracking.categoryKey = omniquest.categoryKey;
-			if (omniquest.objectives.length > foundTracking.objectives.length) {
-				const objectivesToAdd = newTracking.objectives.slice(foundTracking.objectives.length);
-				foundTracking.objectives.splice(foundTracking.objectives.length, 0, ...objectivesToAdd);
-			}
-			foundTracking.objectives.forEach((objective, index) => {
-				if (!omniquest.objectives.at(index)) return;
-				const sourceObjective = omniquest.objectives.at(index);
-				objective.populateFulfillmentData(sourceObjective.fulfillment);
-				const newObjective = newTracking.objectives.at(index);
-				objective.hidden = newObjective.hidden;
-				objective.optional = newObjective.optional;
-			});
+			foundTracking.objectives = this.reconcileTrackedObjectives(foundTracking.objectives, newTracking.objectives);
 		} else {
 			trackings.push(newTracking);
 		}
 	});
 	trackings.sort((a, b) => a.key.localeCompare(b.key));
+};
+/**
+* Rebuilds a quest's tracked objectives to match its config, joining the saved objectives to the config's by key.<br/>
+* The result follows the config's order, so an objective moved in the config moves here too. A saved objective whose
+* key the config still has comes back as the very same instance, keeping its state and whatever it has counted so far,
+* with what the config decides about it refreshed: what it is after, whether it is hidden, and whether it is optional.
+* An objective new to the config arrives fresh and inactive, and a saved objective whose key the config no longer has
+* is left behind.
+* @param {TrackedOmniObjective[]} savedObjectives The objectives of the quest as they were saved.
+* @param {TrackedOmniObjective[]} freshObjectives The objectives of the quest freshly built from its config.
+* @returns {TrackedOmniObjective[]}
+*/
+Game_Party.prototype.reconcileTrackedObjectives = function(savedObjectives, freshObjectives) {
+	return freshObjectives.map((freshObjective) => {
+		const savedObjective = savedObjectives.find((objective) => objective.key === freshObjective.key);
+		if (savedObjective === undefined) return freshObjective;
+		const { fulfillment } = freshObjective.objectiveMetadata();
+		savedObjective.populateFulfillmentData(fulfillment);
+		savedObjective.hidden = freshObjective.hidden;
+		savedObjective.optional = freshObjective.optional;
+		return savedObjective;
+	});
 };
 /**
 * Gets all questopedia entries.
@@ -3504,8 +3663,7 @@ Game_Party.prototype.processItemCheck = function(item) {
 		objective.synchronizeFetchTargetItemQuantity();
 		if (objective.hasFetchedEnoughItems()) {
 			const questToProgress = QuestManager.quest(objective.questKey);
-			questToProgress.flagObjectiveAsCompleted(objective.id);
-			questToProgress.progressObjectives();
+			questToProgress.completeObjective(objective.key);
 		}
 	});
 };
@@ -3553,8 +3711,7 @@ Game_Enemy.prototype.processSlayQuestsCheck = function() {
 		objective.incrementSlayTargetEnemyAmount();
 		if (!objective.hasSlainEnoughEnemies()) return;
 		const questToProgress = QuestManager.quest(objective.questKey);
-		questToProgress.flagObjectiveAsCompleted(objective.id);
-		questToProgress.progressObjectives();
+		questToProgress.completeObjective(objective.key);
 	});
 };
 
@@ -3587,43 +3744,40 @@ Game_Event.toQuestConditionals = function(commentCommandList) {
 	return questCommentCommands.map(Game_Event.toQuestConditional, this);
 };
 /**
-* Converts a known comment event command into a conditional for quest control.
+* Converts a known comment event command into a conditional for quest control, from either an event page's tag or a
+* choice's tag.<br/>
+* The shapes are tried from the most specific down, and the quest-state shape before the objective shape: both carry
+* a single word in the second slot, and a state word there always means the quest's own state, never an objective.
+* Each conditional is built from the captures of the shape that matched, so a key is always read as written.
 * @param {RPG_EventListCommand} commentCommand The comment command to parse into a conditional.
 * @returns {OmniConditional}
 */
 Game_Event.toQuestConditional = function(commentCommand) {
 	const [comment] = commentCommand.parameters;
-	let result = null;
-	switch (true) {
-		case J.OMNI.EXT.QUEST.RegExp.EventQuest.test(comment):
-			result = J.OMNI.EXT.QUEST.RegExp.EventQuest.exec(comment);
-			break;
-		case J.OMNI.EXT.QUEST.RegExp.EventQuestObjective.test(comment):
-			result = J.OMNI.EXT.QUEST.RegExp.EventQuestObjective.exec(comment);
-			break;
-		case J.OMNI.EXT.QUEST.RegExp.EventQuestObjectiveForState.test(comment):
-			result = J.OMNI.EXT.QUEST.RegExp.EventQuestObjectiveForState.exec(comment);
-			break;
-		case J.OMNI.EXT.QUEST.RegExp.ChoiceQuest.test(comment):
-			result = J.OMNI.EXT.QUEST.RegExp.ChoiceQuest.exec(comment);
-			break;
-		case J.OMNI.EXT.QUEST.RegExp.ChoiceQuestObjective.test(comment):
-			result = J.OMNI.EXT.QUEST.RegExp.ChoiceQuestObjective.exec(comment);
-			break;
-		case J.OMNI.EXT.QUEST.RegExp.ChoiceQuestObjectiveForState.test(comment):
-			result = J.OMNI.EXT.QUEST.RegExp.ChoiceQuestObjectiveForState.exec(comment);
-			break;
+	const { EventQuest, EventQuestState, EventQuestObjective, EventQuestObjectiveForState, ChoiceQuest, ChoiceQuestState, ChoiceQuestObjective, ChoiceQuestObjectiveForState } = J.OMNI.EXT.QUEST.RegExp;
+	const objectiveForState = EventQuestObjectiveForState.exec(comment) ?? ChoiceQuestObjectiveForState.exec(comment);
+	if (objectiveForState !== null) {
+		const [, questKey, objectiveKey, state] = objectiveForState;
+		const targetState = OmniQuest.FromStringToStateId(state);
+		return new OmniConditional(questKey, objectiveKey, targetState);
 	}
-	const [, val] = result;
-	const parsedVal = JsonMapper.parseObject(val);
-	switch (parsedVal.length) {
-		case 1: return new OmniConditional(parsedVal.at(0), null, OmniQuest.States.Active);
-		case 2: return new OmniConditional(parsedVal.at(0), parsedVal.at(1), OmniQuest.States.Active);
-		case 3:
-			const targetQuestState = OmniQuest.FromStringToStateId(parsedVal.at(2));
-			return new OmniConditional(parsedVal.at(0), parsedVal.at(1), targetQuestState);
-		default: throw new Error(`unknown parsedVal length in quest event tag: ${comment}`);
+	const questForState = EventQuestState.exec(comment) ?? ChoiceQuestState.exec(comment);
+	if (questForState !== null) {
+		const [, questKey, state] = questForState;
+		const targetState = OmniQuest.FromStringToStateId(state);
+		return new OmniConditional(questKey, String.empty, targetState);
 	}
+	const objective = EventQuestObjective.exec(comment) ?? ChoiceQuestObjective.exec(comment);
+	if (objective !== null) {
+		const [, questKey, objectiveKey] = objective;
+		return new OmniConditional(questKey, objectiveKey, OmniQuest.States.Active);
+	}
+	const quest = EventQuest.exec(comment) ?? ChoiceQuest.exec(comment);
+	if (quest !== null) {
+		const [, questKey] = quest;
+		return new OmniConditional(questKey, String.empty, OmniQuest.States.Active);
+	}
+	throw new Error(`unknown quest conditional tag: ${comment}`);
 };
 /**
 * A filter function for only including comment event commands relevant to quests.
@@ -3633,9 +3787,10 @@ Game_Event.toQuestConditional = function(commentCommand) {
 Game_Event.filterCommentCommandsByEventQuestConditional = function(command) {
 	const [comment] = command.parameters;
 	if (!comment) return false;
-	const { EventQuest, EventQuestObjective, EventQuestObjectiveForState } = J.OMNI.EXT.QUEST.RegExp;
+	const { EventQuest, EventQuestState, EventQuestObjective, EventQuestObjectiveForState } = J.OMNI.EXT.QUEST.RegExp;
 	return [
 		EventQuest,
+		EventQuestState,
 		EventQuestObjective,
 		EventQuestObjectiveForState
 	].some((regex) => regex.test(comment));
@@ -3648,9 +3803,10 @@ Game_Event.filterCommentCommandsByEventQuestConditional = function(command) {
 Game_Event.filterCommentCommandsByChoiceQuestConditional = function(command) {
 	const [comment] = command.parameters;
 	if (!comment) return false;
-	const { ChoiceQuest, ChoiceQuestObjective, ChoiceQuestObjectiveForState } = J.OMNI.EXT.QUEST.RegExp;
+	const { ChoiceQuest, ChoiceQuestState, ChoiceQuestObjective, ChoiceQuestObjectiveForState } = J.OMNI.EXT.QUEST.RegExp;
 	return [
 		ChoiceQuest,
+		ChoiceQuestState,
 		ChoiceQuestObjective,
 		ChoiceQuestObjectiveForState
 	].some((regex) => regex.test(comment));
@@ -3662,11 +3818,10 @@ Game_Event.filterCommentCommandsByChoiceQuestConditional = function(command) {
 */
 Game_Event.questConditionalMet = function(questConditional) {
 	const quest = QuestManager.quest(questConditional.questKey);
-	if (questConditional.objectiveId !== null && questConditional.objectiveId >= 0) {
-		return quest.isObjectiveInState(questConditional.state, questConditional.objectiveId);
-	} else {
-		return quest.state === questConditional.state;
+	if (questConditional.objectiveKey !== String.empty) {
+		return quest.isObjectiveInState(questConditional.state, questConditional.objectiveKey);
 	}
+	return quest.state === questConditional.state;
 };
 
 //#endregion
@@ -3763,8 +3918,7 @@ Game_Map.prototype.evaluateDestinationObjectives = function() {
 		const [, coordinateRange] = objective.destinationData();
 		if (objective.isPlayerWithinDestinationRange(coordinateRange)) {
 			const questToProgress = QuestManager.quest(objective.questKey);
-			questToProgress.flagObjectiveAsCompleted(objective.id);
-			questToProgress.progressObjectives();
+			questToProgress.completeObjective(objective.key);
 		}
 	});
 };
@@ -3898,11 +4052,11 @@ PluginManager.registerCommand(J.OMNI.EXT.QUEST.Metadata.name, "unlock-quests", (
 	questKeys.forEach((questKey) => QuestManager.unlockQuestByKey(questKey));
 });
 /**
-* Plugin command for progressing a quest of a given key.
+* Plugin command for progressing a quest of a given key, by completing the objective of a given key.
 */
 PluginManager.registerCommand(J.OMNI.EXT.QUEST.Metadata.name, "progress-quest", (args) => {
-	const { key } = args;
-	QuestManager.progressQuest(key);
+	const { key, objectiveKey } = args;
+	QuestManager.progressQuest(key, objectiveKey);
 });
 /**
 * Plugin command for finalizing a quest of a given key with the specified state .

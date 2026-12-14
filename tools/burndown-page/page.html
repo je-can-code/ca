@@ -157,7 +157,7 @@
 
     <section class="bd-card" id="areas">
       <h2 class="bd-h">New areas</h2>
-      <p class="bd-note">Populated means a real population is placed, more than a lone T5 or a roster stamp. Polished means a tile changed since the draft.</p>
+      <p class="bd-note">Populated means a real population is placed, more than a lone T5 or a roster stamp. Polished means Jeremy has called the map done.</p>
       <div class="bd-scroll">
         <table class="bd-table" id="areas-table">
           <thead>
@@ -181,9 +181,6 @@
       </ul>
       <h2 class="bd-h">Off the line</h2>
       <p class="bd-note">None of this counts toward content complete.</p>
-      <ul class="bd-off">
-        <li>Tile polish: <b data-draw="polished">—</b> of <b data-draw="polishMaps">—</b> new maps have some so far.</li>
-      </ul>
       <ul class="bd-off" id="after-line" data-draw="afterLine"></ul>
     </section>
   </div>
@@ -410,16 +407,6 @@
     },
   });
 
-  dash.calc('polish', {
-    title: 'Polish so far',
-    description: 'New maps, and how many have any tile changed since their draft.',
-    inputs: ['areas'],
-    fn: (areas) => [{
-      maps: areas.reduce((sum, row) => sum + Number(row.maps), 0),
-      polished: areas.reduce((sum, row) => sum + Number(row.polished), 0),
-    }],
-  });
-
   //endregion calculations
 
   //region headline figures
@@ -442,8 +429,6 @@
   figure('recipes', () => firstRow('supply')?.recipes);
   figure('gettable', () => firstRow('supply')?.gettable);
   figure('gear', () => firstRow('supply')?.gear);
-  figure('polished', () => firstRow('polish')?.polished);
-  figure('polishMaps', () => firstRow('polish')?.maps);
   figure('target', () => {
     const row = firstRow('pace');
     return row ? shortDate(row.target) : null;

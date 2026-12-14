@@ -1,5 +1,22 @@
 # Map: The Windward Tunnels
 
+## CUT 2026-12-05 `SHIPPED`
+
+Jeremy cut the tunnels ("NUKE EM FROM ORBIT"): with Bera's bearcat den giving the Deluge Valley its purpose, the long
+cave road had none left. The fourteen tunnel maps (`Map479`-`Map492`) are deleted, along with their doors, their
+burndown lines and their generator (`tools/mapgen/dungeons/tunnels.js`). Overmined Corner's north wall and `Map302`'s
+west wall are restored tile for tile from before the cut (`c14b3686`), and Overmined Corner's lamp (event 13) hangs at
+(14,1) again. Nothing else lived only here: every species and node in the tunnels has homes elsewhere, and no quest
+pointed in.
+
+The valley's three access caves (`Map325`-`Map327`) stay, and so do their doors from the valley, but Bera's den is not
+behind them: it stands at the top of the canyon road that runs north out of Northeastern Valley (`Map234`), drafted
+on 2026-12-06; see [the den](den.md) and [the innkeeper](../quests/NE-raevula/innkeeper.md). The caves themselves, in
+Jeremy's words the same evening: "The three caves can just be 2-3 maps each perhaps- drain holes." Everything below
+this section is the record of what the tunnels were.
+
+---
+
 > Written during the conversation of 2026-10-25, not after it. Status tags follow
 > [`story-canon.md`](../story-canon.md): `SHIPPED` is in the data now, `LOCKED` is decided and unbuilt,
 > `PROPOSED` is floated, `OPEN` is undecided. Decisions are Jeremy's unless the tag says `PROPOSED`.

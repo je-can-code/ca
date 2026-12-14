@@ -35,11 +35,20 @@ prices. The chain runs the OLD Chef Adventure pilgrimage route (mines → graves
 The tone starts pure comedy (weird merchant logistics) and quietly walks downhill into the truth, then returns to
 comedy that hits different on the way back up.
 
-### 0) Unlock Quest: `main-003`
-Available when the player returns to town after defeating the Gluttonwolf Mayor — which is when the first restock
-announcement ("thanks to CERTAIN SOMEONES, I've had to update my stock") actually lands. Jerald asks the obvious
-question (where does the stock come from when everything outside the walls wants to eat everyone?), Gilbert
-deflects with a sales pitch, and the chain unlocks.
+**His lanterns** (the [light accessories](../../crafting/light-accessories.md), `Map020` event 31, under "Shop for
+pre-crafted stuff."):
+- **On sale now:** the Lame Lantern is on all three of his stock pages at 3,000, and the Reinforced Lantern joins
+  his two updated pages at 7,500.
+- **Waiting:** the Grand and Regulation Lanterns, for stock pages that don't exist yet. Gilbert gets new goods every
+  chapter: each restock is a new page, switched on by a story event and announced by an increasingly annoyed shout
+  (Jeremy, 2026-12-09). Only the first two restocks are built so far. To help pick each lantern's chapter: a Grand
+  Lantern's Blaze in a Jar drops from level 35, and a Regulation Lantern's Star in a Jar from level 75.
+
+### 0) Unlock Quest: none (open from the start)
+He is always there, so the chain is too (Jeremy, 2026-12-04: a quest opens when its giver exists, unless it is
+built on an event that has to have happened). Jerald asks the obvious question (where does the stock come from when
+everything outside the walls wants to eat everyone?), Gilbert deflects with a sales pitch, and the chain unlocks.
+The opener can't lean on the mayor being dead or on a restock having happened yet.
 
 ### 1) Cart Trouble: `gilbert-001`
 Gilbert's incoming shipment is "delayed." The delay is that it is inside the Pearlsalt Mines, because — as the

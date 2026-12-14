@@ -28,9 +28,11 @@ Vanderslop who deems him a worthless peasant who should obey him on lineage alon
 Vanderslop perceives Peter as a rival/inferior, and as a result, with every quest completed his rantings and ravings
 towards Peter will escalate further and further. 
 
-### 0) Unlock Quest: `main-003`
-Upon Jerald and Rupert's return after slaying Wyatt in the Forest of Dreams, the protagonists hear the two arguing
-especially loudly; Vanderslop is fed up with Peter's insolence and so the quest chain is unlocked.
+### 0) Unlock Quest: none (open from the start)
+The two argue outside the inn from the day the duo arrive; Vanderslop is fed up with Peter's insolence and so the
+quest chain is unlocked. The tributes never need Wyatt dead. The back half (4a onward) still waits on his estate,
+through Frederick's chain. (Jeremy, 2026-12-04: a quest opens when its giver exists, unless it is built on an event
+that has to have happened.)
 
 ### 1a) Tribute: `richpoor-001`
 Vanderslop is absolutely livid with Peter's ignorance of his wealth. As a result, he demands tribute in the form of
@@ -162,8 +164,8 @@ Objectives:
 
 ## Fork quests
 
-Peter gives Jerald's "Quicksilver" fork quest: Just Enough (a Bandit runs off with his pouch), Try-Hard (an old
-suit of armor that hits back) and Contemptuous (Vanderslop's hired Bandits). Approved as a draft 2026-11-06, not in
-`config.quest.json` yet. Contemptuous needs Vanderslop rich and outside the inn, which `richpoor-007` ends. The
-scenes live in [fork quests](../fork-quests.md).
+Peter gives Jerald's "Quicksilver" fork quest: Just Enough (an Outlaw runs off with his pouch), Try-Hard (an old
+suit of armor that hits back) and Contemptuous (Vanderslop's hired sumo wrestlers). Approved as a draft 2026-11-06,
+not in `config.quest.json` yet. Contemptuous needs Vanderslop rich and outside the inn, which `richpoor-007` ends.
+The scenes live in [fork quests](../fork-quests.md).
 - HIRE: Peter and/or Vanderslop (dialogue; availability per the Fork's outcome)

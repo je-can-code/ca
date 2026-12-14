@@ -240,7 +240,6 @@ unbuilt.
 | **Seashell Shores** | 80-95 | `*Palm Tree`, `*Coral Growth`, `*Melon Vine`, `*Cacao Tree`, beach salt deposit |
 | **Deluge Plains** | 85-100 | `Grass of Brine`, `*Grain Stalks`, `*Bean Vine` |
 | **Desolate Graves** | 90-105 | `*Mushroom Cluster`, `*Faerie Flower`, `*Spice Patch` |
-| **Windward Tunnels** | — | `Grass of Mist`, `*Mushroom Cluster`, `*Vein` |
 | **Nimbus** | 85-100 | salty grass, `*Orchard Tree`, `*Nut Tree` |
 | **The Subterranean** | 95-110 | aromatic grass, `*Mushroom Cluster`, `*Vein (Deepe)` |
 | **Frozen Fortress** | 115-130 | — nothing grows; it is the finale |

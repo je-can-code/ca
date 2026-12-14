@@ -12,6 +12,7 @@ import { checkMapTree } from './checks/maptree.js';
 import { checkNotetags } from './checks/notetags.js';
 import { checkParse } from './checks/parse.js';
 import { checkPlugins } from './checks/plugins.js';
+import { checkQuests } from './checks/quests.js';
 import { checkScripts } from './checks/scripts.js';
 import { checkSprites } from './checks/sprites.js';
 import { checkStart } from './checks/start.js';
@@ -28,6 +29,7 @@ export const CHECKS = [
   { name: 'plugin drift', run: checkPlugins, readsData: false },
   { name: 'notetags', run: checkNotetags, readsData: true },
   { name: 'config references', run: checkConfigs, readsData: true },
+  { name: 'quest keys', run: checkQuests, readsData: true },
   { name: 'text codes', run: checkTextCodes, readsData: true },
   { name: 'scripts', run: checkScripts, readsData: true },
   { name: 'sprites', run: checkSprites, readsData: true },

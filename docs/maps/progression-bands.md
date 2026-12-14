@@ -47,7 +47,6 @@ map tree: a folder or map id, plus `from lvN` when two visits to the same maps a
 | Crystalline Ravine | 75-90 | 4 | 291 |
 | Seashell Shores | 80-95 | 4 | 450 |
 | Deluge Valley | 85-100 | 4 | 125 |
-| Windward Tunnels | 85-100 | 4 | 328 |
 | Nimbus | 85-100 | 4 | 122 |
 | Desolate Graves | 90-105 | 4 | 124 |
 | Subterranean | 95-110 | 4 | 290 |
@@ -69,7 +68,6 @@ order they like. So its bands overlap on purpose, and they are not rungs.
 | Crystalline Ravine | Erocia Isthmus |
 | Seashell Shores | Outer Cliffs |
 | Deluge Valley | the chapter 4 continent |
-| Windward Tunnels | Deluge Valley, running to the Pearlsalt Mines |
 | Nimbus ("Heaven") | Negative Peaks, Room of Sacrifice `Map322` |
 | Desolate Graves | the chapter 4 continent |
 | The Subterranean ("Hell") | Pearlsalt Mines and Forlorn Basin, snakerope-gated |

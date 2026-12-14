@@ -83,14 +83,51 @@ class Cartographer
   }
 
   /**
+   * Gathers the tiles to keep clear of around enemies the bot will not fight: every tile whose center lies inside
+   * the given radius of one of them, and always the tile it stands on. Around an enemy already closer than that,
+   * the circle shrinks to a step inside the gap between them, so that the tile the player stands on and every way
+   * leading away from the enemy stay open, however close it has got.
+   * @param {{x: number, y: number, distance: number}[]} threats Where each enemy stands, and how far it is from the
+   * player.
+   * @param {number} radius How wide a berth to give each of them, in tiles.
+   * @returns {Set<string>}
+   */
+  static berthOf(threats, radius)
+  {
+    const tiles = new Set();
+
+    threats.forEach(({ x, y, distance }) =>
+    {
+      // the tile it stands on is never a way through, whatever else happens.
+      tiles.add(this.keyOf(Math.round(x), Math.round(y)));
+
+      // an enemy already close gets a circle a step smaller than the gap, so a way away from it stays open.
+      const reach = Math.min(radius, distance - 1);
+
+      for (let tileY = Math.ceil(y - reach); tileY <= Math.floor(y + reach); tileY += 1)
+      {
+        for (let tileX = Math.ceil(x - reach); tileX <= Math.floor(x + reach); tileX += 1)
+        {
+          if (Math.hypot(tileX - x, tileY - y) < reach) tiles.add(this.keyOf(tileX, tileY));
+        }
+      }
+    });
+
+    return tiles;
+  }
+
+  /**
    * Floods the map outward from a tile, finding every tile that can be walked to and how to get there.
    * @param {number} fromX The tile to start from.
    * @param {number} fromY The tile to start from.
+   * @param {Set<string>} avoid Tiles to treat as walls on top of what events block, such as the berth given to an
+   * enemy the bot will not fight. The tile started from is always stood on, whatever this holds.
    * @returns {Map<string, {x: number, y: number, distance: number, previous: object|null}>}
    */
-  static flood(fromX, fromY)
+  static flood(fromX, fromY, avoid = new Set())
   {
     const solid = this.solidTiles();
+    avoid.forEach(key => solid.add(key));
     const start = { x: fromX, y: fromY, distance: 0, previous: null };
     const field = new Map([ [ this.keyOf(fromX, fromY), start ] ]);
     const queue = [ start ];
@@ -123,17 +160,19 @@ class Cartographer
    * there steps straight through whatever the character is pressed against, and walking it pushes into that
    * forever. The tile its logical position rounds to is on its own side, and is the one its body can leave.
    * @param {Game_Character} character The character the routes are for.
+   * @param {Set<string>} avoid Tiles to keep clear of on top of what events block.
    * @returns {Map<string, {x: number, y: number, distance: number, previous: object|null}>}
    */
-  static floodFrom(character)
+  static floodFrom(character, avoid = new Set())
   {
     const x = character.occupiedTileX();
     const y = character.occupiedTileY();
 
-    // nothing else claims the tile, so the body's own tile is an honest place to start.
-    if (this.solidTiles().has(this.keyOf(x, y)) === false) return this.flood(x, y);
+    // nothing else claims the tile, so the body's own tile is an honest place to start. a berth is not something
+    // standing there, so only what events block decides it.
+    if (this.solidTiles().has(this.keyOf(x, y)) === false) return this.flood(x, y, avoid);
 
-    return this.flood(Math.round(character.x), Math.round(character.y));
+    return this.flood(Math.round(character.x), Math.round(character.y), avoid);
   }
 
   /**

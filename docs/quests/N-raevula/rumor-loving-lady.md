@@ -18,9 +18,10 @@ channel of the Subterranean discovery doctrine (Silia is the personal channel).
 
 ## Quests
 
-### 0) Unlock Quest: `main-003`
-Rumors need material. Once the mayor is dead and the town is buzzing, Amy is in her element and will flag down
-the two strange adventurers everyone keeps talking about.
+### 0) Unlock Quest: none (open from the start)
+Two strangers who walked out of the wilds are rumor material from the day they arrive, so Amy flags them down
+(Jeremy, 2026-12-04: a quest opens when its giver exists, unless it is built on an event that has to have
+happened). The opener can't lean on the mayor being dead.
 
 ### 1) Tell Me Everything: `amy-001`
 Amy trades in rumors, and the duo are walking rumor-generators. She wants an exclusive: something she doesn't

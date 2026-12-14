@@ -19,19 +19,18 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 321
+                    "size": 35
                   },
                   {
                     "type": "leaf",
                     "data": {
                       "views": [
-                        "palette",
-                        "stamps"
+                        "palette"
                       ],
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 507
+                    "size": 767
                   },
                   {
                     "type": "leaf",
@@ -42,27 +41,29 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 468
+                    "size": 521
                   }
                 ],
-                "size": 400.3671875
+                "size": 399
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
                     "start",
-                    "map-330",
-                    "map-445",
-                    "map-446",
-                    "map-447",
-                    "map-448",
-                    "map-449"
+                    "map-411",
+                    "map-421",
+                    "map-422",
+                    "map-423",
+                    "map-424",
+                    "map-425",
+                    "map-426",
+                    "map-417"
                   ],
-                  "activeView": "map-449",
+                  "activeView": "map-426",
                   "id": "4"
                 },
-                "size": 1983.6328125
+                "size": 1985
               },
               {
                 "type": "branch",
@@ -77,7 +78,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1261
+                    "size": 1288
                   },
                   {
                     "type": "leaf",
@@ -95,10 +96,10 @@
                 "size": 0
               }
             ],
-            "size": 1296
+            "size": 1323
           },
           "width": 2384,
-          "height": 1296,
+          "height": 1323,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -109,9 +110,6 @@
             "params": {
               "expanded": [
                 364,
-                20,
-                39,
-                3,
                 386,
                 388,
                 407,
@@ -121,23 +119,31 @@
                 370,
                 379,
                 110,
-                122,
                 264,
                 371,
                 396,
                 397,
                 398,
                 399,
-                193,
                 196,
                 194,
-                84,
                 455,
                 111,
                 112,
+                448,
+                412,
+                462,
+                477,
+                560,
+                463,
+                469,
+                471,
+                473,
+                475,
+                460,
+                84,
                 118,
-                291,
-                448
+                410
               ]
             },
             "title": "Maps",
@@ -148,13 +154,6 @@
             "contentComponent": "palette",
             "tabComponent": "props.defaultTabComponent",
             "title": "Tiles",
-            "minimumWidth": 240
-          },
-          "stamps": {
-            "id": "stamps",
-            "contentComponent": "stamps",
-            "tabComponent": "props.defaultTabComponent",
-            "title": "Stamps",
             "minimumWidth": 240
           },
           "layers": {
@@ -170,59 +169,77 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-330": {
-            "id": "map-330",
+          "map-411": {
+            "id": "map-411",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 330
+              "mapId": 411
             },
-            "title": "Entrance from Path"
+            "title": "Entry Hall"
           },
-          "map-445": {
-            "id": "map-445",
+          "map-421": {
+            "id": "map-421",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 445
+              "mapId": 421
             },
-            "title": "Great Chasm"
+            "title": "Tower 8: Switcher Room"
           },
-          "map-446": {
-            "id": "map-446",
+          "map-422": {
+            "id": "map-422",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 446
+              "mapId": 422
             },
-            "title": "Yawning Maw"
+            "title": "Tower 9: Mini-Boss"
           },
-          "map-447": {
-            "id": "map-447",
+          "map-423": {
+            "id": "map-423",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 447
+              "mapId": 423
             },
-            "title": "Crystallized Emptiness"
+            "title": "Tower 10: Elevator Ride"
           },
-          "map-448": {
-            "id": "map-448",
+          "map-424": {
+            "id": "map-424",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 448
+              "mapId": 424
             },
-            "title": "Blanket of Fear"
+            "title": "Tower 11: Grand Staircase"
           },
-          "map-449": {
-            "id": "map-449",
+          "map-425": {
+            "id": "map-425",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 449
+              "mapId": 425
             },
-            "title": "The Oldest Structure"
+            "title": "Tower 12: Switcher Room"
+          },
+          "map-426": {
+            "id": "map-426",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 426
+            },
+            "title": "Tower 13: Envy"
+          },
+          "map-417": {
+            "id": "map-417",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 417
+            },
+            "title": "Tower 14: The Fall"
           },
           "map-properties": {
             "id": "map-properties",
@@ -253,8 +270,13 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "2",
+        "activeGroup": "4",
         "collapsedGroups": {
+          "1": {
+            "height": 344,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
+          },
           "6": {
             "height": 546,
             "minimumHeight": 100,
@@ -264,12 +286,12 @@
         "collapsedSides": {
           "right": {
             "5": {
-              "width": 611,
+              "width": 605,
               "minimumWidth": 300,
               "maximumWidth": 9007199254740991
             },
             "6": {
-              "width": 611,
+              "width": 605,
               "minimumWidth": 300,
               "maximumWidth": 9007199254740991
             }

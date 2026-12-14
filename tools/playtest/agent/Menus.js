@@ -51,13 +51,22 @@ class Menus
   #hasSave = false;
 
   /**
+   * The slot a run from a checkpoint loads, or 0 for a run that starts a new game. Loading means exactly this
+   * slot, never whichever save the list happens to open on.
+   * @type {number}
+   */
+  #loadSlot = 0;
+
+  /**
    * @param {Thumbs} thumbs The hands doing the pressing.
    * @param {Journal} journal Where lines go.
+   * @param {number} loadSlot The slot a run from a checkpoint loads, or 0.
    */
-  constructor(thumbs, journal)
+  constructor(thumbs, journal, loadSlot)
   {
     this.#thumbs = thumbs;
     this.#journal = journal;
+    this.#loadSlot = loadSlot;
   }
 
   /**
@@ -95,7 +104,9 @@ class Menus
 
     if (commands.active === false || commands.isOpen() === false) return;
 
-    this.#choose(commands, this.#hasSave ? 'continue' : 'newGame');
+    // a run from a checkpoint has a save waiting for it before it has made one of its own.
+    const canContinue = this.#hasSave || this.#loadSlot > 0;
+    this.#choose(commands, canContinue ? 'continue' : 'newGame');
   }
 
   /**
@@ -117,9 +128,20 @@ class Menus
 
     if (list.active)
     {
+      const isLoading = commands.findSymbol('save') === -1;
+      const slot = list.currentEntry()
+        .savefileId();
+
+      // loading a checkpoint walks the cursor to its slot first.
+      if (isLoading && this.#loadSlot > 0 && slot !== this.#loadSlot)
+      {
+        this.#thumbs.tap('down');
+        return;
+      }
+
       this.#isDoneWithFiles = true;
       this.#hasSave = true;
-      this.#journal.note('saves the game.');
+      this.#journal.note(isLoading ? `loads slot ${slot}.` : `saves the game in slot ${slot}.`);
       this.#thumbs.tap('ok');
       return;
     }

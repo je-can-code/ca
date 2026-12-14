@@ -117,6 +117,11 @@ about maps. So the two sides of every link arrive facing opposite ways, and `doo
 that does not. Some of `nimbus.js`'s links turn the player sideways (Sunlit
 Terrace's doors to The Aerie and the Gilded Causeway); do not copy those either.
 
+**A door can stand in a wall instead of on an edge.** Bera's den (`dungeons/den.js`) opens through a maw in a cliff
+face, the way the Deluge Valley's cave mouths sit in theirs: a notch two squares deep with the door on its lower row.
+That side is marked `inset`, so the edge-door carving leaves it alone and the recipe's own boxes cut the notch, and a
+`faceCap` keeps the cliff above the notch level with the rest instead of raising it.
+
 ## The map tree
 
 `install.js` registers each map under its manifest entry's `parentId`, so a recipe decides where a map

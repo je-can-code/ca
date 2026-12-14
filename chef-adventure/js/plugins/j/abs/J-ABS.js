@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v4.30.0 ABS] Enables combat to be carried out on the map.
+ * [v4.31.0 ABS] Enables combat to be carried out on the map.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -1010,6 +1010,8 @@ var J_AbsPluginMetadata = class J_AbsPluginMetadata extends PluginMetadata {
 		this.AiAllyDefensiveGuardCooldownFrames = 30;
 		this.AiAllyDefensiveGuardMaxHoldFrames = 120;
 		this.AiAllyDefensiveGuardMaintainMaxTiles = 2.35;
+		this.AiRepositionProgressSteps = 4;
+		this.AiRepositionStallFrames = 30;
 	}
 	/**
 	* Maps default enemy battler setup fields from plugin parameters.
@@ -1432,7 +1434,7 @@ J.ABS.Helpers.loadExternalConfig = (configPath = "data/config.jabs.json") => {
 /**
 * The metadata associated with this plugin.
 */
-J.ABS.Metadata = new J_AbsPluginMetadata("J-ABS", "4.30.0");
+J.ABS.Metadata = new J_AbsPluginMetadata("J-ABS", "4.31.0");
 J.ABS.Helpers.loadExternalConfig();
 /**
 * The various default values across the engine. Often configurable.
@@ -2115,6 +2117,24 @@ J.ABS.RegExp = {
 	*/
 	EnemyWeightOverride: /<enemy-weight-override:[ ]?(\[\d+,[ ]?\d+])>/i,
 	TeamId: /<teamId:[ ]?(\d+)>/i,
+	/**
+	* The teams this battler pays no mind to when choosing what to fight. A battler on one of them is left
+	* alone until it strikes this battler or the leader; hits still land both ways, so only the choosing
+	* changes. Read from an actor's class or own notes, or an enemy's notes and event page comments.
+	*
+	* <pre>
+	* Structure:
+	*  <ignoreTeams:[TEAMS]>
+	*
+	* Example:
+	*  <ignoreTeams:[3]>
+	*
+	* Translation:
+	*  Nothing on team 3 is picked as a target, until that very battler has struck this one or the leader.
+	* </pre>
+	* @type {RegExp}
+	*/
+	IgnoreTeams: /<ignoreTeams:[ ]?(\[\d+(?:,[ ]?\d+)*])>/i,
 	Sight: /<sight:[ ]?((0|([1-9][0-9]*))(\.[0-9]+)?)>/i,
 	Pursuit: /<pursuit:[ ]?((0|([1-9][0-9]*))(\.[0-9]+)?)>/i,
 	GuardRange: /<guardRange:[ ]?((0|([1-9][0-9]*))(\.[0-9]+)?)>/i,
@@ -5860,7 +5880,7 @@ var JABS_EnemyAI = class extends JABS_AI {
 			if (opening.length) return opening;
 		}
 		const usableSkills = this.filterFollowUpOnlySkills(user, castableSkills);
-		if (reckless && usableSkills.length === 0) {
+		if (reckless && this.hasNothingButBasicAttack(user, availableSkills)) {
 			Diagnostics.warn("J-ABS", "a battler with the \"reckless\" trait was found with no skills.", user);
 		}
 		if (cleanser) {
@@ -5882,6 +5902,21 @@ var JABS_EnemyAI = class extends JABS_AI {
 			return this.decideAttackAction(user, usableSkills);
 		}
 		return this.decideGenericAction(user, usableSkills);
+	}
+	/**
+	* Determines whether the only skill an ordinary decision could ever land on is the battler's basic attack.<br/>
+	* Skills saved for follow-ups are set aside, since they never come up any other way, and readiness plays no part:
+	* a skill on cooldown still belongs to the battler. The basic attack rides along in every pool the
+	* {@link JABS_AiManager} hands over, so it says nothing about the skills the battler was given.
+	* @param {JABS_Battler} user The battler whose skills are being judged.
+	* @param {number[]} availableSkills Every skill id the battler could pick from, its basic attack included.
+	* @returns {boolean}
+	*/
+	hasNothingButBasicAttack(user, availableSkills) {
+		const basicAttackSkillId = user.getEnemyBasicAttack();
+		const ownSkills = availableSkills.filter((skillId) => skillId !== basicAttackSkillId);
+		const ordinarySkills = this.filterFollowUpOnlySkills(user, ownSkills);
+		return ordinarySkills.length === 0;
 	}
 	/**
 	* The tactical opening: a skill that follows up on a state the target carries, else one that cuts its cast.<br/>
@@ -6290,6 +6325,12 @@ var JABS_BattlerCoreDataBuilder = class {
 	*/
 	#teamId = JABS_Battler.enemyTeamId();
 	/**
+	* The team ids this battler ignores when choosing a target.
+	* @type {number[]}
+	* @private
+	*/
+	#ignoredTeamIds = [];
+	/**
 	* The AI of this battler.
 	* @type {JABS_AI}
 	* @private
@@ -6394,6 +6435,7 @@ var JABS_BattlerCoreDataBuilder = class {
 		const core = new JABS_BattlerCoreData({
 			battlerId: this.#battlerId,
 			teamId: this.#teamId,
+			ignoredTeamIds: this.#ignoredTeamIds,
 			battlerAI: this.#battlerAi,
 			battlerRole: this.#battlerRole,
 			sightRange: this.#sightRange,
@@ -6422,6 +6464,7 @@ var JABS_BattlerCoreDataBuilder = class {
 	setBattler(battler) {
 		this.#battlerId = battler.battlerId();
 		this.#teamId = battler.teamId();
+		this.#ignoredTeamIds = battler.ignoredTeamIds();
 		this.#battlerAi = battler.ai();
 		this.#sightRange = battler.sightRange();
 		this.#alertedSightBoost = battler.alertedSightBoost();
@@ -6482,6 +6525,15 @@ var JABS_BattlerCoreDataBuilder = class {
 	*/
 	setTeamId(teamId) {
 		this.#teamId = teamId;
+		return this;
+	}
+	/**
+	* Sets the team ids this battler ignores when choosing a target.
+	* @param {number[]} ignoredTeamIds The ids of the teams this battler leaves alone until struck.
+	* @returns {this} This builder for fluent-building.
+	*/
+	setIgnoredTeamIds(ignoredTeamIds) {
+		this.#ignoredTeamIds = ignoredTeamIds;
 		return this;
 	}
 	/**
@@ -6640,6 +6692,7 @@ var JABS_BattlerCoreData = class {
 	* Initializes this battler data object.
 	* @param {number} battlerId This enemy id.
 	* @param {number} teamId This battler's team id.
+	* @param {number[]} ignoredTeamIds The team ids this battler ignores when choosing a target.
 	* @param {JABS_EnemyAI} battlerAI This battler's converted AI.
 	* @param {JABS_BattlerRole} battlerRole This battler's structural coordination role.
 	* @param {number} sightRange The sight range.
@@ -6655,7 +6708,7 @@ var JABS_BattlerCoreData = class {
 	* @param {boolean} isInvincible Whether or not this battler is invincible.
 	* @param {boolean} isInanimate Whether or not this battler is inanimate.
 	*/
-	initialize({ battlerId, teamId, battlerAI, battlerRole, sightRange, alertedSightBoost, pursuitRange, alertedPursuitBoost, alertDuration, guardRange, canIdle, showHpBar, showStates, showBattlerName, isInvincible, isInanimate }) {
+	initialize({ battlerId, teamId, ignoredTeamIds, battlerAI, battlerRole, sightRange, alertedSightBoost, pursuitRange, alertedPursuitBoost, alertDuration, guardRange, canIdle, showHpBar, showStates, showBattlerName, isInvincible, isInanimate }) {
 		/**
 		* The id of the enemy that this battler represents.
 		* @type {number}
@@ -6666,6 +6719,12 @@ var JABS_BattlerCoreData = class {
 		* @type {number}
 		*/
 		this._teamId = teamId;
+		/**
+		* The ids of the teams this battler leaves alone when choosing a target, until one of their number
+		* strikes it or the leader. A bundle that names none ignores no team.
+		* @type {number[]}
+		*/
+		this._ignoredTeamIds = ignoredTeamIds ?? [];
 		/**
 		* The converted-from-binary AI of this battler.
 		* @type {JABS_EnemyAI}
@@ -6761,6 +6820,13 @@ var JABS_BattlerCoreData = class {
 	*/
 	team() {
 		return this._teamId;
+	}
+	/**
+	* Gets the team ids this battler ignores when choosing a target.
+	* @returns {number[]}
+	*/
+	ignoredTeamIds() {
+		return this._ignoredTeamIds;
 	}
 	/**
 	* Gets this battler's AI.
@@ -7302,7 +7368,8 @@ var JABS_AiManager = class JABS_AiManager {
 	* @returns {JABS_Battler|null} The closest battler, or null if no opponent is in sight.
 	*/
 	static getClosestOpposingBattler(selectedBattler) {
-		const battlers = this.getOpposingBattlersWithinRange(selectedBattler, selectedBattler.getSightRadius());
+		const battlersInSight = this.getOpposingBattlersWithinRange(selectedBattler, selectedBattler.getSightRadius());
+		const battlers = this.#filterBattlersByAttention(battlersInSight, selectedBattler);
 		if (!battlers.length) return null;
 		const [closestBattler] = this.#sortBattlersByDistanceFromBattlerAscending(battlers, selectedBattler);
 		return closestBattler;
@@ -7374,6 +7441,18 @@ var JABS_AiManager = class JABS_AiManager {
 			return isOpposingTeam;
 		};
 		return battlers.filter(filtering);
+	}
+	/**
+	* Filters out the battlers the selected battler is ignoring.<br/>
+	* This is applied where a target or a threat is chosen, rather than to every search for opponents, so
+	* an ignored battler still counts wherever opponents are merely tallied, such as a passive that reads
+	* how many foes stand nearby. See {@link JABS_Battler#isIgnoring}.
+	* @param {JABS_Battler[]} battlers The opposing battlers to be filtered.
+	* @param {JABS_Battler} selectedBattler The battler choosing among them.
+	* @returns {JABS_Battler[]} The filtered list of only battlers the selected battler is not ignoring.
+	*/
+	static #filterBattlersByAttention(battlers, selectedBattler) {
+		return battlers.filter((battler) => selectedBattler.isIgnoring(battler) === false);
 	}
 	/**
 	* Filters the battlers based on whether or not the battler is on an allied
@@ -8222,11 +8301,18 @@ var JABS_AiManager = class JABS_AiManager {
 	}
 	/**
 	* The battler attempts to move into a position where they can execute
-	* their decided skill and land a hit.
+	* their decided skill and land a hit.<br/>
+	* A battler whose steps have stopped landing settles for what it can do from where it stands instead; see
+	* {@link #settleStalledRepositioning}.
 	* @param {JABS_Battler} battler The battler trying to get into position.
 	*/
 	static decideAiPhase2Movement(battler) {
 		if (!this.canPerformPhase2Movement(battler)) return;
+		battler.observeRepositioning();
+		if (battler.hasStalledRepositioning()) {
+			this.settleStalledRepositioning(battler);
+			return;
+		}
 		if (this.needsToMoveCloser(battler)) {
 			this.phase2MoveCloser(battler);
 		} else if (this.needsAxisAlignment(battler)) {
@@ -8234,6 +8320,24 @@ var JABS_AiManager = class JABS_AiManager {
 		} else {
 			battler.setInPosition(true);
 		}
+	}
+	/**
+	* Settles a battler whose steps toward position have stopped landing, rather than handing it the same step again.
+	*
+	* Nothing else in phase 2 notices a step that never lands: a battler pressed against its target's own body, or
+	* asking for a step something else refuses, would otherwise ask again on every frame for as long as its target stands
+	* still. What it settles for depends on what the step was for. A target still out of the decided action's reach
+	* cannot be hit from here, so the battler drops the action and decides again, and the next decision may well be
+	* one that reaches. A target already in reach only needed the battler to line up with it, so the battler fires
+	* from where it stands, the same as it does when the side-step it wanted is blocked outright.
+	* @param {JABS_Battler} battler The battler whose repositioning has stalled.
+	*/
+	static settleStalledRepositioning(battler) {
+		if (this.needsToMoveCloser(battler)) {
+			this.cancelActionSetup(battler);
+			return;
+		}
+		battler.setInPosition(true);
 	}
 	/**
 	* Determines whether or not this battler can (or needs to) perform ai phase 2 movement.
@@ -8498,7 +8602,8 @@ var JABS_AiManager = class JABS_AiManager {
 	*/
 	static findDefensiveThreatBattler(selfBattler) {
 		const radius = J.ABS.Metadata.AiDefensiveThreatRadiusTiles;
-		const candidates = JABS_AiManager.getOpposingBattlersWithinRange(selfBattler, radius);
+		const opponents = JABS_AiManager.getOpposingBattlersWithinRange(selfBattler, radius);
+		const candidates = JABS_AiManager.#filterBattlersByAttention(opponents, selfBattler);
 		if (!candidates.length) {
 			return null;
 		}
@@ -9161,6 +9266,115 @@ var JABS_GuardData = class {
 };
 
 //#endregion
+//#region src/plugins/abs/core/models/JABS_RepositionStall.js
+/**
+* Tracks whether the steps a battler asks for while getting into position for its decided action are landing, so
+* a position it cannot reach is given up on instead of chased forever.
+*
+* Phase 2 of the AI asks for one step toward position on every frame until the battler is in position, and nothing
+* in that loop notices when the steps stop landing. A battler pressed against its target's own body, or asking for a
+* step something else refuses, is handed the same step again on every frame and never arrives. Because a move command
+* faces its character whether or not the move succeeds, the result reads as a battler standing still with its
+* action ready rather than as one that is stuck.
+*
+* **Movement is measured, not distance to the target.** A battler chasing a target that walks away, or walking the
+* long way around an obstacle, can spend a long time getting no closer while doing exactly the right thing, and
+* must never be stopped for it. What is tracked instead is the spot the battler last stood on, and how many frames
+* have passed without a step carrying it clear of that spot. Any real walk clears it within a few frames and
+* starts the count over; a battler walking in place, or shuffling a step back and forth against whatever blocks
+* it, never does.
+*/
+var JABS_RepositionStall = class {
+	/**
+	* The decided action the current attempt belongs to, or `null` before this battler has made an attempt at all.
+	*
+	* An attempt belongs to one decision rather than being cleared by whoever makes the next one, because more than
+	* one thing decides actions for a battler, and a reset missed by any of them would hand the new decision a stall
+	* it never earned. Comparing the decision itself catches every one of them.
+	* @type {JABS_Action|null}
+	*/
+	#action = null;
+	/**
+	* The x coordinate of the spot this battler last stood on.
+	* @type {number}
+	*/
+	#anchorX = 0;
+	/**
+	* The y coordinate of the spot this battler last stood on.
+	* @type {number}
+	*/
+	#anchorY = 0;
+	/**
+	* How many consecutive repositioning frames have passed without a step carrying this battler clear of
+	* {@link #anchorX}, {@link #anchorY}.
+	* @type {number}
+	*/
+	#framesWithoutProgress = 0;
+	/**
+	* Records how this frame's repositioning went.
+	*
+	* A decision other than the one the attempt belongs to starts a fresh attempt. The next action may want a
+	* different spot entirely, and even when it wants the same one, the frames spent failing at the last action are
+	* not this one's to inherit.
+	* @param {JABS_Action} action The decided action the battler is getting into position for.
+	* @param {number} x The battler's x coordinate this frame.
+	* @param {number} y The battler's y coordinate this frame.
+	* @param {number} progressDistance How far a step must carry the battler from where it last stood to count.
+	*/
+	observe(action, x, y, progressDistance) {
+		if (action !== this.#action) {
+			this.#beginAttempt(action, x, y);
+			return;
+		}
+		if (this.#hasLeftAnchor(x, y, progressDistance)) {
+			this.#anchorAt(x, y);
+			return;
+		}
+		this.#framesWithoutProgress += 1;
+	}
+	/**
+	* Whether the battler has moved far enough from the spot it last stood on for the step to count.
+	* @param {number} x The battler's x coordinate this frame.
+	* @param {number} y The battler's y coordinate this frame.
+	* @param {number} progressDistance How far a step must carry the battler from where it last stood to count.
+	* @returns {boolean} True if the battler has left the spot, false if it is still standing on it.
+	*/
+	#hasLeftAnchor(x, y, progressDistance) {
+		const distance = Math.hypot(x - this.#anchorX, y - this.#anchorY);
+		return distance > progressDistance;
+	}
+	/**
+	* Starts a fresh attempt for the given decision, measured from wherever the battler happens to be standing.
+	* @param {JABS_Action} action The decided action the attempt belongs to.
+	* @param {number} x The battler's x coordinate this frame.
+	* @param {number} y The battler's y coordinate this frame.
+	*/
+	#beginAttempt(action, x, y) {
+		this.#action = action;
+		this.#anchorAt(x, y);
+	}
+	/**
+	* Takes the given spot as the one the battler last stood on, and starts the count of frames without progress
+	* over from it.
+	* @param {number} x The x coordinate of the spot.
+	* @param {number} y The y coordinate of the spot.
+	*/
+	#anchorAt(x, y) {
+		this.#anchorX = x;
+		this.#anchorY = y;
+		this.#framesWithoutProgress = 0;
+	}
+	/**
+	* Whether the battler has gone long enough without a step landing to stop asking for them.
+	* @param {number} stallFrames How many repositioning frames without progress are tolerated.
+	* @returns {boolean} True if the battler should stop asking for steps, false otherwise.
+	*/
+	isStalled(stallFrames) {
+		return this.#framesWithoutProgress >= stallFrames;
+	}
+};
+
+//#endregion
 //#region src/plugins/abs/core/models/JABS_SkillSlot.js
 /**
 * This class represents a single skill slot handled by the skill slot manager.
@@ -9778,6 +9992,13 @@ var JABS_Battler = class JABS_Battler {
 		return this._team;
 	}
 	/**
+	* Gets the ignored team ids.
+	* @returns {number[]} The ignoredTeamIds.
+	*/
+	ignoredTeamIds() {
+		return this._ignoredTeamIds;
+	}
+	/**
 	* Gets the inanimate.
 	* @returns {boolean} The inanimate.
 	*/
@@ -9909,6 +10130,13 @@ var JABS_Battler = class JABS_Battler {
 	*/
 	setLastHitCountdown(newLastHitCountdown) {
 		this._lastHitCountdown = newLastHitCountdown;
+	}
+	/**
+	* Gets the struck uuids.
+	* @returns {Set<string>} The struckUuids.
+	*/
+	struckUuids() {
+		return this._struckUuids;
 	}
 	/**
 	* Gets the home x.
@@ -10220,6 +10448,12 @@ var JABS_Battler = class JABS_Battler {
 		*/
 		this._team = battlerCoreData.team();
 		/**
+		* The teams this battler leaves alone when choosing a target, until one of their number strikes it
+		* or the leader. See {@link #isIgnoring}.
+		* @type {number[]}
+		*/
+		this._ignoredTeamIds = battlerCoreData.ignoredTeamIds();
+		/**
 		* The distance this battler requires before it will engage with a non-allied target.
 		* @type {number}
 		*/
@@ -10518,6 +10752,13 @@ var JABS_Battler = class JABS_Battler {
 		*/
 		this._lastHit = null;
 		/**
+		* The uuids of every battler this battler has landed a hit on, for as long as it lives.<br/>
+		* The last hit only ever holds the latest; this holds them all and forgets nothing, which is how a
+		* battler that ignores this one's team learns it has been provoked. See {@link #isIgnoring}.
+		* @type {Set<string>}
+		*/
+		this._struckUuids = new Set();
+		/**
 		* The targeted `JABS_Battler` that this battler is aiming to support.
 		* @type {JABS_Battler}
 		*/
@@ -10552,6 +10793,12 @@ var JABS_Battler = class JABS_Battler {
 		* @type {JABS_Action[]}
 		*/
 		this._decidedAction = null;
+		/**
+		* How this battler is faring at the steps it asks for while getting into position for its decided action.
+		* Only utilized by AI.
+		* @type {JABS_RepositionStall}
+		*/
+		this._repositionStall = new JABS_RepositionStall();
 		/**
 		* A queue of actions pending execution from a designated leader.
 		* @type {number|null}
@@ -11039,6 +11286,23 @@ var JABS_Battler = class JABS_Battler {
 		return JABS_TeamRules.isOpposed(this.getTeam(), targetTeam);
 	}
 	/**
+	* Determines whether this battler is ignoring another when choosing a target.
+	*
+	* A battler on a team this one was told to ignore is left alone, however opposed the teams may be,
+	* until that very battler strikes this one or the leader. A strike is never forgotten, so a battler
+	* that has provoked this one stays a fair target for the rest of its life. Ignoring decides only what
+	* gets chosen: hits still land both ways.
+	* @param {JABS_Battler} battler The battler that may be ignored.
+	* @returns {boolean} True if this battler is ignoring that one, false otherwise.
+	*/
+	isIgnoring(battler) {
+		const ignoredTeamIds = this.ignoredTeamIds();
+		if (ignoredTeamIds.includes(battler.getTeam()) === false) return false;
+		if (battler.hasStruck(this)) return false;
+		const leader = $jabsEngine.getPlayer1();
+		return battler.hasStruck(leader) === false;
+	}
+	/**
 	* Gets this battler's team id.
 	* @returns {number}
 	*/
@@ -11112,6 +11376,36 @@ var JABS_Battler = class JABS_Battler {
 	*/
 	setInPosition(inPosition = true) {
 		this._inPosition = inPosition;
+	}
+	/**
+	* Gets how this battler is faring at the steps it asks for while getting into position for its decided action.
+	* @returns {JABS_RepositionStall} The tracker for this battler's current attempt.
+	*/
+	getRepositionStall() {
+		return this._repositionStall;
+	}
+	/**
+	* Records how this frame's repositioning went, for the decided action this battler is getting into position for.
+	*
+	* A battler held still on purpose is not failing to step. Mid-dodge, or behind its guard, the movers refuse
+	* every step it asks for by design, so those frames count for nothing either way. A step counts once it has
+	* carried the battler a few frames of its own walking distance from where it last stood, so the bar scales with
+	* how fast the battler walks: a shuffle forward and back stays inside it at any speed, and a real walk clears it.
+	*/
+	observeRepositioning() {
+		if (this.isDodging() || this.guarding()) return;
+		const [action] = this.getDecidedAction();
+		const character = this.getCharacter();
+		const progressDistance = character.distancePerFrame() * J.ABS.Metadata.AiRepositionProgressSteps;
+		this.getRepositionStall().observe(action, character.x, character.y, progressDistance);
+	}
+	/**
+	* Whether this battler has spent long enough asking for steps that never land to stop asking for them.
+	* @returns {boolean} True if the battler should settle for what it can do from where it stands, false otherwise.
+	*/
+	hasStalledRepositioning() {
+		const stallFrames = J.ABS.Metadata.AiRepositionStallFrames;
+		return this.getRepositionStall().isStalled(stallFrames);
 	}
 	/**
 	* Gets whether or not this battler has decided an action.
@@ -11333,6 +11627,21 @@ var JABS_Battler = class JABS_Battler {
 	clearBattlerLastHit() {
 		this.setBattlerLastHit(null);
 		this.setLastBattlerHitCountdown(0);
+	}
+	/**
+	* Remembers that this battler has landed a hit on another, for the rest of this battler's life.
+	* @param {JABS_Battler} battler The battler that was struck.
+	*/
+	recordStruckBattler(battler) {
+		this.struckUuids().add(battler.getUuid());
+	}
+	/**
+	* Determines whether this battler has ever landed a hit on another.
+	* @param {JABS_Battler} battler The battler that may have been struck.
+	* @returns {boolean} True if this battler has struck that one, false otherwise.
+	*/
+	hasStruck(battler) {
+		return this.struckUuids().has(battler.getUuid());
 	}
 	/**
 	* Sets the last battler hit countdown.
@@ -14451,21 +14760,38 @@ var JABS_Battler = class JABS_Battler {
 	}
 	/**
 	* Applies a single slip/regen tick for one state. Called by the owning {@link JABS_State}
-	* whenever its own dynamically-resolved tick counter elapses- there is no longer a shared
-	* battler-wide divisor, so a state ticking faster than another deals/heals proportionally more
-	* over time. That's the intended power lever of a faster tick speed.
+	* whenever its own dynamically-resolved tick counter elapses. Every state counts its own ticks,
+	* so a state ticking faster than another deals/heals proportionally more over time- that's the
+	* intended power lever of a faster tick speed.<br/>
+	* Every stack the state holds ticks along with it, so one tick lands the state's slip once per
+	* stack; see {@link #stackedSlipResources}.
 	* @param {RPG_State} state The state whose slip tags should be applied for this tick.
 	*/
 	processStateTick(state) {
 		if (this.canProcessStateTick() === false) return;
-		const slipResources = [
+		const battlerUuid = this.getBattler().getUuid();
+		const jabsState = $jabsEngine.getJabsStateByUuidAndStateId(battlerUuid, state.id);
+		const slipResources = this.stackedSlipResources(state, jabsState);
+		slipResources.forEach((slipAmount, index) => this.processSlipEffect(slipAmount, index, jabsState), this);
+	}
+	/**
+	* The hp, mp and tp that one tick of a state moves, in that order.<br/>
+	* A state's slip tags describe a single stack, and every stack the state holds ticks on its own, so
+	* the tick lands that slip once per stack: a regen of 50 a tick heals 350 at seven stacks, and a bleed
+	* of 10 a tick takes 250 at twenty-five. A state that never stacks holds one stack, so it ticks its
+	* slip exactly as written.
+	* @param {RPG_State} state The state whose slip tags are read.
+	* @param {JABS_State} jabsState The tracked state holding how many stacks are applied.
+	* @returns {[number, number, number]}
+	*/
+	stackedSlipResources(state, jabsState) {
+		const perStackResources = [
 			this.stateSlipHp(state),
 			this.stateSlipMp(state),
 			this.stateSlipTp(state)
 		];
-		const battlerUuid = this.getBattler().getUuid();
-		const jabsState = $jabsEngine.getJabsStateByUuidAndStateId(battlerUuid, state.id);
-		slipResources.forEach((slipAmount, index) => this.processSlipEffect(slipAmount, index, jabsState), this);
+		const { stackCount } = jabsState;
+		return perStackResources.map((slipAmount) => slipAmount * stackCount);
 	}
 	/**
 	* Checks if the state can process the tick.
@@ -14996,7 +15322,10 @@ var JABS_SkillExecution = class {
 * on-hit or on-crit tag, an evasion, an aura, a spread or an expiry chain- so the recipient's resistances and the two
 * battlers' fate weigh on every one of them alike, and the luck between them weighs on every harmful one. Nothing here
 * adds the state: each caller adds it once per proc through whichever add method it needs, and every one of those adds
-* checks immunity on its own.
+* checks immunity on its own.<br/>
+* The ground rolls here too. Harm the ground aims at a battler standing on it, a region's hazard or harmful state, has
+* no fate of its own, so the battler's own fate is what resists it, as {@link JABS_Fate.resolveGroundHarmProcCount}
+* describes.
 */
 var JABS_Fate = class {
 	/**
@@ -15032,7 +15361,8 @@ var JABS_Fate = class {
 	* recipient's bad fate: harm aimed at a cursed recipient gets one more chance to land for every curse it carries, so
 	* the recipient has to survive each of them, while help aimed at it has to clear every curse it carries to land at
 	* all. A battler aiming at itself brings its fate once, as the roller. Lucky rolls belong to the roller alone; the
-	* recipient's never weigh on a roll aimed at it.
+	* recipient's never weigh on a roll another battler aims at it. Harm from the ground is the one place a recipient's
+	* luck speaks, since no one rolls it, as {@link JABS_Fate.groundHarmRolls} describes.
 	* @param {Game_Battler} roller The battler making the roll.
 	* @param {Game_Battler} recipient The battler the roll is aimed at.
 	* @param {RPG_UsableItem|null} skill The skill the roll is made with, or null when there is none.
@@ -15148,7 +15478,8 @@ var JABS_Fate = class {
 	}
 	/**
 	* Resolves how many times a state lands on its recipient when no action aims it: an evasion's state, an aura, a
-	* spread, an expiry chain or a region's state.<br/>
+	* spread, an expiry chain, or a helpful state a region applies, which
+	* {@link JABS_Fate.resolveGroundStateProcCount} hands here.<br/>
 	* With no action to say whether it was aimed at a friend or a foe, the state decides: one carrying the
 	* `<type:negative>` classifier, as its recipient sees the state, arrives as harm, and any other as help. That
 	* decides which side of the roll the recipient's curse weighs on, as {@link JABS_Fate.rollsAgainst} describes.
@@ -15185,6 +15516,64 @@ var JABS_Fate = class {
 		const rolls = action.fateRollsAgainst(target);
 		const subject = action.subject();
 		return this.resolveStateProcCountWithRolls(subject, target, stateId, percent, rolls, positiveRoller);
+	}
+	/**
+	* The rolls harm from the ground brings against the battler standing on it: a region's hazard, or a harmful state a
+	* region applies.<br/>
+	* The ground has no fate of its own, so the battler's fate is all that weighs, and it weighs as that battler's own
+	* resistance to the harm: every curse it carries is one more chance for the harm to land, and every lucky roll it
+	* carries is one more roll the harm has to pass as well. The battler-wide totals alone speak, since the battler is
+	* not the one using whatever the ground casts.
+	* @param {Game_Battler} recipient The battler standing on the ground.
+	* @returns {number[]}
+	*/
+	static groundHarmRolls(recipient) {
+		const positiveRolls = 1 + recipient.getNegativeRolls();
+		const negativeRolls = recipient.getPositiveRolls();
+		return [positiveRolls, negativeRolls];
+	}
+	/**
+	* Resolves whether harm from the ground lands on the battler standing on it: once at most.<br/>
+	* Fate only weighs where there is something left to resist. A chance at or below nothing never lands, and a certain
+	* one always does, with no roll either way and no flag to say otherwise. Between the two, the battler's `<veryLucky>`
+	* shakes the harm off outright and its `<veryCursed>` leaves it nothing to shake it off with, luck winning when it
+	* carries both, as it does on every roll; anything else is one roll with the fate {@link JABS_Fate.groundHarmRolls}
+	* describes. No Accumulate Mode or Encore weighs, since both repeat a battler's own landings, never harm aimed at it.
+	* @param {Game_Battler} recipient The battler standing on the ground.
+	* @param {number} percent The chance the harm lands, as a percent from 0 to 100.
+	* @returns {number}
+	*/
+	static resolveGroundHarmProcCount(recipient, percent) {
+		if (percent <= 0) return 0;
+		if (percent >= 100) return 1;
+		if (recipient.isVeryLucky()) return 0;
+		if (recipient.isVeryCursed()) return 1;
+		const [positiveRolls, negativeRolls] = this.groundHarmRolls(recipient);
+		const isLanded = RPGManager.chanceIn100(percent, positiveRolls, negativeRolls);
+		return isLanded ? 1 : 0;
+	}
+	/**
+	* Resolves how many times a state a region applies lands on the battler standing on it.<br/>
+	* The state as that battler sees it decides how. A helpful state is a boon the battler reaches for, so it is a state
+	* the battler gives itself, rolled as {@link JABS_Fate.resolveStateProcCount} rolls one: its fate counts once,
+	* Accumulate Mode and Encore included. A state carrying `<immuneToFate>` takes the same road, which sets all fate
+	* aside for one plain roll. Any other harmful state is harm from the ground: its chance meets the battler's own
+	* resistances to the state, by its id and by its type, and the resisted chance is the one
+	* {@link JABS_Fate.resolveGroundHarmProcCount} weighs the battler's fate against, so a weakness can make it certain
+	* and a full resistance can make it nothing.
+	* Nothing is added here; the caller adds the state once per proc.
+	* @param {Game_Battler} recipient The battler standing on the region.
+	* @param {number} stateId The id of the state being applied.
+	* @param {number} percent The authored chance, as a percent from 0 to 100.
+	* @returns {number}
+	*/
+	static resolveGroundStateProcCount(recipient, stateId, percent) {
+		const state = recipient.state(stateId);
+		if (state.isNegativeType() === false || state.isImmuneToFate()) {
+			return this.resolveStateProcCount(recipient, recipient, stateId, percent);
+		}
+		const d100 = this.stateApplicationD100(recipient, recipient, stateId, percent);
+		return this.resolveGroundHarmProcCount(recipient, d100);
 	}
 };
 
@@ -18736,6 +19125,7 @@ var JABS_Engine = class JABS_Engine {
 		this.triggerAlert(caster, target);
 		if (JABS_TeamRules.isOpposed(caster.getTeam(), target.getTeam())) {
 			caster.setBattlerLastHit(target);
+			caster.recordStruckBattler(target);
 			const isHealing = action.isHealing();
 			const hitOrParry = result.isHit() || result.parried;
 			if (hitOrParry && isHealing === false && target.isInanimate() === false) {
@@ -23192,6 +23582,15 @@ Object.defineProperty(RPG_BaseBattler.prototype, "jabsTeamId", { get: function()
 	return RPGManager.getNumberFromNoteByRegex(this, J.ABS.RegExp.TeamId, true);
 } });
 /**
+* The JABS team ids this battler ignores when choosing a target.
+* A battler on one of these teams is left alone until it strikes this battler or the leader.
+* An untagged battler ignores no team at all.
+* @type {number[]}
+*/
+Object.defineProperty(RPG_BaseBattler.prototype, "jabsIgnoredTeamIds", { get: function() {
+	return RPGManager.getArrayFromNotesByRegex(this, J.ABS.RegExp.IgnoreTeams);
+} });
+/**
 * The JABS prepare time for this battler.
 * This number represents how many frames must pass before this battler can
 * decide an action to perform when controlled by the {@link JABS_AiManager}.
@@ -27170,6 +27569,18 @@ Game_Actor.prototype.teamId = function() {
 	return JABS_Battler.allyTeamId();
 };
 /**
+* Gets the team ids this actor ignores when choosing a target while an ally.
+* The class speaks first and the actor second, the same precedence as this actor's other JABS
+* parameters, such as sight and pursuit.
+* @returns {number[]}
+*/
+Game_Actor.prototype.ignoredTeamIds = function() {
+	const classData = this.currentClass();
+	const classTeamIds = RPGManager.getArrayFromNotesByRegex(classData, J.ABS.RegExp.IgnoreTeams, true);
+	if (classTeamIds !== null) return classTeamIds;
+	return this.actor().jabsIgnoredTeamIds;
+};
+/**
 * Checks if this actor has anything that is preventing party cycling.
 * @returns {boolean} True if party cycling is blocked, false otherwise.
 */
@@ -27852,6 +28263,14 @@ Game_Battler.prototype.alertDuration = function() {
 */
 Game_Battler.prototype.teamId = function() {
 	return JABS_Battler.enemyTeamId();
+};
+/**
+* All battlers pay attention to every team they oppose by default.
+* The team ids returned here are the ones this battler leaves alone when choosing a target.
+* @returns {number[]}
+*/
+Game_Battler.prototype.ignoredTeamIds = function() {
+	return [];
 };
 /**
 * All battlers have a default AI.
@@ -28796,7 +29215,8 @@ Game_Battler.prototype.refreshNegativeRolls = function() {
 /**
 * The total extra positive rerolls this battler contributes whenever it is the party wanting a
 * `chanceIn100` roll to succeed (e.g. the attacker landing a hit, applying a state, or scoring
-* a critical). Floored once at the end.
+* a critical), and the extra rolls harm from the ground has to pass to land on it, one per lucky
+* roll. Floored once at the end.
 * @returns {number}
 */
 Game_Battler.prototype.getPositiveRolls = function() {
@@ -28838,8 +29258,8 @@ Game_Battler.prototype.getNegativeRollsForSkill = function(skill) {
 };
 /**
 * Whether or not this battler's own on-chance rolls are guaranteed to succeed- a true bypass,
-* not an absurd reroll count. Sourced from any of this battler's own note sources via
-* `<veryLucky>`.
+* not an absurd reroll count- and harm from the ground short of certain is guaranteed to miss it.
+* Sourced from any of this battler's own note sources via `<veryLucky>`.
 * @returns {boolean}
 */
 Game_Battler.prototype.isVeryLucky = function() {
@@ -28847,7 +29267,8 @@ Game_Battler.prototype.isVeryLucky = function() {
 };
 /**
 * Whether or not this battler's own on-chance rolls are guaranteed to fail- a true bypass, not
-* an absurd reroll count. Sourced from any of this battler's own note sources via `<veryCursed>`.
+* an absurd reroll count- and harm from the ground with any chance at all is guaranteed to land on
+* it. Sourced from any of this battler's own note sources via `<veryCursed>`.
 * @returns {boolean}
 */
 Game_Battler.prototype.isVeryCursed = function() {
@@ -29941,6 +30362,14 @@ Game_Enemy.prototype.teamId = function() {
 	return referenceData.jabsTeamId;
 };
 /**
+* Gets the team ids this enemy ignores when choosing a target, from their notes.
+* This will be overwritten by values provided from an event.
+* @returns {number[]}
+*/
+Game_Enemy.prototype.ignoredTeamIds = function() {
+	return this.databaseData().jabsIgnoredTeamIds;
+};
+/**
 * Gets the enemy's ai from their notes.
 * This will be overwritten by values provided from an event.
 * @returns {JABS_EnemyAI}
@@ -30482,6 +30911,7 @@ Game_Event.prototype.parseEnemyComments = function() {
 	const battlerId = this.getBattlerIdOverrides();
 	const enemyBattler = $gameEnemies.enemy(battlerId);
 	let teamId = this.getTeamIdOverrides() ?? enemyBattler.teamId();
+	const ignoredTeamIds = this.getIgnoredTeamIdsOverrides() ?? enemyBattler.ignoredTeamIds();
 	const ai = this.getBattlerAiOverrides() ?? enemyBattler.ai();
 	const battlerRole = this.getBattlerRoleOverrides() ?? enemyBattler.jabsBattlerRole;
 	const sightRange = this.getSightRangeOverrides() ?? enemyBattler.sightRange();
@@ -30502,7 +30932,7 @@ Game_Event.prototype.parseEnemyComments = function() {
 		if (this.getShowHpBarOverrides() === null) showHpBar = false;
 		if (this.getShowBattlerNameOverrides() === null) showBattlerName = false;
 	}
-	const battlerCoreData = JABS_BattlerCoreData.Builder().setBattlerId(battlerId).setBattlerAi(ai).setBattlerRole(battlerRole).setTeamId(teamId).setSightRange(sightRange).setAlertedSightBoost(alertedSightBoost).setPursuitRange(pursuitRange).setAlertedPursuitBoost(alertedPursuitBoost).setAlertDuration(alertDuration).setGuardRange(guardRange).setCanIdle(canIdle).setShowHpBar(showHpBar).setShowStates(showStates).setShowBattlerName(showBattlerName).setIsInvincible(isInvincible).setIsInanimate(isInanimate).build();
+	const battlerCoreData = JABS_BattlerCoreData.Builder().setBattlerId(battlerId).setBattlerAi(ai).setBattlerRole(battlerRole).setTeamId(teamId).setIgnoredTeamIds(ignoredTeamIds).setSightRange(sightRange).setAlertedSightBoost(alertedSightBoost).setPursuitRange(pursuitRange).setAlertedPursuitBoost(alertedPursuitBoost).setAlertDuration(alertDuration).setGuardRange(guardRange).setCanIdle(canIdle).setShowHpBar(showHpBar).setShowStates(showStates).setShowBattlerName(showBattlerName).setIsInvincible(isInvincible).setIsInanimate(isInanimate).build();
 	this.initializeCoreData(battlerCoreData);
 };
 /**
@@ -30562,6 +30992,20 @@ Game_Event.prototype.getTeamIdOverrides = function() {
 		teamId = parseInt(regexResult[1]);
 	});
 	return teamId;
+};
+/**
+* Parses out the team ids this battler ignores when choosing a target from a list of event commands.
+* @returns {number[]|null} The found team ids, or null if not found.
+*/
+Game_Event.prototype.getIgnoredTeamIdsOverrides = function() {
+	let ignoredTeamIds = null;
+	this.getValidCommentCommands().forEach((command) => {
+		const [comment] = command.parameters;
+		const regexResult = J.ABS.RegExp.IgnoreTeams.exec(comment);
+		if (!regexResult) return;
+		ignoredTeamIds = JsonMapper.parseObject(regexResult[1]);
+	});
+	return ignoredTeamIds;
 };
 /**
 * Parses out the battler ai including their bonus ai traits.
