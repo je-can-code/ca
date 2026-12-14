@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.0.3 BASE-SAVE] Saves as readable JSON instead of a compressed heap dump.
+ * [v1.0.4 BASE-SAVE] Saves as readable JSON instead of a compressed heap dump.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -82,7 +82,7 @@ J.BASE.EXT.SAVE.EXT ||= {};
 /**
 * The metadata associated with this plugin.
 */
-J.BASE.EXT.SAVE.Metadata = new J_BaseSavePluginMetadata("J-Base-Save", "1.0.3");
+J.BASE.EXT.SAVE.Metadata = new J_BaseSavePluginMetadata("J-Base-Save", "1.0.4");
 /**
 * A collection of all aliased methods for this plugin.
 */
