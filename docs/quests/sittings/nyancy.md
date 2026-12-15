@@ -134,21 +134,24 @@ Grace, how a cat-woman teaches a passive".
    x1.1 and `<ctrBuffPlus:[10]>`, Crit Block +10). Default: the same shape, a key item, leaning evasion rather than
    luck so the two cat keepsakes don't overlap. The numbers are his, as Mittens' were.
 5. **The after-effects.** (a) Idle lines treating the duo as her understudies, on a post-chain page of her real event.
-   (b) Translating Mittens "on request". Mittens never reaches her: his post-chain page (Map021 ev15 p2) only
-   approaches the player inside the Southeast Section, and she wanders the Northwest Section. So whether the cat is
-   on screen when she translates is the call. Default: a choice on her post-chain page once both chains are done,
-   with Mittens off screen, so she "translates" him from across town ("Asking is a mistake the player should be
-   allowed to make repeatedly", per `hungry-kitty.md`). (c) `hungry-kitty.md` still lists "Nyancy claims full credit
-   for the friendship. Mittens' inner monologue disputes this at length" under Mittens' aftermath, below his 12-04
-   call that the aftermath is the follow route and nothing more. Default: if that beat lives anywhere, it lives in
-   her translation, not on Mittens' side.
+   (b) Translating Mittens "on request". Mittens never reaches her: since his line was wired (12-14), his post-chain
+   page (Map021 ev15 p9) keeps his usual route, walking away from the player inside the Southeast Section, and she
+   wanders the Northwest Section. So whether the cat is on screen when she translates is the call. Default: a choice
+   on her post-chain page once both chains are done, with Mittens off screen, so she "translates" him from across
+   town ("Asking is a mistake the player should be allowed to make repeatedly", per `hungry-kitty.md`). (c) Mittens'
+   sitting (12-14) dropped "Nyancy claims full credit for the friendship" from `hungry-kitty.md`: Tribute (III) ends
+   with the duo telling him off and walking away, so there is no friendship left to claim. Default: let it go.
+   (d) **Jerald understands Mittens too**, a leftover of his morph magic (`story-canon.md`), and says so at the end of
+   Tribute (III) ("You think I can't understand you, asshole?"), so her doc's "the only being in Raevula who can
+   translate Mittens" no longer holds as written. Default: she is still the only one who will translate on request;
+   Jerald could, but after the shunning he won't.
 6. **How much of the buried truth shows.** The doc: "The comedy stays comedy. The player who knows, knows." Default:
    no reveal, at most one beat in the final audition that reads differently to someone who knows. `story-canon.md`
    also holds an unspent whisper (can an ex-protagonist like her touch a save sigil?). Default: leave it unspent
    here.
 7. **Where the pages live.** The quest pages sit on a standing clone (ev29) beside her wandering self, so during a
-   beat two of her are visible. Mittens' finished line kept its clone for now. Default: do the same while writing,
-   and fold the pages into ev27 afterward so she keeps wandering.
+   beat two of her are visible. Mittens' clone was folded into his real event once his lines were wired (12-14),
+   and deleted. Default: do the same while writing, and fold the pages into ev27 afterward so she keeps wandering.
 
 ## 6. Questions to open the sitting
 

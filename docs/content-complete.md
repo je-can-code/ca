@@ -182,7 +182,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] `cecil-002`: the night patrol route
 - [ ] `viktor` and `viskra`: the race, its order tracking, the closure and Viktor's exit
 - [ ] `viskra-004`: the exotics, the stone tablet and her masterwork
-- [x] `mittens`: the tribute tiers, Feline Favor and the follow behavior
+- [x] `mittens`: the tribute tiers, Feline Favor, every line and the shunned aftermath
 - [ ] `satoru-002`: his outcome
 - [ ] `silverkayla-003`: the destination and the Promise Ring
 - [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)

@@ -57,6 +57,13 @@ his whole non-physical toolkit — for what RL was. That is not flavour; it *is*
 magicless frontliner who only engages what is directly in front of him is the shape of the bargain, not
 a balance decision made afterwards.
 
+**What the morph left him `LOCKED (2026-12-14, Mittens)`:** he still understands animals. He keeps it to
+himself: through all three of Mittens' tributes he gushes over the "fuzzy wuzzy cutie wootie" while hearing every
+insult, and only drops the act when the cat brings him a collar: *"You think I can't understand you, asshole?"*
+Why he played along: a house cat on this planet might have been a morphist like he used to be. It was just a
+douchebag cat. Rupert understands no animal at all ("it's just a cat"). Quest doc:
+[hungry-kitty.md](quests/SE-raevula/hungry-kitty.md).
+
 **RL's axe `LOCKED (lineage)`:** he wielded **The Styrofoam Axe** in the prequel, and the joke was
 entirely the reveal — a ridiculous name attached to cap attack. The material never mattered; as long as
 it was an axe he could kill with it, and he swung fast enough that *cleaving the air* did the killing,
