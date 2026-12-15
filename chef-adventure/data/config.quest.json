@@ -12122,7 +12122,7 @@
         "ch2"
       ],
       "unknownHint": "A cat in the southeast quadrant is judging you.",
-      "overview": "Mittens is hungry. Mittens is always hungry. But Mittens has STANDARDS, and standard kibble gets the review it deserves. An actual cooked dish is required.",
+      "overview": "The cat is hungry. The cat is always hungry. But the cat has STANDARDS, and standard kibble gets the review it deserves. An actual cooked dish is required.",
       "recommendedLevel": 30,
       "objectives": [
         {
@@ -12132,13 +12132,13 @@
           "logs": {
             "inactive": "",
             "active": "The cat is judging you. The cat has always been judging you.",
-            "completed": "'Meow?' (Translation unavailable. Probably fine.)",
+            "completed": "'Meow~' (Translation unavailable. Probably fine.)",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Present yourself to Mittens."
+              "hint": "Present yourself to the cat."
             },
             "destination": {
               "mapId": -1,
@@ -12180,7 +12180,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Cook \\item[519] for Mittens."
+              "hint": "Cook \\item[519] for the cat."
             },
             "destination": {
               "mapId": -1,
@@ -12222,7 +12222,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Serve Mittens the \\item[519]."
+              "hint": "Serve the cat the \\item[519]."
             },
             "destination": {
               "mapId": -1,
@@ -12272,7 +12272,7 @@
           "logs": {
             "inactive": "",
             "active": "Now the cat knows what you're capable of. There's no going back.",
-            "completed": "Mittens has named his price: \\item[521].",
+            "completed": "\\N[1] is sure Mittens wants \\item[521].",
             "failed": "",
             "missed": ""
           },
@@ -12412,7 +12412,7 @@
           "logs": {
             "inactive": "",
             "active": "The food chain system meets its highest-stakes deployment: a cat's opinion.",
-            "completed": "Nothing less than \\item[594] will do.",
+            "completed": "According to \\N[1], nothing less than \\item[594] will do.",
             "failed": "",
             "missed": ""
           },
@@ -12492,11 +12492,11 @@
         {
           "key": "the-judgment",
           "type": "Indiscriminate",
-          "description": "The sit. The stare. The judgment.",
+          "description": "The stare. The judgment.",
           "logs": {
             "inactive": "",
-            "active": "The sit. The stare. The judgment.",
-            "completed": "The entire thing, eaten. Then: the sit. Then: the stare. 'You may continue to exist, shitbag.' The highest praise available to catkind. \\item[181] is yours.",
+            "active": "The stare. The judgment.",
+            "completed": "The entire thing, eaten, every sauce licked dry. Then: the stare. Then: a cheap collar with a glowing tin charm, dropped at \\N[1]'s feet, the highest praise available to catkind. \\N[1]'s reply was less gracious. \\item[181] is yours.",
             "failed": "",
             "missed": ""
           },

@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 767
+                    "size": 598
                   },
                   {
                     "type": "leaf",
@@ -41,10 +41,10 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 521
+                    "size": 399
                   }
                 ],
-                "size": 399
+                "size": 321
               },
               {
                 "type": "leaf",
@@ -63,7 +63,7 @@
                   "activeView": "map-426",
                   "id": "4"
                 },
-                "size": 1985
+                "size": 1599
               },
               {
                 "type": "branch",
@@ -78,7 +78,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1288
+                    "size": 997
                   },
                   {
                     "type": "leaf",
@@ -96,10 +96,10 @@
                 "size": 0
               }
             ],
-            "size": 1323
+            "size": 1032
           },
-          "width": 2384,
-          "height": 1323,
+          "width": 1920,
+          "height": 1032,
           "orientation": "HORIZONTAL"
         },
         "panels": {

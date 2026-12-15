@@ -151,13 +151,6 @@
   doc (tragedy: Claidheamh Soluis = `Weapons[8]`, verified real; averted: her masterwork item —
   name TBD, HER mark, not in DB).
 
-## Mittens (`mittens-001`–`003`)
-
-- What qualifies as each tribute tier ("an actual cooked dish" → "better" → "the finest you can
-  craft") — likely food-chain tier gates; decide the thresholds.
-- **Feline Favor** (small LUK passive) not in DB; the post-chain follow behavior + "sitting next to
-  things worth noticing" markers.
-
 ## Satoru (`satoru-001`–`002`)
 
 - **001:** the choice (tell him now vs take the letter in silence) — decide if/how it branches 002's
