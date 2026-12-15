@@ -62,7 +62,7 @@
     "log/J-Log.js": "af3d823d866667b5b961ef2af985ec41e27b91864bcca3ba85b40a4ebfecd6a3",
     "map/J-Map.js": "51976c683da6ca8792b43f43571741228e57594d85d5240b44f9dc024abeb44b",
     "message/J-Message.js": "0b69ef12ff2526c4add3302512ca833c9b9bf965bc7745bdf965e7ee3405aee2",
-    "message/ext/J-Message-Bubbles.js": "93d187dd6fcbc31c44bb5c5f7f1c785c3f46cc41ee07fae33f443710f10bdb86",
+    "message/ext/J-Message-Bubbles.js": "6361886269f95466aba8e1653abaf035b3d91b9956040ce440195c86f74ff4b3",
     "message/ext/J-Message-Chatter.js": "3d80da18bde496e5be651487d50214b59dfc97c0a1c9e3309581ff2d7498ce8b",
     "motion/J-Motion.js": "ac522f49898fed08dde023e5f1f68cbc344ae82cc4b818f42d72ae69cdc9f2c7",
     "motion/ext/J-Motion-ABS.js": "9a4da14e7049ef541e9b09c5e212efbe0988c74c51064bf23c95514f845271fa",

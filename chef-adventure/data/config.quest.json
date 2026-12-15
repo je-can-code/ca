@@ -9923,24 +9923,24 @@
       "tagKeys": [
         "ch1"
       ],
-      "unknownHint": "The cat-woman is convinced she should be in your party.",
-      "overview": "Nyancy demands a formal party audition. Her demonstrated skills include knocking valuable items off high surfaces, ignoring direct instructions, and landing on her feet from a height of one (1) fence.",
+      "unknownHint": "A cat girl is convinced she should be in your party.",
+      "overview": "Nyancy has decided the duo look like protagonists, and that protagonists need her in their party. She is holding an audition. Nobody asked for one.",
       "recommendedLevel": 8,
       "objectives": [
         {
-          "key": "the-laminated-program",
+          "key": "the-rooftop-audition",
           "type": "Indiscriminate",
-          "description": "The audition has a program. The program is laminated.",
+          "description": "A hop up onto a rooftop and a flip back down: masterful feline composure.",
           "logs": {
             "inactive": "",
-            "active": "The audition has a program. The program is laminated.",
-            "completed": "Skills demonstrated: gravity-assisted item redistribution, selective hearing, one (1) fence.",
+            "active": "A hop up onto a rooftop and a flip back down: masterful feline composure.",
+            "completed": "Skills demonstrated: one (1) rooftop, about three tiles high, up and back down. \\N[2] clapped. \\N[1] did not.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Attend Nyancy's formal party audition."
+              "hint": "Watch Nyancy's audition."
             },
             "destination": {
               "mapId": -1,
@@ -9972,11 +9972,11 @@
         {
           "key": "someone-must-tell-her",
           "type": "Indiscriminate",
-          "description": "Someone has to tell her. Rupert won't let Jerald do it.",
+          "description": "Someone has to tell her.",
           "logs": {
             "inactive": "",
-            "active": "Someone has to tell her. Rupert won't let Jerald do it.",
-            "completed": "Verdict: no. Her takeaway: 'So there's an opening.'",
+            "active": "Someone has to tell her.",
+            "completed": "Verdict: no, from \\N[1], deadpan. 'Come again next season.' She is obviously the persistent type.",
             "failed": "",
             "missed": ""
           },
@@ -10019,11 +10019,11 @@
       "key": "nyancy-002",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch2"
+        "ch1"
       ],
       "unknownHint": "",
-      "overview": "She has trained. New skills: sitting in boxes regardless of box size, staring at a wall with enormous purpose, and a sixty-percent-accurate pounce.",
-      "recommendedLevel": 20,
+      "overview": "She has TRAINED, somehow, in the blink since the first audition. New material: sitting in a box regardless of its size, and a leap between rooftops.",
+      "recommendedLevel": 8,
       "objectives": [
         {
           "key": "a-longer-program",
@@ -10032,7 +10032,7 @@
           "logs": {
             "inactive": "",
             "active": "She has TRAINED. The program is longer now.",
-            "completed": "The box does not fit. She sits regardless. The wall is stared at with enormous purpose.",
+            "completed": "Wherever she fits, she sits. Then up onto a roof, a spin, and a leap to the next roof, flipping the entire way.",
             "failed": "",
             "missed": ""
           },
@@ -10070,11 +10070,11 @@
         {
           "key": "the-confident-pounce",
           "type": "Indiscriminate",
-          "description": "The pounce is sixty percent accurate. The confidence is one hundred.",
+          "description": "That leap looked an awful lot like the claw gap-closer.",
           "logs": {
             "inactive": "",
-            "active": "The pounce is sixty percent accurate. The confidence is one hundred.",
-            "completed": "Verdict: no. Her takeaway: 'I could feel you hesitate.'",
+            "active": "That leap looked an awful lot like the claw gap-closer.",
+            "completed": "Verdict: no, from \\N[2] this time. 'It's you, not us.' Which, as \\N[1] points out, invites her back.",
             "failed": "",
             "missed": ""
           },
@@ -10117,11 +10117,11 @@
       "key": "nyancy-003",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch3"
+        "ch1"
       ],
       "unknownHint": "",
       "overview": "The third and final audition. What happens in it is, in retrospect, the most feline possible outcome.",
-      "recommendedLevel": 50,
+      "recommendedLevel": 8,
       "objectives": [
         {
           "key": "third-times-the-charm",
@@ -10130,7 +10130,7 @@
           "logs": {
             "inactive": "",
             "active": "Third time's the charm. For someone. Possibly.",
-            "completed": "Three unbroken minutes of actual, genuine grace.",
+            "completed": "Thirty unbroken seconds of rooftops, flips, spins, jiggles and squats. Then she stopped.",
             "failed": "",
             "missed": ""
           },
@@ -10208,19 +10208,19 @@
           "isOptional": false
         },
         {
-          "key": "she-teaches-you",
+          "key": "the-sparkly-thing",
           "type": "Indiscriminate",
-          "description": "She has decided to teach YOU something, 'since you clearly need it more'.",
+          "description": "She left something sparkly on the ground.",
           "logs": {
             "inactive": "",
-            "active": "She has decided to teach YOU something, 'since you clearly need it more'.",
-            "completed": "Cat's Grace, learned. You are now her understudies. Forever.",
+            "active": "She left something sparkly on the ground.",
+            "completed": "A set of training weights, apparently. Loot, they guess: \\armor[143], \\armor[144] and \\armor[145].",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Receive her magnanimous parting gift."
+              "hint": "Pick up the sparkly thing."
             },
             "destination": {
               "mapId": -1,

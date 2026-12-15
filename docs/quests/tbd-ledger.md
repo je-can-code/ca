@@ -111,12 +111,6 @@
   found at/below the deep entrance, and her ending dialogue state. The **Miner's Charm** accessory
   (light-radius/darkness utility) does not exist in the DB.
 
-## Nyancy (`nyancy-001`–`003`)
-
-- **Cat's Grace** (small evasion/luck passive) needs a mechanism + DB row — how does a party learn
-  a passive from a cat-woman? (State? Skill? SDP-adjacent?)
-- The three audition scenes are pure eventing/comedy — no other blockers.
-
 ## Frederick (`frederick-001`–`003`)
 
 - **001:** Wyatt's records content — this is where evidence for the OPEN Wyatt/Lucian origins
