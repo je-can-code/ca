@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 427
+                    "size": 422
                   },
                   {
                     "type": "leaf",
@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 730
+                    "size": 35
                   },
                   {
                     "type": "leaf",
@@ -41,23 +41,27 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 124
+                    "size": 824
                   }
                 ],
-                "size": 361
+                "size": 407
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
                     "start",
-                    "map-411",
-                    "map-429"
+                    "map-436",
+                    "map-438",
+                    "map-439",
+                    "map-440",
+                    "map-441",
+                    "map-443"
                   ],
-                  "activeView": "map-429",
+                  "activeView": "map-439",
                   "id": "4"
                 },
-                "size": 1796
+                "size": 2027
               },
               {
                 "type": "branch",
@@ -92,7 +96,7 @@
             ],
             "size": 1281
           },
-          "width": 2157,
+          "width": 2434,
           "height": 1281,
           "orientation": "HORIZONTAL"
         },
@@ -138,9 +142,9 @@
                 118,
                 410,
                 427,
+                442,
                 428,
-                437,
-                442
+                437
               ]
             },
             "title": "Maps",
@@ -166,23 +170,59 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-411": {
-            "id": "map-411",
+          "map-436": {
+            "id": "map-436",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 411
+              "mapId": 436
             },
-            "title": "Entry Hall"
+            "title": "Switcher Room"
           },
-          "map-429": {
-            "id": "map-429",
+          "map-438": {
+            "id": "map-438",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 429
+              "mapId": 438
             },
-            "title": "Basement 1: Landing"
+            "title": "The Horde"
+          },
+          "map-439": {
+            "id": "map-439",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 439
+            },
+            "title": "Cultists' Lair"
+          },
+          "map-440": {
+            "id": "map-440",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 440
+            },
+            "title": "Dome Approach"
+          },
+          "map-441": {
+            "id": "map-441",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 441
+            },
+            "title": "Switcher Room"
+          },
+          "map-443": {
+            "id": "map-443",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 443
+            },
+            "title": "Lust"
           },
           "map-properties": {
             "id": "map-properties",
@@ -215,6 +255,11 @@
         },
         "activeGroup": "4",
         "collapsedGroups": {
+          "2": {
+            "height": 730,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
+          },
           "6": {
             "height": 546,
             "minimumHeight": 100,
