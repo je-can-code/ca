@@ -15,9 +15,8 @@ magic the Raving Lunatic fusion cost him (`story-canon.md`), and hides it: throu
 the "fuzzy wuzzy cutie wootie" and hears each insult as a menu request. Rupert can't understand him at all ("it's just
 a cat"). Jerald drops the act at the very end of Tribute (III). Mittens hates raw fish, and the duo.
 
-Interlock: [Nyancy](../NW-raevula/cat-woman.md) translates, if asked. Asking is a mistake the player should be
-allowed to make repeatedly. (Jerald could translate too, and finally admits it; how that sits with her interlock is a
-call for her sitting, noted in `sittings/nyancy.md`.)
+Interlock: none. [Nyancy](../NW-raevula/cat-woman.md) was once slated to translate him on request, but her sitting
+(2026-12-15) wrote no such scene. She does end up training on his turf after her final audition, though.
 
 **Reward family: cat tribute** — small luck-flavored rewards, grudgingly given.
 

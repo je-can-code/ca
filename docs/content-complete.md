@@ -175,7 +175,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] `gilbert-004`: the loop trail
 - [ ] `amy-001` and `amy-003`: the map secrets and the deep-entrance mark
 - [ ] `silia-002`: the deep-shaft resolution, and the Miner's Charm
-- [ ] `nyancy-003`: Cat's Grace, how a cat-woman teaches a passive
+- [x] `nyancy`: the three auditions, every line, the cat accessories and the across-town aftermath
 - [ ] `frederick-002`: the governance outcomes and the town's dialogue after them
 - [ ] `frederick-003`: West Wing housing
 - [ ] `cecil-001`: the sparring minigame

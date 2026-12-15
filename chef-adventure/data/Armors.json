@@ -3312,18 +3312,12 @@
   },
   {
     "id": 143,
-    "name": "",
-    "note": "",
-    "description": "",
-    "iconIndex": 0,
-    "traits": [
-      {
-        "code": 22,
-        "dataId": 1,
-        "value": 0
-      }
-    ],
-    "etypeId": 2,
+    "name": "Cat's Grace",
+    "note": "\u003cagiGrowthPlus:[2]\u003e\n\u003ccriGrowthPlus:[1]\u003e",
+    "description": "A sparkly ankle weight Nyancy left behind, still warm from perpetual training.\nEach level gained while worn grants Finesse +2 and critical rate +1, for keeps.",
+    "iconIndex": 618,
+    "traits": [],
+    "etypeId": 5,
     "params": [
       0,
       0,
@@ -3335,22 +3329,16 @@
       0
     ],
     "price": 0,
-    "atypeId": 0
+    "atypeId": 1
   },
   {
     "id": 144,
-    "name": "",
-    "note": "",
-    "description": "",
-    "iconIndex": 0,
-    "traits": [
-      {
-        "code": 22,
-        "dataId": 1,
-        "value": 0
-      }
-    ],
-    "etypeId": 2,
+    "name": "Cat's Prowess",
+    "note": "\u003catkGrowthPlus:[2]\u003e\n\u003cevaGrowthPlus:[1]\u003e",
+    "description": "A sparkly wrist weight from the same set. Feline prowess, allegedly.\nEach level gained while worn grants Power +2 and Evasion +1, for keeps.",
+    "iconIndex": 617,
+    "traits": [],
+    "etypeId": 5,
     "params": [
       0,
       0,
@@ -3362,22 +3350,16 @@
       0
     ],
     "price": 0,
-    "atypeId": 0
+    "atypeId": 1
   },
   {
     "id": 145,
-    "name": "",
-    "note": "",
-    "description": "",
-    "iconIndex": 0,
-    "traits": [
-      {
-        "code": 22,
-        "dataId": 1,
-        "value": 0
-      }
-    ],
-    "etypeId": 2,
+    "name": "Cat's Composure",
+    "note": "\u003cmatGrowthPlus:[2]\u003e\n\u003chitGrowthPlus:[1]\u003e",
+    "description": "A sparkly pendant weight from the same set, for masterful feline composure.\nEach level gained while worn grants Sorcery +2 and Accuracy +1, for keeps.",
+    "iconIndex": 623,
+    "traits": [],
+    "etypeId": 5,
     "params": [
       0,
       0,
@@ -3389,7 +3371,7 @@
       0
     ],
     "price": 0,
-    "atypeId": 0
+    "atypeId": 1
   },
   {
     "id": 146,

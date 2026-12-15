@@ -4,6 +4,10 @@ Prep for one quest sitting with Jeremy: one questline per sitting, his way since
 Nothing below is written dialogue or a built mechanic. Quest doc: [cat-woman.md](../NW-raevula/cat-woman.md).
 Scaffold: Map022 "Northwest Section" ev29 `quests: nyancy`. Prepared 2026-12-11.
 
+**Sat 2026-12-15, and wired the same day.** Sections 1 to 6 are the prep as it stood going in; the scaffold, quest
+keys and log lines they quote have since been replaced. [cat-woman.md](../NW-raevula/cat-woman.md) is the current
+truth, and [section 7](#7-how-the-sitting-settled-it-2026-12-15) records how each open call landed.
+
 ## 1. The giver
 
 - **Nyancy, the cat-woman.** Real event: Map022 "Northwest Section" ev27 "Cat Woman", sprite `$Nature-4`, one page
@@ -48,43 +52,44 @@ All three are talk-only (`Indiscriminate`) objectives, every one hidden by defau
 - Hint before it opens: "The cat-woman is convinced she should be in your party."
 - Overview: "Nyancy demands a formal party audition. Her demonstrated skills include knocking valuable items off high
   surfaces, ignoring direct instructions, and landing on her feet from a height of one (1) fence."
-- Objective 0, "The audition has a program. The program is laminated." Hint: "Attend Nyancy's formal party
-  audition." Done log: "Skills demonstrated: gravity-assisted item redistribution, selective hearing, one (1) fence."
-- Objective 1, "Someone has to tell her. Rupert won't let Jerald do it." Hint: "Deliver the verdict." Done log:
-  "Verdict: no. Her takeaway: 'So there's an opening.'"
-- Scaffold p2 (unlock; objective 0 completes on this talk). TODO dialogue: the overview above.
+- `the-laminated-program`, "The audition has a program. The program is laminated." Hint: "Attend Nyancy's formal
+  party audition." Done log: "Skills demonstrated: gravity-assisted item redistribution, selective hearing, one (1)
+  fence."
+- `someone-must-tell-her`, "Someone has to tell her. Rupert won't let Jerald do it." Hint: "Deliver the verdict."
+  Done log: "Verdict: no. Her takeaway: 'So there's an opening.'"
+- Scaffold p2 (unlock; `the-laminated-program` completes on this talk). TODO dialogue: the overview above.
   **CONTENT NEEDED:** "audition one. Skills demonstrated: knocking valuables off high surfaces, ignoring instructions,
   landing on her feet from one (1) fence."
-- Scaffold p3 (objective 1, a second talk). TODO dialogue: "Someone has to tell her. Rupert won't let Jerald do it."
+- Scaffold p3 (`someone-must-tell-her`, a second talk). TODO dialogue: "Someone has to tell her. Rupert won't let Jerald do it."
   Note: "Verdict: no. Her takeaway: 'So there's an opening.'"
 
 ### `nyancy-002` "Audition Two" (lv 20, tag ch2)
 
 - Overview: "She has trained. New skills: sitting in boxes regardless of box size, staring at a wall with enormous
   purpose, and a sixty-percent-accurate pounce."
-- Objective 0, "She has TRAINED. The program is longer now." Hint: "Attend the second audition." Done log: "The box
-  does not fit. She sits regardless. The wall is stared at with enormous purpose."
-- Objective 1, "The pounce is sixty percent accurate. The confidence is one hundred." Hint: "Deliver the verdict.
-  Again." Done log: "Verdict: no. Her takeaway: 'I could feel you hesitate.'"
+- `a-longer-program`, "She has TRAINED. The program is longer now." Hint: "Attend the second audition." Done log:
+  "The box does not fit. She sits regardless. The wall is stared at with enormous purpose."
+- `the-confident-pounce`, "The pounce is sixty percent accurate. The confidence is one hundred." Hint: "Deliver the
+  verdict. Again." Done log: "Verdict: no. Her takeaway: 'I could feel you hesitate.'"
 - Scaffold p4 (unlock, opens once `nyancy-001` is complete). TODO dialogue: the overview. **CONTENT NEEDED:**
   "audition two. Sitting in boxes regardless of size, staring at a wall with enormous purpose, a
   sixty-percent-accurate pounce."
-- Scaffold p5 (objective 1). TODO dialogue: "The pounce is sixty percent accurate. The confidence is one hundred."
+- Scaffold p5 (`the-confident-pounce`). TODO dialogue: "The pounce is sixty percent accurate. The confidence is one hundred."
   Note: "Verdict: no. Her takeaway: 'I could feel you hesitate.'"
 
 ### `nyancy-003` "The Final Audition" (lv 50, tag ch3)
 
 - Overview: "The third and final audition. What happens in it is, in retrospect, the most feline possible outcome."
-- Objective 0, "Third time's the charm. For someone. Possibly." Hint: "Attend the final audition." Done log: "Three
-  unbroken minutes of actual, genuine grace."
-- Objective 1, "She's walking away. Mid-verdict. She lost interest." Hint: "Deliver the ver- wait, where is she
+- `third-times-the-charm`, "Third time's the charm. For someone. Possibly." Hint: "Attend the final audition."
+  Done log: "Three unbroken minutes of actual, genuine grace."
+- `mid-verdict`, "She's walking away. Mid-verdict. She lost interest." Hint: "Deliver the ver- wait, where is she
   going?" Done log: "The most feline possible outcome."
-- Objective 2, "She has decided to teach YOU something, 'since you clearly need it more'." Hint: "Receive her
+- `she-teaches-you`, "She has decided to teach YOU something, 'since you clearly need it more'." Hint: "Receive her
   magnanimous parting gift." Done log: "Cat's Grace, learned. You are now her understudies. Forever."
 - Scaffold p6 (unlock, opens once `nyancy-002` is complete). TODO dialogue: the overview. **CONTENT NEEDED:** "the
   final audition, an unbroken three-minute routine of actual grace."
-- Scaffold p7 (objective 1). TODO dialogue: "She's walking away. Mid-verdict. She lost interest."
-- Scaffold p8 (objective 2). TODO dialogue: "She has decided to teach YOU something, 'since you clearly need it
+- Scaffold p7 (`mid-verdict`). TODO dialogue: "She's walking away. Mid-verdict. She lost interest."
+- Scaffold p8 (`she-teaches-you`). TODO dialogue: "She has decided to teach YOU something, 'since you clearly need it
   more'." **REWARD NEEDED:** "Cat's Grace (a small evasion or luck passive). Mechanism and DB row TBD: how does a
   party learn a passive from a cat-woman?" After-effects note: "her idle dialogue treats the duo as understudies; she
   will translate Mittens on request."
@@ -163,3 +168,25 @@ Grace, how a cat-woman teaches a passive".
 - **The duo:** the doc's dynamic is Jerald itching to tell her no and Rupert stopping him. Is that it? Who delivers
   each verdict, and does Jerald finally get his turn at the third, only for her to walk off mid-sentence?
 - **Understudies:** how does each of them take being demoted to her understudy, forever?
+
+## 7. How the sitting settled it (2026-12-15)
+
+Jeremy wrote all three auditions himself as scripts, line by line, and the event acts them out.
+
+1. **What each audition shows.** His scenes, not the defaults: a rooftop hop and a flip back down (one); sitting in a
+   box far too small, then a spinning leap from one roof to the next (two); thirty unbroken seconds of rooftops,
+   flips, spins, jiggles and squats to its own music, which cuts dead the moment she stops (three). His note on
+   staging: "The more preposterous it is, the better. Juice it to the MAX."
+2. **One talk or two.** One scene per audition, every objective progressing inside it.
+3. **Tags and levels.** All three are chapter 1, level 8.
+4. **The reward.** Not a passive and not a key item: the sparkly "set of ankle weights" she leaves on the ground is
+   three accessories, each mentioned in the skits, each granting growth per level while worn. His words: "So nothing
+   preposterously strong, just a little something for laughing at my skits." Armors 143 Cat's Grace (Finesse +2,
+   CRI +1), 144 Cat's Prowess (Power +2, EVA +1), 145 Cat's Composure (Sorcery +2, HIT +1).
+5. **The after-effects.** No understudies and no translating: the duo turn down the first two auditions, she walks
+   off on the third before anyone can, and afterwards she trains across town (switch 26), snubbing the duo on
+   whichever side of town they find her. With translation gone, the Mittens interlock is gone with it.
+6. **The buried truth.** No reveal. Audition one carries one slip, hers ("There was only me when I last went
+   adventuring and punching out ghosties..."), a nod to the punch-ring cat girl of the erased v1, and Jerald
+   remembers it in audition two ("She did say she used to fist ghosties"). The save-sigil whisper stays unspent.
+7. **Where the pages live.** Folded into her real event (ev27) and the clone deleted; her box took over its slot.

@@ -61,7 +61,8 @@ chapters of the game.
 
 ### [The Cat-woman hybrid](./NW-raevula/cat-woman.md)
 
-The Cat Lady's name is Nyancy. She wanders around aimlessly in the NW quadrant of Raevula.
+The Cat Lady's name is Nyancy. She paces outside the hideout in the NW quadrant of Raevula, until her final audition
+sends her across town to train.
 
 ### [The Huntling Lord](./NW-raevula/hunting-lord.md)
 
