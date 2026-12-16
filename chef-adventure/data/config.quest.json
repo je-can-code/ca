@@ -12780,23 +12780,23 @@
         "ch1"
       ],
       "unknownHint": "The adventurous guy wants coaching from real adventurers.",
-      "overview": "Silver asks the two visibly godlike strangers for coaching. It goes catastrophically. He improves from level 4 to level 6 and celebrates like it's a world title. Kayla watches from the porch with the specific smile of someone holding a beautiful secret.",
+      "overview": "An adventurous guy has to take his darling Kayla on a VERY IMPORTANT picnic, for... err, REASONS. The perfect spot is crawling with level 30+ monsters, so he has begged the duo to train him.",
       "recommendedLevel": 8,
       "objectives": [
         {
           "key": "an-unbreakable-spirit",
           "type": "Indiscriminate",
-          "description": "The dream is level 44. The reality is level 4. The spirit is unbreakable.",
+          "description": "The dream is level 44. The reality is level 8. The spirit is unbreakable.",
           "logs": {
             "inactive": "",
-            "active": "The dream is level 44. The reality is level 4. The spirit is unbreakable.",
+            "active": "The dream is level 44. The reality is level 8. The spirit is unbreakable.",
             "completed": "Coaching accepted. Expectations: managed. Poorly.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Accept Silver's coaching request."
+              "hint": "Hear out the adventurous guy."
             },
             "destination": {
               "mapId": -1,
@@ -12832,7 +12832,7 @@
           "logs": {
             "inactive": "",
             "active": "It is going catastrophically. He is having the time of his life.",
-            "completed": "Level 4 to level 6. He celebrates like it's a world title.",
+            "completed": "Level 8 to level 10. He celebrates like it's a world title. \\N[1] slept through it.",
             "failed": "",
             "missed": ""
           },
@@ -12870,17 +12870,17 @@
         {
           "key": "kayla-watches",
           "type": "Indiscriminate",
-          "description": "Kayla watches from the porch with a very specific smile.",
+          "description": "He has a story to tell her. It has grown in the telling.",
           "logs": {
             "inactive": "",
-            "active": "Kayla watches from the porch with a very specific smile.",
-            "completed": "The dream is forty levels away- wait, no. Thirty-eight. THIRTY-EIGHT!",
+            "active": "He has a story to tell her. It has grown in the telling.",
+            "completed": "Cut clean in half with his BARE HANDS, every single gut included. Kayla smiled. Knowingly.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Debrief with the happy couple."
+              "hint": "Debrief with the happy couple in \\C[1]Raevula\\C[0] between \\C[3]8am and 4pm\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -12920,7 +12920,7 @@
         "ch2"
       ],
       "unknownHint": "Someone is out slaying bearcats in the dead of night.",
-      "overview": "Out at night, you catch Kayla mid-grind: soloing bearcats with terrifying efficiency. She doesn't apologize. She explains- and asks you to keep it.",
+      "overview": "Bearcats are turning up brutally flayed west of Raevula, and the adventurous guy is sure it means someone ELSE is training to steal his darling Kayla's heart. The duo have been asked to get to the bottom of it.",
       "recommendedLevel": 25,
       "objectives": [
         {
@@ -12936,7 +12936,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Investigate the nighttime bearcat slaughter."
+              "hint": "Drop by \\C[1]So Much Grass\\C[0] on \\C[2]Sunday\\C[0] between \\C[3]8pm and midnight\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -12968,11 +12968,11 @@
         {
           "key": "night-grinding",
           "type": "Indiscriminate",
-          "description": "She grinds at night and sandbags in public- because the dream is HIS.",
+          "description": "She trains every night, all over Erocia- and the dream is HIS.",
           "logs": {
             "inactive": "",
-            "active": "She grinds at night and sandbags in public- because the dream is HIS.",
-            "completed": "She'd rather wait at his pace than arrive without him.",
+            "active": "She trains every night, all over Erocia- and the dream is HIS.",
+            "completed": "Roughly level 44, and Silver can never know. Of course they will keep it a secret.",
             "failed": "",
             "missed": ""
           },
@@ -13010,17 +13010,17 @@
         {
           "key": "dont-ruin-this",
           "type": "Indiscriminate",
-          "description": "Jerald is dangerously close to ruining this.",
+          "description": "\\N[1] is dangerously close to ruining this.",
           "logs": {
             "inactive": "",
-            "active": "Jerald is dangerously close to ruining this. Intervene.",
-            "completed": "The secret keeps. The strongest civilian in Raevula returns to the porch.",
+            "active": "\\N[1] is dangerously close to ruining this.",
+            "completed": "A lanky, pathetic loser with rocket launchers, apparently. The secret keeps.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Keep her secret. (Stop Jerald.)"
+              "hint": "Report back to \\C[1]Silver\\C[0] between \\C[3]8am and 4pm\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -13059,17 +13059,17 @@
       "tagKeys": [
         "ch4"
       ],
-      "unknownHint": "",
-      "overview": "Silver hit it. The adventure is ON: a trip to a view he's always wanted to show her. Your final job: shadow the trip unseen, and quietly make sure nothing interrupts it. Two demigods spend an afternoon secretly bodyguarding a picnic.",
-      "recommendedLevel": 80,
+      "unknownHint": "Silver has AMAZING news to share.",
+      "overview": "Silver hit level 45, one over the threshold, and is sure he's maxed out. He and Kayla set off for the PERFECT SPOT at once, so the duo trail them from afar and clear the road behind them.",
+      "recommendedLevel": 50,
       "objectives": [
         {
           "key": "level-44-reached",
           "type": "Indiscriminate",
-          "description": "LEVEL 44. The dream has a date now.",
+          "description": "LEVEL 45. One over the threshold. PEAK LEVEL.",
           "logs": {
             "inactive": "",
-            "active": "LEVEL 44. The dream has a date now.",
+            "active": "LEVEL 45. One over the threshold. PEAK LEVEL.",
             "completed": "The adventure is ON.",
             "failed": "",
             "missed": ""
@@ -13106,19 +13106,103 @@
           "isOptional": false
         },
         {
-          "key": "two-demigods-one-picnic",
+          "key": "trail-the-fork",
           "type": "Indiscriminate",
-          "description": "Two demigods, one picnic, zero visibility.",
+          "description": "Something is following the couple down the road.",
           "logs": {
             "inactive": "",
-            "active": "Two demigods, one picnic, zero visibility. The stealthiest quest in the game.",
-            "completed": "Nothing went wrong. That's the point.",
+            "active": "Something is following the couple down the road.",
+            "completed": "Four \\Enemy[353]s on their trail, smacked down.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Shadow the trip unseen and keep it safe."
+              "hint": "Observe the couple from afar on \\C[1]Adventurer's Fork\\C[0]."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": 0,
+              "amount": 0
+            },
+            "slay": {
+              "id": 0,
+              "amount": 0,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "trail-land-ahoy",
+          "type": "Indiscriminate",
+          "description": "More trouble on their trail.",
+          "logs": {
+            "inactive": "",
+            "active": "More trouble on their trail.",
+            "completed": "Four \\Enemy[163]s on their trail, smacked down.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Observe the couple from afar on \\C[1]Land Ahoy!\\C[0]"
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": 0,
+              "amount": 0
+            },
+            "slay": {
+              "id": 0,
+              "amount": 0,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "trail-not-a-valley",
+          "type": "Indiscriminate",
+          "description": "And more.",
+          "logs": {
+            "inactive": "",
+            "active": "And more.",
+            "completed": "A \\Enemy[473] gang on their trail, smacked down.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Observe the couple from afar on \\C[1]Definitely Not a Valley\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -13150,17 +13234,17 @@
         {
           "key": "not-the-view",
           "type": "Indiscriminate",
-          "description": "He's showing her the view. She's not looking at the view.",
+          "description": "The PERFECT SPOT, for one reason and one reason alone.",
           "logs": {
             "inactive": "",
-            "active": "He's showing her the view. She's already seen it. She's not looking at the view.",
-            "completed": "The Promise Ring finds its way to you. Next up: level 60. Kayla can't wait.",
+            "active": "The PERFECT SPOT, for one reason and one reason alone.",
+            "completed": "She said yes before he could ask- to being his party member. The \\Armor[146] went to the duo.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Watch the moment land from a respectful distance."
+              "hint": "Observe the couple from afar \\C[1]Over the Hill\\C[0]."
             },
             "destination": {
               "mapId": -1,

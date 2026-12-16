@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 422
+                    "size": 340
                   },
                   {
                     "type": "leaf",
@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 35
+                    "size": 592
                   },
                   {
                     "type": "leaf",
@@ -41,27 +41,21 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 824
+                    "size": 100
                   }
                 ],
-                "size": 407
+                "size": 321
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
-                    "start",
-                    "map-436",
-                    "map-438",
-                    "map-439",
-                    "map-440",
-                    "map-441",
-                    "map-443"
+                    "start"
                   ],
-                  "activeView": "map-439",
+                  "activeView": "start",
                   "id": "4"
                 },
-                "size": 2027
+                "size": 1599
               },
               {
                 "type": "branch",
@@ -76,7 +70,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1246
+                    "size": 997
                   },
                   {
                     "type": "leaf",
@@ -94,10 +88,10 @@
                 "size": 0
               }
             ],
-            "size": 1281
+            "size": 1032
           },
-          "width": 2434,
-          "height": 1281,
+          "width": 1920,
+          "height": 1032,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -138,13 +132,13 @@
                 473,
                 475,
                 460,
-                84,
-                118,
-                410,
-                427,
                 442,
                 428,
-                437
+                437,
+                84,
+                213,
+                239,
+                255
               ]
             },
             "title": "Maps",
@@ -169,60 +163,6 @@
             "contentComponent": "start",
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
-          },
-          "map-436": {
-            "id": "map-436",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 436
-            },
-            "title": "Switcher Room"
-          },
-          "map-438": {
-            "id": "map-438",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 438
-            },
-            "title": "The Horde"
-          },
-          "map-439": {
-            "id": "map-439",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 439
-            },
-            "title": "Cultists' Lair"
-          },
-          "map-440": {
-            "id": "map-440",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 440
-            },
-            "title": "Dome Approach"
-          },
-          "map-441": {
-            "id": "map-441",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 441
-            },
-            "title": "Switcher Room"
-          },
-          "map-443": {
-            "id": "map-443",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 443
-            },
-            "title": "Lust"
           },
           "map-properties": {
             "id": "map-properties",
@@ -255,11 +195,6 @@
         },
         "activeGroup": "4",
         "collapsedGroups": {
-          "2": {
-            "height": 730,
-            "minimumHeight": 100,
-            "maximumHeight": 9007199254740991
-          },
           "6": {
             "height": 546,
             "minimumHeight": 100,

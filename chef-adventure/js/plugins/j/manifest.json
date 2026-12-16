@@ -95,7 +95,7 @@
     "sdp/J-SDP.js": "90175c981f34cea6bc64a03ce35328068650c9ea4e4888dbcfc56cff73ea09d3",
     "sks/J-SkillSlots.js": "bab81ef9ef0cd717ca18355cf18d3d97479cf3fd15b16b83822efd30cad64e55",
     "sks/ext/J-SkillSlots-ABS.js": "56c496777478fd0100cee1f2bf6ddbce8a38d6656ea05dfb0b05582f32678576",
-    "time/J-TIME.js": "dc7d21662c250b259a4c0e1c4d5f5dbf19b5446c1bcb2d435d55b8e74f28d985",
+    "time/J-TIME.js": "3d67e4c1a0e88e487e8083e88e26331c40bd3c3b1ca7741b168d8cb552aaa76a",
     "utils/J-SystemUtilities.js": "18213b8caea79280c01c1a105c40cfc986dd7f044c8a0fd817530622fbacc0ec",
     "weather/J-Weather.js": "43366c72142c13c02697bdbc3873e2c6ae24362458d4bc9a4ef7b0e922fb1044",
     "weather/ext/J-Weather-Time.js": "0063c75273ec2d402763fee9c1993123e22e699b558dbd7266c96f15ca144937"
@@ -6567,6 +6567,22 @@
         "dayChoice"
       ],
       "pattern": "<dayChoice:[ ]?(\\d+)>",
+      "flags": "i"
+    },
+    {
+      "label": "J.TIME.RegExp.DayOfWeekChoice",
+      "names": [
+        "dayOfWeekChoice"
+      ],
+      "pattern": "<dayOfWeekChoice:[ ]?([0-6]|monday|tuesday|wednesday|thursday|friday|saturday|sunday)>",
+      "flags": "i"
+    },
+    {
+      "label": "J.TIME.RegExp.DayOfWeekPage",
+      "names": [
+        "dayOfWeekPage"
+      ],
+      "pattern": "<dayOfWeekPage:[ ]?([0-6]|monday|tuesday|wednesday|thursday|friday|saturday|sunday)>",
       "flags": "i"
     },
     {
