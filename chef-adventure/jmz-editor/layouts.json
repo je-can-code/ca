@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 340
+                    "size": 35
                   },
                   {
                     "type": "leaf",
@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 592
+                    "size": 535
                   },
                   {
                     "type": "leaf",
@@ -41,7 +41,7 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 100
+                    "size": 462
                   }
                 ],
                 "size": 321
@@ -50,12 +50,15 @@
                 "type": "leaf",
                 "data": {
                   "views": [
-                    "start"
+                    "start",
+                    "map-28",
+                    "map-20",
+                    "map-358"
                   ],
-                  "activeView": "start",
+                  "activeView": "map-28",
                   "id": "4"
                 },
-                "size": 1599
+                "size": 1158
               },
               {
                 "type": "branch",
@@ -85,7 +88,7 @@
                     "size": 35
                   }
                 ],
-                "size": 0
+                "size": 441
               }
             ],
             "size": 1032
@@ -106,7 +109,6 @@
                 388,
                 407,
                 403,
-                12,
                 367,
                 370,
                 379,
@@ -135,10 +137,14 @@
                 442,
                 428,
                 437,
-                84,
                 213,
                 239,
-                255
+                255,
+                20,
+                40,
+                12,
+                13,
+                120
               ]
             },
             "title": "Maps",
@@ -163,6 +169,33 @@
             "contentComponent": "start",
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
+          },
+          "map-28": {
+            "id": "map-28",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 28
+            },
+            "title": "Entrance"
+          },
+          "map-20": {
+            "id": "map-20",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 20
+            },
+            "title": "Northeast Section"
+          },
+          "map-358": {
+            "id": "map-358",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 358
+            },
+            "title": "Bathroom"
           },
           "map-properties": {
             "id": "map-properties",
@@ -193,26 +226,17 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "4",
+        "activeGroup": "2",
         "collapsedGroups": {
+          "1": {
+            "height": 832,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
+          },
           "6": {
             "height": 546,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
-          }
-        },
-        "collapsedSides": {
-          "right": {
-            "5": {
-              "width": 605,
-              "minimumWidth": 300,
-              "maximumWidth": 9007199254740991
-            },
-            "6": {
-              "width": 605,
-              "minimumWidth": 300,
-              "maximumWidth": 9007199254740991
-            }
           }
         }
       }
