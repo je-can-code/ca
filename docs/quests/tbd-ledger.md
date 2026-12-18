@@ -31,20 +31,15 @@
   init" is not residue:** it was repointed at the innkeeper's five starter recipes and is called from Map28, Map1
   and Map221 (checked 2026-11-22), so it stays.
 
-## Yelena (`yelena-001`–`005`)
+## Yelena (`yelena-001`–`004`)
 
-- **Invented counts:** 6× Stonefur (001) and 3× Grimfang (002) — the docs said "some" and "a
-  couple"; tune at will.
-- **The design note needing ratification:** "no buried wound — Yelena is exactly what she appears
-  to be" is flagged in her doc as a deliberate tonal call awaiting your yes.
-- **003 Surf & Turf:** needs Seashell Shores TIME-gated tide-spawn gathering props; the recognition
-  beat now references a *recipe page* (post-journal-retirement), and kitchen tier-up + Nana's Ledger
-  basic tier trigger here.
-- **004 The Matriarch:** the apex bearcat needs a NAME, a VENUE (deep Forest of Dreams vs Deluge
-  Plains — Maker's call), an enemy row, and the Yelena temporary-ally battler (allyai tech).
-- **005:** the Family Cookbook unlock mechanism (top-tier cooking) and Nana's Ledger premium tier —
-  including how the Ledger composes with the study-shop vendor (suggested reading: Nana's Ledger IS
-  the cooking lane of the study shop; your call, noted in her doc).
+**All settled in her sitting (2026-12-16 to 12-17) and built.** See
+[the innkeeper](NE-raevula/innkeeper.md).
+- **The counts:** 4 Stonefurs (001, one hide per gate) and 3 Grimfangs (002).
+- **The design note:** canon replaced it. Bera took her mother, her gram gram and her sister.
+- **003:** twenty Kanibozu in The Cove at low tide. There are no tide props, kitchen tier or Ledger.
+- **004:** Bera, in her den atop the Deluge Valley.
+- **005:** cut, and Nana's Ledger with it. Gram gram's recipes are 004's reward instead.
 
 ## Treis (`treis-001`–`004`)
 

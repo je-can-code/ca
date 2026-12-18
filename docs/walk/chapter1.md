@@ -181,7 +181,7 @@ After unlocking the kitchen, you'll gain initial access to the JAFTING (crafting
 > While the main quest demands you craft the pudding, it would not be a bad idea to try to hunt down the materials for
 > crafting some of the other recipes before the "point of no return" coming up next. The innkeeper herself sells some
 > materials, while the merchant in `Northeastern Raevula` will sell some other things of interest (including
-> pre-crafted food and accessories!).
+> pre-crafted accessories!).
 
 You should already have the ingredients thanks to defeating the `Erocian Slime` in intro cave. After crafting the
 pudding, `Jerald` and `Rupert` will share some dialogue, and determine the next destination should be to investigate

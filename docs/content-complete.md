@@ -150,6 +150,8 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 
 ## What the quests need built
 
+- [x] `yelena-001`: a Stonefur hide on each of Raevula's gates once it's done (2026-12-17; east, west, north, and the
+      south gate's wall on both South Section and Green Greenery, which share it)
 - [x] `yelena-004`: Bera's enemy row, Yelena's actor as a level 100 ally, and the duo's Observing state (enemy 359,
       actor 3, state 644)
 - [x] `yelena-004`: Bera's den at the top of Northeastern Valley's canyon road (`Map557`-`Map562`; polished and

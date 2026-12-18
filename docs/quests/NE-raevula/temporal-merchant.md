@@ -7,7 +7,10 @@ it gets you a discount offer instead of an answer.
 
 ## About
 The sketchy merchant, later introduced as Gilbert, sells pre-crafted goods, tools, and materials — and happily buys
-whatever garbage the player drags out of dungeons "for a very reasonable price." He is flanked (at a distance) by
+whatever garbage the player drags out of dungeons "for a very reasonable price." He sells no cooked food: his twelve
+dishes came off his list on 2026-12-17, so dishes come from the kitchen, or from Yelena's meal menu once everything has
+been cooked. Every page of his opens with "Shop for pre-crafted stuff." and "Shop for materials.", and on his first
+page "Shopping is for noobs." is the way out. He is flanked (at a distance) by
 two regulars who have strong opinions about him: the Absolute Believer Man and the Skeptical Man, who have been
 arguing about whether Gilbert can be trusted for approximately forever.
 

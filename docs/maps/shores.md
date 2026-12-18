@@ -10,9 +10,9 @@ Time* throwback" ([story-canon.md](../story-canon.md)): in J&R II, Jeremy fled S
 cliffside, and down on the beach he found Robert ([prequel-jr2.md](../prequel-jr2.md)). Three other docs already
 lean on the place:
 
-- **Yelena's zone.** `yelena-003` "Surf & Turf" ([the innkeeper](../quests/NE-raevula/innkeeper.md)) wants
-  seafood from the Shores, "some of it only present at certain tides (TIME-gated beach spawns)". Its gate is the
-  torch.
+- **Yelena's zone.** `yelena-003` "Surf & Turf" ([the innkeeper](../quests/NE-raevula/innkeeper.md)) sends the
+  duo to crack twenty Kanibozu, which crowd The Cove (`Map455`) when the tide is out. She is downright terrified of
+  anything watery, so she stays home. Its gate is the torch.
 - **The nodes.** [harvest-nodes.md](../enemies/harvest-nodes.md) gives the Shores `*Palm Tree`, `*Coral Growth`,
   `*Melon Vine`, `*Cacao Tree` and a beach salt deposit (salt commonly, sea salt rarely).
 - **The fish.** [drop-sources.md](../enemies/drop-sources.md) names the Shores as the natural home for the upper
@@ -52,8 +52,8 @@ grasping it. Just go ahead and do what you're describing, I'll look at the maps 
 
 - **Low tide comes twice a day, twelve hours apart**: J-Time's moontide (00:00-03:59) and afternoon
   (12:00-15:59). The day is six four-hour phases (`TimePhases`), and the first of them is already called moontide.
-- **The beach is one set of maps.** The tide changes what stands on it: shellfish, crabs and Yelena's seafood
-  at low tide, the bigger sea things at high tide. Every such spawn is an event page gated by
+- **The beach is one set of maps.** The tide changes what stands on it: shellfish and crabs at low tide,
+  the bigger sea things at high tide. Every such spawn is an event page gated by
   `<timeOfDayPage:moontide>` or `<timeOfDayPage:afternoon>`, and none of them is drafted; they are Jeremy's.
 - **Only the cove doubles.** At its far end the tide changes the ground itself, so the cove exists twice:
   `Map454` at high tide and `Map455` at low. The door from Shores 2 reads the clock and drops the player into
@@ -137,7 +137,7 @@ three-tall opening at (21,9) first written here, so the way down's landing at (2
 
 ## Open items
 
-- **The tide's spawns.** Yelena's seafood, shellfish and crabs at low tide; the bigger sea things at high tide.
+- **The tide's spawns.** Shellfish and crabs at low tide; the bigger sea things at high tide.
   Each one is an event page gated by `<timeOfDayPage>`.
 - **Rosters**, 80-95, and the fish family's upper rungs.
 - **The nodes.** `*Palm Tree`, `*Coral Growth`, `*Melon Vine`, `*Cacao Tree`, the beach salt deposit.
@@ -155,4 +155,5 @@ three-tall opening at (21,9) first written here, so the way down's landing at (2
   2026-10-26).
 - [ ] Polish: rocks, shells, driftwood, palms, the cave mouths.
 - [ ] Enemies and the tide spawns, as `<timeOfDayPage>` pages.
-- [ ] `yelena-003` "Surf & Turf" against the tide.
+- [x] `yelena-003` "Surf & Turf" against the tide (2026-12-17: twenty Kanibozu in The Cove at low tide, Moontide
+  and Afternoon).

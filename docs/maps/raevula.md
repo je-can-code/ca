@@ -7,6 +7,9 @@ sections, aptly named after their directions NE/SE/SW/NW sections.
 Raevula has no enemies directly within it.
 ```
 
+Once `yelena-001` "More Terror" is done, a Stonefur hide hangs at each of the town's four gates, the south one on the
+wall South Section shares with Green Greenery (see [the innkeeper](../quests/NE-raevula/innkeeper.md)).
+
 ---
 ## Northeast Raevula: The Main Gate
 The Northeastern section of `Raevula` is where the entrance to this "hub city" resides. Additionally, following shops

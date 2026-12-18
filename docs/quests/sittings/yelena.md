@@ -4,6 +4,17 @@ Prep for one quest sitting with Jeremy: one questline per sitting, his way since
 Nothing below is written dialogue or a built mechanic. Quest doc: [innkeeper.md](../NE-raevula/innkeeper.md).
 Scaffold: Map028 "Entrance" ev19 `quests: yelena`. Prepared 2026-12-11.
 
+**The sitting ran 2026-12-16 to 12-17, and every open call below is answered.** The line was built from his scenes,
+played through in a hidden copy of the game, and shipped on 2026-12-17 (`8df5b67c`). The questline as built,
+including his answers, lives in [innkeeper.md](../NE-raevula/innkeeper.md). In short:
+- `yelena-005` is cut, and Nana's Ledger with it.
+- The hunts are 4 Stonefurs and 3 Grimfangs.
+- Quest 3 became twenty Kanibozu.
+- Gram gram's book on the bar runs every beat.
+- The "no buried wound" note gave way to canon: Bera took her mother, her gram gram and her sister.
+
+Everything below is the prep as it stood on 2026-12-11.
+
 ## 1. The giver
 
 - **Yelena, the innkeeper of the Comfy Bear.** Real event: Map028 "Entrance" ev3 "innkeeper", standing behind the

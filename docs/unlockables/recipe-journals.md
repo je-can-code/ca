@@ -33,23 +33,24 @@ page.
 
 ## What carried forward
 
-The lore layer survives, and lands better on pages than it ever did on journals: loose PAGES of field
-journals, scattered across the continent's monsters, are exactly what a ranging family of hunter-cooks
-would leave behind. The "journal of some famous chef" is **Yelena's family**; every page looted is a piece
-of her family's life coming home. The recognition beat and the Family Cookbook capstone in
-[Yelena's chain](../quests/NE-raevula/innkeeper.md) are unchanged, and Nana's Ledger re-points from
-journal-currency to page-currency (its composition with the study shop is the Maker's call — see the
-innkeeper doc).
+The pages shipped as **Recipe Scraps** (item 151), traded at **gram gram's book** on the Comfy Bear's bar,
+whose "Trade Recipe Scraps" is the study shop. Yelena's sitting (2026-12-16 to 12-17) settled her family's
+side of it:
+- **The heritage is gram gram's book.** Her ancient gram gram came up with every recipe in it.
+- **Nothing of the old draft was built:** not the hunter-cook field-journal lore, the recognition beat, the
+  Family Cookbook capstone, or Nana's Ledger. `yelena-005` was cut, and see
+  [Yelena's chain](../quests/NE-raevula/innkeeper.md).
 
 The recipe-unlock doctrine also holds, re-expressed:
 
-1. **Found** — recipe pages: common knowledge, exploration-paced, from drops.
-2. **Taught** — Yelena's kitchen tiers and quest dishes (e.g., rich-and-poor's Wilted Wolftrap Salad /
-   Seeing Jambalaya): situational knowledge, from people.
-3. **Inherited** — the Family Cookbook: top-tier knowledge, from a relationship. Nana's Ledger bridges
-   1→3: found pages, spent inside a relationship.
+1. **Found** — recipe scraps: common knowledge, exploration-paced, from drops.
+2. **Taught** — quest dishes (e.g., rich-and-poor's Wilted Wolftrap Salad / Seeing Jambalaya, Yelena's
+   Salt-Baked Sparkling Fish): situational knowledge, from people.
+3. **Inherited** — gram gram's 8 special recipes, The Comfy Bear among them: handed down when Bera falls
+   (`yelena-004`), quest-only, and never in the scrap trade. Found scraps are spent at the same book, so
+   it bridges 1→3.
 
-The same ladder holds per discipline, deliberately: cooking (pages → Yelena → Cookbook), alchemy (pages →
+The same ladder holds per discipline, deliberately: cooking (scraps → quest dishes → gram gram), alchemy (pages →
 Leo → Leo's Original), smithing (scraps → Viktor → the smith's ghost in the Desolate Graves, see
 [`../acquisition.md`](../acquisition.md)). **Found < taught < inherited.** Loot <
 lessons < love.

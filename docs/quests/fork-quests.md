@@ -250,7 +250,7 @@ Rupert: That isn't a word.
 | Just Enough | Outlaw (472) | spawned in town at about 28 | the Erocia Isthmus and Highwater Way, at 38 |
 | Try-Hard | Tsukumogami (142) | spawned at about 28 | the Fallen Kingdom's castle, at 52 |
 | Contemptuous | Komusubi (202), Sekiwake (203) | spawned outside the inn | the Erocia Isthmus (16 Komusubi at 32) and Highwater Way (Sekiwake at 36) |
-| Orbiter | Stonefur (352) | spawned at about 26 in Bearcat Congregation (`Map18`) | `Map99` Passage - 5, at 23 |
+| Orbiter | Stonefur (352) | spawned at about 26 in Bearcat Congregation (`Map18`) | `Map99` Passage - 5, at 23, and the grass of all four Outer Cliffs maps (since 2026-12-17, for `yelena-001`) |
 | Malpractician | Plague Rat (382) | spawned at 32 at Silver and Kayla's | Highwater Way's Northern Way and the Erocia Isthmus, at 32 |
 
 **Proposed (2026-12-13):** level the spawned fights to the player, as the Crossroads' sw44 pages already do, so a
