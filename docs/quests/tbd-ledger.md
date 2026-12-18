@@ -142,11 +142,12 @@
 
 ## Satoru (`satoru-001`–`002`)
 
-- **001:** the choice (tell him now vs take the letter in silence) — decide if/how it branches 002's
-  opening.
-- **002:** **his outcome is yours** (memorial in Raevula, staying, something else — doc: OPEN, the
-  Maker's). The optional Kingdom heirloom accessory is not in DB. The expat cluster (royal at the
-  pub, naren knight at the inn) resolves alongside — their dialogue states need updating together.
+**All settled in his sitting (2026-12-17) and built (2026-12-18).** See
+[the foreign gentleman](S-raevula/foreign-gentleman.md).
+- **001:** the choice is cut. He says "Prove it.", and the Icebox on the Drunken Sheep's counter is the proof.
+- **002:** his outcome is a memorial in Raevula, a gravestone built from ten Deepe Ore. There is no reward, and the
+  heirloom is cut.
+- **The expats** (the royal at the pub, the naren knight at the inn) stay as they are, and attend the onsen with him.
 
 ## Silver & Kayla (`silverkayla-001`–`003`)
 

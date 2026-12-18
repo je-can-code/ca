@@ -12479,30 +12479,30 @@
       "iconIndex": 245
     },
     {
-      "name": "Letters Home",
+      "name": "Return to Sender",
       "key": "satoru-001",
       "categoryKey": "folk",
       "tagKeys": [
         "ch3"
       ],
       "unknownHint": "The foreign gentleman speaks of the Kingdom like he was just there.",
-      "overview": "Satoru learns you are travelers and asks the simplest favor in the game: carry a letter home for him. He came from Nare, through the Erocian Kingdom- a kingdom he left standing. You are holding a letter addressed to a place you know is graves.",
-      "recommendedLevel": 65,
+      "overview": "A foreign gentleman wants a letter delivered to his sister, who is staying at the local inn in the Kingdom to the East. The Kingdom is a ruin, and he won't hear it: he wants proof, in the form of the \\item[110] she would NEVER part with.",
+      "recommendedLevel": 55,
       "objectives": [
         {
-          "key": "carry-a-letter-home",
+          "key": "hear-his-favor",
           "type": "Indiscriminate",
-          "description": "The simplest favor in the game: carry a letter home.",
+          "description": "A foreign gentleman has a favor to ask: a small letter, nothing big.",
           "logs": {
             "inactive": "",
-            "active": "The simplest favor in the game: carry a letter home.",
-            "completed": "The letter is addressed to a place you know is graves.",
+            "active": "The foreign gentleman has heard you've been to the Kingdom to the East, and he has a favor to ask.",
+            "completed": "A letter for his sister at the Kingdom's inn. The Kingdom is dead. He won't hear it.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear Satoru's simple favor."
+              "hint": "Talk to the foreign gentleman in Raevula's South Section."
             },
             "destination": {
               "mapId": -1,
@@ -12532,19 +12532,61 @@
           "isOptional": false
         },
         {
-          "key": "tell-him-or-not",
+          "key": "prove-it",
           "type": "Indiscriminate",
-          "description": "Tell him now, or take the letter in silence.",
+          "description": "Prove it: bring back the \\item[110] his sister would never part with.",
           "logs": {
             "inactive": "",
-            "active": "Tell him now, or take the letter in silence. The duo doesn't grasp the weight. You do.",
-            "completed": "The letter is in your pack either way. Some deliveries weigh more than others.",
+            "active": "His sister would NEVER part with her \\item[110], he says. So if she's gone, it's sitting there for the taking.",
+            "completed": "The \\item[110] was chillin' on a pub counter in mint condition. Nobody was left to part with it.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Decide what to do with the truth."
+              "hint": "Find his sister at the local inn in the \\C[1]Fallen Kingdom\\C[0]."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": 0,
+              "amount": 0
+            },
+            "slay": {
+              "id": 0,
+              "amount": 0,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "show-him-the-icebox",
+          "type": "Indiscriminate",
+          "description": "Show the foreign gentleman the \\item[110].",
+          "logs": {
+            "inactive": "",
+            "active": "Take the \\item[110] back to Raevula and show him.",
+            "completed": "He broke. You kept the \\item[110]. He did say you could.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Show the \\item[110] to the foreign gentleman in Raevula's South Section."
             },
             "destination": {
               "mapId": -1,
@@ -12581,26 +12623,26 @@
       "key": "satoru-002",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch3"
+        "ch4"
       ],
-      "unknownHint": "",
-      "overview": "However the letter resolved, the truth arrives. Satoru asks for one thing: to see it- or to have something of it brought back to him. What he does with what he learns is his to decide.",
-      "recommendedLevel": 70,
+      "unknownHint": "The foreign gentleman hasn't left his spot in the South Section.",
+      "overview": "With the Kingdom overrun, the foreign gentleman means to build his sister's memorial here in Raevula instead. All he needs is the stone: ten \\item[40], mined somewhere in the depths around these parts.",
+      "recommendedLevel": 95,
       "objectives": [
         {
-          "key": "no-way-back",
+          "key": "hear-him-out",
           "type": "Indiscriminate",
-          "description": "He planned to go back the way he came. The way he came no longer exists.",
+          "description": "The foreign gentleman has one more favor to ask.",
           "logs": {
             "inactive": "",
-            "active": "He planned to go back the way he came. The way he came no longer exists.",
-            "completed": "He doesn't shout. That's somehow worse.",
+            "active": "Harbingers of despair or not, he has one more favor to ask.",
+            "completed": "He wants to build his sister a memorial, right here in Raevula.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Be there when the truth reaches Satoru."
+              "hint": "Talk to the foreign gentleman in Raevula's South Section."
             },
             "destination": {
               "mapId": -1,
@@ -12630,19 +12672,19 @@
           "isOptional": false
         },
         {
-          "key": "witness-the-goodbye",
-          "type": "Indiscriminate",
-          "description": "Some goodbyes need a witness.",
+          "key": "stone-for-the-memorial",
+          "type": "Fetch",
+          "description": "Bring ten \\item[40] for the memorial.",
           "logs": {
             "inactive": "",
-            "active": "Some goodbyes need a witness.",
-            "completed": "What remains has been seen. What he builds from it is his.",
+            "active": "Ten \\item[40] for a memorial. He heard it's mined from the depths somewhere in these parts.",
+            "completed": "Ten \\item[40]: enough stone for a gravestone.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Escort Satoru to the Kingdom, or bring something of it back."
+              "hint": "Find ten \\item[40] in the depths of the \\C[1]Pearl Salt Mines\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -12652,9 +12694,9 @@
               "y2": -1
             },
             "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
+              "type": 0,
+              "id": 40,
+              "amount": 10
             },
             "slay": {
               "id": 0,
@@ -12672,19 +12714,19 @@
           "isOptional": false
         },
         {
-          "key": "what-remains",
+          "key": "the-memorial",
           "type": "Indiscriminate",
-          "description": "A memorial? A decision to stay? Something else?",
+          "description": "Bring the stone to the foreign gentleman.",
           "logs": {
             "inactive": "",
-            "active": "A memorial? A decision to stay? Something else?",
-            "completed": "Whatever he builds stands in Raevula permanently. The expat cluster resolves with him.",
+            "active": "Take the \\item[40] to the foreign gentleman in Raevula's South Section.",
+            "completed": "He built it right in front of you. His name is Satoru.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "See what Satoru chooses to become."
+              "hint": "Bring the \\item[40] to the foreign gentleman in Raevula's South Section."
             },
             "destination": {
               "mapId": -1,

@@ -10,6 +10,9 @@ Raevula has no enemies directly within it.
 Once `yelena-001` "More Terror" is done, a Stonefur hide hangs at each of the town's four gates, the south one on the
 wall South Section shares with Green Greenery (see [the innkeeper](../quests/NE-raevula/innkeeper.md)).
 
+Once `satoru-002` "What Remains" is done, a gravestone stands on the grass above the foreign gentleman's spot in South
+Section, with white flowers beside it (see [the foreign gentleman](../quests/S-raevula/foreign-gentleman.md)).
+
 ---
 ## Northeast Raevula: The Main Gate
 The Northeastern section of `Raevula` is where the entrance to this "hub city" resides. Additionally, following shops

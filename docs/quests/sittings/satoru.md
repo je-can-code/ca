@@ -4,6 +4,18 @@ Prep for one quest sitting with Jeremy: one questline per sitting, his way since
 Nothing below is written dialogue or a built mechanic. Quest doc: [foreign-gentleman.md](../S-raevula/foreign-gentleman.md).
 Scaffold: Map336 "South Section" ev15 `quests: satoru`. Prepared 2026-12-11.
 
+**The sitting ran 2026-12-17, and every open call below is answered.** The line was built from his scenes, played
+through in a hidden copy of the game, and written on 2026-12-18, with the memorial his pick from the options rendered
+in the game that morning. The questline as built, including his answers, lives in
+[foreign-gentleman.md](../S-raevula/foreign-gentleman.md). In short:
+- The choice, the escort and the heirloom are cut. His person is his sister, staying at the Kingdom's inn.
+- Quest 1 is "Prove it.": the Icebox from the Drunken Sheep's counter, shown to him and kept.
+- Quest 2 is the memorial: ten Deepe Ore, a gravestone with white flowers above his spot, and no reward.
+- He gives his name as the memorial's last line, and turns up at the onsen at the end.
+- The expats stay as they are in Raevula, and attend the onsen too.
+
+Everything below is the prep as it stood on 2026-12-11.
+
 ## 1. The giver
 
 - **Satoru, the foreign gentleman.** Real event: Map336 "South Section" ev1 "foreign gentleman", standing at (27,20)

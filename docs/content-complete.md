@@ -184,7 +184,8 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] `viktor` and `viskra`: the race, its order tracking, the closure and Viktor's exit
 - [ ] `viskra-004`: the exotics, the stone tablet and her masterwork
 - [x] `mittens`: the tribute tiers, Feline Favor, every line and the shunned aftermath
-- [ ] `satoru-002`: his outcome
+- [x] `satoru-002`: his outcome (2026-12-18: a gravestone of ten Deepe Ore above his spot in South Section, white
+      flowers beside it, and his name at last)
 - [ ] `silverkayla-003`: the destination and the Promise Ring
 - [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)
 - [ ] `leo`: the new quest before "The Student", finding out what happened to his master, finished by killing Pride
