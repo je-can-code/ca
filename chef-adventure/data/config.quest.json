@@ -5262,7 +5262,7 @@
         "ch2"
       ],
       "unknownHint": "The innkeeper looks like she has strong opinions about the local wildlife again.",
-      "overview": "The bearcats are at it again, but Yelena has evolved beyond simple genocide- she wants psychological warfare. The Stonefurs are the bigger, meaner progenitors of the bearcat rabble, and their hides strung around the gates of Raevula ought to send the right message.",
+      "overview": "Yelena has a new task from her gram gram's old teachings: skin four Stonefurs, the bigger, meaner progenitors of the bearcat rabble, and bring her their hides. What she wants them for, she won't say.",
       "recommendedLevel": 18,
       "objectives": [
         {
@@ -5272,13 +5272,13 @@
           "logs": {
             "inactive": "",
             "active": "The innkeeper is scheming something, and it definitely involves violence.",
-            "completed": "Hides. She wants hides. Strung around the gates. Sure, okay.",
+            "completed": "Hides. She wants four Stonefur hides. What for, she won't say.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear out Yelena's plan at the Comfy Bear Inn."
+              "hint": "Open the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5313,14 +5313,14 @@
           "description": "The progenitors of the bearcat rabble must be culled so their hides can ward off the rest.",
           "logs": {
             "inactive": "",
-            "active": "Go chop up the \\Enemy[352]s so their hides can become home decor.",
-            "completed": "Six Stonefurs down; the hides are surprisingly heavy.",
+            "active": "Go skin four \\Enemy[352]s. Whatever she wants the hides for.",
+            "completed": "Four Stonefurs down; the hides are surprisingly heavy.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Slay the Stonefurs prowling beyond Raevula's walls."
+              "hint": "Stonefurs love the grass of the Outer Cliffs."
             },
             "destination": {
               "mapId": -1,
@@ -5336,7 +5336,7 @@
             },
             "slay": {
               "id": 352,
-              "amount": 6,
+              "amount": 4,
               "minTier": 0,
               "mutant": false,
               "stateIds": [],
@@ -5352,7 +5352,7 @@
         {
           "key": "string-up-the-hides",
           "type": "Indiscriminate",
-          "description": "The hides won't string themselves up around the gates.",
+          "description": "Yelena wants those hides before they dry.",
           "logs": {
             "inactive": "",
             "active": "Return to the Comfy Bear Inn and deliver the goods.",
@@ -5362,7 +5362,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Report back to Yelena with the hides."
+              "hint": "Bring the hides to the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5418,7 +5418,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Listen to Yelena's unusual request."
+              "hint": "Open the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5450,17 +5450,17 @@
         {
           "key": "reach-the-overlook",
           "type": "Indiscriminate",
-          "description": "A safe overlook in the Fallen Kingdom has been designated for the viewing.",
+          "description": "Yelena will be at the Fountain of Celebration, apparently. Don't ask how.",
           "logs": {
             "inactive": "",
             "active": "Hopefully she packed a lunch, because the kingdom is a hike.",
-            "completed": "She brought opera glasses. Where did she get opera glasses?",
+            "completed": "She got there first. Nobody saw her leave the inn.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Meet Yelena at the designated overlook in the Fallen Kingdom."
+              "hint": "Meet Yelena at the Fountain of Celebration in the Fallen Kingdom."
             },
             "destination": {
               "mapId": -1,
@@ -5538,13 +5538,13 @@
           "logs": {
             "inactive": "",
             "active": "That was a lot of applause for that much viscera.",
-            "completed": "Reviews are in: five stars, would spectate again.",
+            "completed": "Paid in Giga Flank Chateaubriand. Best not to ask where she got the flank.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Check in with the thoroughly satisfied innkeeper."
+              "hint": "Check in at the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5583,24 +5583,24 @@
       "tagKeys": [
         "ch4"
       ],
-      "unknownHint": "The innkeeper mentioned a 'family cookbook' for the first time ever...",
-      "overview": "With the hides strung and the bloodlust well fed, Yelena's OTHER appetite surfaces: the family cookbook, whose next entries demand things no landlocked hunter can buy. Seafood from the Seashell Shores- some of it only present at certain tides.",
+      "unknownHint": "Yelena has her nose in gram gram's book again.",
+      "overview": "One of gram gram's recipes demands seafood, and Yelena is downright TERRIFIED of anything watery. So the duo get to crack some particular crabbies on the Seashell Shores. About twenty of them.",
       "recommendedLevel": 80,
       "objectives": [
         {
           "key": "a-sudden-cookbook",
           "type": "Indiscriminate",
-          "description": "A cookbook that has never once been mentioned before is suddenly very important.",
+          "description": "Gram gram's recipe book turns out to be the one on the counter.",
           "logs": {
             "inactive": "",
-            "active": "A cookbook that demands things no landlocked hunter can buy? Intriguing.",
-            "completed": "The shopping list reads like a marine biology syllabus.",
+            "active": "One of gram gram's recipes demands seafood.",
+            "completed": "Crack some crabbies. Her words.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Ask Yelena about this family cookbook of hers."
+              "hint": "Open the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5630,19 +5630,19 @@
           "isOptional": false
         },
         {
-          "key": "tidal-ingredients",
-          "type": "Indiscriminate",
-          "description": "The tide decides when some of these ingredients even exist.",
+          "key": "crack-the-crabbies",
+          "type": "Slay",
+          "description": "Twenty crabbies, cracked. Yelena will deal with the remains, somehow.",
           "logs": {
             "inactive": "",
-            "active": "Some of these catches only show at certain tides- patience is an ingredient.",
-            "completed": "Smells terrible. Will taste incredible.",
+            "active": "Crack twenty \\Enemy[224]s. They crowd The Cove, off the Seashell Shores, when the tide is out.",
+            "completed": "Twenty crabs, cracked. How she means to collect them is her problem.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather the tide-bound seafood along the Seashell Shores."
+              "hint": "Kanibozu crowd The Cove, past the east end of the Seashell Shores. The tide is out at Moontide and in the Afternoon."
             },
             "destination": {
               "mapId": -1,
@@ -5657,8 +5657,8 @@
               "amount": 0
             },
             "slay": {
-              "id": 0,
-              "amount": 0,
+              "id": 224,
+              "amount": 20,
               "minTier": 0,
               "mutant": false,
               "stateIds": [],
@@ -5672,19 +5672,19 @@
           "isOptional": false
         },
         {
-          "key": "new-cookbook-entries",
+          "key": "back-from-the-massacre",
           "type": "Indiscriminate",
-          "description": "The family cookbook gets its first new entries in years.",
+          "description": "Back to the inn, crab-free.",
           "logs": {
             "inactive": "",
-            "active": "Time to see what the family cookbook actually does with all this.",
-            "completed": "Every recipe is built around monster parts. Every. Single. One.",
+            "active": "Back to the Comfy Bear Inn. She'll know.",
+            "completed": "A Salt-Baked Sparkling Fish, straight out of gram gram's book.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Bring the haul back to Yelena's kitchen."
+              "hint": "Head back to the Comfy Bear Inn."
             },
             "destination": {
               "mapId": -1,
@@ -5723,7 +5723,7 @@
       "tagKeys": [
         "ch4"
       ],
-      "unknownHint": "Yelena has been sharpening things behind the counter a lot lately.",
+      "unknownHint": "Yelena seems... hungry.",
       "overview": "The apex of the bearcat family tree: the named progenitor that even Stonefurs descend FROM. Yelena has wanted this hunt her whole life- and this time, she is not asking to watch.",
       "recommendedLevel": 90,
       "objectives": [
@@ -5740,7 +5740,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear about the hunt Yelena has waited her whole life for."
+              "hint": "Open the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5770,19 +5770,61 @@
           "isOptional": false
         },
         {
-          "key": "follow-the-trail",
+          "key": "meet-in-the-valley",
           "type": "Indiscriminate",
-          "description": "Whatever raised the Stonefurs lives at the end of this trail.",
+          "description": "Yelena will meet the duo in the Deluge Valley.",
           "logs": {
             "inactive": "",
-            "active": "The thing even Stonefurs are descended from is out there somewhere.",
+            "active": "The only road into the Deluge Valley runs through the Derelict Fork.",
+            "completed": "She was there first. Of course she was.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Find Yelena just inside the valley, past the Derelict Fork."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": 0,
+              "amount": 0
+            },
+            "slay": {
+              "id": 0,
+              "amount": 0,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "the-dens-mouth",
+          "type": "Indiscriminate",
+          "description": "Her prey's den lies somewhere in the valley.",
+          "logs": {
+            "inactive": "",
+            "active": "She can smell it. Follow her nose, northeast.",
             "completed": "The den is exactly as ominous as advertised.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Travel with Yelena to the Matriarch's den."
+              "hint": "Head northeast through the valley with Yelena."
             },
             "destination": {
               "mapId": -1,
@@ -5812,19 +5854,19 @@
           "isOptional": false
         },
         {
-          "key": "cleaver-and-tenderizer",
+          "key": "bring-down-bera",
           "type": "Indiscriminate",
-          "description": "Cleaver and tenderizer- chef-verbs as combat verbs.",
+          "description": "Whatever waits at the top of the den, Yelena wants its HEAD.",
           "logs": {
             "inactive": "",
-            "active": "Apron off. Kitchen steel out. The innkeeper is a MONSTER.",
-            "completed": "She broke it down mid-fight like a carcass on a block, narrating cuts of meat.",
+            "active": "Climb the den with Yelena. Stay out of her way.",
+            "completed": "Bera is down, and Yelena is sated.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Bring down the Matriarch alongside Yelena."
+              "hint": "Climb the den with Yelena."
             },
             "destination": {
               "mapId": -1,
@@ -5854,117 +5896,19 @@
           "isOptional": false
         },
         {
-          "key": "too-far-for-once",
+          "key": "home-to-the-inn",
           "type": "Indiscriminate",
-          "description": "For once, the duo watches someone ELSE go too far.",
+          "description": "For once, the duo watched someone ELSE go too far.",
           "logs": {
             "inactive": "",
-            "active": "...is this what WE look like?",
-            "completed": "The Matriarch's hide is now an inn rug. The patrons will comment on it forever.",
+            "active": "Back to the Comfy Bear Inn. Yelena went on ahead, dragging Bera.",
+            "completed": "Bera's head is on the inn wall, and her hide is a rug by the fire.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Take a breath and process what you just witnessed."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 1653
-    },
-    {
-      "name": "The Family Cookbook",
-      "key": "yelena-005",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "",
-      "overview": "The warm truth at the end of the bloodlust: Yelena's family were hunter-cooks, and the book was always meant to be worked by two- one who hunts, one who cooks. She has been both, alone, for years. You are the first partners worthy of it.",
-      "recommendedLevel": 95,
-      "objectives": [
-        {
-          "key": "bloodlust-heritage",
-          "type": "Indiscriminate",
-          "description": "The bloodlust was never random. It was heritage.",
-          "logs": {
-            "inactive": "",
-            "active": "Hunter-cooks, ranging the whole continent for generations.",
-            "completed": "The book stalled at the recipes one person can't gather. Until now.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Sit down and hear Yelena's family story."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-master-volume",
-          "type": "Indiscriminate",
-          "description": "The master volume the field journals were always excerpts of.",
-          "logs": {
-            "inactive": "",
-            "active": "Bound in the hide of something killed together. That's sentiment, Yelena-style.",
-            "completed": "Top-tier cooking unlocked. Nana would be proud.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Receive the Family Cookbook."
+              "hint": "Head back to the Comfy Bear Inn."
             },
             "destination": {
               "mapId": -1,

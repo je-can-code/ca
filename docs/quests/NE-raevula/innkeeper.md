@@ -37,8 +37,8 @@ Deliberate tonal call, flagged for ratification: in a town full of hidden griefs
 ledger, Silia's father, Satoru's road), **Yelena is exactly what she appears to be** — a woman with two great
 loves (quality meat and quality muscles), completely at peace, living her best life. She is the mirror NPC
 precisely because she's HONEST about the appetites the player pretends are quests. No wound underneath. Her
-"depth" is heritage, not tragedy: a warm one (see quest 5). Some links are just joy — and the flagship link
-being the joyful one keeps the town's grief from becoming a monoculture.
+"depth" is heritage, not tragedy: a warm one (see gram gram's book, under quest 5). Some links are just joy — and
+the flagship link being the joyful one keeps the town's grief from becoming a monoculture.
 
 ### 3) Surf & Turf: `yelena-003`
 > Gate: the torch (Seashell Shores access) — chapter 4. Zone doctrine: the Shores are Yelena's.
@@ -113,26 +113,15 @@ has ever looted was a piece of her family's life coming home.
   grief (the no-buried-wound ruling holds): *wonder*. The family's work is still alive out there, and the duo
   keeps bringing it home. The lampshade gets its answer two chapters later.
 
-### 5) The Family Cookbook: `yelena-005`
-The capstone, and the warm truth: the bloodlust was never random. Her family were **hunter-cooks** — every
-recipe in the book is built around a specific beast, and the book was always meant to be worked by two: one who
-hunts, one who cooks. She's been both, alone, for years, and the book stalled at the recipes one person can't
-gather. The duo are the first partners worthy of it.
+### 5) The Family Cookbook: cut
+**Cut 2026-12-17 (Jeremy):** there is no fifth quest. The chain ends with `yelena-004`, and the family's heritage
+lives in **gram gram's book**: her ancient, old-as-dirt gram gram came up with every recipe in it.
 
-She hands it over: **the Family Cookbook — the master volume** the field journals were always excerpts of,
-bound in the hide of something they killed together. Top-tier cooking unlocks.
-
-**Nana's Ledger (the page-currency shop):** Yelena's counter gains a second shop tab where **recipe pages
-are the currency** — recipes for sale, priced in pages ("that's nana's coastal series — give it here").
-Staged unlock: a basic tier opens at quest 3 (the recognition beat — she'll trade for family pages the
-moment she knows they're out there), the premium tier opens here at quest 5. The old journals'
-use-to-learn function retired with them, so the lunch-or-savings decision is gone; what replaces it is the
-study shop's own pick-what-you-learn economy (recipe-system.md), priced so the premium list stays a goal.
-How the Ledger composes with the study-shop vendor is the Maker's call — the clean reading is that Nana's
-Ledger IS the cooking lane of the study shop, with the premium tier as this chain's reward.
-
-#### After effects of "The Family Cookbook"
-- The Family Cookbook unlocks top-tier cooking; Nana's Ledger reaches its premium tier.
-- Every recipe page the player finds afterward reads differently. Same drops. New meaning.
-- Her final dialogue state: nothing changes. She's still at the counter, still admiring physiques, still
-  sharpening something. She was never broken. That was the point.
+- **The book** sits closed on the inn's bar top. Every one of Yelena's quest beats starts at it, and between beats it
+  opens on its own menu: "Trade Recipe Scraps" (the trade moved here off her counter), "Recipes cooked" (X/Y), and
+  "Close".
+- **The Matriarch's reward:** 8 of gram gram's special recipes out of the book, The Comfy Bear among them. They are
+  quest-only, locked until that last scene.
+- **"EVERY. SINGLE. THING.":** the first time the book is opened after every cooking recipe has been cooked, Yelena
+  offers to cook the duo anything their hearts desire, for a price ("A gal has to live! 😘"). From then on her
+  counter gets "Order a meal.": every dish at three times its worth, except what her shelf already stocks.

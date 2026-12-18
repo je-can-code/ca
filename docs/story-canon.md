@@ -994,6 +994,23 @@ a **small onsen area run by one person, with a tower in the background.** The va
 Where else. **The map is Jeremy's to make:** *"That WILL be a map I'll make, it'll be custom for the 'you beat
 the last boss' sequence of scenes at first."*
 
+**The onsen event** `LOCKED (its heart, 2026-12-17)`: everyone the duo touched along the way turns up at the
+onsen. His words: *"Like its... a whole thing. Look at all the people YOU affected with your actions. Sure, maybe
+some of the actions were questionable, but Yelena sure as hell appreciated YOU watching HER slaughter that bear.
+Vanderslop and Peter were thankful for your cooking and preparation. Viktor is thankful you pulled him back on the
+course. Viskra is thankful you helped her hone her skills. And so on. These are people thankful that YOU were a part
+of THEIR life, whatever role you played. ... like real life."* So the duo who refused to be heroes still mattered to
+a whole continent's worth of people, and the final meal is shared with them.
+
+Earlier that day, musing `PROPOSED`: *"I was debating on making all the finished questline people show up in the
+onsen. And then also considering 'what if you get EVERYONE to the onsen?' and maybe there should be a secret ending?
+Or something..."*
+
+Promised so far, each gated on its chain's last quest completed: Silver & Kayla (`silverkayla-003`) and Satoru
+(`satoru-002`). The royal Erocian man (the pub) and the naren lady knight (the inn) attend too (his 2026-12-17 call;
+gate not set, default alongside Satoru). Everyone else, their lines, and the secret ending stay `OPEN` until the
+final scene's build.
+
 ---
 
 ## Postgame `LOCKED (structure) / partially OPEN`

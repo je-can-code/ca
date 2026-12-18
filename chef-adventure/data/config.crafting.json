@@ -2343,6 +2343,315 @@
       "tier": 4
     },
     {
+      "key": "food-gramgram-t1-01",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-protein"
+      ],
+      "tools": [
+        {
+          "id": 102,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 0,
+          "type": "a",
+          "count": 6,
+          "categories": [
+            "bone"
+          ]
+        },
+        {
+          "id": 421,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 595,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 0
+    },
+    {
+      "key": "food-gramgram-t1-03",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-protein"
+      ],
+      "tools": [
+        {
+          "id": 103,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 0,
+          "type": "i",
+          "count": 1,
+          "categories": [
+            "flank"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 1,
+          "categories": [
+            "oil"
+          ]
+        },
+        {
+          "id": 427,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 428,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 411,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 596,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 0
+    },
+    {
+      "key": "food-gramgram-t2-04",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-protein"
+      ],
+      "tools": [
+        {
+          "id": 107,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 212,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 1,
+          "categories": [
+            "oil"
+          ]
+        },
+        {
+          "id": 438,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 414,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 597,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 0
+    },
+    {
+      "key": "food-gramgram-t3-06",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-protein"
+      ],
+      "tools": [
+        {
+          "id": 101,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 597,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 258,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        },
+        {
+          "id": 299,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 1,
+          "categories": [
+            "cheese"
+          ]
+        },
+        {
+          "id": 416,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 414,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 598,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 0
+    },
+    {
+      "key": "food-gramgram-t4-08",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-protein"
+      ],
+      "tools": [
+        {
+          "id": 107,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 595,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 795,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 695,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 597,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 319,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 404,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 412,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 599,
+          "type": "i",
+          "count": 3,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 0
+    },
+    {
       "key": "food-carb-t1-01",
       "name": "",
       "iconIndex": -1,
@@ -4681,6 +4990,49 @@
       ],
       "cost": [],
       "tier": 4
+    },
+    {
+      "key": "food-gramgram-t2-05",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-carb"
+      ],
+      "tools": [
+        {
+          "id": 104,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 439,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 382,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 695,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 0
     },
     {
       "key": "food-vegetable-t1-01",
@@ -7037,6 +7389,61 @@
       ],
       "cost": [],
       "tier": 4
+    },
+    {
+      "key": "food-gramgram-t1-02",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-vegetable"
+      ],
+      "tools": [
+        {
+          "id": 109,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 0,
+          "type": "i",
+          "count": 1,
+          "categories": [
+            "carrot"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 1,
+          "categories": [
+            "onion"
+          ]
+        },
+        {
+          "id": 0,
+          "type": "i",
+          "count": 1,
+          "categories": [
+            "greens"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": 795,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 0
     },
     {
       "key": "food-dairy-t1-01",
@@ -13931,6 +14338,61 @@
       "tier": 4
     },
     {
+      "key": "food-gramgram-t3-07",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-sweet"
+      ],
+      "tools": [
+        {
+          "id": 110,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 597,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        },
+        {
+          "id": 1009,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 1017,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        },
+        {
+          "id": 413,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 1095,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 0
+    },
+    {
       "key": "food-pantry-t1-01",
       "name": "",
       "iconIndex": -1,
@@ -14360,6 +14822,43 @@
       "outputs": [
         {
           "id": 438,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "cost": [],
+      "tier": 1
+    },
+    {
+      "key": "food-pantry-t1-11",
+      "name": "",
+      "iconIndex": -1,
+      "description": "",
+      "unlockedByDefault": false,
+      "maskedUntilCrafted": false,
+      "categoryKeys": [
+        "cook-pantry"
+      ],
+      "tools": [
+        {
+          "id": 106,
+          "type": "i",
+          "count": 1,
+          "categories": []
+        }
+      ],
+      "ingredients": [
+        {
+          "id": 332,
+          "type": "i",
+          "count": 2,
+          "categories": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": 439,
           "type": "i",
           "count": 1,
           "categories": []

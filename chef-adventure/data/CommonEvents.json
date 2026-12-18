@@ -5248,12 +5248,110 @@
     "id": 41,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "Updates variable 48 with how many cooking recipes have been learned and cooked at least once,"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "and variable 49 with how many cooking recipes exist in all. Gram gram's book reads both: its"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "\"Recipes cooked\" line shows them, and her \"EVERY. SINGLE. THING.\" scene waits until they match."
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "Every cooking recipe sits in exactly one of these tabs, so neither number counts a recipe twice."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "const categories = ["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  \"cook-protein\", \"cook-vegetable\", \"cook-carb\", \"cook-fruit\","
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  \"cook-dairy\", \"cook-sweet\", \"cook-pantry\""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "];"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameParty.updateVariableWithCraftedCountByCategories(48, categories);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const everyRecipe = [ ...$gameParty.getAllRecipesAsMap().values() ];"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const cooking = everyRecipe.filter(recipe =\u003e recipe.categoryKeys.some(key =\u003e categories.includes(key)));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameVariables.setValue(49, cooking.length);"
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "refresh crafted cooking",
     "switchId": 1,
     "trigger": 0
   },

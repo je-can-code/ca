@@ -51,11 +51,10 @@
                 "data": {
                   "views": [
                     "start",
-                    "map-28",
-                    "map-20",
-                    "map-358"
+                    "map-336",
+                    "map-338"
                   ],
-                  "activeView": "map-28",
+                  "activeView": "map-336",
                   "id": "4"
                 },
                 "size": 1158
@@ -140,11 +139,11 @@
                 213,
                 239,
                 255,
-                20,
                 40,
                 12,
                 13,
-                120
+                19,
+                119
               ]
             },
             "title": "Maps",
@@ -170,32 +169,23 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-28": {
-            "id": "map-28",
+          "map-336": {
+            "id": "map-336",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 28
+              "mapId": 336
             },
-            "title": "Entrance"
+            "title": "South Section"
           },
-          "map-20": {
-            "id": "map-20",
+          "map-338": {
+            "id": "map-338",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 20
+              "mapId": 338
             },
-            "title": "Northeast Section"
-          },
-          "map-358": {
-            "id": "map-358",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 358
-            },
-            "title": "Bathroom"
+            "title": "Green Greenery"
           },
           "map-properties": {
             "id": "map-properties",
@@ -226,7 +216,7 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "2",
+        "activeGroup": "4",
         "collapsedGroups": {
           "1": {
             "height": 832,

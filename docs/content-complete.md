@@ -156,7 +156,6 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
       populated by Jeremy, 2026-12-08)
 - [x] `yelena-004`: treasure in Bera's den, in its offshoot (`Map562`; Flux Drive: Royal in its north alcove,
       2026-12-11)
-- [ ] `yelena-005`: the Family Cookbook and Nana's Ledger
 - [ ] `treis-003`: the lab going up on the vacant lot in visible stages
 - [ ] `treis-003`: the invention crafting unlock
 - [ ] `richpoor-003` and `richpoor-005`: their fetch names a blank row, item 524
@@ -394,7 +393,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
   its joke ("yet to be determined") and stays
 - [x] The Whisk's real icon (2026-12-10: the whisk from Caz's "Pixel Fantasy Icons PACK 17", spliced into IconSet.png
   at 2110 beside the wooden spoon, ticked at Jeremy's word)
-- [ ] Yelena's line about a utensil merchant who never existed
+- [x] Yelena's line about a utensil merchant who never existed (2026-12-17: the box is gone, and she hands over the Pot)
 - [x] Icons for the folk quests, their category and the ch5 tag (2026-11-22: each line got its own icon, picked for who
   they are and what they do, at Jeremy's word. The folk category already had icon 82, and the ch5 tag icon 2060, the
   grey book in the chapter set)
