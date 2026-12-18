@@ -94,11 +94,11 @@
 
 ## Silia (`silia-001`–`002`)
 
-- **001:** the supplies (miner's rations, lamp oil, pearl salt) are NOT items — event props by
-  design, or author items if you prefer a real Fetch.
-- **002:** **the deep-shaft resolution is yours alone** (doc: "do not resolve cheaply") — what is
-  found at/below the deep entrance, and her ending dialogue state. The **Miner's Charm** accessory
-  (light-radius/darkness utility) does not exist in the DB.
+**All settled in her sitting (2026-12-17 to 12-18) and built (2026-12-18).** See
+[the snotty little kid](NW-raevula/snotty-kid.md).
+- **001:** The Fort and its supplies are cut. `silia-001` is the lantern delivery now, "Deepe Delivery".
+- **002:** cut. There's no deep-shaft resolution to find, because her dad is alive, mining one Deepe rock on
+  270 Degrees. Her ending state is her first line again, and the Miner's Charm is replaced by his Caidao.
 
 ## Frederick (`frederick-001`–`003`)
 

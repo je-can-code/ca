@@ -4,6 +4,16 @@ Prep for one quest sitting with Jeremy: one questline per sitting, his way since
 Nothing below is written dialogue or a built mechanic. Quest doc: [snotty-kid.md](../NW-raevula/snotty-kid.md).
 Scaffold: Map022 "Northwest Section" ev28 `quests: silia`. Prepared 2026-12-11.
 
+**The sitting ran 2026-12-17 to 12-18, and every open call below is answered.** The line was built from his scenes,
+played through in a hidden copy of the game, and written on 2026-12-18, into the home he built for her that morning.
+The questline as built, including his answers, lives in [snotty-kid.md](../NW-raevula/snotty-kid.md). In short:
+- One quest now, `silia-001` "Deepe Delivery" (lv 45, ch3). The Fort, its supplies and `silia-002` are cut.
+- Her dad is alive: the lantern goes to him at the lone Deepe cluster on 270 Degrees, and he trades the duo his
+  favorite knife, the Caidao, and sends home a promise of mac and cheese.
+- The return lets the duo into her home for the first and only time: she cooks them Spekkled Mac and Cheese and
+  shoves them back out. There's no softening after.
+- The Miner's Charm never got a row. The scaffold is gone, and its Caidao with it, so dad is the knife's one source.
+
 ## 1. The giver
 
 - **Silia, the snotty little kid.** Real event: Map022 "Northwest Section" ev26 "Silia", planted at (13,28) in front

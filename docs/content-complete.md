@@ -173,7 +173,9 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] `gilbert-003`: Naren Imports' stock
 - [ ] `gilbert-004`: the loop trail
 - [ ] `amy-001` and `amy-003`: the map secrets and the deep-entrance mark
-- [ ] `silia-002`: the deep-shaft resolution, and the Miner's Charm
+- [x] `silia-002`: the deep-shaft resolution, and the Miner's Charm (2026-12-18: cut with `silia-002` itself. Her
+      line is one quest, `silia-001` "Deepe Delivery": her dad is alive at a Deepe rock on 270 Degrees, and the
+      Charm is replaced by his Caidao)
 - [x] `nyancy`: the three auditions, every line, the cat accessories and the across-town aftermath
 - [ ] `frederick-002`: the governance outcomes and the town's dialogue after them
 - [ ] `frederick-003`: West Wing housing

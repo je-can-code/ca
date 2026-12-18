@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 535
+                    "size": 802
                   },
                   {
                     "type": "leaf",
@@ -41,23 +41,24 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 462
+                    "size": 459
                   }
                 ],
-                "size": 321
+                "size": 390
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
                     "start",
-                    "map-336",
-                    "map-338"
+                    "map-28",
+                    "map-29",
+                    "map-384"
                   ],
-                  "activeView": "map-336",
+                  "activeView": "map-384",
                   "id": "4"
                 },
-                "size": 1158
+                "size": 1943
               },
               {
                 "type": "branch",
@@ -72,7 +73,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 997
+                    "size": 1261
                   },
                   {
                     "type": "leaf",
@@ -87,13 +88,13 @@
                     "size": 35
                   }
                 ],
-                "size": 441
+                "size": 0
               }
             ],
-            "size": 1032
+            "size": 1296
           },
-          "width": 1920,
-          "height": 1032,
+          "width": 2333,
+          "height": 1296,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -141,9 +142,12 @@
                 255,
                 40,
                 12,
+                335,
+                36,
+                123,
                 13,
                 19,
-                119
+                20
               ]
             },
             "title": "Maps",
@@ -169,23 +173,32 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-336": {
-            "id": "map-336",
+          "map-28": {
+            "id": "map-28",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 336
+              "mapId": 28
             },
-            "title": "South Section"
+            "title": "Entrance"
           },
-          "map-338": {
-            "id": "map-338",
+          "map-29": {
+            "id": "map-29",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 338
+              "mapId": 29
             },
-            "title": "Green Greenery"
+            "title": "Comfy Embrace"
+          },
+          "map-384": {
+            "id": "map-384",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 384
+            },
+            "title": "Luxurious Embrace"
           },
           "map-properties": {
             "id": "map-properties",
@@ -216,10 +229,10 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "4",
+        "activeGroup": "2",
         "collapsedGroups": {
           "1": {
-            "height": 832,
+            "height": 1096,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
           },
@@ -227,6 +240,20 @@
             "height": 546,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
+          }
+        },
+        "collapsedSides": {
+          "right": {
+            "5": {
+              "width": 536,
+              "minimumWidth": 300,
+              "maximumWidth": 9007199254740991
+            },
+            "6": {
+              "width": 536,
+              "minimumWidth": 300,
+              "maximumWidth": 9007199254740991
+            }
           }
         }
       }

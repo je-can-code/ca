@@ -8517,170 +8517,30 @@
       "iconIndex": 289
     },
     {
-      "name": "The Fort",
+      "name": "Deepe Delivery",
       "key": "silia-001",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch1"
-      ],
-      "unknownHint": "The snotty kid finally let someone through her front door.",
-      "overview": "Four chapters of holding the door, and Silia finally lets you in- not because she trusts you, but because you're the only people in town who go where she can't. Inside, the house is... kept. Tidy. A place at the table, set. She wants help gathering supplies dad likes.",
-      "recommendedLevel": 10,
-      "objectives": [
-        {
-          "key": "enter-the-abode",
-          "type": "Indiscriminate",
-          "description": "Four chapters of 'you may not enter my abode', and now: entry.",
-          "logs": {
-            "inactive": "",
-            "active": "Four chapters of 'you may not enter my abode', and now: entry.",
-            "completed": "The house is kept. Tidy. A place at the table, set.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Enter Silia's house, at long last."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-precise-list",
-          "type": "Indiscriminate",
-          "description": "The list is precise. The list is practiced.",
-          "logs": {
-            "inactive": "",
-            "active": "Miner's rations, lamp oil, pearl salt. The list is precise. The list is practiced.",
-            "completed": "Everything on the list, exactly as specified.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Gather the supplies dad likes- miner's rations, lamp oil, pearl salt."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "for-when-dads-back",
-          "type": "Indiscriminate",
-          "description": "Everything has a place, and every place is 'for when dad's back'.",
-          "logs": {
-            "inactive": "",
-            "active": "Everything has a place, and every place is 'for when dad's back'.",
-            "completed": "The duo thinks it's a game. It isn't a game.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Help Silia put the supplies away, exactly right."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 212
-    },
-    {
-      "name": "Deep Delivery",
-      "key": "silia-002",
       "categoryKey": "folk",
       "tagKeys": [
         "ch3"
       ],
-      "unknownHint": "",
-      "overview": "Silia asks you to deliver her father's lamp to 'where he's working- the deep part'. Adventurers can go where kids can't.",
+      "unknownHint": "The well-groomed girl is still standing guard outside her abode.",
+      "overview": "A well-groomed girl wants her dad's lantern delivered to where he's working: the \"deepe\" parts of the mines. She can't go herself. It's too scary.",
       "recommendedLevel": 45,
       "objectives": [
         {
-          "key": "the-heavy-lamp",
+          "key": "take-the-lantern",
           "type": "Indiscriminate",
-          "description": "The lamp is small, well-kept, and heavier than it should be.",
+          "description": "A well-groomed girl has a lantern that needs delivering.",
           "logs": {
             "inactive": "",
-            "active": "'Deliver it to where he's working. The deep part.' Adventurers can go where kids can't.",
-            "completed": "The lamp is small, well-kept, and heavier than it should be.",
+            "active": "The well-groomed girl outside her abode has a delivery for you.",
+            "completed": "Her dad's lantern, for her dad. He needs it, apparently.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Accept the lamp from Silia."
+              "hint": "Talk to the well-groomed girl in Raevula's Northwest Section."
             },
             "destination": {
               "mapId": -1,
@@ -8710,19 +8570,19 @@
           "isOptional": false
         },
         {
-          "key": "carry-the-lamp",
+          "key": "deliver-the-lantern",
           "type": "Indiscriminate",
-          "description": "The deep entrance waits, and the lamp must reach it.",
+          "description": "Deliver the lantern to her dad.",
           "logs": {
             "inactive": "",
-            "active": "The deep entrance waits, and the lamp must reach it.",
-            "completed": "The lamp is where he'd find it.",
+            "active": "Her dad is working somewhere in the \"deepe\" parts of the mines.",
+            "completed": "Lantern delivered. He traded you his favorite knife for it, a \\item[109].",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Carry the lamp to the deep entrance."
+              "hint": "Find her dad in the depths of the \\C[1]Pearl Salt Mines\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -8752,19 +8612,19 @@
           "isOptional": false
         },
         {
-          "key": "the-way-back",
+          "key": "tell-silia",
           "type": "Indiscriminate",
-          "description": "What do you even say on the way back?",
+          "description": "Tell Silia her dad got his lantern.",
           "logs": {
             "inactive": "",
-            "active": "What do you even say on the way back?",
-            "completed": "His lamp, shared: the Miner's Charm. Her exterior softens by one degree. One.",
+            "active": "Her dad says he'll make her macaroni and cheese when he gets home.",
+            "completed": "She cooked you \\item[644], then threw you out before you could sit down.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Return to Silia."
+              "hint": "Return to Silia in Raevula's Northwest Section."
             },
             "destination": {
               "mapId": -1,

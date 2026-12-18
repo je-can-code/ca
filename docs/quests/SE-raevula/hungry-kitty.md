@@ -40,9 +40,9 @@ lands in chapter 2. The quest is open from the start anyway; can't finish it yet
 ### 2) Tribute (II): `mittens-002`
 A better dish. The review is harsher, because now Mittens knows the player can do better. (The food chain system
 sees its highest-stakes deployment: a cat's opinion.) The dish is Sashimi (item 521), cut with the Caidao: Silia's
-father's favorite knife, her thank-you for Deep Delivery, so chapter 3 at the earliest. Mittens never asked for it:
-he told the duo to jump off a cliff, and Jerald heard Sashimi. He hates raw fish, inhales it anyway, calls the
-knifework sloppy and the fish fresh, and grants it a "Respect."
+father's favorite knife, which he trades the duo for his lantern in Deepe Delivery, so chapter 3 at the earliest.
+Mittens never asked for it: he told the duo to jump off a cliff, and Jerald heard Sashimi. He hates raw fish, inhales
+it anyway, calls the knifework sloppy and the fish fresh, and grants it a "Respect."
 
 ### 3) Tribute (III): `mittens-003`
 The finest dish the player can currently craft: The Bare Blade (item 594), the Caidao plus three Pristine Fish.
