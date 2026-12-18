@@ -51,22 +51,16 @@
 - **004 (unwritten):** she builds the Voltage Baton (`Items[124]`); the quest, and what the baton overloads, are
   still to design.
 
-## Rich & Poor (`richpoor-001`–`010`)
+## Rich & Poor (`richpoor-001`–`003`)
 
-- **Peter's farm canon ruling (doc OPEN, everything authored assumes option (a)):** (a) his own
-  plot near Raevula / (b) he tends Millie's abandoned land / (c) other. Changes what Vanderslop can
-  threaten and where 006's plots/potato interactions live.
-- **The 4a money-killer interlock (PROPOSED, not ratified):** Frederick's probate freeze closes the
-  tap, OR a standalone bad harvest-war gamble bankrupts him. Decide before wiring 007.
-- **005:** the top-tier centerpiece dish (newly learnable at that chapter's kitchen tier) and the
-  vanity farm map next to Peter's.
-- **006:** potato plot interactions must yield item 311 (Brown Potato) for the Fetch to track; the
-  optional TIME deadline (two in-game days) is unwired.
-- **008:** Vanderslop's rock-bottom venue (doc suggests the Red Baron's darkest corner).
-- **009:** the redemption/ruin fork's outcome storage — it feeds Frederick's succession AND the coda
-  hire list.
-- **010 The Deed:** 1,000,000G price is a ballpark; the daily TIME-driven produce crate
-  loop; hire availability (Peter always, Vanderslop redemption-path only).
+**All settled in their sitting (2026-12-17 to 12-18) and built (2026-12-18).** See
+[rich and poor](NE-raevula/rich-and-poor.md).
+- **001 to 003:** Tribute, The Tunic and The Bill, all at the inn door, then a coda once the duo leave and come back.
+- **The money-killer:** there isn't one. Vanderslop was cut off before the line starts, and he never admits it.
+- **004 to 010:** cut from 1.0.0, and their open calls go with them: Peter's farm, the vanity farm, the potato plots,
+  the rock-bottom venue, the fork's outcome storage and the deed. The ten-quest version stays in the quest doc for a
+  grander line later.
+- **Frederick 002 and Iris 002 below** still assume Vanderslop's collapse and his fork (`richpoor-007`, `-009`).
 
 ## Cerak (`cerak-001`–`003`)
 

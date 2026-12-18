@@ -347,8 +347,9 @@ Jerald: Yeah.
 3. **When Jerald's pointer fires.** Not on mastery (see How a fork unlocks). One candidate, proposed: Amy's own
    doc already has her flagging the duo down once `main-003` sets the town buzzing.
 4. **Try-Hard is a 1v1, so Rupert has to sit out,** and no shipped event ever removes a party member.
-5. **Contemptuous needs Vanderslop rich and outside the inn, and `richpoor-007` ends both.** A player who got
-   that far in his chain first needs a fallback.
+5. **Contemptuous needs Vanderslop rich and outside the inn.** His line as built (2026-12-18) keeps him at the inn
+   door for good, and `richpoor-007` is cut, so no fallback is needed. But he has been broke all along (Peter tells
+   the duo in `richpoor-002`), which leaves the "hired" in his hired sumo wrestlers open.
 6. **40 Redeyes means spawning:** `Map134` holds 2 Cave Bats today.
 7. **Painbringer and Just Enough don't have the moment yet where someone says the name.** Every other Jerald
    fork does.

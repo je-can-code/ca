@@ -6368,7 +6368,7 @@
         "ch1"
       ],
       "unknownHint": "Someone is yelling about peasants outside the inn.",
-      "overview": "Vanderslop is absolutely livid with Peter's ignorance of his own inferiority, and demands tribute in the form of delicious food. What kind of salad can even be served to a fuckwad like Vanderslop? \\item[701], naturally. Three of them.",
+      "overview": "A very loud rich man outside the inn wants three \\item[701], and he wants them NOW. You owe him nothing. Peter, the farmer he's been screaming at, just wants it contained, so he's handed you everything you need to make them.",
       "recommendedLevel": 10,
       "objectives": [
         {
@@ -6377,14 +6377,14 @@
           "description": "The rich one is demanding tribute from the normal one, at volume.",
           "logs": {
             "inactive": "",
-            "active": "The rich one is demanding salad from the normal one. Sure, why not.",
-            "completed": "Tribute demanded: salad. Three of them. He was specific.",
+            "active": "The rich one is demanding \\item[701] from the normal one. Sure, why not.",
+            "completed": "Tribute demanded: \\item[701]. Three of them. He was specific.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Listen to Vanderslop's tribute demands."
+              "hint": "Find out who's screaming outside the inn."
             },
             "destination": {
               "mapId": -1,
@@ -6416,17 +6416,17 @@
         {
           "key": "assemble-the-salads",
           "type": "Fetch",
-          "description": "Peter has the materials; the salads won't assemble themselves.",
+          "description": "Peter has the materials; the \\item[701] won't assemble themselves.",
           "logs": {
             "inactive": "",
-            "active": "Three artisanal salads for one insufferable rich boy.",
-            "completed": "Three salads, wilted to perfection.",
+            "active": "Three artisanal \\item[701] for one insufferable rich boy.",
+            "completed": "Three \\item[701], wilted to perfection.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Acquire three \\item[701] for the tribute."
+              "hint": "Make three \\item[701]. No recipe? Yelena's book at the inn has it."
             },
             "destination": {
               "mapId": -1,
@@ -6458,17 +6458,17 @@
         {
           "key": "deliver-the-tribute",
           "type": "Indiscriminate",
-          "description": "The leafy tribute must be delivered to its demander.",
+          "description": "The tribute of \\item[701] must be delivered to its demander.",
           "logs": {
             "inactive": "",
-            "active": "Serve the man his leafy tribute.",
+            "active": "Serve the man his \\item[701].",
             "completed": "He ate all three without offering anyone a bite. Of course he did.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Deliver the tribute to Vanderslop."
+              "hint": "Bring the \\item[701] to the rich one outside the inn."
             },
             "destination": {
               "mapId": -1,
@@ -6501,15 +6501,15 @@
       "iconIndex": 282
     },
     {
-      "name": "Helping Hand",
+      "name": "The Tunic",
       "key": "richpoor-002",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch1"
+        "ch2"
       ],
-      "unknownHint": "",
-      "overview": "With Vanderslop appeased for now, Peter has a humble request of his own: his farming tunic has lost its Verte shimmer entirely. Restore its gloss so he can farm the harsh elements of Erocia safely once again.",
-      "recommendedLevel": 10,
+      "unknownHint": "Peter's \\armor[41] has seen better harvests.",
+      "overview": "Peter's \\armor[41] is more hole than tunic, and the rich one says it offends his eyes. Peter wants a new \\armor[43], and he's paying in actual money. That, and spite, is all the reason you need.",
+      "recommendedLevel": 25,
       "objectives": [
         {
           "key": "a-humble-request",
@@ -6517,14 +6517,14 @@
           "description": "A humble request from a humble man, for once.",
           "logs": {
             "inactive": "",
-            "active": "The man just wants his tunic back in working order. Refreshing, honestly.",
-            "completed": "One \\armor[41], entrusted to your care.",
+            "active": "The man just wants a new \\armor[43]. Refreshing, honestly.",
+            "completed": "One \\armor[43], ordered. He's paying.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear Peter's humble request."
+              "hint": "Hear Peter out, outside the inn."
             },
             "destination": {
               "mapId": -1,
@@ -6554,19 +6554,19 @@
           "isOptional": false
         },
         {
-          "key": "restore-the-tunic",
+          "key": "make-the-tunic",
           "type": "Fetch",
-          "description": "The tunic's lost gloss must be replenished.",
+          "description": "Make Peter a new \\armor[43].",
           "logs": {
             "inactive": "",
-            "active": "One \\armor[41] goes in, one \\armor[43] comes out. That's how shirts work, right?",
-            "completed": "The shimmer is back.",
+            "active": "One \\armor[43] for Peter. Spite is a great motivator.",
+            "completed": "One \\armor[43], shimmering.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Restore the tunic and return with a \\armor[43]."
+              "hint": "Make a \\armor[43]."
             },
             "destination": {
               "mapId": -1,
@@ -6596,19 +6596,19 @@
           "isOptional": false
         },
         {
-          "key": "return-the-tunic",
+          "key": "deliver-the-tunic",
           "type": "Indiscriminate",
-          "description": "A farmer without his tunic is a farmer at the mercy of the elements.",
+          "description": "A farmer in a \\armor[41] is a farmer at the mercy of the elements.",
           "logs": {
             "inactive": "",
-            "active": "Give the man back his shirt.",
-            "completed": "Peter can farm the harsh elements of Erocia once more.",
+            "active": "Give the man his \\armor[43].",
+            "completed": "Paid in actual money, like he promised. And the rich one has a name now: Vanderslop.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Return the restored tunic to Peter."
+              "hint": "Bring the \\armor[43] to Peter outside the inn."
             },
             "destination": {
               "mapId": -1,
@@ -6641,15 +6641,15 @@
       "iconIndex": 282
     },
     {
-      "name": "Panegyric",
+      "name": "The Bill",
       "key": "richpoor-003",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch2"
+        "ch3"
       ],
-      "unknownHint": "",
-      "overview": "Vanderslop is raging again, unable to comprehend how Peter isn't disappointed with himself for not being wealthy. 'If you're truly happy, then prove it by showing me the fruits of your labor.' Peter provides the produce; you provide the cooking. Three \\item[775] ought to do it.",
-      "recommendedLevel": 20,
+      "unknownHint": "Peter is humming. Somebody is about to ruin that.",
+      "overview": "Peter's harvest came in good, and Vanderslop can't stand a happy poor man. He wants proof: a feast befitting his station, three \\item[775] from Peter's best produce. This time, he's getting the bill.",
+      "recommendedLevel": 70,
       "objectives": [
         {
           "key": "flawed-logic",
@@ -6657,8 +6657,8 @@
           "description": "The logic is flawed, but the volume is impressive.",
           "logs": {
             "inactive": "",
-            "active": "The logic is flawed but the volume is impressive.",
-            "completed": "Produce collected. Dignity, less so.",
+            "active": "Vanderslop wants proof that Peter's happy being poor. In \\item[775] form.",
+            "completed": "Produce collected. The bill is pending.",
             "failed": "",
             "missed": ""
           },
@@ -6738,1081 +6738,17 @@
         {
           "key": "proof-of-happiness",
           "type": "Indiscriminate",
-          "description": "Proof of happiness, served in a bowl.",
+          "description": "Proof of happiness, served on a plate.",
           "logs": {
             "inactive": "",
-            "active": "Serve it hot; smugness pairs poorly with cold rice.",
-            "completed": "Sated. For now.",
+            "active": "Serve the \\item[775], then the bill.",
+            "completed": "Paid in full. With a \\item[107], somehow.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Present the fruits of Peter's labor to Vanderslop."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "Friend in Need",
-      "key": "richpoor-004",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch2"
-      ],
-      "unknownHint": "",
-      "overview": "Peter can finally get to the original reason he came to Raevula: replacement shoes. Long farm hours wore his soles to the bone. His ask is simple: just some Regular Shoes. Coincidentally, those are tier-5 shoes.",
-      "recommendedLevel": 25,
-      "objectives": [
-        {
-          "key": "the-simplest-request",
-          "type": "Indiscriminate",
-          "description": "The simplest request in the game, from the most normal man in it.",
-          "logs": {
-            "inactive": "",
-            "active": "'Just some Regular Shoes,' says the man asking for tier-5 footwear.",
-            "completed": "The request is simple. The shoes are not.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Hear Peter's simple shoe request."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "normal-shoes",
-          "type": "Fetch",
-          "description": "The most normal shoes that money can barely buy.",
-          "logs": {
-            "inactive": "",
-            "active": "The most normal shoes that money can barely buy.",
-            "completed": "Regular Shoes acquired. 'Regular'. Sure.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Acquire a pair of \\armor[65]."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": 2,
-              "id": 65,
-              "amount": 1
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "deliver-the-shoes",
-          "type": "Indiscriminate",
-          "description": "A farmer runs on his feet; the feet deserve better.",
-          "logs": {
-            "inactive": "",
-            "active": "Get the man back on his feet. Literally.",
-            "completed": "The most defensively versatile man in Erocia, fully shod, off to farm potatoes.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Deliver the shoes to Peter."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "Out-Farmed",
-      "key": "richpoor-005",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "Vanderslop is planning something big, loud, and petty.",
-      "overview": "The tributes stopped working, and Peter's land isn't for sale- so Vanderslop is doing the pettiest thing money CAN do: standing up a bigger, fancier, hired-labor farm right next door to make Peter's plot irrelevant. You've been hired to cater the grand opening.",
-      "recommendedLevel": 80,
-      "objectives": [
-        {
-          "key": "banquet-commission",
-          "type": "Indiscriminate",
-          "description": "A banquet commission from the pettiest man alive.",
-          "logs": {
-            "inactive": "",
-            "active": "A banquet commission from the pettiest man alive. The gold is real, at least.",
-            "completed": "Commissioned. It's a job. It's fine. It's fine.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Take Vanderslop's catering commission."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "tribute-menu-again",
-          "type": "Fetch",
-          "description": "The full tribute menu rides again, one last time.",
-          "logs": {
-            "inactive": "",
-            "active": "The full tribute menu rides again.",
-            "completed": "Salads: done.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Prepare three \\item[701] for the banquet."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": 0,
-              "id": 701,
-              "amount": 3
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-vanity-course",
-          "type": "Fetch",
-          "description": "No vanity banquet is complete without the \\item[775] course.",
-          "logs": {
-            "inactive": "",
-            "active": "No banquet is complete without the \\item[775] course.",
-            "completed": "\\item[775]: done.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Prepare three \\item[775] for the banquet."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": 0,
-              "id": 775,
-              "amount": 3
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "crown-jewel-dish",
-          "type": "Indiscriminate",
-          "description": "The banquet needs a crown jewel worthy of the occasion, whatever this occasion is.",
-          "logs": {
-            "inactive": "",
-            "active": "It needs to scream 'wealth' and whisper 'spite'.",
-            "completed": "The centerpiece is complete. It's beautiful. It's for a terrible cause.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Prepare a top-tier centerpiece dish worthy of a vanity banquet."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "what-it-celebrates",
-          "type": "Indiscriminate",
-          "description": "Mid-prep, it becomes very clear exactly what this party is celebrating.",
-          "logs": {
-            "inactive": "",
-            "active": "Cater the party. Try not to think about what it's celebrating.",
-            "completed": "The grand opening of a farm built entirely out of spite.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Deliver the banquet to Vanderslop's new farm operation."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "The Harvest",
-      "key": "richpoor-006",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "",
-      "overview": "Peter's counter to being out-scaled is the only move he has and the only one that matters: not more crop, BETTER crop- the best harvest of his life, delivered to the same market on the same day. He asks for two days of honest farm labor. Two ex-gods, potato-digging.",
-      "recommendedLevel": 82,
-      "objectives": [
-        {
-          "key": "better-crop",
-          "type": "Indiscriminate",
-          "description": "Not more crop. Better crop. The man has one move and it's the right one.",
-          "logs": {
-            "inactive": "",
-            "active": "Not more crop. Better crop. The man has one move and it's the right one.",
-            "completed": "Two days of honest labor, promised. By demigods. To a potato farmer.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Hear Peter's plan to answer the vanity farm."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "clear-the-plots",
-          "type": "Slay",
-          "description": "The plots are infested, and the potatoes deserve better.",
-          "logs": {
-            "inactive": "",
-            "active": "Pest control first- the \\Enemy[301]s are eating the margins.",
-            "completed": "The plots are Wolftrap-free.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Clear the Wolftraps infesting Peter's plots."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 301,
-              "amount": 8,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "nastier-ones",
-          "type": "Slay",
-          "description": "A couple of nastier ones burrowed in too, for the thorough.",
-          "logs": {
-            "inactive": "",
-            "active": "A couple of \\Enemy[302]s burrowed in too, if you're feeling thorough.",
-            "completed": "Extra-thorough pest control, complete.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Clear out the lurking Bloodtraps while you're at it."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 302,
-              "amount": 2,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": true
-        },
-        {
-          "key": "dig-the-field",
-          "type": "Fetch",
-          "description": "Two experts, one field, zero words exchanged. They simply dig.",
-          "logs": {
-            "inactive": "",
-            "active": "Dig. The potato expert is already three rows ahead of you.",
-            "completed": "Twenty potatoes of championship quality. Jerald and Peter never exchanged a word. They didn't need to.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Work the plots and harvest 20 potatoes."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": 0,
-              "id": 316,
-              "amount": 20
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "best-harvest",
-          "type": "Indiscriminate",
-          "description": "Same market. Same day. Best harvest of his life.",
-          "logs": {
-            "inactive": "",
-            "active": "Same market. Same day. Best harvest of his life.",
-            "completed": "The town chose the better crop. Money can't buy what soil remembers.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "See the harvest to market alongside Peter."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "The Collapse",
-      "key": "richpoor-007",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "Vanderslop's spot outside the inn is conspicuously empty.",
-      "overview": "And then the money stops. The fortune was always Wyatt's, and Wyatt is dead- the estate was never actually Vanderslop's to spend. The vanity farm collapses overnight, the tributes are unaffordable, and the man himself is suddenly, conspicuously gone. What IS a Saiko-heir with no inheritance? For now: nobody knows.",
-      "recommendedLevel": 85,
-      "objectives": [
-        {
-          "key": "something-is-wrong",
-          "type": "Indiscriminate",
-          "description": "No ranting. No raving. Something is wrong.",
-          "logs": {
-            "inactive": "",
-            "active": "No ranting. No raving. The silence outside the inn is deafening.",
-            "completed": "He's not there. He's ALWAYS there.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Notice the empty spot outside the Comfy Bear Inn."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "where-he-went",
-          "type": "Indiscriminate",
-          "description": "The town that spent years dodging his rants has no idea where he went.",
-          "logs": {
-            "inactive": "",
-            "active": "Nobody has seen him. Nobody knows. Nobody expected to care.",
-            "completed": "He's just... gone. Huh.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Ask around town about where Vanderslop went."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "His Keeper",
-      "key": "richpoor-008",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "",
-      "overview": "It is Peter- of course it is Peter- who asks you to go check on him. The man Vanderslop spent years humiliating is the only person in Raevula who noticed he stopped eating. 'He demanded three salads a week. A man doesn't just stop demanding salads.'",
-      "recommendedLevel": 85,
-      "objectives": [
-        {
-          "key": "the-tormented-worries",
-          "type": "Indiscriminate",
-          "description": "The tormented worries for the tormentor. Naturally.",
-          "logs": {
-            "inactive": "",
-            "active": "'A man doesn't just stop demanding salads.' Peter, you absolute saint.",
-            "completed": "Someone should check on him. That someone is you.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Hear Peter's concern for his tormentor."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "food-given-freely",
-          "type": "Indiscriminate",
-          "description": "The first food in this entire saga that is given, not demanded.",
-          "logs": {
-            "inactive": "",
-            "active": "The first food in this whole saga that's given, not demanded.",
-            "completed": "One hot meal, made with something dangerously close to sympathy.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Prepare a hot meal to bring along- any cooked dish will do."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "rock-bottom",
-          "type": "Indiscriminate",
-          "description": "Rock bottom has a location, and someone is at it.",
-          "logs": {
-            "inactive": "",
-            "active": "Rock bottom has a location. Go to it.",
-            "completed": "Unwashed, unwealthy, and- for the first time in the entire chain- honest.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Find Vanderslop at his rock bottom."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "The Fork",
-      "key": "richpoor-009",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "",
-      "overview": "The conclusion. Stripped of everything, what Vanderslop becomes next is decided here- and Peter, naturally, extends the only offer that matters: honest work, and the shirt off his own back. Literally. THE tunic.",
-      "recommendedLevel": 88,
-      "objectives": [
-        {
-          "key": "ends-with-a-gift",
-          "type": "Indiscriminate",
-          "description": "The chain's tribute economy ends with a gift.",
-          "logs": {
-            "inactive": "",
-            "active": "The tribute economy ends with Peter giving away the shirt off his back.",
-            "completed": "The tunic has a new farmer. Maybe.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Deliver Peter's restored Verte Tunic to Vanderslop."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "redemption-or-ruin",
-          "type": "Indiscriminate",
-          "description": "Redemption or ruin- his call, with nothing left to spend on the answer.",
-          "logs": {
-            "inactive": "",
-            "active": "Redemption or ruin- his call, at last.",
-            "completed": "The triangle resolves. Peter has no idea he won anything. He never thought he was competing.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "See how Vanderslop answers the offer."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "The Deed",
-      "key": "richpoor-010",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch5"
-      ],
-      "unknownHint": "The vanity farm is going on the market.",
-      "overview": "The vanity farm survived its owner's bankruptcy, and now it's on the market. And who on this continent is drowning in gold? You are. Buy the farm, hire your farmer, and see what happens when you're handed Vanderslop's exact position: landowner, employer, rich beyond need.",
-      "recommendedLevel": 100,
-      "objectives": [
-        {
-          "key": "a-gently-used-farm",
-          "type": "Indiscriminate",
-          "description": "An entire farm operation, gently used, one previous owner (bankrupt).",
-          "logs": {
-            "inactive": "",
-            "active": "An entire farm operation, gently used, one previous owner (bankrupt).",
-            "completed": "The paperwork is real. The price is... substantial.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Attend the probate sale of the vanity farm."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "buy-the-farm",
-          "type": "Indiscriminate",
-          "description": "Twenty hours of monster wallets finally have somewhere to go.",
-          "logs": {
-            "inactive": "",
-            "active": "Twenty hours of monster wallets finally have somewhere to go.",
-            "completed": "You own a farm now. A FARM.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Pay the 1,000,000G and take the deed."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "hire-the-hands",
-          "type": "Indiscriminate",
-          "description": "A farm needs hands, and two candidates exist. One is having a very humbling year.",
-          "logs": {
-            "inactive": "",
-            "active": "Two candidates, technically. One of them is having a very humbling year.",
-            "completed": "The farm has hands. Return daily for the fruits- and roots- of their labor.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Hire your farmer- Peter, and perhaps another."
+              "hint": "Present the \\item[775] to Vanderslop."
             },
             "destination": {
               "mapId": -1,

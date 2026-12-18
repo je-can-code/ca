@@ -20782,7 +20782,7 @@
     "id": 775,
     "name": "What the Ground Gave",
     "note": "\u003cfood:vegetable\u003e\n\u003ccooldown:300\u003e",
-    "description": "Everything finest the ground produced, laid raw across a sweep of its own greens blitzed to a sauce, with onions cooked down to jam\nand toasted nuts scattered over the top. No heat ever touches the plate, which is exactly why there is nowhere on it to hide.",
+    "description": "The absolute peak of all things that come from the ground. Mixed, tossed, blitzed and woven, every single ingredient is prepared to perfection.\nThis dish emphasizes the natural flavors of the ground, supporting you from the inside out.",
     "iconIndex": 306,
     "animationId": 43,
     "damage": {
@@ -20802,7 +20802,7 @@
     "tpGain": 0,
     "consumable": true,
     "itypeId": 1,
-    "price": 580
+    "price": 700
   },
   {
     "id": 776,

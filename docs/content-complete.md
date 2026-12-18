@@ -160,10 +160,8 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
       2026-12-11)
 - [ ] `treis-003`: the lab going up on the vacant lot in visible stages
 - [ ] `treis-003`: the invention crafting unlock
-- [ ] `richpoor-003` and `richpoor-005`: their fetch names a blank row, item 524
-- [ ] `richpoor-005`: the vanity farm map
-- [ ] `richpoor-006`: the potato plots
-- [ ] `richpoor-010`: the daily produce crate loop
+- [x] `richpoor-003`: its fetch names a blank row, item 524 (2026-12-18: it names What the Ground Gave, item 775, and
+      `richpoor-004` to `-010` are cut from 1.0.0)
 - [ ] `cerak-001`: the three sigils placed around Raevula
 - [ ] `cerak-002`: the dig camp and the sigil-script (Map330, Map449)
 - [ ] `cerak-002`: the Red Wand between its two ever-lit torches (Map449)

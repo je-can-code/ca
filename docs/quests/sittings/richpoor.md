@@ -4,6 +4,20 @@ Prep for one quest sitting with Jeremy: one questline per sitting, his way since
 Nothing below is written dialogue or a built mechanic. Quest doc: [rich-and-poor.md](../NE-raevula/rich-and-poor.md).
 Scaffold: Map020 "Northeast Section" ev52 `quests: richpoor`. Prepared 2026-12-11.
 
+**The sitting ran 2026-12-17 to 12-18, and every open call below is answered or cut with its quest.** The line went
+from ten quests to three, was built from his scenes, played through in a hidden copy of the game, and written on
+2026-12-18. The questline as built, including his answers, lives in [rich-and-poor.md](../NE-raevula/rich-and-poor.md).
+In short:
+- Three quests at the inn door: Tribute (three Wilted Greens), The Tunic (a Verte Tunic for Peter, who pays 500G) and
+  The Bill (three What the Ground Gave, paid for with the Cocotte). A coda follows once the duo leave and come back.
+- Vanderslop is the mayor's son, cut off before the line starts, starving, and too proud to say thank you. Peter grew
+  up with him and tells the duo in The Tunic. Vanderslop never admits it.
+- `richpoor-004` to `-010` are cut, and the scaffold with them. The ten-quest version stays in the quest doc.
+- What the Ground Gave gained 3 Big Ass Potatoes and a description in his own words.
+- No new maps, and nobody's sprite changes.
+
+Everything below is the prep as it stood on 2026-12-11.
+
 ## 1. The givers
 
 - **Two givers, one chain.** Scaffold p1: "The a-quests are Vanderslop (ev39), the b-quests are Peter (ev40). One
