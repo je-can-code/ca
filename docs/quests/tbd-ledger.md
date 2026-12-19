@@ -43,13 +43,15 @@
 
 ## Treis (`treis-001`–`004`)
 
-- The ore and lumber CHOICE lists (which materials qualify) and the visual variant each choice
-  produces for the lab's foundation/building.
-- The lab construction stages on the vacant lot — Amy's chain watches this construction live, so
-  the stages want to be visible states, not one flip.
-- The "invent" JAFTING unlock (003's payoff) and moving her questgiving from inn to lab.
-- **004 (unwritten):** she builds the Voltage Baton (`Items[124]`); the quest, and what the baton overloads, are
-  still to design.
+**All settled in her sitting (2026-12-17 to 12-18) and built (2026-12-18).** See
+[the scientist](NE-raevula/scientist.md).
+- **The lab:** cut, with its ore and lumber choices, its construction stages and the "invent" JAFTING unlock. She
+  takes the room down the hall at the Comfy Bear instead: `treis-001` "The Luxurious Embrace".
+- **002:** `treis-002` "An Important Subset", three books from the Guard Station's archives in the Fallen Kingdom,
+  paid back with the Obliterator.
+- **003:** `treis-003` "Omniwatts", a crafted Mobius Matrix for her, and the Voltage Baton (`Items[124]`) back.
+- **004:** cut. The baton comes out of 003, and its target stays Grudj's scrambler. Whether constructs take extra
+  from it too, and the enemy data behind its zap, are still open in the scientist doc.
 
 ## Rich & Poor (`richpoor-001`–`003`)
 

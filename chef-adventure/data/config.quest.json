@@ -5941,30 +5941,30 @@
       "iconIndex": 1653
     },
     {
-      "name": "A Foundation",
+      "name": "The Luxurious Embrace",
       "key": "treis-001",
       "categoryKey": "folk",
       "tagKeys": [
         "ch3"
       ],
       "unknownHint": "Treis is tired of living out of an inn room.",
-      "overview": "Stuck on this planet indefinitely while you lot fuck around with whatever it is you're doing, Treis wants a proper place to study it. Step one of building a lab: foundational minerals, delivered to the vacant lot where that nature-lover used to live.",
-      "recommendedLevel": 65,
+      "overview": "Treis wants the room down the hall at The Comfy Bear, all seventy percent of the floor it takes up. The crusty old knight outside says it belongs to someone else. She thinks he's lying through his wobbling teeth.",
+      "recommendedLevel": 55,
       "objectives": [
         {
-          "key": "staying-needs-a-lab",
+          "key": "the-room-down-the-hall",
           "type": "Indiscriminate",
-          "description": "The scientist has decided she's staying, and staying requires a lab.",
+          "description": "Treis wants the room down the hall.",
           "logs": {
             "inactive": "",
-            "active": "The scientist wants a lab, and apparently you're the construction crew.",
-            "completed": "One vacant lot, one bossy scientist, one very long shopping list.",
+            "active": "Treis called you buffoons, then gave you a job.",
+            "completed": "Treis thinks the knight is lying, and you two get to prove it.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear out Treis's plans for a laboratory."
+              "hint": "Talk to Treis upstairs at The Comfy Bear, in Raevula's Northeast Section."
             },
             "destination": {
               "mapId": -1,
@@ -5994,19 +5994,19 @@
           "isOptional": false
         },
         {
-          "key": "choose-the-ore",
+          "key": "ask-the-innkeeper",
           "type": "Indiscriminate",
-          "description": "Different ores make for different foundations- the choice will define the look.",
+          "description": "Take it up with the innkeeper.",
           "logs": {
             "inactive": "",
-            "active": "Different ores, different foundation- choose with your heart. Or your inventory.",
-            "completed": "A pile of ore, delivered. Somehow that's a foundation now.",
+            "active": "If anyone knows who's staying in that room, it's the innkeeper.",
+            "completed": "Turns out the knight was a squatter. The innkeeper handles squatters personally.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather foundational minerals for the lab- your choice of ore decides the look."
+              "hint": "Talk to the innkeeper downstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6036,19 +6036,19 @@
           "isOptional": false
         },
         {
-          "key": "overnight-foundation",
+          "key": "tell-treis",
           "type": "Indiscriminate",
-          "description": "How one woman turned loose ore into a level foundation overnight is not a question worth asking.",
+          "description": "Tell Treis the good news.",
           "logs": {
             "inactive": "",
-            "active": "How does a pile of rocks become a level foundation overnight? Don't ask.",
-            "completed": "It's better not to ask. It's ALWAYS better not to ask.",
+            "active": "The room is yours. Time to tell Treis.",
+            "completed": "She'd already moved in. The room will \"suffice\" for her research.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Check out the newly laid foundation on the vacant lot."
+              "hint": "Find Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6081,30 +6081,30 @@
       "iconIndex": 227
     },
     {
-      "name": "Structural Integrity",
+      "name": "An Important Subset",
       "key": "treis-002",
       "categoryKey": "folk",
       "tagKeys": [
         "ch3"
       ],
-      "unknownHint": "",
-      "overview": "The foundation exists, in defiance of several laws of engineering. Treis's next demand: lumber. One can only assume an actual building is the goal.",
-      "recommendedLevel": 66,
+      "unknownHint": "Treis's research needs material.",
+      "overview": "Treis's research needs material, and the Fallen Kingdom's secret archive holds everything this planet knows about itself. She wants every book in it. You two promised an important subset.",
+      "recommendedLevel": 55,
       "objectives": [
         {
-          "key": "wood-and-instructions",
+          "key": "her-research-needs-material",
           "type": "Indiscriminate",
-          "description": "The next phase of construction requires wood, and you require instructions.",
+          "description": "Treis's research needs material.",
           "logs": {
             "inactive": "",
-            "active": "She wants lumber now. The building is apparently happening.",
-            "completed": "Requirements received, with exactly zero explanation of method.",
+            "active": "Treis has moved in. Now she wants something to read.",
+            "completed": "She wants every book in the archive. That's a fuckton of books.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Get the lumber requirements from Treis."
+              "hint": "Talk to Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6134,19 +6134,19 @@
           "isOptional": false
         },
         {
-          "key": "choose-the-lumber",
+          "key": "an-important-subset",
           "type": "Indiscriminate",
-          "description": "Different lumber makes for a different lab- the choice will define the building.",
+          "description": "Pick out the important books in the archive.",
           "logs": {
             "inactive": "",
-            "active": "Different lumber, different lab- pick whatever suits the future of science.",
-            "completed": "That's a lot of wood for one bossy scientist.",
+            "active": "Rupert has a system for picking the important ones.",
+            "completed": "Three books: the dustiest, another dusty one, and a cookbook.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather lumber for the lab- your choice will define the building's look."
+              "hint": "Search the shelves in the Guard Station's archives, in the \\C[1]Fallen Kingdom\\C[0]: \\V[50] / 3"
             },
             "destination": {
               "mapId": -1,
@@ -6176,19 +6176,19 @@
           "isOptional": false
         },
         {
-          "key": "overnight-building",
+          "key": "bring-the-books",
           "type": "Indiscriminate",
-          "description": "As if overnight, the building was built.",
+          "description": "Bring the books to Treis.",
           "logs": {
             "inactive": "",
-            "active": "There's just... a whole building there now.",
-            "completed": "Science doesn't wait for carpenters, apparently.",
+            "active": "Three important books, hand-picked.",
+            "completed": "She read them all, then fixed your cookbook with an \\item[106].",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Visit the completed structure."
+              "hint": "Bring the books to Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6221,30 +6221,30 @@
       "iconIndex": 227
     },
     {
-      "name": "A Technical Suite",
+      "name": "Omniwatts",
       "key": "treis-003",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch3"
+        "ch4"
       ],
-      "unknownHint": "",
-      "overview": "The lab stands. Now Treis needs her toolset rebuilt- ores and crafting materials, transformed by means better left uninvestigated into precision instruments. Your reward for all the hauling: access to her 'invent' functionality.",
-      "recommendedLevel": 68,
+      "unknownHint": "Those books left Treis with more questions than answers.",
+      "overview": "The archive's books raised more questions than one mind can answer, even Treis's. She needs a new compute source, a \\item[80], and nobody sells those. You'll have to make one.",
+      "recommendedLevel": 95,
       "objectives": [
         {
-          "key": "one-last-list",
+          "key": "a-new-compute-source",
           "type": "Indiscriminate",
-          "description": "One last list of materials, and the lab becomes operational.",
+          "description": "Treis needs a new compute source.",
           "logs": {
             "inactive": "",
-            "active": "A list of ores and materials- this is the LAST fetch trip. Probably.",
-            "completed": "The list is long. The list is non-negotiable.",
+            "active": "Those books raised more questions than Treis can answer alone.",
+            "completed": "She needs a \\item[80]. Rupert thinks it's a multi-dimensional microchip.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear what Treis needs for her toolset."
+              "hint": "Talk to Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6274,19 +6274,19 @@
           "isOptional": false
         },
         {
-          "key": "precision-instruments",
-          "type": "Indiscriminate",
-          "description": "Precision instruments, born from a pile of rocks.",
+          "key": "make-a-matrix",
+          "type": "Fetch",
+          "description": "Make a \\item[80].",
           "logs": {
             "inactive": "",
-            "active": "Logically the smith is doing the actual toolmaking... right? Better not to ask.",
-            "completed": "The pile has been delivered unto science.",
+            "active": "It exists in several places at once. Nobody sells one, so you'll have to make it.",
+            "completed": "One \\item[80]. Somehow.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather the ores and crafting materials for her instruments."
+              "hint": "Craft a \\item[80]."
             },
             "destination": {
               "mapId": -1,
@@ -6296,9 +6296,9 @@
               "y2": -1
             },
             "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
+              "type": 0,
+              "id": 80,
+              "amount": 1
             },
             "slay": {
               "id": 0,
@@ -6316,19 +6316,19 @@
           "isOptional": false
         },
         {
-          "key": "moved-in-for-good",
+          "key": "hand-it-over",
           "type": "Indiscriminate",
-          "description": "The lab is complete, and its keeper has moved in for good.",
+          "description": "Bring the \\item[80] to Treis.",
           "logs": {
             "inactive": "",
-            "active": "Time to see what she built with all of that.",
-            "completed": "Invent functionality unlocked- JAFTING grows another limb. All future business happens at the lab.",
+            "active": "Your \\item[80] is here. Some of the time.",
+            "completed": "She made a \\item[124] on the side. It surges about 74 omniwatts.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Return to the lab and witness the technical suite."
+              "hint": "Bring the \\item[80] to Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,

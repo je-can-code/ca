@@ -158,8 +158,9 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
       populated by Jeremy, 2026-12-08)
 - [x] `yelena-004`: treasure in Bera's den, in its offshoot (`Map562`; Flux Drive: Royal in its north alcove,
       2026-12-11)
-- [ ] `treis-003`: the lab going up on the vacant lot in visible stages
-- [ ] `treis-003`: the invention crafting unlock
+- [x] `treis-003`: the lab going up on the vacant lot in visible stages (2026-12-18: cut with the lab. She takes the
+      room down the hall at the Comfy Bear instead, `treis-001` "The Luxurious Embrace")
+- [x] `treis-003`: the invention crafting unlock (2026-12-18: cut with the lab)
 - [x] `richpoor-003`: its fetch names a blank row, item 524 (2026-12-18: it names What the Ground Gave, item 775, and
       `richpoor-004` to `-010` are cut from 1.0.0)
 - [ ] `cerak-001`: the three sigils placed around Raevula
@@ -198,7 +199,8 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 
 - [x] `side-009`: the unlock beat at Leo
 - [x] `side-009`: Leo's exchange, formulas for each page and the finale on the sixth
-- [ ] `treis-004`: write the Voltage Baton quest and add it to the quest list
+- [x] `treis-004`: write the Voltage Baton quest and add it to the quest list (2026-12-18: cut; the baton comes out
+      of `treis-003` "Omniwatts")
 - [ ] Learning with Treis: its event is still a TODO (CE111)
 - [x] Fork unlocks: all fourteen forks open on their trunk's mastery through `<needsClasses>`, each announced in the
       dia log (2026-12-18: the six fork unlock quests moved past 1.0.0, After the line)

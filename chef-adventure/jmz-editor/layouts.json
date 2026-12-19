@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 802
+                    "size": 615
                   },
                   {
                     "type": "leaf",
@@ -41,24 +41,22 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 459
+                    "size": 548
                   }
                 ],
-                "size": 390
+                "size": 375
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
                     "start",
-                    "map-28",
-                    "map-29",
                     "map-384"
                   ],
                   "activeView": "map-384",
                   "id": "4"
                 },
-                "size": 1943
+                "size": 1865
               },
               {
                 "type": "branch",
@@ -73,7 +71,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1261
+                    "size": 1163
                   },
                   {
                     "type": "leaf",
@@ -91,10 +89,10 @@
                 "size": 0
               }
             ],
-            "size": 1296
+            "size": 1198
           },
-          "width": 2333,
-          "height": 1296,
+          "width": 2240,
+          "height": 1198,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -133,7 +131,6 @@
                 471,
                 473,
                 475,
-                460,
                 442,
                 428,
                 437,
@@ -141,13 +138,14 @@
                 239,
                 255,
                 40,
-                12,
                 335,
                 36,
                 123,
+                20,
+                124,
+                12,
                 13,
-                19,
-                20
+                19
               ]
             },
             "title": "Maps",
@@ -172,24 +170,6 @@
             "contentComponent": "start",
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
-          },
-          "map-28": {
-            "id": "map-28",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 28
-            },
-            "title": "Entrance"
-          },
-          "map-29": {
-            "id": "map-29",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 29
-            },
-            "title": "Comfy Embrace"
           },
           "map-384": {
             "id": "map-384",
@@ -229,10 +209,10 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "2",
+        "activeGroup": "4",
         "collapsedGroups": {
           "1": {
-            "height": 1096,
+            "height": 832,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
           },
