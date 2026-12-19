@@ -4,6 +4,21 @@ Prep for one quest sitting with Jeremy: one questline per sitting, his way since
 Nothing below is written dialogue or a built mechanic. Quest doc: [scientist.md](../NE-raevula/scientist.md).
 Scaffold: Map029 "Comfy Embrace" ev7 `quests: treis`. Prepared 2026-12-11.
 
+**The sitting ran 2026-12-17 to 12-18, and the line's open calls are answered.** It was built from his scenes,
+played through in a hidden copy of the game, and written on 2026-12-18, onto the throne he painted for her that day. The questline as built, including his answers, lives in [scientist.md](../NE-raevula/scientist.md). In short:
+- Three quests: `treis-001` "The Luxurious Embrace" (lv 55, ch3), `treis-002` "An Important Subset" (lv 55, ch3)
+  and `treis-003` "Omniwatts" (lv 95, ch4). The lab trilogy, its ore and lumber choices, the "invent" unlock and
+  `treis-004` are cut.
+- She takes the room down the hall instead. Yelena deals with the knight squatting in it, and Treis is already on
+  its gilded throne when the duo come up.
+- Rupert picks three books from the Guard Station's archives in the Fallen Kingdom, and she pays the duo back with
+  the Obliterator, a blender for their cookbook.
+- A crafted Mobius Matrix gets her a new compute source, and she hands back the Voltage Baton she made on the side.
+- The scaffold is gone.
+- Left as they were, never picked up: CE111 "learning with treis" (call 7, still a stub nothing calls and a TODO in
+  `content-complete.md`), the two inn-menu slips (call 9), and the About section's crash story against her shipped
+  intro (call 8). The baton half of call 8 follows the data now.
+
 ## 1. The giver
 
 - **Treis, the stranded inventor** (pronounced "trace", per story-canon). Real events: Map029 "Comfy Embrace" ev1

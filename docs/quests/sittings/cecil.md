@@ -2,7 +2,8 @@
 
 Prep for one quest sitting with Jeremy: one questline per sitting, his way since 2026-12-04, with Lord Mittens first.
 Nothing below is written dialogue or a built mechanic. Quest doc: [city-guard.md](../SE-raevula/city-guard.md).
-Scaffold: Map032 "Main Area" (the Metal Petal) ev16 `quests: cecil`. Prepared 2026-12-11.
+Scaffold: Map563 "TESTING: Unshipped Quests" ev3 `quests: cecil`, parked there 2026-12-18 from Map032 "Main Area"
+(the Metal Petal) ev16 while the chain waits past 1.0.0. Prepared 2026-12-11.
 
 ## 1. The giver
 

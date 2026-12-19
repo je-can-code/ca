@@ -2,7 +2,8 @@
 
 Prep for one quest sitting with Jeremy: one questline per sitting, his way since 2026-12-04, with Lord Mittens first.
 Nothing below is written dialogue or a built mechanic. Quest doc: [smiths-apprentice.md](../SE-raevula/smiths-apprentice.md).
-Scaffold: Map032 "Main Area" ev18 `quests: viskra`. Prepared 2026-12-11.
+Scaffold: Map563 "TESTING: Unshipped Quests" ev10 `quests: viskra`, parked there 2026-12-18 from Map032 "Main Area"
+ev18 while the chain waits past 1.0.0. Prepared 2026-12-11.
 
 THE RACE ties this line to Viktor's, so read it with [viktor.md](viktor.md); the two sittings may want to run back
 to back.

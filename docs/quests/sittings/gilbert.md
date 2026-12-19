@@ -4,6 +4,25 @@ Prep for one quest sitting with Jeremy: one questline per sitting, his way since
 Nothing below is written dialogue or a built mechanic. Quest doc: [temporal-merchant.md](../NE-raevula/temporal-merchant.md).
 Scaffold: Map020 "Northeast Section" ev54 `quests: gilbert`. Prepared 2026-12-11.
 
+**The sitting ran 2026-12-17 to 12-18.** The line was built from his scenes, played through in a hidden copy of the
+game, and written on 2026-12-19, the camp as a placeholder map for him to paint. The questline as built lives in
+[temporal-merchant.md](../NE-raevula/temporal-merchant.md). In short:
+- Three quests: `gilbert-001` "Cart Trouble" (lv 18, ch2), `gilbert-002` "The Route Less Traveled" (lv 28, ch2) and
+  `gilbert-003` "Where the Road Ends" (lv 85, ch4). `gilbert-004` "Nare Or Not" is cut, with its trail and brochure.
+- The question "Where does all this stuff come from?" opens the chain, and he gives his name in its opener. His crates
+  wait in Overmined Corner against a caved-in fourth exit, and the return pays the Wok.
+- The cave-in is a bomb wall once 002 starts. Blown open, it leads to the camp: grass, dirt, nobody. The camp is a
+  placeholder for him to paint, "The Fourth Exit" (`Map564`), plain grass; its arrival and the tunnel mouth back are
+  built.
+- He walks off at the end of 002 after selling six accessories once, and his stall stands empty until 003 is done.
+- At the West Stone he stands among his caravan's sixteen nameless graves, and his line is Jeremy's own. He comes home
+  with a shout across the village, and all eighteen accessories, tiers 1-3, on his shelf.
+- The regulars get new lines after 001, while he's away and once he's back. The scaffold is gone.
+- Calls answered: 1 (chapters bring the restocks; the chain pays the Wok and the accessories), 3 (Cart Trouble at 18,
+  the others where they were), 5, 6 (the monsters already in Overmined Corner, the pile an interact prop), 7, 8, 9
+  (cut) and 10. Still open: 2 (the 003 note's torch wording; the scaffold's went with it) and 4 (the stall and the
+  shrine).
+
 ## 1. The giver
 
 - **Gilbert, the Temporal Merchant.** Real event: Map020 "Northeast Section" ev31 "Temporal Merchant", sprite

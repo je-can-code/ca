@@ -672,6 +672,25 @@ merging effects beside the existing trait merge; an item branch in the reclaim p
 
 ---
 
+## Prices
+
+**Set 2026-12-17, in Yelena's sitting.** One script prices every food row, so retuning means changing the numbers and
+running it again.
+
+- **Raw food costs 10, 20, 40, 80 or 160G by its rung**, its place in its `<dropUpgradeId>` chain. Nothing upgrades
+  into rung 1, and the chain is capped at 5. "Food" means anything a cooking recipe consumes or makes, plus everything
+  on Yelena's shelf, so bones count too.
+- **Every cooking output costs its ingredients combined.** Dishes made from dishes are priced the same way, solved until
+  nothing changes. A loop like Cream from "any milk", which Cream is, settles on the cheapest way round instead of
+  pricing itself forever.
+- **So cooking to sell always loses.** The check runs over every recipe in the game, cooking or not, whose ingredients
+  can all be bought somewhere: buying them always costs more than selling what they make, at the usual half price
+  (0 of 134 when it was set).
+- **Yelena's meal menu** charges three times these prices, once everything has been cooked (see
+  [the innkeeper](../quests/NE-raevula/innkeeper.md)).
+
+---
+
 ## Database migration
 
 Nothing here needs new plugin work. A recipe is ingredients (consumed), tools (required, not consumed)
@@ -738,6 +757,8 @@ recipe's output already works — River Smoothie and Jelli Hors d'Oeuvres do it 
 
 | Date | Decision |
 |---|---|
+| 2026-12-17 | **Raw food is priced by rung (10/20/40/80/160G), and every dish at its ingredients combined**, so cooking to sell always loses. See "Prices." |
+| 2026-12-17 | **The scrap trade lives in gram gram's book** on the Comfy Bear's bar, and gram gram's 8 special recipes are `yelena-004`'s quest-only reward, never in the trade. |
 | 2026-08-11 | **Recipe pages are a currency, not a lottery ticket.** They drop from enemies and are spent at a vendor on a recipe the player names. Rarity is the price. |
 | 2026-08-11 | **The study shop is a custom scene inside J-JAFTING-Creation.** Per-recipe unlock items were rejected outright — that pattern was already abandoned on SDP for being unmanageable. |
 | 2026-08-11 | **Pages are plain items**, so there is no custom currency to build. |

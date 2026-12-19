@@ -13,7 +13,18 @@ The Desolate Graves are one of chapter 4's optional areas, band 90-105, the deep
   fourth wakes the Echoes, and the graves' massive shrine wakes as the original sigil site, the Mother-Sigil, and
   opens onto the catacombs beneath it, whose cache is an SSR panel down in the catacombs (Jeremy, 2026-12-10).
 - **Gilbert's caravan.** `gilbert-003` "Where the Road Ends" ([the temporal merchant](../quests/NE-raevula/temporal-merchant.md))
-  follows the old caravan road north into the Graves, where it ends in his caravan's graves.
+  follows the old caravan road north into the Graves, where it ends in his caravan's graves. His scene at the West
+  Stone (`Map461`) is built (2026-12-19):
+  - Arriving while `some-friends` is active plays it, from ev65 "gilbert: the west stone". Gilbert, ev62 "gilbert: at
+    the graves", stands at (51,11) in the north clearing's aisle among the graves, back to the road, and only during
+    that step.
+  - Two stand-ins play the duo (ev63 "gilbert: jerald", ev64 "gilbert: rupert") while the player is hidden as the
+    camera. They walk the old road from the landing at (67,25) with collision off, past the daimyo, up the passage at
+    x 50-51, and stop at (51,15) and (50,15), a few steps behind him. The camera scrolls along with the one in front.
+  - Enemy AI holds still while the scene plays, and the map's named-mob spawner, ev3 "alert: named mob", is erased as
+    it starts, since between 4:00 and 16:00 it would drop a named monster between him and the duo. It's back the next
+    time they come.
+  - He walks past the duo and off down the old road. Control returns where the stand-ins stopped, facing the graves.
 - **The legendary rite.** The ghost of a dead master smith teaches it here, once the Viktor and Viskra line is
   maxed ([acquisition.md](../acquisition.md)).
 - **Skye** once failed to reach "the beach and the graves shrine" ([story-canon.md](../story-canon.md)).

@@ -3375,18 +3375,12 @@
   },
   {
     "id": 146,
-    "name": "",
-    "note": "",
-    "description": "",
-    "iconIndex": 0,
-    "traits": [
-      {
-        "code": 22,
-        "dataId": 1,
-        "value": 0
-      }
-    ],
-    "etypeId": 2,
+    "name": "Promised Ring",
+    "note": "\u003cexrGrowthPlus:[1]\u003e\n\u003csdrGrowthPlus:[1]\u003e\n\u003caprGrowthPlus:[1]\u003e\n\u003cgdrGrowthPlus:[1]\u003e\n\u003cdorGrowthPlus:[1]\u003e",
+    "description": "Forged from a gem that fell from the sky in a rare shooting stars anomaly.\nEach level gained while worn: +1% EXP, SDP, AP, gold and drop rates, for keeps.",
+    "iconIndex": 4612,
+    "traits": [],
+    "etypeId": 5,
     "params": [
       0,
       0,
@@ -3398,7 +3392,7 @@
       0
     ],
     "price": 0,
-    "atypeId": 0
+    "atypeId": 1
   },
   {
     "id": 147,
@@ -8562,7 +8556,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 10,
     "atypeId": 8
   },
   {
@@ -8594,7 +8588,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 20,
     "atypeId": 8
   },
   {
@@ -8626,7 +8620,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 40,
     "atypeId": 8
   },
   {
@@ -8658,7 +8652,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 80,
     "atypeId": 8
   },
   {
@@ -8690,7 +8684,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 160,
     "atypeId": 8
   },
   {
@@ -11762,7 +11756,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 10,
     "atypeId": 8
   },
   {
@@ -11794,7 +11788,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 20,
     "atypeId": 8
   },
   {
@@ -11826,7 +11820,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 40,
     "atypeId": 8
   },
   {
@@ -11858,7 +11852,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 80,
     "atypeId": 8
   },
   {
@@ -11890,7 +11884,7 @@
       0,
       0
     ],
-    "price": 0,
+    "price": 160,
     "atypeId": 8
   },
   {

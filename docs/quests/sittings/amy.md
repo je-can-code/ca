@@ -2,7 +2,8 @@
 
 Prep for one quest sitting with Jeremy: one questline per sitting, his way since 2026-12-04, with Lord Mittens first.
 Nothing below is written dialogue or a built mechanic. Quest doc: [rumor-loving-lady.md](../N-raevula/rumor-loving-lady.md).
-Scaffold: Map335 "North Section" ev16 `quests: amy`. Prepared 2026-12-11.
+Scaffold: Map563 "TESTING: Unshipped Quests" ev2 `quests: amy`, parked there 2026-12-18 from Map335 "North Section"
+ev16 while the chain waits past 1.0.0. Prepared 2026-12-11.
 
 ## 1. The giver
 
@@ -225,7 +226,7 @@ carries one open box for the line: "`amy-001` and `amy-003`: the map secrets and
    sitting, and wire them when Treis's stages are built.
 5. **The deep entrance (CONTENT NEEDED, p9).** Default: she points at `Map331`'s door from the mines, since it is
    built and the Basin entrance has no map. "Why nobody strings lights" is the pitch-black layers, and the post-Nimbus
-   whispers are two or three extra idle lines in town. Her line and `silia-002` "Deep Delivery" share the deep shaft
+   whispers are two or three extra idle lines in town. Her line and `silia-001` "Deepe Delivery" share the deep shaft
    (Amy is the gossip channel, Silia the personal one). Default: Amy points at the door, Silia's line goes through it,
    and neither repeats the other.
 6. **Jerald's fork pointer.** It isn't in the config, and when it fires is `fork-quests.md`'s open item 3 (its

@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v3.0.3 LOG] A log window for viewing on the map.
+ * [v3.0.4 LOG] A log window for viewing on the map.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -146,7 +146,7 @@ J.LOG = {};
 /**
 * The `metadata` associated with this plugin, such as version.
 */
-J.LOG.Metadata = new J_LogPluginMetadata("J-Log", "3.0.3");
+J.LOG.Metadata = new J_LogPluginMetadata("J-Log", "3.0.4");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -1441,7 +1441,10 @@ Scene_Map.prototype.buildDiaLogWindow = function() {
 	return window;
 };
 /**
-* Creates the rectangle representing the window for the dia log.
+* Creates the rectangle representing the window for the dia log.<br/>
+* Anchored to the top-right corner, but beneath the strip along the top edge rather than in it: that
+* strip belongs to HUD chrome like a clock, and a dia log drawn across it buries the chrome and its
+* own first line together.
 * @returns {Rectangle}
 */
 Scene_Map.prototype.diaLogWindowRect = function() {
@@ -1449,7 +1452,8 @@ Scene_Map.prototype.diaLogWindowRect = function() {
 	const width = 700;
 	const height = Window_DiaLog.rowHeight * rows + 24;
 	const x = Graphics.boxWidth - width;
-	const y = Graphics.verticalPadding;
+	const topClearance = this.calcWindowHeight(2, false);
+	const y = Graphics.verticalPadding + topClearance;
 	return new Rectangle(x, y, width, height);
 };
 /**

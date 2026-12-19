@@ -31,47 +31,38 @@
   init" is not residue:** it was repointed at the innkeeper's five starter recipes and is called from Map28, Map1
   and Map221 (checked 2026-11-22), so it stays.
 
-## Yelena (`yelena-001`–`005`)
+## Yelena (`yelena-001`–`004`)
 
-- **Invented counts:** 6× Stonefur (001) and 3× Grimfang (002) — the docs said "some" and "a
-  couple"; tune at will.
-- **The design note needing ratification:** "no buried wound — Yelena is exactly what she appears
-  to be" is flagged in her doc as a deliberate tonal call awaiting your yes.
-- **003 Surf & Turf:** needs Seashell Shores TIME-gated tide-spawn gathering props; the recognition
-  beat now references a *recipe page* (post-journal-retirement), and kitchen tier-up + Nana's Ledger
-  basic tier trigger here.
-- **004 The Matriarch:** the apex bearcat needs a NAME, a VENUE (deep Forest of Dreams vs Deluge
-  Plains — Maker's call), an enemy row, and the Yelena temporary-ally battler (allyai tech).
-- **005:** the Family Cookbook unlock mechanism (top-tier cooking) and Nana's Ledger premium tier —
-  including how the Ledger composes with the study-shop vendor (suggested reading: Nana's Ledger IS
-  the cooking lane of the study shop; your call, noted in her doc).
+**All settled in her sitting (2026-12-16 to 12-17) and built.** See
+[the innkeeper](NE-raevula/innkeeper.md).
+- **The counts:** 4 Stonefurs (001, one hide per gate) and 3 Grimfangs (002).
+- **The design note:** canon replaced it. Bera took her mother, her gram gram and her sister.
+- **003:** twenty Kanibozu in The Cove at low tide. There are no tide props, kitchen tier or Ledger.
+- **004:** Bera, in her den atop the Deluge Valley.
+- **005:** cut, and Nana's Ledger with it. Gram gram's recipes are 004's reward instead.
 
 ## Treis (`treis-001`–`004`)
 
-- The ore and lumber CHOICE lists (which materials qualify) and the visual variant each choice
-  produces for the lab's foundation/building.
-- The lab construction stages on the vacant lot — Amy's chain watches this construction live, so
-  the stages want to be visible states, not one flip.
-- The "invent" JAFTING unlock (003's payoff) and moving her questgiving from inn to lab.
-- **004 (unwritten):** she builds the Voltage Baton (`Items[124]`); the quest, and what the baton overloads, are
-  still to design.
+**All settled in her sitting (2026-12-17 to 12-18) and built (2026-12-18).** See
+[the scientist](NE-raevula/scientist.md).
+- **The lab:** cut, with its ore and lumber choices, its construction stages and the "invent" JAFTING unlock. She
+  takes the room down the hall at the Comfy Bear instead: `treis-001` "The Luxurious Embrace".
+- **002:** `treis-002` "An Important Subset", three books from the Guard Station's archives in the Fallen Kingdom,
+  paid back with the Obliterator.
+- **003:** `treis-003` "Omniwatts", a crafted Mobius Matrix for her, and the Voltage Baton (`Items[124]`) back.
+- **004:** cut. The baton comes out of 003, and its target stays Grudj's Scrambler, which already takes its zap.
+  Whether constructs take extra from it too is still open in the scientist doc.
 
-## Rich & Poor (`richpoor-001`–`010`)
+## Rich & Poor (`richpoor-001`–`003`)
 
-- **Peter's farm canon ruling (doc OPEN, everything authored assumes option (a)):** (a) his own
-  plot near Raevula / (b) he tends Millie's abandoned land / (c) other. Changes what Vanderslop can
-  threaten and where 006's plots/potato interactions live.
-- **The 4a money-killer interlock (PROPOSED, not ratified):** Frederick's probate freeze closes the
-  tap, OR a standalone bad harvest-war gamble bankrupts him. Decide before wiring 007.
-- **005:** the top-tier centerpiece dish (newly learnable at that chapter's kitchen tier) and the
-  vanity farm map next to Peter's.
-- **006:** potato plot interactions must yield item 311 (Brown Potato) for the Fetch to track; the
-  optional TIME deadline (two in-game days) is unwired.
-- **008:** Vanderslop's rock-bottom venue (doc suggests the Red Baron's darkest corner).
-- **009:** the redemption/ruin fork's outcome storage — it feeds Frederick's succession AND the coda
-  hire list.
-- **010 The Deed:** 1,000,000G price is a ballpark; the daily TIME-driven produce crate
-  loop; hire availability (Peter always, Vanderslop redemption-path only).
+**All settled in their sitting (2026-12-17 to 12-18) and built (2026-12-18).** See
+[rich and poor](NE-raevula/rich-and-poor.md).
+- **001 to 003:** Tribute, The Tunic and The Bill, all at the inn door, then a coda once the duo leave and come back.
+- **The money-killer:** there isn't one. Vanderslop was cut off before the line starts, and he never admits it.
+- **004 to 010:** cut from 1.0.0, and their open calls go with them: Peter's farm, the vanity farm, the potato plots,
+  the rock-bottom venue, the fork's outcome storage and the deed. The ten-quest version stays in the quest doc for a
+  grander line later.
+- **Frederick 002 and Iris 002 below** still assume Vanderslop's collapse and his fork (`richpoor-007`, `-009`).
 
 ## Cerak (`cerak-001`–`003`)
 
@@ -83,16 +74,18 @@
   apparitions, the Mother-Sigil waking, and WHICH unique Panel cache it holds. Adjacency dialogue
   with Gilbert's chain if both have reached the graves (no hard gate either way).
 
-## Gilbert (`gilbert-001`–`004`)
+## Gilbert (`gilbert-001`–`003`)
 
-- **001:** the hostiles around the crates are Indiscriminate — could become a real Slay if you pick
-  the mine enemy; the crate pile is an interact-prop (your ruling).
-- **002:** the waystation camp map — the doc's implementation note: repurpose the ukelele-gated
-  half's "dead end" tunnel into an exit (the old truncated mine half becomes the caravan route).
-- **003:** the caravan graves site in the Desolate Graves; **Gilbert's one-liner at the graves is
-  reserved for you to author — nobody else**; the stall memento; the "Naren Imports" premium stock
-  list + best-in-game sell rates.
-- **004:** the loop trail route; the "genuine Naren vacation brochure" flavor item (not in DB).
+**Settled in his sitting (2026-12-17 to 12-18) and built (2026-12-19), the camp as a placeholder.** See
+[the temporal merchant](NE-raevula/temporal-merchant.md).
+- **001:** the crates' guards are the monsters already in Overmined Corner, and every objective is Indiscriminate;
+  the crate pile is an interact prop (his ruling). The return pays the Wok.
+- **002:** **the camp is a placeholder:** "The Fourth Exit" (`Map564`), plain grass, for him to paint. The dead-end
+  tunnel is Overmined Corner, whose cave-in is a bomb wall once 002 starts; the hole lands on the camp, its arrival
+  completes `see-where-it-leads`, and the tunnel mouth walks the duo back.
+- **003:** built at the West Stone, and his line there is his own. The memento, the "Naren Imports" stock and the sell
+  rates are cut; after 003 all eighteen of his accessories, tiers 1-3, join his shelf.
+- **004:** cut, with its loop trail and the brochure.
 
 ## Amy (`amy-001`–`003`)
 
@@ -105,11 +98,11 @@
 
 ## Silia (`silia-001`–`002`)
 
-- **001:** the supplies (miner's rations, lamp oil, pearl salt) are NOT items — event props by
-  design, or author items if you prefer a real Fetch.
-- **002:** **the deep-shaft resolution is yours alone** (doc: "do not resolve cheaply") — what is
-  found at/below the deep entrance, and her ending dialogue state. The **Miner's Charm** accessory
-  (light-radius/darkness utility) does not exist in the DB.
+**All settled in her sitting (2026-12-17 to 12-18) and built (2026-12-18).** See
+[the snotty little kid](NW-raevula/snotty-kid.md).
+- **001:** The Fort and its supplies are cut. `silia-001` is the lantern delivery now, "Deepe Delivery".
+- **002:** cut. There's no deep-shaft resolution to find, because her dad is alive, mining one Deepe rock on
+  270 Degrees. Her ending state is her first line again, and the Miner's Charm is replaced by his Caidao.
 
 ## Frederick (`frederick-001`–`003`)
 
@@ -147,17 +140,12 @@
 
 ## Satoru (`satoru-001`–`002`)
 
-- **001:** the choice (tell him now vs take the letter in silence) — decide if/how it branches 002's
-  opening.
-- **002:** **his outcome is yours** (memorial in Raevula, staying, something else — doc: OPEN, the
-  Maker's). The optional Kingdom heirloom accessory is not in DB. The expat cluster (royal at the
-  pub, naren knight at the inn) resolves alongside — their dialogue states need updating together.
-
-## Silver & Kayla (`silverkayla-001`–`003`)
-
-- **002:** the night-grind scene (TIME) and the Jerald-almost-ruins-it beat.
-- **003:** the trip's destination view (doc: "Lakeside? the cliffs?"); the **Promise Ring**
-  accessory (paired-equip bonus OR party morale buff — "scope to taste") is not in DB.
+**All settled in his sitting (2026-12-17) and built (2026-12-18).** See
+[the foreign gentleman](S-raevula/foreign-gentleman.md).
+- **001:** the choice is cut. He says "Prove it.", and the Icebox on the Drunken Sheep's counter is the proof.
+- **002:** his outcome is a memorial in Raevula, a gravestone built from ten Deepe Ore. There is no reward, and the
+  heirloom is cut.
+- **The expats** (the royal at the pub, the naren knight at the inn) stay as they are, and attend the onsen with him.
 
 ## Leo (`leo-001`–`002`)
 

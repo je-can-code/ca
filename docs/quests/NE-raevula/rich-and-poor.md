@@ -1,7 +1,8 @@
 # Rich & Poor (relatively)
 
 ## Location
-Raevula, just outside of the Comfy Bear Inn.
+Raevula, Northeast Section (`Map020`), just outside the Comfy Bear Inn. Vanderslop stands at (21,11) with Peter right
+beside him at (22,11), and neither of them ever leaves.
 
 ## About
 The rich man's name is Vanderslop, while the average man's name is Peter. Vanderslop is obviously haughty taughty and a
@@ -15,14 +16,109 @@ of Wyatt the Mayor of Raevula and flaunts his wealth in the faces of everyone he
 Peter is the epitome of normalcy, a passionate farmer with a penchant for potatoes, constantly badgered by
 Vanderslop who deems him a worthless peasant who should obey him on lineage alone (son of the mayor).
 
+**What the sitting made canon (2026-12-17):**
+- **Vanderslop is broke, and has been for a while.** Fancy clothes, service demanded for free, and secretly starving:
+  "Maybe he's been cut off for a while instead of becoming cutoff in a future quest?" His father cut him off before
+  the line starts, nothing happens to his money during it, and he never admits it ("broke all along- he just refuses
+  to admit it", 2026-11-20).
+- **Peter and Vanderslop grew up together,** so Peter knows the whole family's history, and the duo hear it in The
+  Tunic.
+- **The mayor can be alive or dead:** "the story isn't really related to how alive or dead the mayor is lmao."
+  Vanderslop probably never knew his father was a Sin, and he never learns the duo killed him, so every line about the
+  mayor reads true either way.
+- **Iris appears nowhere in the line.** Vanderslop never admits he's broke, so her digging up the truth stays open for
+  her chain.
+
+## Quests
+All three are folk quests, open from the day the duo arrive (Jeremy, 2026-12-04: a quest opens when its giver
+exists). Talking to either man plays the scene for wherever the chain stands: each scene is one common event, and both
+men's pages call it. Every line bubbles over its speaker, Peter's quiet lines are drawn small, and every handover
+shows as a dim "Pocketed" or "Handed over" box. Each turn-in counts the dishes or the tunic again, since crafting can
+spend them on the way back, and plays the waiting line instead if they're short.
+
+### 1) Tribute: `richpoor-001` (lv 10, ch1)
+- **The demand:** his scene. Vanderslop is berating Peter for being poor ("PETER, you worthless farming SCHMUCK."),
+  notices the duo, and finds them "EXCEPTIONALLY POOR" too. Rupert's damsel-in-distress line leaves him fuming, and
+  the order lands: "MAKE ME THREE Wilted Greens. NOW." Peter whispers that "It is just easier to do it, he gets hangry
+  something fierce", hands over 9 Leafy Greens, 3 Neutral Oil and 3 Garlic, and points them at Yelena's book if they
+  don't know the recipe.
+- **While they cook:** "WHERE ARE MY Wilted Greens, PEASANTS?"
+- **The turn-in:** three fast munches, then "...Adequate. BARELY." Jerald asks when he last ate: "I EAT CONSTANTLY-
+  LIKE A KING." Peter quietly pays the duo in 3 Brown Potatoes: "...And don't ask about him. Not today."
+
+### 2) The Tunic: `richpoor-002` (lv 25, ch2)
+- **The ask:** Peter's work tunic offends Vanderslop's eyes, and for once Peter agrees: "It's more hole than tunic at
+  this point." He asks for a Verte Tunic (armor 43) and offers "Actual money and everything." Jerald: "Let's make a
+  fuckin' tunic to spite him." The recipe is learned the usual way, and nothing here unlocks it.
+- **While they make it:** Peter's "No rush on that Verte Tunic. ...Well. Some rush." and Vanderslop's "THE RAG
+  OFFENDS ME MORE WITH EVERY PASSING SECOND."
+- **The turn-in, the telling:** Vanderslop dozes off on his feet, and Peter quietly tells the duo who he is. They grew
+  up together. He's the mayor's son, and that man "had an appetite for everything" and cut his own boy off, every
+  last coin. "Those fancy clothes are about all he's got left. Those, and his pride." He only takes food he can
+  demand: "If he had to say thank you, he'd sooner starve." Peter pays 500G, and Vanderslop wakes with a start: "I WAS
+  NOT SLEEPING. I WAS CONTEMPLATING MY WEALTH." His name box reads "Vanderslop" from that line on.
+
+### 3) The Bill: `richpoor-003` (lv 70, ch3)
+- **The order:** Peter is humming over a good harvest, and Vanderslop can't stand it: "IF YOU ARE SO HAPPY BEING POOR,
+  THEN PROVE IT." He wants a feast befitting his station, cooked by the duo, and Rupert warns him this one comes with a
+  bill: "A BILL? HAH! SEND IT. I CAN AFFORD ANYTHING." Peter hands over the raw produce for three dishes: 9 Verdant
+  Greens, 6 Crimson Tomatoes and 9 Big Ass Potatoes.
+- **The cook:** three What the Ground Gave. The duo make its Green Puree, Caramelised Onions, Toasted Nuts and Fruity
+  Oil themselves, and the dish needs the Caidao and the Obliterator, which is why the quest sits at 70. Nothing in it
+  says where those come from. While they're gone: "WELL? MY What the Ground Gave WILL NOT COOK ITSELF."
+- **The turn-in, the bill:** slow munches, then "This is so good... I MEAN. ADEQUATE." The bill gets a sweat drop and
+  a look left, right and left. Peter offers to cover it ("YOU WILL DO NO SUCH THING."), and Vanderslop pays with his
+  Cocotte: "PAYMENT. IN FULL." Jerald: "Why are you handing us a *fucking oven*?!", and both of the duo get a question
+  balloon. Peter offers him work on the farm, "Pays in potatoes, but it pays." "I WOULD SOONER DIE." Jerald: "I hope
+  you do."
+- **The Cocotte is the real kitchen tool,** so it works in the kitchen straight away.
+
+### Coda (no quest)
+Until the duo leave Northeast Section and come back, Vanderslop repeats "I WOULD SOONER DIE." and Peter his farm offer.
+The first talk after that plays the coda, once: "Guess who's been helping out on the farm." "I DO NOT "HELP". IT IS A
+HANDS-ON INVESTMENT." He won't be wearing the rag, either. Peter chortles that he's too embarrassed to wear his work
+outfit around town, and Vanderslop revokes Peter's chortling privileges over "THAT GODFORSAKEN APPLE OF THE EARTH"
+(deliberate; never "fix" it). Jerald: "How do you put up with this?" Peter: "Decades of patience. And therapy."
+
+#### After effects of the coda
+- **For good:** Vanderslop's "BEGONE. I AM INVESTING." and Peter's "He's a natural with a hoe, you know. Never tell
+  him I said that."
+- **Nobody's sprite changes, ever.** Gear never changes a sprite in CA, so the work outfit is only ever talked about.
+
+## The dish
+What the Ground Gave (item 775, recipe `food-vegetable-t3-05`) gained 3 Big Ass Potatoes (item 318) for the coda's
+potato feast. Its price follows the rule from Yelena's build, that a cooked dish costs its ingredients combined, so it
+went from 580G to 700G. Its description is Jeremy's own, written 2026-12-18: "The absolute peak of all things that
+come from the ground. Mixed, tossed, blitzed and woven, every single ingredient is prepared to perfection. This dish
+emphasizes the natural flavors of the ground, supporting you from the inside out."
+
+## Fork quests
+Peter gives Jerald's "Quicksilver" fork quest: Just Enough (an Outlaw runs off with his pouch), Try-Hard (an old
+suit of armor that hits back) and Contemptuous (Vanderslop's hired sumo wrestlers). Approved as a draft 2026-11-06,
+not in `config.quest.json` yet. Contemptuous needs Vanderslop rich and outside the inn. The line as built keeps him at
+the inn door for good, but broke all along. The scenes live in [fork quests](../fork-quests.md).
+
+## Where it lives
+| Beat | Where | Events |
+|---|---|---|
+| Vanderslop and Peter, every beat | `Map020` | ev39 "rich ass man" (21,11) and ev40 "average man" (22,11), the same twelve pages on each |
+| The scenes | `CommonEvents.json` | CE199 to CE208, each named "richpoor: ..." |
+| Holding the coda until they come back | `Map020` | ev52 "richpoor: back after the bill" (21,10). The Bill's turn-in erases it for that visit, and on the next one it turns on switch 68 |
+| The dish | `config.crafting.json`, `Items.json` | `food-vegetable-t3-05`, item 775 |
+
+## The ten-quest version, for later
+Cut from 1.0.0 in the sitting: "This entire questline actually might be worth revisiting and ... minimizing." The
+three quests above replace 1a to 2a, and `richpoor-004` to `-010` are gone from `config.quest.json`. What follows is
+the draft as it stood before the sitting, kept for a grander line later. Canon has since moved past two of its
+premises: Vanderslop was broke before the line starts, so nothing in 4a makes the money stop, and Peter's new tunic is
+made, not restored.
+
 > **OPEN — Peter's farm needs a canon ruling (Maker's call):** the original line ("the farmer that manages the
 > crops Millie") trails off, and Millie canonically FLED to the Forest of Dreams (she owns/lives on no in-town
 > plot). So: (a) Peter works his OWN small plot in/near Raevula; (b) Peter tends the land Millie abandoned when
 > she fled — which makes him her caretaker-by-default and opens a lovely Millie-returns beat; or (c) something
 > else. This ruling changes what Vanderslop can actually threaten. Everything below assumes (a) and deliberately
 > AVOIDS any land-sale (Vanderslop can't buy what isn't for sale) — see 3a.
-
-## Quests
 
 ### About progression through this quest chain
 Vanderslop perceives Peter as a rival/inferior, and as a result, with every quest completed his rantings and ravings
@@ -161,11 +257,4 @@ it and almost nothing costs it? **The duo. The player buys the farm.**
 Objectives:
 - GO: the vanity farm / the probate sale (destination)
 - PAY: 1,000,000G (the deed)
-
-## Fork quests
-
-Peter gives Jerald's "Quicksilver" fork quest: Just Enough (an Outlaw runs off with his pouch), Try-Hard (an old
-suit of armor that hits back) and Contemptuous (Vanderslop's hired sumo wrestlers). Approved as a draft 2026-11-06,
-not in `config.quest.json` yet. Contemptuous needs Vanderslop rich and outside the inn, which `richpoor-007` ends.
-The scenes live in [fork quests](../fork-quests.md).
 - HIRE: Peter and/or Vanderslop (dialogue; availability per the Fork's outcome)

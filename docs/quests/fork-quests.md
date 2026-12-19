@@ -1,9 +1,12 @@
 # Fork Quests
 
-Status as of 2026-12-13: **design in progress. Nothing quest-side is built: no quest data, no quest events, no
-dialogue in the game.** One quest per trunk is decided, each waiting on its trunk's mastery, with the fights
-starting around level 25. Jerald's half is sketched and approved. Rupert has three forks decided (Lavos, Methodical
-Dismantler, Equilibrium) and four with nothing yet.
+Status as of 2026-12-18: **for 1.0.0, every fork unlocks on its own the moment its trunk is mastered, and the quests
+are post-1.0.0.** Each fork's class carries `<needsClasses>` naming its trunk, and the capstones name every other class
+of theirs (see How a fork unlocks). Nothing quest-side is in the game: no quest data, no scenes, no dialogue, no
+props. For afterwards, one quest per trunk is decided, each waiting on its trunk's mastery, with the fights starting
+around level 25, and each starting at a prop beside its giver (see Where each fork quest starts). Jerald's half is
+sketched and approved. Rupert has three forks decided (Lavos, Methodical Dismantler, Equilibrium) and four with nothing
+yet.
 
 Labels used below: **Decided** is Jeremy's call. **Direction** is his idea, not pinned down yet.
 **Proposed** is written down and waiting on his read. **Open** has no answer yet. **Parked** is his to
@@ -12,11 +15,16 @@ circle back to.
 ## What these quests are for
 
 All six trunks open together at the first reflection in the inn's bathroom (`Map358` ev3). What's left is
-fourteen forks, seven each, and these quests are how they unlock.
+fourteen forks, seven each. In 1.0.0 mastery alone unlocks them, and these quests come after.
+
+**Decided (2026-12-18): forks unlock by plugin for 1.0.0, and the quests come after.** Jeremy: "I think instead of
+class quests, for 1.0.0, we should use plugin logic. We don't have time for all these class quests to get built
+TONIGHT."
 
 **Decided (2026-11-06):** a player could reach level 50 without playing a single fork, but that has to be a
 deliberate choice, never an oops-didn't-notice. The game has to put every fork in front of the player
-clearly enough that skipping one is a decision.
+clearly enough that skipping one is a decision. **The unlock itself meets it (2026-12-18):** "they have it as soon
+as the appropriate classes are mastered!" A dia log line announces each one, for awareness.
 
 ## The shape
 
@@ -89,9 +97,28 @@ to prove his mettle to... some random child who unexpectedly knows shit is ridic
 
 ## How a fork unlocks
 
-- **The command:** `j/class/J-Classes` `unlock-classes`, args `{ "actorId": "1", "classIds": "[\"3\"]" }`.
-  The bathroom mirror already opens the trunks with it, and it takes any list of classes, so each fork can
-  unlock on its own with no plugin work. Actor 1 is Jerald, actor 2 is Rupert.
+- **Built (2026-12-18): `<needsClasses>`, for 1.0.0.** Each fork's class note names its trunk, as
+  `<needsClasses:[2]>` on Raving Lunatic and Painbringer, and so on down the table below. J-Classes-Aptitude checks
+  whenever an actor learns a skill, earned or bought, and unlocks every class whose named classes that actor has
+  now mastered, with a dia log line wearing their face: "Jerald unlocked the Raving Lunatic class." The class's own
+  `<unlockableForActors>` decides whose mastery counts, so Jerald's forks only ever wait on Jerald. Buying Fucking
+  Oni's ninth and last skill opens Raving Lunatic and Painbringer together and nothing else: in the class scene their
+  "???" rows turn into their names right there, and both lines are waiting in the dia log back on the map.
+- **Decided (2026-12-18): a class that teaches nothing counts as mastered.** Jeremy: "classes that teach nothing
+  maybe should be counted as 'mastered' if there is nothing to master?" Some Guy, Know-it-all, Transcendent,
+  Omniscient and Bearcatocider teach nothing, so they read MASTERED in the class list: the starters from the start,
+  the capstones once they unlock.
+- **A save from before the tag** that already mastered a trunk gets its forks the next time that actor learns any
+  skill.
+- **Proposed (2026-12-18), post-1.0.0: `<needsSwitch:[ID, true/false]>` as each fork quest's hook.** The fork's
+  class would carry it beside `<needsClasses>`, the quest's last step would flip the switch, and the fork would open
+  once its trunk is mastered and its quest is done, whichever lands last (`true` is ON, `false` OFF). Jeremy, on
+  holding it for later: "Yeah I guess we don't need it for now." It takes one piece beyond the tag: the unlock check
+  runs only when a skill is learned, so a switch flipping after mastery would leave the fork shut until the next
+  skill, or for good once every skill is bought; the check also has to run whenever a switch changes.
+- **The command,** for the trunks and anything else an event opens: `j/class/J-Classes` `unlock-classes`, args
+  `{ "actorId": "1", "classIds": "[\"3\"]" }`. The bathroom mirror opens the trunks with it. Actor 1 is Jerald,
+  actor 2 is Rupert.
 - **The mastery check**, for any quest that wants one: `$gameActors.actor(1).isClassMastered(classId)`.
 - **Decided (2026-12-13): each trunk's quest waits for that trunk's mastery, and the fights start around level 25.**
   Jeremy: "we should make all fork quests contingent on unlocking the corresponding trunk. That way you can't just
@@ -130,6 +157,68 @@ to prove his mettle to... some random child who unexpectedly knows shit is ridic
 | Fate | 21 | RNGesus (22), Hexagonal (23) |
 
 The capstones are Transcendent (12) and Omniscient (24).
+
+## Where each fork quest starts
+
+**Decided (2026-12-18): post-1.0.0.** Jeremy: "delete the props- but keep the details we've discussed in the docs
+as 'post-1.0.0'." No prop stands in the game. Their four sliced sprites are in `img/characters` and J-Classes-Aptitude
+reads `<pageClassMasteredCondition>`, so placing them is the table below and nothing new.
+
+**Decided (2026-12-18): a fork quest starts at a prop of its own, beside its giver, never on the giver's event.**
+Every questline in the game is paged events, so anything added to a giver's pages would have to be copied onto each
+page, and it would fight that giver's own quest pages. Gram Gram's book is the model: its own event beside Yelena
+that runs her beats, turns her toward the duo with a move route, pops her lines over her with `\pop[e3]`, and keys its
+pages off `<pageQuestCondition>`, while her own event stays untouched. A giver with a questline keeps it, as a separate
+track that the fork quest never gates and is never gated by. Jeremy turned down two other ways in: a Questopedia tab
+announcing the forks, and a parallel common event watching for mastery.
+
+**Decided (2026-12-18): no new art.** "No new art, no time." A prop that lives on a tileset gets sliced into an object
+sprite: `!$o_<name>.png`, the tile in all twelve frames.
+
+| Giver | Prop | Art |
+|---|---|---|
+| Cecil (Fucking Oni) | His incident log, open to the newest entry: "Large man. Possibly a fucking oni." Jerald reads it, and that is the "WHO THE FUCK" opener. | `!$o_papers-inkwell`, sliced from Inside_C |
+| Peter ("Quicksilver") | His old suit of armor, standing beside him all game. It is the Try-Hard fight. | `$m_armor-tsukumogami` |
+| Silver and Kayla (Medick) | Silver's training scarecrow. It copies their `<timeRangePage:8:00-16:00>`, since they're only home by day. | `!$o_scarecrow`, sliced from Outside_B |
+| Alice (Strategist) | A Mantrap, her prized specimen, until Rupert announces he is Lavos. | `$m_trap-mantrap` |
+| The Bandito (Debilitator) | A toppled wine bottle in a red spill at his feet, for Equilibrium. | `!$o_wine-spill`, sliced from Inside_C |
+| Fortuitus (Fate) | A wishing well. He wanders, so the scene calls him over. | `!$o_well`, sliced from Outside_B |
+| Amy (Jerald's pointer) | A rumor board, the "?" signpost. | `$sign` |
+
+**Proposed (2026-12-18): Alice's Mantrap stands only inside the Withered Thorn.** She stands outside it until switch 40
+"alchemist saved" (Passage - 8boss), then behind its counter, and her Mantrap carries switch 40 the way her own event
+does. The alchemist is saved early in chapter 2, while Strategist masters around level 32, early in chapter 3, so her
+fork only ever waits for a player who masters it before saving the alchemist.
+
+**Decided (2026-12-18): a prop flags a ready fork with J-Escribe,** an `<icon>` and `<text>` on the page that is
+active while the fork is ready. Escribe re-reads its tags whenever the page changes.
+
+**Built (2026-12-18): a page can wait on mastery.** J-Classes-Aptitude reads
+`<pageClassMasteredCondition:[ACTOR_ID, CLASS_ID]>` in a page comment, the twin of `<pageQuestCondition>`, and every
+skill an aptitude teaches, earned or bought, makes the map check its pages again, so a prop lights up the moment its
+trunk is mastered. Once the prop's first scene unlocks the fork quest, its later pages key off `<pageQuestCondition>`.
+
+**The placement (checked 2026-12-18).** Each prop gets an idle page with nothing on it, then a ready page carrying its
+gate and its label. A prop is examined by facing it, and the idle page does nothing at all, so a counter or table it
+sits on still reaches whoever stands behind it. Every spot below is clear for reach, for tiles drawn over characters,
+and for counters that pass a press through.
+
+| Prop | Where | Ready once |
+|---|---|---|
+| Cecil's incident log | The Metal Petal (`Map032` at 7,5), on the counter by his corner | Jerald masters Fucking Oni |
+| Peter's old armor | Northeast Section (`Map020` at 23,11), just east of Peter | Jerald masters "Quicksilver" |
+| Silver's scarecrow | Southwest Section (`Map023` at 6,25), on the lawn left of their trees | Jerald masters Medick, while the duo are home (8:00 to 16:00); a third page keeps it dark while they're away on `silverkayla-003`'s trip |
+| Alice's Mantrap | The Withered Thorn (`Map033` at 13,6), in the shop in front of her counter | Rupert masters Strategist, with switch 40 on |
+| The bandito's spilled wine | The Comfy Bear (`Map028` at 26,12), on the floor at his feet | Rupert masters Debilitator |
+| Fortuitus's wishing well | Southwest Section (`Map023` at 20,7), in the clearing east of him | Rupert masters Fate |
+| Amy's rumor board | North Section (`Map335` at 22,10), just east of Amy | `main-003` completed |
+
+**Proposed (2026-12-18): the labels.** Each reads its prop's name (Incident Log, Old Armor, Scarecrow, Mantrap,
+Spilled Wine, Wishing Well, Rumor Board) under icon 2694, the icon the menu's Class command already uses, and shows
+within 10 tiles, as Amy's own label does.
+
+**Proposed (2026-12-18): Amy's board lights once `main-003` is completed,** the candidate in What's left item 3, for
+when Jerald's pointer fires.
 
 ## Jerald's half
 
@@ -250,7 +339,7 @@ Rupert: That isn't a word.
 | Just Enough | Outlaw (472) | spawned in town at about 28 | the Erocia Isthmus and Highwater Way, at 38 |
 | Try-Hard | Tsukumogami (142) | spawned at about 28 | the Fallen Kingdom's castle, at 52 |
 | Contemptuous | Komusubi (202), Sekiwake (203) | spawned outside the inn | the Erocia Isthmus (16 Komusubi at 32) and Highwater Way (Sekiwake at 36) |
-| Orbiter | Stonefur (352) | spawned at about 26 in Bearcat Congregation (`Map18`) | `Map99` Passage - 5, at 23 |
+| Orbiter | Stonefur (352) | spawned at about 26 in Bearcat Congregation (`Map18`) | `Map99` Passage - 5, at 23, and the grass of all four Outer Cliffs maps (since 2026-12-17, for `yelena-001`) |
 | Malpractician | Plague Rat (382) | spawned at 32 at Silver and Kayla's | Highwater Way's Northern Way and the Erocia Isthmus, at 32 |
 
 **Proposed (2026-12-13):** level the spawned fights to the player, as the Crossroads' sw44 pages already do, so a
@@ -314,6 +403,11 @@ fits in one pass.
 **Decided (2026-11-06):** Transcendent and Omniscient "will just auto-unlock, unless you can think of a
 stylish way to unlock them."
 
+**Built (2026-12-18):** they auto-unlock through `<needsClasses>`, Transcendent once Jerald has mastered all ten of
+his other classes (2 to 11) and Omniscient once Rupert has mastered his ten (14 to 23). Jeremy: "Those two ALSO get
+it with basically 'every class mastered'." So the mirror scene below only plays the lines; the unlock is never its
+job.
+
 **Parked ("Scribble that down for now, I'll circle back to that for later."):** the mirror. There's exactly
 one mirror in the game, in the inn's bathroom (`Map358` ev4), and every class change happens there, so a
 player who finishes their last class walks right back to it. No quest: the mirror notices when a character
@@ -342,21 +436,24 @@ Jerald: Yeah.
 
 ## What's left
 
+All of it is post-1.0.0, with the quests, except item 9.
+
 1. **Rupert's other four forks** need happenings.
 2. **Rupert's pointer.**
 3. **When Jerald's pointer fires.** Not on mastery (see How a fork unlocks). One candidate, proposed: Amy's own
    doc already has her flagging the duo down once `main-003` sets the town buzzing.
 4. **Try-Hard is a 1v1, so Rupert has to sit out,** and no shipped event ever removes a party member.
-5. **Contemptuous needs Vanderslop rich and outside the inn, and `richpoor-007` ends both.** A player who got
-   that far in his chain first needs a fallback.
+5. **Contemptuous needs Vanderslop rich and outside the inn.** His line as built (2026-12-18) keeps him at the inn
+   door for good, and `richpoor-007` is cut, so no fallback is needed. But he has been broke all along (Peter tells
+   the duo in `richpoor-002`), which leaves the "hired" in his hired sumo wrestlers open.
 6. **40 Redeyes means spawning:** `Map134` holds 2 Cave Bats today.
 7. **Painbringer and Just Enough don't have the moment yet where someone says the name.** Every other Jerald
    fork does.
 8. **Orbiter is the same premise as `silverkayla-001` Training Montage,** where Silver asks the duo for coaching
    and it goes catastrophically ([their doc](./SW-raevula/adventurous-duo.md)). One scene or two?
 9. **`story-canon.md` puts fork unlocks in chapter 4.** Its LOCKED phase intent for that chapter says "forks
-   unlock via Raevula NPC questlines", while the forks open on trunk mastery, around level 29 to 32 for a
-   one-class player, and reaching level 50 without a fork is meant to be a choice. One of them has to give.
+   unlock via Raevula NPC questlines", while in 1.0.0 the forks open on trunk mastery alone, around level 29 to 32
+   for a one-class player. The line is LOCKED, so it is Jeremy's to reword.
 
 ## Canon rails
 
@@ -368,8 +465,8 @@ Jerald: Yeah.
 
 ## Docs that will need to agree once this settles
 
-- `docs/content-complete.md`: the six fork quest lines and the three capstone lines. (Its per trunk or per
-  fork question is ticked: per trunk.)
-- `docs/story-canon.md`, chapter 4's phase intent, if fork unlocks land earlier (item 9).
+- `docs/content-complete.md`: the fork unlocks and the capstones' unlock path are ticked, and the six quests sit
+  After the line.
+- `docs/story-canon.md`, chapter 4's phase intent (item 9).
 - `docs/classes/main.md`, `quests/main.md` and the four giver docs (Amy, Cecil, Peter, Silver and Kayla) only
   point here. Keep the detail in this doc so there's one copy to update.

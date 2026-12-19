@@ -444,7 +444,7 @@ mounts when ready — not corridor stops.**
 **Two more tools, both keys to the optional continent** `LOCKED (2026-10-25)`: the **Red Wand** (`Items[123]`)
 is *found* on Cerak's dig in the Crystalline Ravine (`cerak-002`), and lights the torches every "the torch" gate
 waits on, the Outer Cliffs' way down to the Seashell Shores among them. The **Voltage Baton** (`Items[124]`) is
-*invented* by Treis in her lab (`treis-004`). Magic and old from the man who studies old things, tech and new
+*invented* by Treis upstairs at the Comfy Bear (`treis-003`). Magic and old from the man who studies old things, tech and new
 from the woman who builds things. Neither gates anything mandatory.
 
 ### Disk 1 — Nimbus (Pride) `LOCKED`
@@ -886,7 +886,7 @@ The final fight of the main story. The shape:
    > R: "See what playing the hero gets you?"
 
    **How it is delivered** `LOCKED (Jeremy, 2026-10-25)`: the research ends in a tool, the **Voltage Baton**
-   (`Items[124]`, `treis-004`). The scrambler machine in the courtyard is otherwise preposterous to defeat; one zap
+   (`Items[124]`, `treis-003`). The scrambler machine in the courtyard is otherwise preposterous to defeat; one zap
    of the baton deals it ridiculous damage, the way the ukelele treats spires and ore, and the baton does little to
    anything else. "Now I have a tool to defeat the otherwise preposterous-to-defeat machine." The only tech in the
    world is what Grudj brought with him, so the one tool that speaks his language comes from the other stranded
@@ -993,6 +993,23 @@ who literally traveled from Nare through the Kingdom** — the road exists, the 
 a **small onsen area run by one person, with a tower in the background.** The vacation ends at the hot springs.
 Where else. **The map is Jeremy's to make:** *"That WILL be a map I'll make, it'll be custom for the 'you beat
 the last boss' sequence of scenes at first."*
+
+**The onsen event** `LOCKED (its heart, 2026-12-17)`: everyone the duo touched along the way turns up at the
+onsen. His words: *"Like its... a whole thing. Look at all the people YOU affected with your actions. Sure, maybe
+some of the actions were questionable, but Yelena sure as hell appreciated YOU watching HER slaughter that bear.
+Vanderslop and Peter were thankful for your cooking and preparation. Viktor is thankful you pulled him back on the
+course. Viskra is thankful you helped her hone her skills. And so on. These are people thankful that YOU were a part
+of THEIR life, whatever role you played. ... like real life."* So the duo who refused to be heroes still mattered to
+a whole continent's worth of people, and the final meal is shared with them.
+
+Earlier that day, musing `PROPOSED`: *"I was debating on making all the finished questline people show up in the
+onsen. And then also considering 'what if you get EVERYONE to the onsen?' and maybe there should be a secret ending?
+Or something..."*
+
+Promised so far, each gated on its chain's last quest completed: Silver & Kayla (`silverkayla-003`) and Satoru
+(`satoru-002`). The royal Erocian man (the pub) and the naren lady knight (the inn) attend too (his 2026-12-17 call;
+gate not set, default alongside Satoru). Everyone else, their lines, and the secret ending stay `OPEN` until the
+final scene's build.
 
 ---
 

@@ -5262,7 +5262,7 @@
         "ch2"
       ],
       "unknownHint": "The innkeeper looks like she has strong opinions about the local wildlife again.",
-      "overview": "The bearcats are at it again, but Yelena has evolved beyond simple genocide- she wants psychological warfare. The Stonefurs are the bigger, meaner progenitors of the bearcat rabble, and their hides strung around the gates of Raevula ought to send the right message.",
+      "overview": "Yelena has a new task from her gram gram's old teachings: skin four Stonefurs, the bigger, meaner progenitors of the bearcat rabble, and bring her their hides. What she wants them for, she won't say.",
       "recommendedLevel": 18,
       "objectives": [
         {
@@ -5272,13 +5272,13 @@
           "logs": {
             "inactive": "",
             "active": "The innkeeper is scheming something, and it definitely involves violence.",
-            "completed": "Hides. She wants hides. Strung around the gates. Sure, okay.",
+            "completed": "Hides. She wants four Stonefur hides. What for, she won't say.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear out Yelena's plan at the Comfy Bear Inn."
+              "hint": "Open the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5313,14 +5313,14 @@
           "description": "The progenitors of the bearcat rabble must be culled so their hides can ward off the rest.",
           "logs": {
             "inactive": "",
-            "active": "Go chop up the \\Enemy[352]s so their hides can become home decor.",
-            "completed": "Six Stonefurs down; the hides are surprisingly heavy.",
+            "active": "Go skin four \\Enemy[352]s. Whatever she wants the hides for.",
+            "completed": "Four Stonefurs down; the hides are surprisingly heavy.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Slay the Stonefurs prowling beyond Raevula's walls."
+              "hint": "Stonefurs love the grass of the Outer Cliffs."
             },
             "destination": {
               "mapId": -1,
@@ -5336,7 +5336,7 @@
             },
             "slay": {
               "id": 352,
-              "amount": 6,
+              "amount": 4,
               "minTier": 0,
               "mutant": false,
               "stateIds": [],
@@ -5352,7 +5352,7 @@
         {
           "key": "string-up-the-hides",
           "type": "Indiscriminate",
-          "description": "The hides won't string themselves up around the gates.",
+          "description": "Yelena wants those hides before they dry.",
           "logs": {
             "inactive": "",
             "active": "Return to the Comfy Bear Inn and deliver the goods.",
@@ -5362,7 +5362,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Report back to Yelena with the hides."
+              "hint": "Bring the hides to the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5418,7 +5418,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Listen to Yelena's unusual request."
+              "hint": "Open the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5450,17 +5450,17 @@
         {
           "key": "reach-the-overlook",
           "type": "Indiscriminate",
-          "description": "A safe overlook in the Fallen Kingdom has been designated for the viewing.",
+          "description": "Yelena will be at the Fountain of Celebration, apparently. Don't ask how.",
           "logs": {
             "inactive": "",
             "active": "Hopefully she packed a lunch, because the kingdom is a hike.",
-            "completed": "She brought opera glasses. Where did she get opera glasses?",
+            "completed": "She got there first. Nobody saw her leave the inn.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Meet Yelena at the designated overlook in the Fallen Kingdom."
+              "hint": "Meet Yelena at the Fountain of Celebration in the Fallen Kingdom."
             },
             "destination": {
               "mapId": -1,
@@ -5538,13 +5538,13 @@
           "logs": {
             "inactive": "",
             "active": "That was a lot of applause for that much viscera.",
-            "completed": "Reviews are in: five stars, would spectate again.",
+            "completed": "Paid in Giga Flank Chateaubriand. Best not to ask where she got the flank.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Check in with the thoroughly satisfied innkeeper."
+              "hint": "Check in at the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5583,24 +5583,24 @@
       "tagKeys": [
         "ch4"
       ],
-      "unknownHint": "The innkeeper mentioned a 'family cookbook' for the first time ever...",
-      "overview": "With the hides strung and the bloodlust well fed, Yelena's OTHER appetite surfaces: the family cookbook, whose next entries demand things no landlocked hunter can buy. Seafood from the Seashell Shores- some of it only present at certain tides.",
+      "unknownHint": "Yelena has her nose in gram gram's book again.",
+      "overview": "One of gram gram's recipes demands seafood, and Yelena is downright TERRIFIED of anything watery. So the duo get to crack some particular crabbies on the Seashell Shores. About twenty of them.",
       "recommendedLevel": 80,
       "objectives": [
         {
           "key": "a-sudden-cookbook",
           "type": "Indiscriminate",
-          "description": "A cookbook that has never once been mentioned before is suddenly very important.",
+          "description": "Gram gram's recipe book turns out to be the one on the counter.",
           "logs": {
             "inactive": "",
-            "active": "A cookbook that demands things no landlocked hunter can buy? Intriguing.",
-            "completed": "The shopping list reads like a marine biology syllabus.",
+            "active": "One of gram gram's recipes demands seafood.",
+            "completed": "Crack some crabbies. Her words.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Ask Yelena about this family cookbook of hers."
+              "hint": "Open the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5630,19 +5630,19 @@
           "isOptional": false
         },
         {
-          "key": "tidal-ingredients",
-          "type": "Indiscriminate",
-          "description": "The tide decides when some of these ingredients even exist.",
+          "key": "crack-the-crabbies",
+          "type": "Slay",
+          "description": "Twenty crabbies, cracked. Yelena will deal with the remains, somehow.",
           "logs": {
             "inactive": "",
-            "active": "Some of these catches only show at certain tides- patience is an ingredient.",
-            "completed": "Smells terrible. Will taste incredible.",
+            "active": "Crack twenty \\Enemy[224]s. They crowd The Cove, off the Seashell Shores, when the tide is out.",
+            "completed": "Twenty crabs, cracked. How she means to collect them is her problem.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather the tide-bound seafood along the Seashell Shores."
+              "hint": "Kanibozu crowd The Cove, past the east end of the Seashell Shores. The tide is out at Moontide and in the Afternoon."
             },
             "destination": {
               "mapId": -1,
@@ -5657,8 +5657,8 @@
               "amount": 0
             },
             "slay": {
-              "id": 0,
-              "amount": 0,
+              "id": 224,
+              "amount": 20,
               "minTier": 0,
               "mutant": false,
               "stateIds": [],
@@ -5672,19 +5672,19 @@
           "isOptional": false
         },
         {
-          "key": "new-cookbook-entries",
+          "key": "back-from-the-massacre",
           "type": "Indiscriminate",
-          "description": "The family cookbook gets its first new entries in years.",
+          "description": "Back to the inn, crab-free.",
           "logs": {
             "inactive": "",
-            "active": "Time to see what the family cookbook actually does with all this.",
-            "completed": "Every recipe is built around monster parts. Every. Single. One.",
+            "active": "Back to the Comfy Bear Inn. She'll know.",
+            "completed": "A Salt-Baked Sparkling Fish, straight out of gram gram's book.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Bring the haul back to Yelena's kitchen."
+              "hint": "Head back to the Comfy Bear Inn."
             },
             "destination": {
               "mapId": -1,
@@ -5723,7 +5723,7 @@
       "tagKeys": [
         "ch4"
       ],
-      "unknownHint": "Yelena has been sharpening things behind the counter a lot lately.",
+      "unknownHint": "Yelena seems... hungry.",
       "overview": "The apex of the bearcat family tree: the named progenitor that even Stonefurs descend FROM. Yelena has wanted this hunt her whole life- and this time, she is not asking to watch.",
       "recommendedLevel": 90,
       "objectives": [
@@ -5740,7 +5740,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear about the hunt Yelena has waited her whole life for."
+              "hint": "Open the cookbook on the Comfy Bear's counter."
             },
             "destination": {
               "mapId": -1,
@@ -5770,19 +5770,61 @@
           "isOptional": false
         },
         {
-          "key": "follow-the-trail",
+          "key": "meet-in-the-valley",
           "type": "Indiscriminate",
-          "description": "Whatever raised the Stonefurs lives at the end of this trail.",
+          "description": "Yelena will meet the duo in the Deluge Valley.",
           "logs": {
             "inactive": "",
-            "active": "The thing even Stonefurs are descended from is out there somewhere.",
+            "active": "The only road into the Deluge Valley runs through the Derelict Fork.",
+            "completed": "She was there first. Of course she was.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Find Yelena just inside the valley, past the Derelict Fork."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": 0,
+              "amount": 0
+            },
+            "slay": {
+              "id": 0,
+              "amount": 0,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "the-dens-mouth",
+          "type": "Indiscriminate",
+          "description": "Her prey's den lies somewhere in the valley.",
+          "logs": {
+            "inactive": "",
+            "active": "She can smell it. Follow her nose, northeast.",
             "completed": "The den is exactly as ominous as advertised.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Travel with Yelena to the Matriarch's den."
+              "hint": "Head northeast through the valley with Yelena."
             },
             "destination": {
               "mapId": -1,
@@ -5812,19 +5854,19 @@
           "isOptional": false
         },
         {
-          "key": "cleaver-and-tenderizer",
+          "key": "bring-down-bera",
           "type": "Indiscriminate",
-          "description": "Cleaver and tenderizer- chef-verbs as combat verbs.",
+          "description": "Whatever waits at the top of the den, Yelena wants its HEAD.",
           "logs": {
             "inactive": "",
-            "active": "Apron off. Kitchen steel out. The innkeeper is a MONSTER.",
-            "completed": "She broke it down mid-fight like a carcass on a block, narrating cuts of meat.",
+            "active": "Climb the den with Yelena. Stay out of her way.",
+            "completed": "Bera is down, and Yelena is sated.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Bring down the Matriarch alongside Yelena."
+              "hint": "Climb the den with Yelena."
             },
             "destination": {
               "mapId": -1,
@@ -5854,19 +5896,19 @@
           "isOptional": false
         },
         {
-          "key": "too-far-for-once",
+          "key": "home-to-the-inn",
           "type": "Indiscriminate",
-          "description": "For once, the duo watches someone ELSE go too far.",
+          "description": "For once, the duo watched someone ELSE go too far.",
           "logs": {
             "inactive": "",
-            "active": "...is this what WE look like?",
-            "completed": "The Matriarch's hide is now an inn rug. The patrons will comment on it forever.",
+            "active": "Back to the Comfy Bear Inn. Yelena went on ahead, dragging Bera.",
+            "completed": "Bera's head is on the inn wall, and her hide is a rug by the fire.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Take a breath and process what you just witnessed."
+              "hint": "Head back to the Comfy Bear Inn."
             },
             "destination": {
               "mapId": -1,
@@ -5899,128 +5941,30 @@
       "iconIndex": 1653
     },
     {
-      "name": "The Family Cookbook",
-      "key": "yelena-005",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "",
-      "overview": "The warm truth at the end of the bloodlust: Yelena's family were hunter-cooks, and the book was always meant to be worked by two- one who hunts, one who cooks. She has been both, alone, for years. You are the first partners worthy of it.",
-      "recommendedLevel": 95,
-      "objectives": [
-        {
-          "key": "bloodlust-heritage",
-          "type": "Indiscriminate",
-          "description": "The bloodlust was never random. It was heritage.",
-          "logs": {
-            "inactive": "",
-            "active": "Hunter-cooks, ranging the whole continent for generations.",
-            "completed": "The book stalled at the recipes one person can't gather. Until now.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Sit down and hear Yelena's family story."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-master-volume",
-          "type": "Indiscriminate",
-          "description": "The master volume the field journals were always excerpts of.",
-          "logs": {
-            "inactive": "",
-            "active": "Bound in the hide of something killed together. That's sentiment, Yelena-style.",
-            "completed": "Top-tier cooking unlocked. Nana would be proud.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Receive the Family Cookbook."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 1653
-    },
-    {
-      "name": "A Foundation",
+      "name": "The Luxurious Embrace",
       "key": "treis-001",
       "categoryKey": "folk",
       "tagKeys": [
         "ch3"
       ],
       "unknownHint": "Treis is tired of living out of an inn room.",
-      "overview": "Stuck on this planet indefinitely while you lot fuck around with whatever it is you're doing, Treis wants a proper place to study it. Step one of building a lab: foundational minerals, delivered to the vacant lot where that nature-lover used to live.",
-      "recommendedLevel": 65,
+      "overview": "Treis wants the room down the hall at The Comfy Bear, all seventy percent of the floor it takes up. The crusty old knight outside says it belongs to someone else. She thinks he's lying through his wobbling teeth.",
+      "recommendedLevel": 55,
       "objectives": [
         {
-          "key": "staying-needs-a-lab",
+          "key": "the-room-down-the-hall",
           "type": "Indiscriminate",
-          "description": "The scientist has decided she's staying, and staying requires a lab.",
+          "description": "Treis wants the room down the hall.",
           "logs": {
             "inactive": "",
-            "active": "The scientist wants a lab, and apparently you're the construction crew.",
-            "completed": "One vacant lot, one bossy scientist, one very long shopping list.",
+            "active": "Treis called you buffoons, then gave you a job.",
+            "completed": "Treis thinks the knight is lying, and you two get to prove it.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear out Treis's plans for a laboratory."
+              "hint": "Talk to Treis upstairs at The Comfy Bear, in Raevula's Northeast Section."
             },
             "destination": {
               "mapId": -1,
@@ -6050,19 +5994,19 @@
           "isOptional": false
         },
         {
-          "key": "choose-the-ore",
+          "key": "ask-the-innkeeper",
           "type": "Indiscriminate",
-          "description": "Different ores make for different foundations- the choice will define the look.",
+          "description": "Take it up with the innkeeper.",
           "logs": {
             "inactive": "",
-            "active": "Different ores, different foundation- choose with your heart. Or your inventory.",
-            "completed": "A pile of ore, delivered. Somehow that's a foundation now.",
+            "active": "If anyone knows who's staying in that room, it's the innkeeper.",
+            "completed": "Turns out the knight was a squatter. The innkeeper handles squatters personally.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather foundational minerals for the lab- your choice of ore decides the look."
+              "hint": "Talk to the innkeeper downstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6092,19 +6036,19 @@
           "isOptional": false
         },
         {
-          "key": "overnight-foundation",
+          "key": "tell-treis",
           "type": "Indiscriminate",
-          "description": "How one woman turned loose ore into a level foundation overnight is not a question worth asking.",
+          "description": "Tell Treis the good news.",
           "logs": {
             "inactive": "",
-            "active": "How does a pile of rocks become a level foundation overnight? Don't ask.",
-            "completed": "It's better not to ask. It's ALWAYS better not to ask.",
+            "active": "The room is yours. Time to tell Treis.",
+            "completed": "She'd already moved in. The room will \"suffice\" for her research.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Check out the newly laid foundation on the vacant lot."
+              "hint": "Find Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6137,30 +6081,30 @@
       "iconIndex": 227
     },
     {
-      "name": "Structural Integrity",
+      "name": "An Important Subset",
       "key": "treis-002",
       "categoryKey": "folk",
       "tagKeys": [
         "ch3"
       ],
-      "unknownHint": "",
-      "overview": "The foundation exists, in defiance of several laws of engineering. Treis's next demand: lumber. One can only assume an actual building is the goal.",
-      "recommendedLevel": 66,
+      "unknownHint": "Treis's research needs material.",
+      "overview": "Treis's research needs material, and the Fallen Kingdom's secret archive holds everything this planet knows about itself. She wants every book in it. You two promised an important subset.",
+      "recommendedLevel": 55,
       "objectives": [
         {
-          "key": "wood-and-instructions",
+          "key": "her-research-needs-material",
           "type": "Indiscriminate",
-          "description": "The next phase of construction requires wood, and you require instructions.",
+          "description": "Treis's research needs material.",
           "logs": {
             "inactive": "",
-            "active": "She wants lumber now. The building is apparently happening.",
-            "completed": "Requirements received, with exactly zero explanation of method.",
+            "active": "Treis has moved in. Now she wants something to read.",
+            "completed": "She wants every book in the archive. That's a fuckton of books.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Get the lumber requirements from Treis."
+              "hint": "Talk to Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6190,19 +6134,19 @@
           "isOptional": false
         },
         {
-          "key": "choose-the-lumber",
+          "key": "an-important-subset",
           "type": "Indiscriminate",
-          "description": "Different lumber makes for a different lab- the choice will define the building.",
+          "description": "Pick out the important books in the archive.",
           "logs": {
             "inactive": "",
-            "active": "Different lumber, different lab- pick whatever suits the future of science.",
-            "completed": "That's a lot of wood for one bossy scientist.",
+            "active": "Rupert has a system for picking the important ones.",
+            "completed": "Three books: the dustiest, another dusty one, and a cookbook.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather lumber for the lab- your choice will define the building's look."
+              "hint": "Search the shelves in the Guard Station's archives, in the \\C[1]Fallen Kingdom\\C[0]: \\V[50] / 3"
             },
             "destination": {
               "mapId": -1,
@@ -6232,19 +6176,19 @@
           "isOptional": false
         },
         {
-          "key": "overnight-building",
+          "key": "bring-the-books",
           "type": "Indiscriminate",
-          "description": "As if overnight, the building was built.",
+          "description": "Bring the books to Treis.",
           "logs": {
             "inactive": "",
-            "active": "There's just... a whole building there now.",
-            "completed": "Science doesn't wait for carpenters, apparently.",
+            "active": "Three important books, hand-picked.",
+            "completed": "She read them all, then fixed your cookbook with an \\item[106].",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Visit the completed structure."
+              "hint": "Bring the books to Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6277,30 +6221,30 @@
       "iconIndex": 227
     },
     {
-      "name": "A Technical Suite",
+      "name": "Omniwatts",
       "key": "treis-003",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch3"
+        "ch4"
       ],
-      "unknownHint": "",
-      "overview": "The lab stands. Now Treis needs her toolset rebuilt- ores and crafting materials, transformed by means better left uninvestigated into precision instruments. Your reward for all the hauling: access to her 'invent' functionality.",
-      "recommendedLevel": 68,
+      "unknownHint": "Those books left Treis with more questions than answers.",
+      "overview": "The archive's books raised more questions than one mind can answer, even Treis's. She needs a new compute source, a \\item[80], and nobody sells those. You'll have to make one.",
+      "recommendedLevel": 95,
       "objectives": [
         {
-          "key": "one-last-list",
+          "key": "a-new-compute-source",
           "type": "Indiscriminate",
-          "description": "One last list of materials, and the lab becomes operational.",
+          "description": "Treis needs a new compute source.",
           "logs": {
             "inactive": "",
-            "active": "A list of ores and materials- this is the LAST fetch trip. Probably.",
-            "completed": "The list is long. The list is non-negotiable.",
+            "active": "Those books raised more questions than Treis can answer alone.",
+            "completed": "She needs a \\item[80]. Rupert thinks it's a multi-dimensional microchip.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear what Treis needs for her toolset."
+              "hint": "Talk to Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6330,19 +6274,19 @@
           "isOptional": false
         },
         {
-          "key": "precision-instruments",
-          "type": "Indiscriminate",
-          "description": "Precision instruments, born from a pile of rocks.",
+          "key": "make-a-matrix",
+          "type": "Fetch",
+          "description": "Make a \\item[80].",
           "logs": {
             "inactive": "",
-            "active": "Logically the smith is doing the actual toolmaking... right? Better not to ask.",
-            "completed": "The pile has been delivered unto science.",
+            "active": "It exists in several places at once. Nobody sells one, so you'll have to make it.",
+            "completed": "One \\item[80]. Somehow.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather the ores and crafting materials for her instruments."
+              "hint": "Craft a \\item[80]."
             },
             "destination": {
               "mapId": -1,
@@ -6352,9 +6296,9 @@
               "y2": -1
             },
             "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
+              "type": 0,
+              "id": 80,
+              "amount": 1
             },
             "slay": {
               "id": 0,
@@ -6372,19 +6316,19 @@
           "isOptional": false
         },
         {
-          "key": "moved-in-for-good",
+          "key": "hand-it-over",
           "type": "Indiscriminate",
-          "description": "The lab is complete, and its keeper has moved in for good.",
+          "description": "Bring the \\item[80] to Treis.",
           "logs": {
             "inactive": "",
-            "active": "Time to see what she built with all of that.",
-            "completed": "Invent functionality unlocked- JAFTING grows another limb. All future business happens at the lab.",
+            "active": "Your \\item[80] is here. Some of the time.",
+            "completed": "She made a \\item[124] on the side. It surges about 74 omniwatts.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Return to the lab and witness the technical suite."
+              "hint": "Bring the \\item[80] to Treis in the Luxurious Embrace, upstairs at The Comfy Bear."
             },
             "destination": {
               "mapId": -1,
@@ -6424,7 +6368,7 @@
         "ch1"
       ],
       "unknownHint": "Someone is yelling about peasants outside the inn.",
-      "overview": "Vanderslop is absolutely livid with Peter's ignorance of his own inferiority, and demands tribute in the form of delicious food. What kind of salad can even be served to a fuckwad like Vanderslop? \\item[701], naturally. Three of them.",
+      "overview": "A very loud rich man outside the inn wants three \\item[701], and he wants them NOW. You owe him nothing. Peter, the farmer he's been screaming at, just wants it contained, so he's handed you everything you need to make them.",
       "recommendedLevel": 10,
       "objectives": [
         {
@@ -6433,14 +6377,14 @@
           "description": "The rich one is demanding tribute from the normal one, at volume.",
           "logs": {
             "inactive": "",
-            "active": "The rich one is demanding salad from the normal one. Sure, why not.",
-            "completed": "Tribute demanded: salad. Three of them. He was specific.",
+            "active": "The rich one is demanding \\item[701] from the normal one. Sure, why not.",
+            "completed": "Tribute demanded: \\item[701]. Three of them. He was specific.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Listen to Vanderslop's tribute demands."
+              "hint": "Find out who's screaming outside the inn."
             },
             "destination": {
               "mapId": -1,
@@ -6472,17 +6416,17 @@
         {
           "key": "assemble-the-salads",
           "type": "Fetch",
-          "description": "Peter has the materials; the salads won't assemble themselves.",
+          "description": "Peter has the materials; the \\item[701] won't assemble themselves.",
           "logs": {
             "inactive": "",
-            "active": "Three artisanal salads for one insufferable rich boy.",
-            "completed": "Three salads, wilted to perfection.",
+            "active": "Three artisanal \\item[701] for one insufferable rich boy.",
+            "completed": "Three \\item[701], wilted to perfection.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Acquire three \\item[701] for the tribute."
+              "hint": "Make three \\item[701]. No recipe? Yelena's book at the inn has it."
             },
             "destination": {
               "mapId": -1,
@@ -6514,17 +6458,17 @@
         {
           "key": "deliver-the-tribute",
           "type": "Indiscriminate",
-          "description": "The leafy tribute must be delivered to its demander.",
+          "description": "The tribute of \\item[701] must be delivered to its demander.",
           "logs": {
             "inactive": "",
-            "active": "Serve the man his leafy tribute.",
+            "active": "Serve the man his \\item[701].",
             "completed": "He ate all three without offering anyone a bite. Of course he did.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Deliver the tribute to Vanderslop."
+              "hint": "Bring the \\item[701] to the rich one outside the inn."
             },
             "destination": {
               "mapId": -1,
@@ -6557,15 +6501,15 @@
       "iconIndex": 282
     },
     {
-      "name": "Helping Hand",
+      "name": "The Tunic",
       "key": "richpoor-002",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch1"
+        "ch2"
       ],
-      "unknownHint": "",
-      "overview": "With Vanderslop appeased for now, Peter has a humble request of his own: his farming tunic has lost its Verte shimmer entirely. Restore its gloss so he can farm the harsh elements of Erocia safely once again.",
-      "recommendedLevel": 10,
+      "unknownHint": "Peter's \\armor[41] has seen better harvests.",
+      "overview": "Peter's \\armor[41] is more hole than tunic, and the rich one says it offends his eyes. Peter wants a new \\armor[43], and he's paying in actual money. That, and spite, is all the reason you need.",
+      "recommendedLevel": 25,
       "objectives": [
         {
           "key": "a-humble-request",
@@ -6573,14 +6517,14 @@
           "description": "A humble request from a humble man, for once.",
           "logs": {
             "inactive": "",
-            "active": "The man just wants his tunic back in working order. Refreshing, honestly.",
-            "completed": "One \\armor[41], entrusted to your care.",
+            "active": "The man just wants a new \\armor[43]. Refreshing, honestly.",
+            "completed": "One \\armor[43], ordered. He's paying.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear Peter's humble request."
+              "hint": "Hear Peter out, outside the inn."
             },
             "destination": {
               "mapId": -1,
@@ -6610,19 +6554,19 @@
           "isOptional": false
         },
         {
-          "key": "restore-the-tunic",
+          "key": "make-the-tunic",
           "type": "Fetch",
-          "description": "The tunic's lost gloss must be replenished.",
+          "description": "Make Peter a new \\armor[43].",
           "logs": {
             "inactive": "",
-            "active": "One \\armor[41] goes in, one \\armor[43] comes out. That's how shirts work, right?",
-            "completed": "The shimmer is back.",
+            "active": "One \\armor[43] for Peter. Spite is a great motivator.",
+            "completed": "One \\armor[43], shimmering.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Restore the tunic and return with a \\armor[43]."
+              "hint": "Make a \\armor[43]."
             },
             "destination": {
               "mapId": -1,
@@ -6652,19 +6596,19 @@
           "isOptional": false
         },
         {
-          "key": "return-the-tunic",
+          "key": "deliver-the-tunic",
           "type": "Indiscriminate",
-          "description": "A farmer without his tunic is a farmer at the mercy of the elements.",
+          "description": "A farmer in a \\armor[41] is a farmer at the mercy of the elements.",
           "logs": {
             "inactive": "",
-            "active": "Give the man back his shirt.",
-            "completed": "Peter can farm the harsh elements of Erocia once more.",
+            "active": "Give the man his \\armor[43].",
+            "completed": "Paid in actual money, like he promised. And the rich one has a name now: Vanderslop.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Return the restored tunic to Peter."
+              "hint": "Bring the \\armor[43] to Peter outside the inn."
             },
             "destination": {
               "mapId": -1,
@@ -6697,15 +6641,15 @@
       "iconIndex": 282
     },
     {
-      "name": "Panegyric",
+      "name": "The Bill",
       "key": "richpoor-003",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch2"
+        "ch3"
       ],
-      "unknownHint": "",
-      "overview": "Vanderslop is raging again, unable to comprehend how Peter isn't disappointed with himself for not being wealthy. 'If you're truly happy, then prove it by showing me the fruits of your labor.' Peter provides the produce; you provide the cooking. Three \\item[775] ought to do it.",
-      "recommendedLevel": 20,
+      "unknownHint": "Peter is humming. Somebody is about to ruin that.",
+      "overview": "Peter's harvest came in good, and Vanderslop can't stand a happy poor man. He wants proof: a feast befitting his station, three \\item[775] from Peter's best produce. This time, he's getting the bill.",
+      "recommendedLevel": 70,
       "objectives": [
         {
           "key": "flawed-logic",
@@ -6713,8 +6657,8 @@
           "description": "The logic is flawed, but the volume is impressive.",
           "logs": {
             "inactive": "",
-            "active": "The logic is flawed but the volume is impressive.",
-            "completed": "Produce collected. Dignity, less so.",
+            "active": "Vanderslop wants proof that Peter's happy being poor. In \\item[775] form.",
+            "completed": "Produce collected. The bill is pending.",
             "failed": "",
             "missed": ""
           },
@@ -6794,1081 +6738,17 @@
         {
           "key": "proof-of-happiness",
           "type": "Indiscriminate",
-          "description": "Proof of happiness, served in a bowl.",
+          "description": "Proof of happiness, served on a plate.",
           "logs": {
             "inactive": "",
-            "active": "Serve it hot; smugness pairs poorly with cold rice.",
-            "completed": "Sated. For now.",
+            "active": "Serve the \\item[775], then the bill.",
+            "completed": "Paid in full. With a \\item[107], somehow.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Present the fruits of Peter's labor to Vanderslop."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "Friend in Need",
-      "key": "richpoor-004",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch2"
-      ],
-      "unknownHint": "",
-      "overview": "Peter can finally get to the original reason he came to Raevula: replacement shoes. Long farm hours wore his soles to the bone. His ask is simple: just some Regular Shoes. Coincidentally, those are tier-5 shoes.",
-      "recommendedLevel": 25,
-      "objectives": [
-        {
-          "key": "the-simplest-request",
-          "type": "Indiscriminate",
-          "description": "The simplest request in the game, from the most normal man in it.",
-          "logs": {
-            "inactive": "",
-            "active": "'Just some Regular Shoes,' says the man asking for tier-5 footwear.",
-            "completed": "The request is simple. The shoes are not.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Hear Peter's simple shoe request."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "normal-shoes",
-          "type": "Fetch",
-          "description": "The most normal shoes that money can barely buy.",
-          "logs": {
-            "inactive": "",
-            "active": "The most normal shoes that money can barely buy.",
-            "completed": "Regular Shoes acquired. 'Regular'. Sure.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Acquire a pair of \\armor[65]."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": 2,
-              "id": 65,
-              "amount": 1
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "deliver-the-shoes",
-          "type": "Indiscriminate",
-          "description": "A farmer runs on his feet; the feet deserve better.",
-          "logs": {
-            "inactive": "",
-            "active": "Get the man back on his feet. Literally.",
-            "completed": "The most defensively versatile man in Erocia, fully shod, off to farm potatoes.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Deliver the shoes to Peter."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "Out-Farmed",
-      "key": "richpoor-005",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "Vanderslop is planning something big, loud, and petty.",
-      "overview": "The tributes stopped working, and Peter's land isn't for sale- so Vanderslop is doing the pettiest thing money CAN do: standing up a bigger, fancier, hired-labor farm right next door to make Peter's plot irrelevant. You've been hired to cater the grand opening.",
-      "recommendedLevel": 80,
-      "objectives": [
-        {
-          "key": "banquet-commission",
-          "type": "Indiscriminate",
-          "description": "A banquet commission from the pettiest man alive.",
-          "logs": {
-            "inactive": "",
-            "active": "A banquet commission from the pettiest man alive. The gold is real, at least.",
-            "completed": "Commissioned. It's a job. It's fine. It's fine.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Take Vanderslop's catering commission."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "tribute-menu-again",
-          "type": "Fetch",
-          "description": "The full tribute menu rides again, one last time.",
-          "logs": {
-            "inactive": "",
-            "active": "The full tribute menu rides again.",
-            "completed": "Salads: done.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Prepare three \\item[701] for the banquet."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": 0,
-              "id": 701,
-              "amount": 3
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-vanity-course",
-          "type": "Fetch",
-          "description": "No vanity banquet is complete without the \\item[775] course.",
-          "logs": {
-            "inactive": "",
-            "active": "No banquet is complete without the \\item[775] course.",
-            "completed": "\\item[775]: done.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Prepare three \\item[775] for the banquet."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": 0,
-              "id": 775,
-              "amount": 3
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "crown-jewel-dish",
-          "type": "Indiscriminate",
-          "description": "The banquet needs a crown jewel worthy of the occasion, whatever this occasion is.",
-          "logs": {
-            "inactive": "",
-            "active": "It needs to scream 'wealth' and whisper 'spite'.",
-            "completed": "The centerpiece is complete. It's beautiful. It's for a terrible cause.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Prepare a top-tier centerpiece dish worthy of a vanity banquet."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "what-it-celebrates",
-          "type": "Indiscriminate",
-          "description": "Mid-prep, it becomes very clear exactly what this party is celebrating.",
-          "logs": {
-            "inactive": "",
-            "active": "Cater the party. Try not to think about what it's celebrating.",
-            "completed": "The grand opening of a farm built entirely out of spite.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Deliver the banquet to Vanderslop's new farm operation."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "The Harvest",
-      "key": "richpoor-006",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "",
-      "overview": "Peter's counter to being out-scaled is the only move he has and the only one that matters: not more crop, BETTER crop- the best harvest of his life, delivered to the same market on the same day. He asks for two days of honest farm labor. Two ex-gods, potato-digging.",
-      "recommendedLevel": 82,
-      "objectives": [
-        {
-          "key": "better-crop",
-          "type": "Indiscriminate",
-          "description": "Not more crop. Better crop. The man has one move and it's the right one.",
-          "logs": {
-            "inactive": "",
-            "active": "Not more crop. Better crop. The man has one move and it's the right one.",
-            "completed": "Two days of honest labor, promised. By demigods. To a potato farmer.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Hear Peter's plan to answer the vanity farm."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "clear-the-plots",
-          "type": "Slay",
-          "description": "The plots are infested, and the potatoes deserve better.",
-          "logs": {
-            "inactive": "",
-            "active": "Pest control first- the \\Enemy[301]s are eating the margins.",
-            "completed": "The plots are Wolftrap-free.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Clear the Wolftraps infesting Peter's plots."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 301,
-              "amount": 8,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "nastier-ones",
-          "type": "Slay",
-          "description": "A couple of nastier ones burrowed in too, for the thorough.",
-          "logs": {
-            "inactive": "",
-            "active": "A couple of \\Enemy[302]s burrowed in too, if you're feeling thorough.",
-            "completed": "Extra-thorough pest control, complete.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Clear out the lurking Bloodtraps while you're at it."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 302,
-              "amount": 2,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": true
-        },
-        {
-          "key": "dig-the-field",
-          "type": "Fetch",
-          "description": "Two experts, one field, zero words exchanged. They simply dig.",
-          "logs": {
-            "inactive": "",
-            "active": "Dig. The potato expert is already three rows ahead of you.",
-            "completed": "Twenty potatoes of championship quality. Jerald and Peter never exchanged a word. They didn't need to.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Work the plots and harvest 20 potatoes."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": 0,
-              "id": 316,
-              "amount": 20
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "best-harvest",
-          "type": "Indiscriminate",
-          "description": "Same market. Same day. Best harvest of his life.",
-          "logs": {
-            "inactive": "",
-            "active": "Same market. Same day. Best harvest of his life.",
-            "completed": "The town chose the better crop. Money can't buy what soil remembers.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "See the harvest to market alongside Peter."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "The Collapse",
-      "key": "richpoor-007",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "Vanderslop's spot outside the inn is conspicuously empty.",
-      "overview": "And then the money stops. The fortune was always Wyatt's, and Wyatt is dead- the estate was never actually Vanderslop's to spend. The vanity farm collapses overnight, the tributes are unaffordable, and the man himself is suddenly, conspicuously gone. What IS a Saiko-heir with no inheritance? For now: nobody knows.",
-      "recommendedLevel": 85,
-      "objectives": [
-        {
-          "key": "something-is-wrong",
-          "type": "Indiscriminate",
-          "description": "No ranting. No raving. Something is wrong.",
-          "logs": {
-            "inactive": "",
-            "active": "No ranting. No raving. The silence outside the inn is deafening.",
-            "completed": "He's not there. He's ALWAYS there.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Notice the empty spot outside the Comfy Bear Inn."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "where-he-went",
-          "type": "Indiscriminate",
-          "description": "The town that spent years dodging his rants has no idea where he went.",
-          "logs": {
-            "inactive": "",
-            "active": "Nobody has seen him. Nobody knows. Nobody expected to care.",
-            "completed": "He's just... gone. Huh.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Ask around town about where Vanderslop went."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "His Keeper",
-      "key": "richpoor-008",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "",
-      "overview": "It is Peter- of course it is Peter- who asks you to go check on him. The man Vanderslop spent years humiliating is the only person in Raevula who noticed he stopped eating. 'He demanded three salads a week. A man doesn't just stop demanding salads.'",
-      "recommendedLevel": 85,
-      "objectives": [
-        {
-          "key": "the-tormented-worries",
-          "type": "Indiscriminate",
-          "description": "The tormented worries for the tormentor. Naturally.",
-          "logs": {
-            "inactive": "",
-            "active": "'A man doesn't just stop demanding salads.' Peter, you absolute saint.",
-            "completed": "Someone should check on him. That someone is you.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Hear Peter's concern for his tormentor."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "food-given-freely",
-          "type": "Indiscriminate",
-          "description": "The first food in this entire saga that is given, not demanded.",
-          "logs": {
-            "inactive": "",
-            "active": "The first food in this whole saga that's given, not demanded.",
-            "completed": "One hot meal, made with something dangerously close to sympathy.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Prepare a hot meal to bring along- any cooked dish will do."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "rock-bottom",
-          "type": "Indiscriminate",
-          "description": "Rock bottom has a location, and someone is at it.",
-          "logs": {
-            "inactive": "",
-            "active": "Rock bottom has a location. Go to it.",
-            "completed": "Unwashed, unwealthy, and- for the first time in the entire chain- honest.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Find Vanderslop at his rock bottom."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "The Fork",
-      "key": "richpoor-009",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "",
-      "overview": "The conclusion. Stripped of everything, what Vanderslop becomes next is decided here- and Peter, naturally, extends the only offer that matters: honest work, and the shirt off his own back. Literally. THE tunic.",
-      "recommendedLevel": 88,
-      "objectives": [
-        {
-          "key": "ends-with-a-gift",
-          "type": "Indiscriminate",
-          "description": "The chain's tribute economy ends with a gift.",
-          "logs": {
-            "inactive": "",
-            "active": "The tribute economy ends with Peter giving away the shirt off his back.",
-            "completed": "The tunic has a new farmer. Maybe.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Deliver Peter's restored Verte Tunic to Vanderslop."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "redemption-or-ruin",
-          "type": "Indiscriminate",
-          "description": "Redemption or ruin- his call, with nothing left to spend on the answer.",
-          "logs": {
-            "inactive": "",
-            "active": "Redemption or ruin- his call, at last.",
-            "completed": "The triangle resolves. Peter has no idea he won anything. He never thought he was competing.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "See how Vanderslop answers the offer."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 282
-    },
-    {
-      "name": "The Deed",
-      "key": "richpoor-010",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch5"
-      ],
-      "unknownHint": "The vanity farm is going on the market.",
-      "overview": "The vanity farm survived its owner's bankruptcy, and now it's on the market. And who on this continent is drowning in gold? You are. Buy the farm, hire your farmer, and see what happens when you're handed Vanderslop's exact position: landowner, employer, rich beyond need.",
-      "recommendedLevel": 100,
-      "objectives": [
-        {
-          "key": "a-gently-used-farm",
-          "type": "Indiscriminate",
-          "description": "An entire farm operation, gently used, one previous owner (bankrupt).",
-          "logs": {
-            "inactive": "",
-            "active": "An entire farm operation, gently used, one previous owner (bankrupt).",
-            "completed": "The paperwork is real. The price is... substantial.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Attend the probate sale of the vanity farm."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "buy-the-farm",
-          "type": "Indiscriminate",
-          "description": "Twenty hours of monster wallets finally have somewhere to go.",
-          "logs": {
-            "inactive": "",
-            "active": "Twenty hours of monster wallets finally have somewhere to go.",
-            "completed": "You own a farm now. A FARM.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Pay the 1,000,000G and take the deed."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "hire-the-hands",
-          "type": "Indiscriminate",
-          "description": "A farm needs hands, and two candidates exist. One is having a very humbling year.",
-          "logs": {
-            "inactive": "",
-            "active": "Two candidates, technically. One of them is having a very humbling year.",
-            "completed": "The farm has hands. Return daily for the fruits- and roots- of their labor.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Hire your farmer- Peter, and perhaps another."
+              "hint": "Present the \\item[775] to Vanderslop."
             },
             "destination": {
               "mapId": -1,
@@ -8493,26 +7373,26 @@
       "key": "gilbert-001",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch1"
+        "ch2"
       ],
-      "unknownHint": "Gilbert's latest shipment is 'delayed'.",
-      "overview": "Gilbert's incoming shipment is 'delayed', where 'delayed' means 'inside the Pearlsalt Mines', because his supply route apparently runs THROUGH a monster-infested mine. He insists it's the traditional route. Nobody sane routes goods through those mines. Go fish his crates out anyway.",
-      "recommendedLevel": 12,
+      "unknownHint": "Gilbert's latest shipment is \"delayed\".",
+      "overview": "Gilbert's latest shipment is \"delayed\" somewhere in the Pearlsalt Mines, on the only route his goods take. The mines have three exits. He swears there's a fourth. Find it, fetch his crates, and do it without complaint.",
+      "recommendedLevel": 18,
       "objectives": [
         {
           "key": "where-stock-comes-from",
           "type": "Indiscriminate",
-          "description": "Where does the stock come from when everything outside the walls wants to eat everyone?",
+          "description": "Where does all this stuff even come from?",
           "logs": {
             "inactive": "",
-            "active": "'Thanks to CERTAIN SOMEONES, I've had to update my stock.' What does that even MEAN, old man?",
-            "completed": "The shipment is 'delayed'. In a mine. Full of monsters. Traditional route, he says.",
+            "active": "Everything outside these walls wants to eat us, and yet his shelves never empty.",
+            "completed": "None of our concern, apparently. His shipment is stuck in the mines.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear Gilbert out about the delayed shipment."
+              "hint": "Ask Gilbert where his stock comes from."
             },
             "destination": {
               "mapId": -1,
@@ -8544,101 +7424,17 @@
         {
           "key": "find-the-shipment",
           "type": "Indiscriminate",
-          "description": "Somewhere in the mines, a shipment waits for a braver courier.",
+          "description": "Three exits. Gilbert swears there's a fourth.",
           "logs": {
             "inactive": "",
-            "active": "Who routes a supply line through THIS?",
-            "completed": "Found them- half-buried and thoroughly guarded.",
+            "active": "\"They will be obvious,\" he says.",
+            "completed": "Found them, piled up against the fourth exit. Which is caved in.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Find the stranded crates inside the Pearlsalt Mines."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "clear-the-monsters",
-          "type": "Indiscriminate",
-          "description": "The local monsters have formed opinions about the crates.",
-          "logs": {
-            "inactive": "",
-            "active": "The monsters have formed opinions about the crates. Overrule them.",
-            "completed": "The crates are no longer under new management.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Clear the hostiles prowling around the shipment."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "carry-the-goods",
-          "type": "Indiscriminate",
-          "description": "The goods won't carry themselves home.",
-          "logs": {
-            "inactive": "",
-            "active": "Grab the goods before something else claims them.",
-            "completed": "Shipment recovered, mostly intact.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Recover the shipment from the crate pile."
+              "hint": "Find the fourth exit, and Gilbert's crates, in the Pearlsalt Mines."
             },
             "destination": {
               "mapId": -1,
@@ -8670,17 +7466,17 @@
         {
           "key": "back-to-the-stall",
           "type": "Indiscriminate",
-          "description": "One stall, always open, awaiting its goods.",
+          "description": "Bring the crates home.",
           "logs": {
             "inactive": "",
-            "active": "Haul it all back to the stall that never closes.",
-            "completed": "Stock updated- thanks to a certain someone. Wait.",
+            "active": "Into the pouch they went. Out of the pouch they'll come.",
+            "completed": "He knew it was caved in. Of course he knew.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Return the shipment to Gilbert's stall."
+              "hint": "Return the crates to Gilbert's stall."
             },
             "destination": {
               "mapId": -1,
@@ -8719,24 +7515,24 @@
       "tagKeys": [
         "ch2"
       ],
-      "unknownHint": "Gilbert wants someone to check on a 'supplier contact'.",
-      "overview": "Gilbert asks you to check on his 'supplier contact' further along the route- through the deep half of the Pearlsalt Mines, out a tunnel that shouldn't be an exit, to a place nobody's seen in years.",
+      "unknownHint": "Gilbert's goods have to come from somewhere.",
+      "overview": "The fourth exit out of the Pearlsalt Mines is caved in, and Gilbert wants his route back. Nothing new reaches the village until that rubble is gone, and he trusts you can manage something... explosive.",
       "recommendedLevel": 28,
       "objectives": [
         {
-          "key": "oddly-specific-directions",
+          "key": "something-explosive",
           "type": "Indiscriminate",
-          "description": "The directions are oddly specific for a route nobody sane would use.",
+          "description": "Something... explosive.",
           "logs": {
             "inactive": "",
-            "active": "The directions are oddly specific for a route nobody sane would use.",
-            "completed": "Directions in hand. Contact presumably at the end of them.",
+            "active": "Finally, a job Jerald actually wants.",
+            "completed": "The rubble's gone, and there's daylight on the other side.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Get the directions to Gilbert's supplier contact."
+              "hint": "Blow open the cave-in at the mines' fourth exit."
             },
             "destination": {
               "mapId": -1,
@@ -8766,19 +7562,19 @@
           "isOptional": false
         },
         {
-          "key": "the-far-mines",
+          "key": "see-where-it-leads",
           "type": "Indiscriminate",
-          "description": "The far half of the mines, where the tunnels stop pretending to be safe.",
+          "description": "See where the route leads.",
           "logs": {
             "inactive": "",
-            "active": "The far half of the mines, where the tunnels stop pretending to be safe.",
-            "completed": "The 'dead end' tunnel isn't one.",
+            "active": "Somewhere out there is whoever sends him his goods.",
+            "completed": "Grass. Dirt. Nobody.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Navigate the deep half of the Pearlsalt Mines."
+              "hint": "Follow the tunnel out of the mines."
             },
             "destination": {
               "mapId": -1,
@@ -8808,103 +7604,19 @@
           "isOptional": false
         },
         {
-          "key": "daylight-in-the-rock",
+          "key": "tell-gilbert",
           "type": "Indiscriminate",
-          "description": "Daylight, where there should be rock.",
+          "description": "Tell Gilbert his route is clear.",
           "logs": {
             "inactive": "",
-            "active": "The tunnel keeps going... and then it's outside.",
-            "completed": "Not a contact. A camp. Crates, tarps, a fire pit long cold- all marked with a caravan sigil. Nobody has been here in years.",
+            "active": "He's going to have to explain this one.",
+            "completed": "A new shipment arrived not an hour ago. He explained nothing.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Follow the tunnel out and find the waystation."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "salvage-the-supplies",
-          "type": "Indiscriminate",
-          "description": "Whatever this place was, its supplies shouldn't rot.",
-          "logs": {
-            "inactive": "",
-            "active": "Whatever this place was, its supplies shouldn't rot.",
-            "completed": "The usable goods are packed. The questions are staying.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Retrieve what's usable from the old camp."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "tell-the-old-man",
-          "type": "Indiscriminate",
-          "description": "The old man will want to know what you found. Or maybe he won't.",
-          "logs": {
-            "inactive": "",
-            "active": "He'll want to know what you found. Or maybe he won't.",
-            "completed": "He overpaid. Noticeably. And explained nothing.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Bring the salvage back to Gilbert."
+              "hint": "Return to Gilbert's stall."
             },
             "destination": {
               "mapId": -1,
@@ -8943,24 +7655,24 @@
       "tagKeys": [
         "ch4"
       ],
-      "unknownHint": "The old route continues north, toward the Desolate Graves.",
-      "overview": "The route continues north toward the Desolate Graves- and that is exactly where it ends. Follow the old caravan road to its terminus and learn what the supply line you've been servicing actually is.",
+      "unknownHint": "Gilbert has never once left his stall.",
+      "overview": "Gilbert's stall is empty for the first time anyone can remember. He told the Believer he was visiting some old friends, out at the Desolate Graves.",
       "recommendedLevel": 85,
       "objectives": [
         {
-          "key": "the-old-road",
+          "key": "where-did-he-go",
           "type": "Indiscriminate",
-          "description": "The road is old, the markings older, and it ends somewhere nobody goes.",
+          "description": "Where did Gilbert go?",
           "logs": {
             "inactive": "",
-            "active": "The road is old, the markings older. It ends somewhere nobody goes.",
-            "completed": "The road ends in the Desolate Graves.",
+            "active": "His stall has never once been empty.",
+            "completed": "Visiting some old friends, apparently. At the Desolate Graves.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Follow the old caravan road north."
+              "hint": "Find out why Gilbert's stall is empty."
             },
             "destination": {
               "mapId": -1,
@@ -8990,19 +7702,19 @@
           "isOptional": false
         },
         {
-          "key": "the-lost-caravan",
+          "key": "some-friends",
           "type": "Indiscriminate",
-          "description": "What is left of the caravan is exactly what a graveyard holds.",
+          "description": "Some friends.",
           "logs": {
             "inactive": "",
-            "active": "The caravan sigil appears one last time, carved in stone.",
-            "completed": "Graves. His people. The supply line has ended here for years.",
+            "active": "Hah, yeah right, \"some friends\".",
+            "completed": "Sixteen graves without a single name. He remembers every one of them.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Find what remains of the caravan."
+              "hint": "Find Gilbert at the West Stone, in the Desolate Graves."
             },
             "destination": {
               "mapId": -1,
@@ -9032,201 +7744,19 @@
           "isOptional": false
         },
         {
-          "key": "the-empty-stall",
+          "key": "back-to-business",
           "type": "Indiscriminate",
-          "description": "The first time in the entire game that the stall stands empty.",
+          "description": "Back to business.",
           "logs": {
             "inactive": "",
-            "active": "The first time in living memory that the stall stands empty.",
-            "completed": "A solemn nod, one line of respect, and back to business. The stall doesn't run itself.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Stand with Gilbert at the graves."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-quiet-road-back",
-          "type": "Indiscriminate",
-          "description": "The road back is quiet.",
-          "logs": {
-            "inactive": "",
-            "active": "The road back is quiet.",
-            "completed": "'Thanks to CERTAIN SOMEONES, I've had to update my stock.' Same words. New meaning.",
+            "active": "He asked us to be careful.",
+            "completed": "Certain someones. Same words as always.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
               "hint": "Return to Raevula."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 208
-    },
-    {
-      "name": "Nare Or Not",
-      "key": "gilbert-004",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch4"
-      ],
-      "unknownHint": "The Believer and the Skeptic have pooled their savings for something.",
-      "overview": "The two men who have argued about Gilbert for approximately forever have pooled their savings to settle it once and for all: follow his next 'Nare shipment' order to its source. The trail is real, well-marked, professionally maintained. Follow it to the end.",
-      "recommendedLevel": 88,
-      "objectives": [
-        {
-          "key": "two-men-one-bet",
-          "type": "Indiscriminate",
-          "description": "Two men, one bet, zero chance either accepts the outcome.",
-          "logs": {
-            "inactive": "",
-            "active": "Two men, one bet, zero chance either accepts the outcome.",
-            "completed": "The savings of two lifetimes, wagered on one merchant's supply chain.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Take the commission from the Believer and the Skeptic."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-immaculate-trail",
-          "type": "Indiscriminate",
-          "description": "The trail is immaculate. Suspiciously immaculate.",
-          "logs": {
-            "inactive": "",
-            "active": "The trail is immaculate. Suspiciously immaculate.",
-            "completed": "The trail loops. In a great circle. Right back to the rear of Gilbert's stall.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Follow the 'Nare shipment' trail to its source."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-truth-found",
-          "type": "Indiscriminate",
-          "description": "The truth has been found. It changes absolutely nothing.",
-          "logs": {
-            "inactive": "",
-            "active": "Deliver the truth and watch it change absolutely nothing.",
-            "completed": "Both men declare total vindication. The debate continues. Nothing is answered. Nothing will ever be answered.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Report back to the Believer and the Skeptic."
             },
             "destination": {
               "mapId": -1,
@@ -9637,170 +8167,30 @@
       "iconIndex": 289
     },
     {
-      "name": "The Fort",
+      "name": "Deepe Delivery",
       "key": "silia-001",
-      "categoryKey": "folk",
-      "tagKeys": [
-        "ch1"
-      ],
-      "unknownHint": "The snotty kid finally let someone through her front door.",
-      "overview": "Four chapters of holding the door, and Silia finally lets you in- not because she trusts you, but because you're the only people in town who go where she can't. Inside, the house is... kept. Tidy. A place at the table, set. She wants help gathering supplies dad likes.",
-      "recommendedLevel": 10,
-      "objectives": [
-        {
-          "key": "enter-the-abode",
-          "type": "Indiscriminate",
-          "description": "Four chapters of 'you may not enter my abode', and now: entry.",
-          "logs": {
-            "inactive": "",
-            "active": "Four chapters of 'you may not enter my abode', and now: entry.",
-            "completed": "The house is kept. Tidy. A place at the table, set.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Enter Silia's house, at long last."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "the-precise-list",
-          "type": "Indiscriminate",
-          "description": "The list is precise. The list is practiced.",
-          "logs": {
-            "inactive": "",
-            "active": "Miner's rations, lamp oil, pearl salt. The list is precise. The list is practiced.",
-            "completed": "Everything on the list, exactly as specified.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Gather the supplies dad likes- miner's rations, lamp oil, pearl salt."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        },
-        {
-          "key": "for-when-dads-back",
-          "type": "Indiscriminate",
-          "description": "Everything has a place, and every place is 'for when dad's back'.",
-          "logs": {
-            "inactive": "",
-            "active": "Everything has a place, and every place is 'for when dad's back'.",
-            "completed": "The duo thinks it's a game. It isn't a game.",
-            "failed": "",
-            "missed": ""
-          },
-          "fulfillment": {
-            "indiscriminate": {
-              "hint": "Help Silia put the supplies away, exactly right."
-            },
-            "destination": {
-              "mapId": -1,
-              "x1": -1,
-              "x2": -1,
-              "y1": -1,
-              "y2": -1
-            },
-            "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
-            },
-            "slay": {
-              "id": 0,
-              "amount": 0,
-              "minTier": 0,
-              "mutant": false,
-              "stateIds": [],
-              "label": ""
-            },
-            "quest": {
-              "keys": []
-            }
-          },
-          "hiddenByDefault": true,
-          "isOptional": false
-        }
-      ],
-      "iconIndex": 212
-    },
-    {
-      "name": "Deep Delivery",
-      "key": "silia-002",
       "categoryKey": "folk",
       "tagKeys": [
         "ch3"
       ],
-      "unknownHint": "",
-      "overview": "Silia asks you to deliver her father's lamp to 'where he's working- the deep part'. Adventurers can go where kids can't.",
+      "unknownHint": "The well-groomed girl is still standing guard outside her abode.",
+      "overview": "A well-groomed girl wants her dad's lantern delivered to where he's working: the \"deepe\" parts of the mines. She can't go herself. It's too scary.",
       "recommendedLevel": 45,
       "objectives": [
         {
-          "key": "the-heavy-lamp",
+          "key": "take-the-lantern",
           "type": "Indiscriminate",
-          "description": "The lamp is small, well-kept, and heavier than it should be.",
+          "description": "A well-groomed girl has a lantern that needs delivering.",
           "logs": {
             "inactive": "",
-            "active": "'Deliver it to where he's working. The deep part.' Adventurers can go where kids can't.",
-            "completed": "The lamp is small, well-kept, and heavier than it should be.",
+            "active": "The well-groomed girl outside her abode has a delivery for you.",
+            "completed": "Her dad's lantern, for her dad. He needs it, apparently.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Accept the lamp from Silia."
+              "hint": "Talk to the well-groomed girl in Raevula's Northwest Section."
             },
             "destination": {
               "mapId": -1,
@@ -9830,19 +8220,19 @@
           "isOptional": false
         },
         {
-          "key": "carry-the-lamp",
+          "key": "deliver-the-lantern",
           "type": "Indiscriminate",
-          "description": "The deep entrance waits, and the lamp must reach it.",
+          "description": "Deliver the lantern to her dad.",
           "logs": {
             "inactive": "",
-            "active": "The deep entrance waits, and the lamp must reach it.",
-            "completed": "The lamp is where he'd find it.",
+            "active": "Her dad is working somewhere in the \"deepe\" parts of the mines.",
+            "completed": "Lantern delivered. He traded you his favorite knife for it, a \\item[109].",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Carry the lamp to the deep entrance."
+              "hint": "Find her dad in the depths of the \\C[1]Pearl Salt Mines\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -9872,19 +8262,19 @@
           "isOptional": false
         },
         {
-          "key": "the-way-back",
+          "key": "tell-silia",
           "type": "Indiscriminate",
-          "description": "What do you even say on the way back?",
+          "description": "Tell Silia her dad got his lantern.",
           "logs": {
             "inactive": "",
-            "active": "What do you even say on the way back?",
-            "completed": "His lamp, shared: the Miner's Charm. Her exterior softens by one degree. One.",
+            "active": "Her dad says he'll make her macaroni and cheese when he gets home.",
+            "completed": "She cooked you \\item[644], then threw you out before you could sit down.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Return to Silia."
+              "hint": "Return to Silia in Raevula's Northwest Section."
             },
             "destination": {
               "mapId": -1,
@@ -12535,30 +10925,30 @@
       "iconIndex": 245
     },
     {
-      "name": "Letters Home",
+      "name": "Return to Sender",
       "key": "satoru-001",
       "categoryKey": "folk",
       "tagKeys": [
         "ch3"
       ],
       "unknownHint": "The foreign gentleman speaks of the Kingdom like he was just there.",
-      "overview": "Satoru learns you are travelers and asks the simplest favor in the game: carry a letter home for him. He came from Nare, through the Erocian Kingdom- a kingdom he left standing. You are holding a letter addressed to a place you know is graves.",
-      "recommendedLevel": 65,
+      "overview": "A foreign gentleman wants a letter delivered to his sister, who is staying at the local inn in the Kingdom to the East. The Kingdom is a ruin, and he won't hear it: he wants proof, in the form of the \\item[110] she would NEVER part with.",
+      "recommendedLevel": 55,
       "objectives": [
         {
-          "key": "carry-a-letter-home",
+          "key": "hear-his-favor",
           "type": "Indiscriminate",
-          "description": "The simplest favor in the game: carry a letter home.",
+          "description": "A foreign gentleman has a favor to ask: a small letter, nothing big.",
           "logs": {
             "inactive": "",
-            "active": "The simplest favor in the game: carry a letter home.",
-            "completed": "The letter is addressed to a place you know is graves.",
+            "active": "The foreign gentleman has heard you've been to the Kingdom to the East, and he has a favor to ask.",
+            "completed": "A letter for his sister at the Kingdom's inn. The Kingdom is dead. He won't hear it.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Hear Satoru's simple favor."
+              "hint": "Talk to the foreign gentleman in Raevula's South Section."
             },
             "destination": {
               "mapId": -1,
@@ -12588,19 +10978,61 @@
           "isOptional": false
         },
         {
-          "key": "tell-him-or-not",
+          "key": "prove-it",
           "type": "Indiscriminate",
-          "description": "Tell him now, or take the letter in silence.",
+          "description": "Prove it: bring back the \\item[110] his sister would never part with.",
           "logs": {
             "inactive": "",
-            "active": "Tell him now, or take the letter in silence. The duo doesn't grasp the weight. You do.",
-            "completed": "The letter is in your pack either way. Some deliveries weigh more than others.",
+            "active": "His sister would NEVER part with her \\item[110], he says. So if she's gone, it's sitting there for the taking.",
+            "completed": "The \\item[110] was chillin' on a pub counter in mint condition. Nobody was left to part with it.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Decide what to do with the truth."
+              "hint": "Find his sister at the local inn in the \\C[1]Fallen Kingdom\\C[0]."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": 0,
+              "amount": 0
+            },
+            "slay": {
+              "id": 0,
+              "amount": 0,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "show-him-the-icebox",
+          "type": "Indiscriminate",
+          "description": "Show the foreign gentleman the \\item[110].",
+          "logs": {
+            "inactive": "",
+            "active": "Take the \\item[110] back to Raevula and show him.",
+            "completed": "He broke. You kept the \\item[110]. He did say you could.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Show the \\item[110] to the foreign gentleman in Raevula's South Section."
             },
             "destination": {
               "mapId": -1,
@@ -12637,26 +11069,26 @@
       "key": "satoru-002",
       "categoryKey": "folk",
       "tagKeys": [
-        "ch3"
+        "ch4"
       ],
-      "unknownHint": "",
-      "overview": "However the letter resolved, the truth arrives. Satoru asks for one thing: to see it- or to have something of it brought back to him. What he does with what he learns is his to decide.",
-      "recommendedLevel": 70,
+      "unknownHint": "The foreign gentleman hasn't left his spot in the South Section.",
+      "overview": "With the Kingdom overrun, the foreign gentleman means to build his sister's memorial here in Raevula instead. All he needs is the stone: ten \\item[40], mined somewhere in the depths around these parts.",
+      "recommendedLevel": 95,
       "objectives": [
         {
-          "key": "no-way-back",
+          "key": "hear-him-out",
           "type": "Indiscriminate",
-          "description": "He planned to go back the way he came. The way he came no longer exists.",
+          "description": "The foreign gentleman has one more favor to ask.",
           "logs": {
             "inactive": "",
-            "active": "He planned to go back the way he came. The way he came no longer exists.",
-            "completed": "He doesn't shout. That's somehow worse.",
+            "active": "Harbingers of despair or not, he has one more favor to ask.",
+            "completed": "He wants to build his sister a memorial, right here in Raevula.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Be there when the truth reaches Satoru."
+              "hint": "Talk to the foreign gentleman in Raevula's South Section."
             },
             "destination": {
               "mapId": -1,
@@ -12686,19 +11118,19 @@
           "isOptional": false
         },
         {
-          "key": "witness-the-goodbye",
-          "type": "Indiscriminate",
-          "description": "Some goodbyes need a witness.",
+          "key": "stone-for-the-memorial",
+          "type": "Fetch",
+          "description": "Bring ten \\item[40] for the memorial.",
           "logs": {
             "inactive": "",
-            "active": "Some goodbyes need a witness.",
-            "completed": "What remains has been seen. What he builds from it is his.",
+            "active": "Ten \\item[40] for a memorial. He heard it's mined from the depths somewhere in these parts.",
+            "completed": "Ten \\item[40]: enough stone for a gravestone.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Escort Satoru to the Kingdom, or bring something of it back."
+              "hint": "Find ten \\item[40] in the depths of the \\C[1]Pearl Salt Mines\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -12708,9 +11140,9 @@
               "y2": -1
             },
             "fetch": {
-              "type": -1,
-              "id": 0,
-              "amount": 0
+              "type": 0,
+              "id": 40,
+              "amount": 10
             },
             "slay": {
               "id": 0,
@@ -12728,19 +11160,19 @@
           "isOptional": false
         },
         {
-          "key": "what-remains",
+          "key": "the-memorial",
           "type": "Indiscriminate",
-          "description": "A memorial? A decision to stay? Something else?",
+          "description": "Bring the stone to the foreign gentleman.",
           "logs": {
             "inactive": "",
-            "active": "A memorial? A decision to stay? Something else?",
-            "completed": "Whatever he builds stands in Raevula permanently. The expat cluster resolves with him.",
+            "active": "Take the \\item[40] to the foreign gentleman in Raevula's South Section.",
+            "completed": "He built it right in front of you. His name is Satoru.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "See what Satoru chooses to become."
+              "hint": "Bring the \\item[40] to the foreign gentleman in Raevula's South Section."
             },
             "destination": {
               "mapId": -1,
@@ -12780,23 +11212,23 @@
         "ch1"
       ],
       "unknownHint": "The adventurous guy wants coaching from real adventurers.",
-      "overview": "Silver asks the two visibly godlike strangers for coaching. It goes catastrophically. He improves from level 4 to level 6 and celebrates like it's a world title. Kayla watches from the porch with the specific smile of someone holding a beautiful secret.",
+      "overview": "An adventurous guy has to take his darling Kayla on a VERY IMPORTANT picnic, for... err, REASONS. The perfect spot is crawling with level 30+ monsters, so he has begged the duo to train him.",
       "recommendedLevel": 8,
       "objectives": [
         {
           "key": "an-unbreakable-spirit",
           "type": "Indiscriminate",
-          "description": "The dream is level 44. The reality is level 4. The spirit is unbreakable.",
+          "description": "The dream is level 44. The reality is level 8. The spirit is unbreakable.",
           "logs": {
             "inactive": "",
-            "active": "The dream is level 44. The reality is level 4. The spirit is unbreakable.",
+            "active": "The dream is level 44. The reality is level 8. The spirit is unbreakable.",
             "completed": "Coaching accepted. Expectations: managed. Poorly.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Accept Silver's coaching request."
+              "hint": "Hear out the adventurous guy."
             },
             "destination": {
               "mapId": -1,
@@ -12832,7 +11264,7 @@
           "logs": {
             "inactive": "",
             "active": "It is going catastrophically. He is having the time of his life.",
-            "completed": "Level 4 to level 6. He celebrates like it's a world title.",
+            "completed": "Level 8 to level 10. He celebrates like it's a world title. \\N[1] slept through it.",
             "failed": "",
             "missed": ""
           },
@@ -12870,17 +11302,17 @@
         {
           "key": "kayla-watches",
           "type": "Indiscriminate",
-          "description": "Kayla watches from the porch with a very specific smile.",
+          "description": "He has a story to tell her. It has grown in the telling.",
           "logs": {
             "inactive": "",
-            "active": "Kayla watches from the porch with a very specific smile.",
-            "completed": "The dream is forty levels away- wait, no. Thirty-eight. THIRTY-EIGHT!",
+            "active": "He has a story to tell her. It has grown in the telling.",
+            "completed": "Cut clean in half with his BARE HANDS, every single gut included. Kayla smiled. Knowingly.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Debrief with the happy couple."
+              "hint": "Debrief with the happy couple in \\C[1]Raevula\\C[0] between \\C[3]8am and 4pm\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -12920,7 +11352,7 @@
         "ch2"
       ],
       "unknownHint": "Someone is out slaying bearcats in the dead of night.",
-      "overview": "Out at night, you catch Kayla mid-grind: soloing bearcats with terrifying efficiency. She doesn't apologize. She explains- and asks you to keep it.",
+      "overview": "Bearcats are turning up brutally flayed west of Raevula, and the adventurous guy is sure it means someone ELSE is training to steal his darling Kayla's heart. The duo have been asked to get to the bottom of it.",
       "recommendedLevel": 25,
       "objectives": [
         {
@@ -12936,7 +11368,7 @@
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Investigate the nighttime bearcat slaughter."
+              "hint": "Drop by \\C[1]So Much Grass\\C[0] on \\C[2]Sunday\\C[0] between \\C[3]8pm and midnight\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -12968,11 +11400,11 @@
         {
           "key": "night-grinding",
           "type": "Indiscriminate",
-          "description": "She grinds at night and sandbags in public- because the dream is HIS.",
+          "description": "She trains every night, all over Erocia- and the dream is HIS.",
           "logs": {
             "inactive": "",
-            "active": "She grinds at night and sandbags in public- because the dream is HIS.",
-            "completed": "She'd rather wait at his pace than arrive without him.",
+            "active": "She trains every night, all over Erocia- and the dream is HIS.",
+            "completed": "Roughly level 44, and Silver can never know. Of course they will keep it a secret.",
             "failed": "",
             "missed": ""
           },
@@ -13010,17 +11442,17 @@
         {
           "key": "dont-ruin-this",
           "type": "Indiscriminate",
-          "description": "Jerald is dangerously close to ruining this.",
+          "description": "\\N[1] is dangerously close to ruining this.",
           "logs": {
             "inactive": "",
-            "active": "Jerald is dangerously close to ruining this. Intervene.",
-            "completed": "The secret keeps. The strongest civilian in Raevula returns to the porch.",
+            "active": "\\N[1] is dangerously close to ruining this.",
+            "completed": "A lanky, pathetic loser with rocket launchers, apparently. The secret keeps.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Keep her secret. (Stop Jerald.)"
+              "hint": "Report back to \\C[1]Silver\\C[0] between \\C[3]8am and 4pm\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -13059,17 +11491,17 @@
       "tagKeys": [
         "ch4"
       ],
-      "unknownHint": "",
-      "overview": "Silver hit it. The adventure is ON: a trip to a view he's always wanted to show her. Your final job: shadow the trip unseen, and quietly make sure nothing interrupts it. Two demigods spend an afternoon secretly bodyguarding a picnic.",
-      "recommendedLevel": 80,
+      "unknownHint": "Silver has AMAZING news to share.",
+      "overview": "Silver hit level 45, one over the threshold, and is sure he's maxed out. He and Kayla set off for the PERFECT SPOT at once, so the duo trail them from afar and clear the road behind them.",
+      "recommendedLevel": 50,
       "objectives": [
         {
           "key": "level-44-reached",
           "type": "Indiscriminate",
-          "description": "LEVEL 44. The dream has a date now.",
+          "description": "LEVEL 45. One over the threshold. PEAK LEVEL.",
           "logs": {
             "inactive": "",
-            "active": "LEVEL 44. The dream has a date now.",
+            "active": "LEVEL 45. One over the threshold. PEAK LEVEL.",
             "completed": "The adventure is ON.",
             "failed": "",
             "missed": ""
@@ -13106,19 +11538,103 @@
           "isOptional": false
         },
         {
-          "key": "two-demigods-one-picnic",
+          "key": "trail-the-fork",
           "type": "Indiscriminate",
-          "description": "Two demigods, one picnic, zero visibility.",
+          "description": "Something is following the couple down the road.",
           "logs": {
             "inactive": "",
-            "active": "Two demigods, one picnic, zero visibility. The stealthiest quest in the game.",
-            "completed": "Nothing went wrong. That's the point.",
+            "active": "Something is following the couple down the road.",
+            "completed": "Four \\Enemy[353]s on their trail, smacked down.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Shadow the trip unseen and keep it safe."
+              "hint": "Observe the couple from afar on \\C[1]Adventurer's Fork\\C[0]."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": 0,
+              "amount": 0
+            },
+            "slay": {
+              "id": 0,
+              "amount": 0,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "trail-land-ahoy",
+          "type": "Indiscriminate",
+          "description": "More trouble on their trail.",
+          "logs": {
+            "inactive": "",
+            "active": "More trouble on their trail.",
+            "completed": "Four \\Enemy[163]s on their trail, smacked down.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Observe the couple from afar on \\C[1]Land Ahoy!\\C[0]"
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": 0,
+              "amount": 0
+            },
+            "slay": {
+              "id": 0,
+              "amount": 0,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "trail-not-a-valley",
+          "type": "Indiscriminate",
+          "description": "And more.",
+          "logs": {
+            "inactive": "",
+            "active": "And more.",
+            "completed": "A \\Enemy[473] gang on their trail, smacked down.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Observe the couple from afar on \\C[1]Definitely Not a Valley\\C[0]."
             },
             "destination": {
               "mapId": -1,
@@ -13150,17 +11666,17 @@
         {
           "key": "not-the-view",
           "type": "Indiscriminate",
-          "description": "He's showing her the view. She's not looking at the view.",
+          "description": "The PERFECT SPOT, for one reason and one reason alone.",
           "logs": {
             "inactive": "",
-            "active": "He's showing her the view. She's already seen it. She's not looking at the view.",
-            "completed": "The Promise Ring finds its way to you. Next up: level 60. Kayla can't wait.",
+            "active": "The PERFECT SPOT, for one reason and one reason alone.",
+            "completed": "She said yes before he could ask- to being his party member. The \\Armor[146] went to the duo.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Watch the moment land from a respectful distance."
+              "hint": "Observe the couple from afar \\C[1]Over the Hill\\C[0]."
             },
             "destination": {
               "mapId": -1,

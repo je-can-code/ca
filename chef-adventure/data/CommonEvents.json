@@ -5248,12 +5248,110 @@
     "id": 41,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "Updates variable 48 with how many cooking recipes have been learned and cooked at least once,"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "and variable 49 with how many cooking recipes exist in all. Gram gram's book reads both: its"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "\"Recipes cooked\" line shows them, and her \"EVERY. SINGLE. THING.\" scene waits until they match."
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "Every cooking recipe sits in exactly one of these tabs, so neither number counts a recipe twice."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "const categories = ["
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  \"cook-protein\", \"cook-vegetable\", \"cook-carb\", \"cook-fruit\","
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "  \"cook-dairy\", \"cook-sweet\", \"cook-pantry\""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "];"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameParty.updateVariableWithCraftedCountByCategories(48, categories);"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          ""
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const everyRecipe = [ ...$gameParty.getAllRecipesAsMap().values() ];"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "const cooking = everyRecipe.filter(recipe =\u003e recipe.categoryKeys.some(key =\u003e categories.includes(key)));"
+        ]
+      },
+      {
+        "code": 655,
+        "indent": 0,
+        "parameters": [
+          "$gameVariables.setValue(49, cooking.length);"
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "refresh crafted cooking",
     "switchId": 1,
     "trigger": 0
   },
@@ -5316,8 +5414,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5341,8 +5439,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5373,8 +5471,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5455,8 +5553,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5573,8 +5671,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5644,8 +5742,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5669,8 +5767,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5708,8 +5806,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5797,8 +5895,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5868,8 +5966,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5893,8 +5991,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5932,8 +6030,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -5995,8 +6093,8 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "DF_Actor1",
-          7,
+          "Evil",
+          3,
           0,
           0,
           ""
@@ -19971,7 +20069,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20021,7 +20119,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20046,7 +20144,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20078,7 +20176,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20164,7 +20262,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20214,7 +20312,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20253,7 +20351,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20296,7 +20394,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20472,7 +20570,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20490,7 +20588,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20515,7 +20613,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           2,
@@ -20572,7 +20670,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20608,7 +20706,7 @@
         "code": 101,
         "indent": 0,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20662,7 +20760,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20744,7 +20842,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20820,7 +20918,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -20955,7 +21053,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -21012,7 +21110,7 @@
         "code": 101,
         "indent": 2,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -21040,7 +21138,7 @@
         "code": 101,
         "indent": 1,
         "parameters": [
-          "Actor4_mvt",
+          "ScoolActor1",
           7,
           0,
           0,
@@ -23414,12 +23512,599 @@
     "id": 199,
     "list": [
       {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          5
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]PETER, you worthless farming SCHMUCK."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]\u003csighs\u003e Why are you berating me again?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]BECAUSE YOU ARE POOR."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "his stage direction: Vanderslop notices the duo."
+        ]
+      },
+      {
+        "code": 205,
+        "indent": 0,
+        "parameters": [
+          39,
+          {
+            "list": [
+              {
+                "code": 25,
+                "indent": null
+              },
+              {
+                "code": 0,
+                "parameters": []
+              }
+            ],
+            "repeat": false,
+            "skippable": true,
+            "wait": true
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 0,
+        "parameters": [
+          {
+            "code": 25,
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 0,
+        "parameters": [
+          39,
+          1,
+          true
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]YOU TWO ARE ALSO EXCEPTIONALLY POOR."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_je",
+          2,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a1]Excuse me, asshole?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_rp",
+          0,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a2]What do you want with US?\\. We literally were just passing"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "by and heard some screaming and thought a damsel was in"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "distress."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "his stage direction: Vanderslop is FUMING with anger balloons."
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 0,
+        "parameters": [
+          39,
+          5,
+          true
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 0,
+        "parameters": [
+          39,
+          5,
+          true
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]WHAAAAT."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]MAKE ME THREE \\item[701].\\. NOW."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_je",
+          2,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a1]Just why exactly would we do ANYTHING for a loud ass"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "bitch like you?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]\\FS[18]It is just easier to do it, he gets hangry something"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "fierce."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]Here, take these, this should be enough to make it if"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "you've got the recipe for \\item[701].\\. If not, the"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "innkeeper Yelena has a book FULL of recipes that you can"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "probably page through to sort out how to make it."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "enough for three Wilted Greens (3 greens, 1 oil and 1 spice each), first-rung rows from his field and pantry."
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 0,
+        "parameters": [
+          {
+            "name": "Chime2",
+            "volume": 90,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "",
+          0,
+          1,
+          1,
+          ""
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[player]Pocketed \\item[281] x9, \\item[431] x3 and"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\item[428] x3."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          281,
+          0,
+          0,
+          9
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          431,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          428,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]Make 'em and he'll calm down."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_rp",
+          0,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a2]Again, why?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]Please help me out?\\. If I leave, he'll start yelling at"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "other random bystanders\\..\\..\\.. and really, I want to keep"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "this contained."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "unlock-quests",
+          "Unlock Quest(s)",
+          {
+            "keys": "[\"richpoor-001\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"richpoor-001\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "set-quest-tracking",
+          "Set Quest Tracking",
+          {
+            "key": "richpoor-001",
+            "trackingState": "true"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "key = richpoor-001"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "trackingState = true"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "progress-quest",
+          "Progress Quest",
+          {
+            "key": "richpoor-001",
+            "objectiveKey": "demanding-tribute"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "key = richpoor-001"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Objective Key = demanding-tribute"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "// quest state alone never refreshes the map, so force it or the next page waits for a"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "switch."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "$gameMap.requestRefresh();"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "$gameMap.event(39).setDirection(6); $gameMap.event(40).setDirection(2);"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/message/ext/J-Message-Bubbles",
+          "end-conversation",
+          "End Conversation",
+          {}
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          6
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: tribute, the demand",
     "switchId": 1,
     "trigger": 0
   },
@@ -23427,12 +24112,30 @@
     "id": 200,
     "list": [
       {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]WHERE ARE MY \\item[701], PEASANTS?"
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: tribute, waiting",
     "switchId": 1,
     "trigger": 0
   },
@@ -23440,12 +24143,487 @@
     "id": 201,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the fetch step ticked over when the third one was made; they are counted again here, since eating or"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "selling can spend them on the way back."
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          12,
+          "$gameParty.numItems($dataItems[701]) \u003e= 3"
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          5
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Equip2",
+            "volume": 90,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "",
+          0,
+          1,
+          1,
+          ""
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[player]Handed over \\item[701] x3."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 1,
+        "parameters": [
+          701,
+          1,
+          0,
+          3
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]FINALLY."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "his stage direction: he inhales all three, one after another."
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Bite",
+            "volume": 85,
+            "pitch": 110,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          10
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Bite",
+            "volume": 85,
+            "pitch": 120,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          10
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Bite",
+            "volume": 85,
+            "pitch": 110,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          10
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          20
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]\\..\\..\\..Adequate.\\. BARELY."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          7,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]Did you even chew?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_je",
+          4,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a1]When's the last time you ate?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]I EAT CONSTANTLY- LIKE A KING."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]NOW BEGONE, PEASANTS."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]Thanks, you two.\\. Really."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]It's not much, but here's what I grow."
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Chime2",
+            "volume": 90,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "",
+          0,
+          1,
+          1,
+          ""
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[player]Pocketed \\item[316] x3."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 1,
+        "parameters": [
+          316,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]\\..\\..\\..And don't ask about him.\\. Not today."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "progress-quest",
+          "Progress Quest",
+          {
+            "key": "richpoor-001",
+            "objectiveKey": "deliver-the-tribute"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "key = richpoor-001"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "Objective Key = deliver-the-tribute"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "// richpoor-001 is complete; stop tracking it."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "set-quest-tracking",
+          "Set Quest Tracking",
+          {
+            "key": "richpoor-001",
+            "trackingState": "false"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "key = richpoor-001"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "trackingState = false"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "// quest state alone never refreshes the map, so force it or the next page waits for a"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 1,
+        "parameters": [
+          "switch."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 1,
+        "parameters": [
+          "$gameMap.requestRefresh();"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 1,
+        "parameters": [
+          "$gameMap.event(39).setDirection(6); $gameMap.event(40).setDirection(2);"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/message/ext/J-Message-Bubbles",
+          "end-conversation",
+          "End Conversation",
+          {}
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          6
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 411,
+        "indent": 0,
+        "parameters": []
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          200
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: tribute, served",
     "switchId": 1,
     "trigger": 0
   },
@@ -23453,12 +24631,327 @@
     "id": 202,
     "list": [
       {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          5
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]PETER.\\. THAT RAG YOU CALL A TUNIC OFFENDS MY EYES."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]\u003csighs\u003e For once, he's not wrong."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]This old thing's seen more harvests than I can count.\\."
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "It's more hole than tunic at this point."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]You two seem handy.\\. Any chance you could make me a new"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "one?\\. A \\armor[43] would do me just fine."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]I'll pay you, of course.\\. Actual money and everything."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]HAH!\\. HE CANNOT AFFORD YOU.\\. NOBODY CAN AFFORD ANYTHING.\\."
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "EXCEPT ME."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_rp",
+          7,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a2]Geez this guy is more of an asshole than \\N[1] is\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_je",
+          6,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a1]Hey!"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_je",
+          7,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a1]Yeah he totally is.\\. Let's make a fuckin' tunic to spite"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "him."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "unlock-quests",
+          "Unlock Quest(s)",
+          {
+            "keys": "[\"richpoor-002\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"richpoor-002\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "set-quest-tracking",
+          "Set Quest Tracking",
+          {
+            "key": "richpoor-002",
+            "trackingState": "true"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "key = richpoor-002"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "trackingState = true"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "progress-quest",
+          "Progress Quest",
+          {
+            "key": "richpoor-002",
+            "objectiveKey": "a-humble-request"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "key = richpoor-002"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Objective Key = a-humble-request"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "// quest state alone never refreshes the map, so force it or the next page waits for a"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "switch."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "$gameMap.requestRefresh();"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "$gameMap.event(39).setDirection(6); $gameMap.event(40).setDirection(2);"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/message/ext/J-Message-Bubbles",
+          "end-conversation",
+          "End Conversation",
+          {}
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          6
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: the tunic, the ask",
     "switchId": 1,
     "trigger": 0
   },
@@ -23466,12 +24959,48 @@
     "id": 203,
     "list": [
       {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]No rush on that \\armor[43].\\. \\..\\..\\..Well.\\. Some rush."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]THE RAG OFFENDS ME MORE WITH EVERY PASSING SECOND."
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: the tunic, waiting",
     "switchId": 1,
     "trigger": 0
   },
@@ -23479,12 +25008,639 @@
     "id": 204,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the fetch step ticked over when the tunic was made; it is counted again here, since wearing or selling"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "it takes it out of the bag on the way back."
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          12,
+          "$gameParty.numItems($dataArmors[43]) \u003e= 1"
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          5
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Equip2",
+            "volume": 90,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "",
+          0,
+          1,
+          1,
+          ""
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[player]Handed over the \\armor[43]."
+        ]
+      },
+      {
+        "code": 128,
+        "indent": 1,
+        "parameters": [
+          43,
+          1,
+          0,
+          1,
+          false
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]Oh, would you look at that shimmer!"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Rich Ass Man"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]\\..\\..\\..ADEQUATE."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "his stage direction: Vanderslop nods off where he stands."
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 1,
+        "parameters": [
+          39,
+          10,
+          true
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          4,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]Did he just fall asleep standing up?\\. His eyes are still"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "half open.\\. That's honestly kind of impressive."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]He does that.\\. When he hasn't eaten."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]Vanderslop and I grew up together.\\. He was a good kid,"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "believe it or not."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]He's the mayor's son.\\. And that man had an appetite for"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "everything.\\. Food, gold, land\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]Took it all, and never shared a crumb.\\. Not even with his"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "own boy."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]A while back, he cut him off.\\. Every last coin."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]Those fancy clothes are about all he's got left.\\. Those,"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "and his pride."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "still asleep."
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 1,
+        "parameters": [
+          39,
+          10,
+          false
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          3,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]So all that screaming about everyone being poor\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_je",
+          4,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a1]Holy shit."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]Only way he'll take food from anybody.\\. If he had to say"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "thank you, he'd sooner starve."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]\\FS[18]So I let him demand it."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_je",
+          0,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a1]Damn.\\. What a bitch."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]Anyway!\\. Here, for the tunic.\\. Actual money, like I"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "promised."
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Chime2",
+            "volume": 90,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "",
+          0,
+          1,
+          1,
+          ""
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[player]Pocketed 500\\G."
+        ]
+      },
+      {
+        "code": 125,
+        "indent": 1,
+        "parameters": [
+          0,
+          0,
+          500
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "his stage direction: Vanderslop wakes with a start."
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 1,
+        "parameters": [
+          39,
+          1,
+          true
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]I WAS NOT SLEEPING.\\. I WAS CONTEMPLATING MY WEALTH."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "progress-quest",
+          "Progress Quest",
+          {
+            "key": "richpoor-002",
+            "objectiveKey": "deliver-the-tunic"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "key = richpoor-002"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "Objective Key = deliver-the-tunic"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "// richpoor-002 is complete; stop tracking it."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "set-quest-tracking",
+          "Set Quest Tracking",
+          {
+            "key": "richpoor-002",
+            "trackingState": "false"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "key = richpoor-002"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "trackingState = false"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "// quest state alone never refreshes the map, so force it or the next page waits for a"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 1,
+        "parameters": [
+          "switch."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 1,
+        "parameters": [
+          "$gameMap.requestRefresh();"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 1,
+        "parameters": [
+          "$gameMap.event(39).setDirection(6); $gameMap.event(40).setDirection(2);"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/message/ext/J-Message-Bubbles",
+          "end-conversation",
+          "End Conversation",
+          {}
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          6
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 411,
+        "indent": 0,
+        "parameters": []
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          203
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: the tunic, the telling",
     "switchId": 1,
     "trigger": 0
   },
@@ -23492,12 +25648,594 @@
     "id": 205,
     "list": [
       {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          5
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "his stage direction: Peter is humming."
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 0,
+        "parameters": [
+          40,
+          3,
+          true
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]PETER.\\. CEASE THAT INFERNAL HUMMING."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]Sorry.\\. Harvest came in good this year, is all.\\. Guess I'm"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "just happy."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]HAPPY?\\. YOU?\\. YOU OWN NOTHING."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]I've got my field and a roof over my head.\\. That's plenty"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "for me."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]LIES.\\. IF YOU ARE SO HAPPY BEING POOR, THEN PROVE IT."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]SHOW ME THE FRUITS OF YOUR LABOR.\\. A FEAST, BEFITTING MY"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "STATION."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "his stage direction: Vanderslop notices the duo."
+        ]
+      },
+      {
+        "code": 205,
+        "indent": 0,
+        "parameters": [
+          39,
+          {
+            "list": [
+              {
+                "code": 25,
+                "indent": null
+              },
+              {
+                "code": 0,
+                "parameters": []
+              }
+            ],
+            "repeat": false,
+            "skippable": true,
+            "wait": true
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 0,
+        "parameters": [
+          {
+            "code": 25,
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 0,
+        "parameters": [
+          39,
+          1,
+          true
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]YOU TWO.\\. YOU WILL COOK IT."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_je",
+          2,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a1]Oh, so NOW we're good enough to cook for you?\\. I thought"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "we were \"exceptionally poor\"!"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]YOU ARE.\\. THE TWO ARE NOT MUTUALLY EXCLUSIVE."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]\u003csighs\u003e Here.\\. The best of this year's crop."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the dish's raw produce for three; the duo cook the Green Puree, onions, nuts and oil themselves."
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 0,
+        "parameters": [
+          {
+            "name": "Chime2",
+            "volume": 90,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "",
+          0,
+          1,
+          1,
+          ""
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[player]Pocketed \\item[284] x9, \\item[259] x6 and"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\item[318] x9."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          284,
+          0,
+          0,
+          9
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          259,
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 0,
+        "parameters": [
+          318,
+          0,
+          0,
+          9
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]There's a dish called \\item[775].\\. Nothing in"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "it but what the ground gives, so a bad harvest has"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "nowhere to hide."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]Three of those ought to make a feast."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_rp",
+          7,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a2]Alright, we'll make it.\\. But this time it isn't free.\\."
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "We'll be sending you the bill."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]A BILL?\\. HAH!\\. SEND IT.\\. I CAN AFFORD ANYTHING."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_je",
+          7,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a1]Suit yourself, shitbag."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "unlock-quests",
+          "Unlock Quest(s)",
+          {
+            "keys": "[\"richpoor-003\"]"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "keys = [\"richpoor-003\"]"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "set-quest-tracking",
+          "Set Quest Tracking",
+          {
+            "key": "richpoor-003",
+            "trackingState": "true"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "key = richpoor-003"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "trackingState = true"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "progress-quest",
+          "Progress Quest",
+          {
+            "key": "richpoor-003",
+            "objectiveKey": "flawed-logic"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "key = richpoor-003"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Objective Key = flawed-logic"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "// quest state alone never refreshes the map, so force it or the next page waits for a"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "switch."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "$gameMap.requestRefresh();"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "$gameMap.event(39).setDirection(6); $gameMap.event(40).setDirection(2);"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/message/ext/J-Message-Bubbles",
+          "end-conversation",
+          "End Conversation",
+          {}
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          6
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: the bill, the order",
     "switchId": 1,
     "trigger": 0
   },
@@ -23505,12 +26243,30 @@
     "id": 206,
     "list": [
       {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]WELL?\\. MY \\item[775] WILL NOT COOK ITSELF."
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: the bill, waiting",
     "switchId": 1,
     "trigger": 0
   },
@@ -23518,12 +26274,865 @@
     "id": 207,
     "list": [
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the fetch step ticked over when the third one was cooked; they are counted again here, since eating or"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 0,
+        "parameters": [
+          "selling can spend them on the way back."
+        ]
+      },
+      {
+        "code": 111,
+        "indent": 0,
+        "parameters": [
+          12,
+          "$gameParty.numItems($dataItems[775]) \u003e= 3"
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          5
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Equip2",
+            "volume": 90,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "",
+          0,
+          1,
+          1,
+          ""
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[player]Handed over \\item[775] x3."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 1,
+        "parameters": [
+          775,
+          1,
+          0,
+          3
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "his stage direction: slow munching sounds; for once, he takes his time."
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Bite",
+            "volume": 85,
+            "pitch": 90,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          45
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Bite",
+            "volume": 85,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          45
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Bite",
+            "volume": 85,
+            "pitch": 90,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          45
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          30
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]\\..\\..\\..\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]This is so good\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]I MEAN.\\. ADEQUATE."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_je",
+          1,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a1]Nope!\\. Too late!\\. We ALL heard that.\\. You said it's GOOD!"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          1,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]Glad you enjoyed it.\\. Here's the bill."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "his stage direction: Vanderslop reads it."
+        ]
+      },
+      {
+        "code": 213,
+        "indent": 1,
+        "parameters": [
+          39,
+          6,
+          true
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]\\..\\..\\..A PEASANTS' PITTANCE."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "his stage direction: he turns this way and that."
+        ]
+      },
+      {
+        "code": 205,
+        "indent": 1,
+        "parameters": [
+          39,
+          {
+            "list": [
+              {
+                "code": 17,
+                "indent": null
+              },
+              {
+                "code": 15,
+                "parameters": [
+                  10
+                ],
+                "indent": null
+              },
+              {
+                "code": 18,
+                "indent": null
+              },
+              {
+                "code": 15,
+                "parameters": [
+                  10
+                ],
+                "indent": null
+              },
+              {
+                "code": 17,
+                "indent": null
+              },
+              {
+                "code": 15,
+                "parameters": [
+                  10
+                ],
+                "indent": null
+              },
+              {
+                "code": 25,
+                "indent": null
+              },
+              {
+                "code": 0,
+                "parameters": []
+              }
+            ],
+            "repeat": false,
+            "skippable": true,
+            "wait": true
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 1,
+        "parameters": [
+          {
+            "code": 17,
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 1,
+        "parameters": [
+          {
+            "code": 15,
+            "parameters": [
+              10
+            ],
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 1,
+        "parameters": [
+          {
+            "code": 18,
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 1,
+        "parameters": [
+          {
+            "code": 15,
+            "parameters": [
+              10
+            ],
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 1,
+        "parameters": [
+          {
+            "code": 17,
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 1,
+        "parameters": [
+          {
+            "code": 15,
+            "parameters": [
+              10
+            ],
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 505,
+        "indent": 1,
+        "parameters": [
+          {
+            "code": 25,
+            "indent": null
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]Van, let me cover it-\\^"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]YOU WILL DO NO SUCH THING."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "his stage direction: Vanderslop hands over a Cocotte."
+        ]
+      },
+      {
+        "code": 250,
+        "indent": 1,
+        "parameters": [
+          {
+            "name": "Chime2",
+            "volume": 90,
+            "pitch": 100,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "",
+          0,
+          1,
+          1,
+          ""
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[player]Pocketed a \\item[107]."
+        ]
+      },
+      {
+        "code": 126,
+        "indent": 1,
+        "parameters": [
+          107,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]PAYMENT.\\. IN FULL."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "his stage direction: question balloons over Jerald and Rupert."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 1,
+        "parameters": [
+          "[ 1, 2 ].forEach(id =\u003e { const who = BubbleTargetResolver.resolveActor(id); if (who) $gameTemp.requestBalloon(who, 2); });"
+        ]
+      },
+      {
+        "code": 230,
+        "indent": 1,
+        "parameters": [
+          64
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_je",
+          4,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a1]\\..\\..\\..what?\\. A \\*mini-oven\\*?\\. Why are you handing us a"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\*fucking oven\\*?!"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]PAYMENT.\\. IN FULL."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          7,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]I don't disagree that the oven probably covers the"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "costs\\..\\..\\.."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_rp",
+          5,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a2]But why would your first instinct for repayment of a"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "meal be to pay with an OVEN of all things?!"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]BEGONE WITH YOU, FILTHY RATS."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e40]You know\\..\\..\\.. the farm could always use another pair of"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "hands.\\. Pays in potatoes, but it pays."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[e39]I WOULD SOONER DIE."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 1,
+        "parameters": [
+          "face_je",
+          0,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 1,
+        "parameters": [
+          "\\pop[a1]I hope you do."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "the coda waits until they have left the map and come back: its helper is erased for this visit only,"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 1,
+        "parameters": [
+          "so it cannot see the quest completed until the map is entered again."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 1,
+        "parameters": [
+          "$gameMap.eraseEvent(52);"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "progress-quest",
+          "Progress Quest",
+          {
+            "key": "richpoor-003",
+            "objectiveKey": "proof-of-happiness"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "key = richpoor-003"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "Objective Key = proof-of-happiness"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "// richpoor-003 is complete; stop tracking it."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "set-quest-tracking",
+          "Set Quest Tracking",
+          {
+            "key": "richpoor-003",
+            "trackingState": "false"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "key = richpoor-003"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 1,
+        "parameters": [
+          "trackingState = false"
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 1,
+        "parameters": [
+          "// quest state alone never refreshes the map, so force it or the next page waits for a"
+        ]
+      },
+      {
+        "code": 408,
+        "indent": 1,
+        "parameters": [
+          "switch."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 1,
+        "parameters": [
+          "$gameMap.requestRefresh();"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 1,
+        "parameters": [
+          "$gameMap.event(39).setDirection(6); $gameMap.event(40).setDirection(2);"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 1,
+        "parameters": [
+          "j/message/ext/J-Message-Bubbles",
+          "end-conversation",
+          "End Conversation",
+          {}
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          6
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 411,
+        "indent": 0,
+        "parameters": []
+      },
+      {
+        "code": 117,
+        "indent": 1,
+        "parameters": [
+          206
+        ]
+      },
+      {
+        "code": 0,
+        "indent": 1,
+        "parameters": []
+      },
+      {
+        "code": 412,
+        "indent": 0,
+        "parameters": []
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: the bill, paid",
     "switchId": 1,
     "trigger": 0
   },
@@ -23531,12 +27140,283 @@
     "id": 208,
     "list": [
       {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          5
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]Guess who's been helping out on the farm."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]I DO NOT \"HELP\".\\. IT IS A HANDS-ON INVESTMENT."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]AND BEFORE YOU ASK, NO.\\. I WILL NOT BE WEARING THE RAG."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_je",
+          0,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a1]Literally nobody asked."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_rp",
+          2,
+          0,
+          2,
+          "\\N[2]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a2]Wait, so you're out there farming in THAT?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]He's too embarrassed to wear his work outfit around the"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "town, hehe."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]PETER.\\. YOU ARE NOT ALLOWED TO CHORTLE.\\. YOUR CHORTLING"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "PRIVILEGES WERE REVOKED AFTER YOU MADE ME EAT THAT"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "GODFORSAKEN APPLE OF THE EARTH."
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]You mean the potato feast the two of them made at your"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "request?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "People4",
+          2,
+          0,
+          2,
+          "Vanderslop"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e39]SILENCE, PEASANT!"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "face_je",
+          6,
+          0,
+          2,
+          "\\N[1]"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[a1]How do you put up with this?"
+        ]
+      },
+      {
+        "code": 101,
+        "indent": 0,
+        "parameters": [
+          "SF_People1",
+          2,
+          0,
+          2,
+          "Peter"
+        ]
+      },
+      {
+        "code": 401,
+        "indent": 0,
+        "parameters": [
+          "\\pop[e40]Decades of patience.\\. And therapy."
+        ]
+      },
+      {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the coda plays once: self switch A moves both of them on to their standing lines."
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "[ 39, 40 ].forEach(id =\u003e $gameSelfSwitches.setValue([ 20, id, 'A' ], true));"
+        ]
+      },
+      {
+        "code": 355,
+        "indent": 0,
+        "parameters": [
+          "$gameMap.event(39).setDirection(6); $gameMap.event(40).setDirection(2);"
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/message/ext/J-Message-Bubbles",
+          "end-conversation",
+          "End Conversation",
+          {}
+        ]
+      },
+      {
+        "code": 117,
+        "indent": 0,
+        "parameters": [
+          6
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []
       }
     ],
-    "name": "",
+    "name": "richpoor: the coda",
     "switchId": 1,
     "trigger": 0
   },

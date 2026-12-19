@@ -4,6 +4,11 @@ Prep for one quest sitting with Jeremy: one questline per sitting, his way since
 Nothing below is written dialogue or a built mechanic. Quest doc: [adventurous-duo.md](../SW-raevula/adventurous-duo.md).
 Scaffold: Map023 "Southwest Section" ev26 `quests: silverkayla`. Prepared 2026-12-11.
 
+**Built by Jeremy.** All three quests are live: the montage, Kayla's training spot for every day of the week,
+the Sunday reveal on Tons of Grass, the trail ambushes, and the cliff on Western Way, whose finale hands over the
+Promised Ring (armor 146). Everything below is the prep from before the build, so where it calls something
+missing, the data has it now.
+
 ## 1. The givers
 
 - **Silver, the adventurous guy, and Kayla, the wooed gal**, standing together outside their house in the Southwest
@@ -134,8 +139,8 @@ Icon 84 (heart) on all three. Every objective is talk-only (`Indiscriminate`) an
   idle dialogue advances to planning the next adventure. Level 60 this time."
 - **Reality check:** talk-only; the trip goes wherever the destination call lands.
 
-**Elsewhere:** `content-complete.md` holds one open box, "`silverkayla-003`: the destination and the Promise Ring".
-The ledger lists the night scene, the Jerald beat, the destination, and the Promise Ring as not in the database.
+**Elsewhere:** settled 2026-12-18. `content-complete.md` has `silverkayla-003` ticked, and the ledger's Silver & Kayla
+section is gone, since the night scene, the Jerald beat, the destination and the ring are all built.
 
 ## 4. Settled
 

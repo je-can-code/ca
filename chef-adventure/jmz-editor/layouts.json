@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 427
+                    "size": 832
                   },
                   {
                     "type": "leaf",
@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 730
+                    "size": 35
                   },
                   {
                     "type": "leaf",
@@ -41,23 +41,28 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 124
+                    "size": 165
                   }
                 ],
-                "size": 361
+                "size": 321
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
                     "start",
-                    "map-411",
-                    "map-429"
+                    "map-142",
+                    "map-59",
+                    "map-150",
+                    "map-147",
+                    "map-146",
+                    "map-148",
+                    "map-46"
                   ],
-                  "activeView": "map-429",
+                  "activeView": "map-46",
                   "id": "4"
                 },
-                "size": 1796
+                "size": 1599
               },
               {
                 "type": "branch",
@@ -72,7 +77,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1246
+                    "size": 997
                   },
                   {
                     "type": "leaf",
@@ -90,10 +95,10 @@
                 "size": 0
               }
             ],
-            "size": 1281
+            "size": 1032
           },
-          "width": 2157,
-          "height": 1281,
+          "width": 1920,
+          "height": 1032,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -108,7 +113,6 @@
                 388,
                 407,
                 403,
-                12,
                 367,
                 370,
                 379,
@@ -133,14 +137,26 @@
                 471,
                 473,
                 475,
-                460,
-                84,
-                118,
-                410,
-                427,
+                442,
                 428,
                 437,
-                442
+                213,
+                239,
+                255,
+                40,
+                335,
+                36,
+                123,
+                20,
+                124,
+                12,
+                13,
+                119,
+                45,
+                343,
+                50,
+                149,
+                146
               ]
             },
             "title": "Maps",
@@ -166,23 +182,68 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-411": {
-            "id": "map-411",
+          "map-142": {
+            "id": "map-142",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 411
+              "mapId": 142
             },
-            "title": "Entry Hall"
+            "title": "Maw of Sadness"
           },
-          "map-429": {
-            "id": "map-429",
+          "map-59": {
+            "id": "map-59",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 429
+              "mapId": 59
             },
-            "title": "Basement 1: Landing"
+            "title": "Offshoot N"
+          },
+          "map-150": {
+            "id": "map-150",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 150
+            },
+            "title": "Offshoot W"
+          },
+          "map-147": {
+            "id": "map-147",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 147
+            },
+            "title": "Escalating Tunnel"
+          },
+          "map-146": {
+            "id": "map-146",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 146
+            },
+            "title": "Right Route"
+          },
+          "map-148": {
+            "id": "map-148",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 148
+            },
+            "title": "Overmined Corner"
+          },
+          "map-46": {
+            "id": "map-46",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 46
+            },
+            "title": "Mansion Entrance"
           },
           "map-properties": {
             "id": "map-properties",
@@ -213,8 +274,13 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "4",
+        "activeGroup": "1",
         "collapsedGroups": {
+          "2": {
+            "height": 530,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
+          },
           "6": {
             "height": 546,
             "minimumHeight": 100,
@@ -224,12 +290,12 @@
         "collapsedSides": {
           "right": {
             "5": {
-              "width": 605,
+              "width": 536,
               "minimumWidth": 300,
               "maximumWidth": 9007199254740991
             },
             "6": {
-              "width": 605,
+              "width": 536,
               "minimumWidth": 300,
               "maximumWidth": 9007199254740991
             }

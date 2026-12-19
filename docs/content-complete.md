@@ -150,62 +150,48 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 
 ## What the quests need built
 
+- [x] `yelena-001`: a Stonefur hide on each of Raevula's gates once it's done (2026-12-17; east, west, north, and the
+      south gate's wall on both South Section and Green Greenery, which share it)
 - [x] `yelena-004`: Bera's enemy row, Yelena's actor as a level 100 ally, and the duo's Observing state (enemy 359,
       actor 3, state 644)
 - [x] `yelena-004`: Bera's den at the top of Northeastern Valley's canyon road (`Map557`-`Map562`; polished and
       populated by Jeremy, 2026-12-08)
 - [x] `yelena-004`: treasure in Bera's den, in its offshoot (`Map562`; Flux Drive: Royal in its north alcove,
       2026-12-11)
-- [ ] `yelena-005`: the Family Cookbook and Nana's Ledger
-- [ ] `treis-003`: the lab going up on the vacant lot in visible stages
-- [ ] `treis-003`: the invention crafting unlock
-- [ ] `richpoor-003` and `richpoor-005`: their fetch names a blank row, item 524
-- [ ] `richpoor-005`: the vanity farm map
-- [ ] `richpoor-006`: the potato plots
-- [ ] `richpoor-010`: the daily produce crate loop
-- [ ] `cerak-001`: the three sigils placed around Raevula
-- [ ] `cerak-002`: the dig camp and the sigil-script (Map330, Map449)
-- [ ] `cerak-002`: the Red Wand between its two ever-lit torches (Map449)
-- [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache (decided 2026-12-10:
-      the stones open the shrine onto the catacombs, and the cache is an SSR panel down in the catacombs)
-- [ ] `gilbert-002`: the waystation camp map
-- [~] `gilbert-003`: the caravan graves and Gilbert's one line (Map461; the graves are the West Stone's stoneless
-      ones, and Gilbert's placement there and his line are still to build)
-- [ ] `gilbert-003`: Naren Imports' stock
-- [ ] `gilbert-004`: the loop trail
-- [ ] `amy-001` and `amy-003`: the map secrets and the deep-entrance mark
-- [ ] `silia-002`: the deep-shaft resolution, and the Miner's Charm
+- [x] `treis-003`: the lab going up on the vacant lot in visible stages (2026-12-18: cut with the lab. She takes the
+      room down the hall at the Comfy Bear instead, `treis-001` "The Luxurious Embrace")
+- [x] `treis-003`: the invention crafting unlock (2026-12-18: cut with the lab)
+- [x] `richpoor-003`: its fetch names a blank row, item 524 (2026-12-18: it names What the Ground Gave, item 775, and
+      `richpoor-004` to `-010` are cut from 1.0.0)
+- [x] `gilbert-002`: the camp map, its arrival and way back, and the hole's destination (2026-12-19: the camp is a
+      placeholder for Jeremy to paint, "The Fourth Exit", `Map564`, plain grass; its arrival and way back are built)
+- [x] `gilbert-003`: the caravan graves and Gilbert's one line (2026-12-19: he stands among the West Stone's stoneless
+      graves, `Map461`, and the line is Jeremy's own)
+- [x] `gilbert-003`: Naren Imports' stock (2026-12-19: cut in his sitting; after `gilbert-003` all eighteen of his
+      accessories, tiers 1-3, join his shelf)
+- [x] `gilbert-004`: the loop trail (2026-12-19: cut with `gilbert-004` itself)
+- [x] `silia-002`: the deep-shaft resolution, and the Miner's Charm (2026-12-18: cut with `silia-002` itself. Her
+      line is one quest, `silia-001` "Deepe Delivery": her dad is alive at a Deepe rock on 270 Degrees, and the
+      Charm is replaced by his Caidao)
 - [x] `nyancy`: the three auditions, every line, the cat accessories and the across-town aftermath
-- [ ] `frederick-002`: the governance outcomes and the town's dialogue after them
-- [ ] `frederick-003`: West Wing housing
-- [ ] `cecil-001`: the sparring minigame
-- [ ] `cecil-002`: the night patrol route
-- [ ] `viktor` and `viskra`: the race, its order tracking, the closure and Viktor's exit
-- [ ] `viskra-004`: the exotics, the stone tablet and her masterwork
 - [x] `mittens`: the tribute tiers, Feline Favor, every line and the shunned aftermath
-- [ ] `satoru-002`: his outcome
-- [ ] `silverkayla-003`: the destination and the Promise Ring
-- [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)
-- [ ] `leo`: the new quest before "The Student", finding out what happened to his master, finished by killing Pride
-- [ ] `alice-002`: the Acolyte's Favor
-- [~] `iris-001`: the Monsterpedia showing drop rates and node chances (plugin work)
-- [ ] `iris-003`: the black market's stock
-- [ ] `fortuitus-001`: the chase minigame, the five facts and somewhere to log them
+- [x] `satoru-002`: his outcome (2026-12-18: a gravestone of ten Deepe Ore above his spot in South Section, white
+      flowers beside it, and his name at last)
+- [x] `silverkayla-003`: the destination and the Promise Ring (the cliff on Western Way, where the finale hands over
+      the Promised Ring)
 
 ## Side quests and unlocks
 
 - [x] `side-009`: the unlock beat at Leo
 - [x] `side-009`: Leo's exchange, formulas for each page and the finale on the sixth
-- [ ] `treis-004`: write the Voltage Baton quest and add it to the quest list
+- [x] `treis-004`: write the Voltage Baton quest and add it to the quest list (2026-12-18: cut; the baton comes out
+      of `treis-003` "Omniwatts")
 - [ ] Learning with Treis: its event is still a TODO (CE111)
-- [ ] Fork unlock quest: Fucking Oni's forks
-- [ ] Fork unlock quest: "Quicksilver"'s forks
-- [ ] Fork unlock quest: Medick's forks
-- [ ] Fork unlock quest: Strategist's forks
-- [ ] Fork unlock quest: Debilitator's forks
-- [ ] Fork unlock quest: Fate's forks
+- [x] Fork unlocks: all fourteen forks open on their trunk's mastery through `<needsClasses>`, each announced in the
+      dia log (2026-12-18: the six fork unlock quests moved past 1.0.0, After the line)
 - [ ] Transcendent and Omniscient: real stats, learnings, and every equip unslotted
-- [ ] Transcendent and Omniscient: their unlock path
+- [x] Transcendent and Omniscient: their unlock path (2026-12-18: `<needsClasses>`, every other class of theirs
+      mastered)
 - [ ] Transcendent and Omniscient: a couple of preposterous skills, the reward for the endless grind
 - [ ] The hunt board rebuilt around one named enemy for every group
 - [ ] Legendary recipe unlocks placed in the world
@@ -265,7 +251,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] Seashell Shores: treasure
 - [ ] Desolate Graves: the ghost and the legendary rite (Map478)
 - [x] Desolate Graves: treasure (2026-12-11: Flux Drive: Viridian in the Catacombs' west ossuary and a grave
-      robber's remains in South Graves; the West Stone's caravan waits on `gilbert-003`)
+      robber's remains in South Graves; the West Stone's caravan is `gilbert-003`'s, built 2026-12-19)
 - [ ] Deluge Valley: the three access caves as drain holes, 2-3 maps each (`Map325`-`Map327`)
 
 ## Polish
@@ -322,19 +308,19 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [x] The Frozen Fortress: Tower 11: Grand Staircase (Map424)
 - [x] The Frozen Fortress: Tower 12: Switcher Room (Map425)
 - [x] The Frozen Fortress: Tower 13: Envy (Map426)
-- [ ] The Frozen Fortress: Basement 1: Landing (Map429)
-- [ ] The Frozen Fortress: Basement 2: Dark Floor (Map430)
-- [ ] The Frozen Fortress: Basement 3: The Lever (Map431)
-- [ ] The Frozen Fortress: Basement 4: Switcher Room (Map432)
-- [ ] The Frozen Fortress: Basement 5: Goop Ocean (Map433)
-- [ ] The Frozen Fortress: Basement 6: Hazard Floors (Map434)
-- [ ] The Frozen Fortress: Basement 7: Hazard Field (Map435)
-- [ ] The Frozen Fortress: Basement 8: Switcher Room (Map436)
-- [ ] The Frozen Fortress: Basement 9: The Horde (Map438)
-- [ ] The Frozen Fortress: Basement 10: Cultists' Lair (Map439)
-- [ ] The Frozen Fortress: Basement 11: Dome Approach (Map440)
-- [ ] The Frozen Fortress: Basement 12: Switcher Room (Map441)
-- [ ] The Frozen Fortress: Basement 13: Lust (Map443)
+- [x] The Frozen Fortress: Landing (Map429)
+- [x] The Frozen Fortress: Dark Floor (Map430)
+- [x] The Frozen Fortress: The Lever (Map431)
+- [x] The Frozen Fortress: Switcher Room (Map432)
+- [x] The Frozen Fortress: Goop Ocean (Map433)
+- [x] The Frozen Fortress: Hazard Floors (Map434)
+- [x] The Frozen Fortress: Hazard Field (Map435)
+- [x] The Frozen Fortress: Switcher Room (Map436)
+- [x] The Frozen Fortress: The Horde (Map438)
+- [x] The Frozen Fortress: Cultists' Lair (Map439)
+- [x] The Frozen Fortress: Dome Approach (Map440)
+- [x] The Frozen Fortress: Switcher Room (Map441)
+- [x] The Frozen Fortress: Lust (Map443)
 - [ ] The Frozen Fortress: The Courtyard (Map444)
 - [x] Crystalline Ravine: Great Chasm (Map445)
 - [x] Crystalline Ravine: Yawning Maw (Map446)
@@ -365,6 +351,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [x] Bera's den: Gore Tract (Map560)
 - [x] Bera's den: The Hoard (Map562)
 - [x] Bera's den: Seat of Carnage (Map561)
+- [ ] Gilbert's camp: The Fourth Exit (Map564)
 
 ## Loose ends
 
@@ -394,7 +381,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
   its joke ("yet to be determined") and stays
 - [x] The Whisk's real icon (2026-12-10: the whisk from Caz's "Pixel Fantasy Icons PACK 17", spliced into IconSet.png
   at 2110 beside the wooden spoon, ticked at Jeremy's word)
-- [ ] Yelena's line about a utensil merchant who never existed
+- [x] Yelena's line about a utensil merchant who never existed (2026-12-17: the box is gone, and she hands over the Pot)
 - [x] Icons for the folk quests, their category and the ch5 tag (2026-11-22: each line got its own icon, picked for who
   they are and what they do, at Jeremy's word. The folk category already had icon 82, and the ch5 tag icon 2060, the
   grey book in the chapter set)
@@ -429,3 +416,29 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] Refresh `docs/enemies/main.md`
 - [ ] Walkthrough guide
 - [ ] The SDP boot check that throws on an unassigned subgroup, due at 1.0.0
+- [ ] The six fork unlock quests, one per trunk, each starting at a prop beside its giver
+      ([fork quests](quests/fork-quests.md))
+
+The ten townsfolk chains that wait past 1.0.0 (2026-12-18). Their quest-givers are parked on
+`TESTING: Unshipped Quests` (Map563) under Test Oasis, each with a comment saying where it stood, and their regular
+NPCs stay where they were. Their rows stay in `config.quest.json`, masked in the Questopedia, because the validator
+checks every map's quest tags against it:
+
+- [ ] `alice-002`: the Acolyte's Favor
+- [ ] `amy-001` and `amy-003`: the map secrets and the deep-entrance mark
+- [ ] `cecil-001`: the sparring minigame
+- [ ] `cecil-002`: the night patrol route
+- [ ] `cerak-001`: the three sigils placed around Raevula
+- [ ] `cerak-002`: the dig camp and the sigil-script (Map330, Map449)
+- [ ] `cerak-002`: the Red Wand between its two ever-lit torches (Map449)
+- [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache (decided 2026-12-10:
+      the stones open the shrine onto the catacombs, and the cache is an SSR panel down in the catacombs)
+- [ ] `fortuitus-001`: the chase minigame, the five facts and somewhere to log them
+- [ ] `frederick-002`: the governance outcomes and the town's dialogue after them
+- [ ] `frederick-003`: West Wing housing
+- [~] `iris-001`: the Monsterpedia showing drop rates and node chances (plugin work)
+- [ ] `iris-003`: the black market's stock
+- [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)
+- [ ] `leo`: the new quest before "The Student", finding out what happened to his master, finished by killing Pride
+- [ ] `viktor` and `viskra`: the race, its order tracking, the closure and Viktor's exit
+- [ ] `viskra-004`: the exotics, the stone tablet and her masterwork

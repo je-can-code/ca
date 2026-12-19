@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.1.0 CLASS-APT] Shows each class's aptitude learnings in the class scene, and can sell them.
+ * [v1.2.0 CLASS-APT] Shows each class's aptitude learnings in the class scene, and can sell them.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -13,6 +13,7 @@
  * @orderAfter J-Aptitude
  * @orderAfter J-Aptitude-Typed
  * @orderAfter J-SkillSlots
+ * @orderAfter J-Log
  * @help
  * ============================================================================
  * Please refer to J-Classes-Aptitude's book for more details:
@@ -97,16 +98,55 @@ J.CLASS.EXT.APT = {};
 /**
 * The metadata associated with this plugin.
 */
-J.CLASS.EXT.APT.Metadata = new J_ClassAptPluginMetadata("J-Classes-Aptitude", "1.1.0");
+J.CLASS.EXT.APT.Metadata = new J_ClassAptPluginMetadata("J-Classes-Aptitude", "1.2.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
 J.CLASS.EXT.APT.Aliased = {};
 J.CLASS.EXT.APT.Aliased.ApManager = new Map();
 J.CLASS.EXT.APT.Aliased.Game_Actor = new Map();
+J.CLASS.EXT.APT.Aliased.Game_Event = new Map();
 J.CLASS.EXT.APT.Aliased.Scene_Classes = new Map();
 J.CLASS.EXT.APT.Aliased.Window_AptitudeSourceDetails = new Map();
 J.CLASS.EXT.APT.Aliased.Window_ClassList = new Map();
+/**
+* All regular expressions used by this plugin.
+*/
+J.CLASS.EXT.APT.RegExp = {};
+/**
+* Holds an event page back until an actor has mastered a class: learned every skill it teaches, from that class or
+* any other. Written in a comment on the page, one condition per tag; a page carrying several waits on all of them.
+*
+* <pre>
+* Structure:
+*  <pageClassMasteredCondition:[ACTOR_ID, CLASS_ID]>
+*
+* Example:
+*  <pageClassMasteredCondition:[1, 2]>
+*
+* Translation:
+*  This page is only active once actor 1 has mastered class 2.
+* </pre>
+* @type {RegExp}
+*/
+J.CLASS.EXT.APT.RegExp.PageClassMastered = /<pageClassMasteredCondition: ?\[(\d+), ?(\d+)]>/i;
+/**
+* The classes an actor has to master before a class unlocks for them on its own. Written on the class waiting to
+* unlock; a class carrying several tags waits on every class any of them names.
+*
+* <pre>
+* Structure:
+*  <needsClasses:[CLASS_IDS]>
+*
+* Example:
+*  <needsClasses:[2, 5]>
+*
+* Translation:
+*  This class unlocks for an actor the moment they have mastered both class 2 and class 5.
+* </pre>
+* @type {RegExp}
+*/
+J.CLASS.EXT.APT.RegExp.NeedsClasses = /<needsClasses: ?(\[[\d, ]+])>/i;
 
 //#endregion
 //#region src/plugins/class/ext/apt/managers/ClassAptitudeManager.js
@@ -185,15 +225,15 @@ var ClassAptitudeManager = class {
 	/**
 	* Determines whether an actor has learned everything a class teaches.
 	*
-	* A class that teaches nothing is never mastered: there is nothing to have finished, and answering yes
-	* would let a trainer hand out a reward for a class nobody has worked at.
+	* A class that teaches nothing is mastered from the start: mastery means nothing is left to learn, and a class
+	* with nothing to learn already has nothing left. So a class waiting on it through `<needsClasses>` is never
+	* held back by it.
 	* @param {Game_Actor} actor The actor being asked about.
 	* @param {number} classId The id of the class being asked about.
 	* @returns {boolean}
 	*/
 	static isMastered(actor, classId) {
 		const total = $dataClasses[classId].aptitudeTeachings.length;
-		if (total === 0) return false;
 		return this.learnedCount(actor, classId) === total;
 	}
 	/**
@@ -201,9 +241,9 @@ var ClassAptitudeManager = class {
 	*
 	* Once classes sell their skills, that is the AP the class has banked, padded the way every amount of AP is.
 	* The list then reads like a job list, every class's bank in view at once. A mastered class reads MASTERED
-	* instead, since it banks nothing more and has nothing left to spend on. Until classes sell their skills it is
-	* how far along the actor is with learning the class. Either way a class still to unlock, or one that teaches
-	* nothing, shows nothing at all.
+	* instead, since it banks nothing more and has nothing left to spend on, and a class that teaches nothing is
+	* mastered from the start. Until classes sell their skills it is how far along the actor is with learning the
+	* class. Either way a class still to unlock shows nothing at all.
 	* @param {Game_Actor} actor The actor whose classes are listed.
 	* @param {number} classId The id of the class the row names.
 	* @returns {string}
@@ -226,7 +266,7 @@ var ClassAptitudeManager = class {
 	* Determines whether a class's row in the class list shows the AP it has banked: once classes sell their skills,
 	* for a class that is showing and still has something left to sell. That is the same rule that decides whether
 	* the class banks at all, so a bank is in view exactly while it can still grow and still be spent. A class with
-	* nothing left to sell reads MASTERED in its place, or nothing, if it teaches nothing.
+	* nothing left to sell reads MASTERED in its place.
 	* @param {Game_Actor} actor The actor whose classes are listed.
 	* @param {number} classId The id of the class the row names.
 	* @returns {boolean}
@@ -239,8 +279,7 @@ var ClassAptitudeManager = class {
 	/**
 	* What the class's title in the class scene says beside its name, and what its row in the class list says once
 	* classes sell their skills and it has nothing left to sell: MASTERED once the class is mastered, and nothing
-	* before then. Mastering a class is never something the game asks of a player, so it is only ever marked, never
-	* counted toward.
+	* before then. Mastery is only ever marked here, never counted toward.
 	* @param {Game_Actor} actor The actor being shown.
 	* @param {number} classId The id of the class being shown.
 	* @returns {string}
@@ -251,8 +290,8 @@ var ClassAptitudeManager = class {
 	}
 	/**
 	* The progress drawn at the right edge of a class's row: learned over total while there is still something
-	* to learn, MASTERED once there is not, and nothing at all for a class that teaches nothing or one the actor
-	* has yet to unlock.
+	* to learn, MASTERED once there is not, which a class that teaches nothing never had, and nothing at all for a
+	* class the actor has yet to unlock.
 	* @param {Game_Actor} actor The actor whose progress is shown.
 	* @param {number} classId The id of the class whose progress is shown.
 	* @returns {string}
@@ -260,7 +299,6 @@ var ClassAptitudeManager = class {
 	static progressText(actor, classId) {
 		if (ClassManager.isClassRevealed(actor, classId) === false) return String.empty;
 		const total = $dataClasses[classId].aptitudeTeachings.length;
-		if (total === 0) return String.empty;
 		const learned = this.learnedCount(actor, classId);
 		if (learned === total) return "MASTERED";
 		return `${learned}/${total}`;
@@ -280,6 +318,88 @@ var ClassAptitudeManager = class {
 		const skillIdArrays = RPGManager.getArraysFromNotesByRegex($dataClasses[classId], J.SKS.RegExp.UnslottedSkills);
 		const skillIds = new Set(skillIdArrays.flat());
 		return [...skillIds].sort((left, right) => left - right);
+	}
+	/**
+	* The classes a class waits on before it unlocks on its own: every id its `<needsClasses>` tags name, or none at
+	* all for a class without the tag.
+	* @param {number} classId The id of the class being read.
+	* @returns {number[]}
+	*/
+	static neededClassIds(classId) {
+		const tagStructure = J.CLASS.EXT.APT.RegExp.NeedsClasses;
+		const classIdArrays = RPGManager.getArraysFromNotesByRegex($dataClasses[classId], tagStructure);
+		return classIdArrays.flat();
+	}
+	/**
+	* Determines whether a class unlocks by mastery: whether it names any classes to master before it opens.
+	* @param {number} classId The id of the class being asked about.
+	* @returns {boolean}
+	*/
+	static isUnlockedByMastery(classId) {
+		return this.neededClassIds(classId).length > 0;
+	}
+	/**
+	* Determines whether a class is ready to unlock for an actor by mastery: it names classes to master, the actor
+	* may unlock it and has yet to, and every class it names is one the actor has mastered.
+	*
+	* The actor whose mastery counts is always the one the class would unlock for, so a class set aside through
+	* `<unlockableForActors>` only ever waits on what that actor has learned.
+	* @param {Game_Actor} actor The actor the class would unlock for.
+	* @param {number} classId The id of the class being asked about.
+	* @returns {boolean}
+	*/
+	static isReadyToUnlock(actor, classId) {
+		if (this.isUnlockedByMastery(classId) === false) return false;
+		if (actor.isClassUnlocked(classId) === true) return false;
+		if (ClassManager.canUnlockClass(actor, classId) === false) return false;
+		return this.neededClassIds(classId).every((neededClassId) => this.isMastered(actor, neededClassId));
+	}
+	/**
+	* The ids of every class ready to unlock for an actor by mastery, in database order.
+	* @param {Game_Actor} actor The actor the classes would unlock for.
+	* @returns {number[]}
+	*/
+	static classIdsReadyToUnlock(actor) {
+		return $dataClasses.filter((dataClass) => this.isReadyClassRow(actor, dataClass)).map((dataClass) => dataClass.id);
+	}
+	/**
+	* Determines whether a row of the class table is a class ready to unlock for an actor by mastery.
+	* @param {Game_Actor} actor The actor the class would unlock for.
+	* @param {RPG_Class|null} dataClass The row being asked about, which is empty at index zero.
+	* @returns {boolean}
+	*/
+	static isReadyClassRow(actor, dataClass) {
+		if (dataClass === null) return false;
+		return this.isReadyToUnlock(actor, dataClass.id);
+	}
+	/**
+	* Unlocks every class an actor's mastery has just opened, and tells the player about each one.
+	*
+	* Run whenever the actor learns a skill, the one moment mastery can change. Each unlock is recorded exactly the
+	* way an event's `unlock-classes` command records one, so it lasts for good.
+	* @param {Game_Actor} actor The actor whose classes may have opened.
+	*/
+	static unlockMasteredClasses(actor) {
+		const classIds = this.classIdsReadyToUnlock(actor);
+		classIds.forEach((classId) => {
+			actor.unlockClass(classId);
+			this.announceUnlock(actor, classId);
+		});
+	}
+	/**
+	* Announces in the dia log that a class unlocked for an actor, wearing the actor's face.
+	*
+	* A class bought into mastery opens while the class scene is up, so the log is waiting on the map once the
+	* player steps back out of the menu.
+	* @param {Game_Actor} actor The actor the class unlocked for.
+	* @param {number} classId The id of the class that unlocked.
+	*/
+	static announceUnlock(actor, classId) {
+		if (!J.LOG) return;
+		const className = $dataClasses[classId].name;
+		const line = `\\C[1]${actor.name()}\\C[0] unlocked the \\C[1]${className}\\C[0] class.`;
+		const log = new DiaLogBuilder().addLine(line).setFaceName(actor.faceName()).setFaceIndex(actor.faceIndex()).build();
+		$mapLogs.dialog.addLog(log);
 	}
 	/**
 	* Determines whether classes sell their skills, rather than teaching each one as AP fills it.
@@ -548,6 +668,25 @@ ApManager.applyApToSource = function(actor, sourceKey, teachables, amount, cause
 	if (ClassAptitudeManager.isBoughtClassSource(actor, sourceKey) === false) return;
 	ClassAptitudeManager.bankAp(actor, sourceKey, amount);
 };
+/**
+* Extends {@link ApManager.learnFromSource}.<br/>
+* Also unlocks any class the skill just learned has opened through `<needsClasses>`, and asks the map to look at
+* its event pages again, since the skill may have finished a class.
+*
+* Every skill an aptitude teaches is learned through here, earned and bought alike, so it is the one place a
+* class's mastery can change. A class waiting on that mastery would otherwise stay locked, and a page waiting on
+* it with `<pageClassMasteredCondition>` would sit unnoticed until something unrelated, like a switch, happened to
+* refresh the map.
+* @param {Game_Actor} actor The actor learning the skill.
+* @param {string} sourceKey The stable key of the source teaching it.
+* @param {number} skillId The id of the skill being learned.
+*/
+J.CLASS.EXT.APT.Aliased.ApManager.set("learnFromSource", ApManager.learnFromSource);
+ApManager.learnFromSource = function(actor, sourceKey, skillId) {
+	J.CLASS.EXT.APT.Aliased.ApManager.get("learnFromSource").call(this, actor, sourceKey, skillId);
+	ClassAptitudeManager.unlockMasteredClasses(actor);
+	$gameMap.requestRefresh();
+};
 
 //#endregion
 //#region src/plugins/class/ext/apt/objects/Game_Actor.js
@@ -597,6 +736,49 @@ Game_Actor.prototype.setClassAp = function(classId, ap) {
 */
 Game_Actor.prototype.isClassMastered = function(classId) {
 	return ClassAptitudeManager.isMastered(this, classId);
+};
+
+//#endregion
+//#region src/plugins/class/ext/apt/objects/Game_Event.js
+/**
+* Extends {@link meetsConditions}.<br/>
+* Also holds a page back until every class mastery it names has happened.
+*
+* This is how an event notices a class being mastered without watching for it: a page tagged with
+* `<pageClassMasteredCondition>` simply is not the event's page until the actor has learned everything the class
+* teaches, and the map looks at its pages again whenever a skill is learned.
+* @param {RPG_MapEventPage} page The page whose conditions are being checked.
+* @returns {boolean}
+*/
+J.CLASS.EXT.APT.Aliased.Game_Event.set("meetsConditions", Game_Event.prototype.meetsConditions);
+Game_Event.prototype.meetsConditions = function(page) {
+	const metOtherPageConditions = J.CLASS.EXT.APT.Aliased.Game_Event.get("meetsConditions").call(this, page);
+	if (metOtherPageConditions === false) return false;
+	const commentCommandList = Game_Event.getValidCommentCommandsFromPage(page);
+	return commentCommandList.filter(Game_Event.isClassMasteredComment).every(Game_Event.isClassMasteredCommentMet);
+};
+/**
+* Determines whether a comment command carries a class mastery page condition.
+* @param {RPG_EventListCommand} command The comment command being checked.
+* @returns {boolean}
+*/
+Game_Event.isClassMasteredComment = function(command) {
+	const [comment] = command.parameters;
+	return J.CLASS.EXT.APT.RegExp.PageClassMastered.test(comment);
+};
+/**
+* Determines whether the actor a mastery comment names has mastered the class it names.
+*
+* An actor or class the database lacks stops the game with an error rather than quietly keeping the page hidden
+* forever, since a tag naming one is a mistake in the event.
+* @param {RPG_EventListCommand} command A comment command already known to carry the tag.
+* @returns {boolean}
+*/
+Game_Event.isClassMasteredCommentMet = function(command) {
+	const [comment] = command.parameters;
+	const [, actorId, classId] = J.CLASS.EXT.APT.RegExp.PageClassMastered.exec(comment);
+	const actor = $gameActors.actor(Number(actorId));
+	return actor.isClassMastered(Number(classId));
 };
 
 //#endregion

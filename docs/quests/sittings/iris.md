@@ -2,7 +2,8 @@
 
 Prep for one quest sitting with Jeremy: one questline per sitting, his way since 2026-12-04, with Lord Mittens first.
 Nothing below is written dialogue or a built mechanic. Quest doc: [calculating-heroine.md](../SW-raevula/calculating-heroine.md).
-Scaffold: Map033 "Entrance" (inside the Withered Thorn) ev6 `quests: iris`. Prepared 2026-12-11.
+Scaffold: Map563 "TESTING: Unshipped Quests" ev7 `quests: iris`, parked there 2026-12-18 from Map033 "Entrance"
+(inside the Withered Thorn) ev6 while the chain waits past 1.0.0. Prepared 2026-12-11.
 
 ## 1. The giver
 

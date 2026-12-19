@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v2.1.0 TIME] A system for tracking time- real or artificial.
+ * [v2.2.0 TIME] A system for tracking time- real or artificial.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -435,7 +435,7 @@ J.TIME = {};
 /**
 * The `metadata` associated with this plugin, such as version.
 */
-J.TIME.Metadata = new J_TIME_PluginMetadata("J-TIME", "2.1.0");
+J.TIME.Metadata = new J_TIME_PluginMetadata("J-TIME", "2.2.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -459,6 +459,27 @@ J.TIME.RegExp.MonthPage = /<monthPage:[ ]?(\d+)>/i;
 J.TIME.RegExp.YearPage = /<yearPage:[ ]?(\d+)>/i;
 J.TIME.RegExp.TimeOfDayPage = /<timeOfDayPage:[ ]?([0-5]|moontide|dawn|morning|afternoon|evening|night)>/i;
 J.TIME.RegExp.SeasonOfYearPage = /<seasonOfYearPage:[ ]?([0-3]|spring|summer|autumn|winter)>/i;
+/**
+* Gates an event page on the day of the week.
+*
+* The id form counts from Monday, the same 0-6 that {@link Time_Snapshot#dayOfWeekId} answers with,
+* so a tag and the clock always agree on which day is which. The name form exists because nobody
+* remembers that Sunday is 6.
+*
+* <pre>
+* Structure:
+*  <dayOfWeekPage:DAY_OF_WEEK>
+*
+* Example:
+*  <dayOfWeekPage:sunday>
+*
+* Translation:
+*  This event page is only active on Sundays.
+*  DAY_OF_WEEK is a 0-6 id counting from Monday, or a day's name.
+* </pre>
+* @type {RegExp}
+*/
+J.TIME.RegExp.DayOfWeekPage = /<dayOfWeekPage:[ ]?([0-6]|monday|tuesday|wednesday|thursday|friday|saturday|sunday)>/i;
 J.TIME.RegExp.MinuteRangePage = /<minuteRangePage:[ ]?(\d+)-(\d+)>/i;
 J.TIME.RegExp.HourRangePage = /<hourRangePage:[ ]?(\d+)-(\d+)>/i;
 J.TIME.RegExp.DayRangePage = /<dayRangePage:[ ]?(\d+)-(\d+)>/i;
@@ -473,6 +494,25 @@ J.TIME.RegExp.MonthChoice = /<monthChoice:[ ]?(\d+)>/i;
 J.TIME.RegExp.YearChoice = /<yearChoice:[ ]?(\d+)>/i;
 J.TIME.RegExp.TimeOfDayChoice = /<timeOfDayChoice:[ ]?([0-5]|moontide|dawn|morning|afternoon|evening|night)>/i;
 J.TIME.RegExp.SeasonOfYearChoice = /<seasonOfYearChoice:[ ]?([0-3]|spring|summer|autumn|winter)>/i;
+/**
+* Gates one choice of a "Show Choices" on the day of the week.
+*
+* The choice-branch twin of {@link J.TIME.RegExp.DayOfWeekPage}, parsed identically.
+*
+* <pre>
+* Structure:
+*  <dayOfWeekChoice:DAY_OF_WEEK>
+*
+* Example:
+*  <dayOfWeekChoice:6>
+*
+* Translation:
+*  This choice is only offered on Sundays.
+*  DAY_OF_WEEK is a 0-6 id counting from Monday, or a day's name.
+* </pre>
+* @type {RegExp}
+*/
+J.TIME.RegExp.DayOfWeekChoice = /<dayOfWeekChoice:[ ]?([0-6]|monday|tuesday|wednesday|thursday|friday|saturday|sunday)>/i;
 J.TIME.RegExp.MinuteRangeChoice = /<minuteRangeChoice:[ ]?(\d+)-(\d+)>/i;
 J.TIME.RegExp.HourRangeChoice = /<hourRangeChoice:[ ]?(\d+)-(\d+)>/i;
 J.TIME.RegExp.DayRangeChoice = /<dayRangeChoice:[ ]?(\d+)-(\d+)>/i;
@@ -500,6 +540,14 @@ var TimeConditional = class {
 	years = -1;
 	timeOfDay = -1;
 	seasonOfYear = -1;
+	/**
+	* The day of the week this conditional requires, as an id running 0-6 from Monday.
+	*
+	* Like every field above it, -1 means the conditional does not care. That is also why the id
+	* cannot start from 1 to dodge the question: Monday is a real 0 here, and only -1 is "unset".
+	* @type {number}
+	*/
+	dayOfWeek = -1;
 	/**
 	* The start range for a time if there are two numbers in the array, or a full date range if there are 5 numbers.
 	* @type {[number, number]|[number,number,number,number,number]}
@@ -1636,6 +1684,22 @@ var TimeMapper = class TimeMapper {
 		isNaN(maybeStringSeasonOfYear) === false ? timeConditional.seasonOfYear = maybeStringSeasonOfYear : timeConditional.seasonOfYear = Time_Snapshot.SeasonsId(seasonOfYear);
 		return timeConditional;
 	}
+	/**
+	* Parses a day-of-week tag into a conditional on the day of the week.<br/>
+	* The tag carries either the 0-6 id counting from Monday or the day's name, the same two forms
+	* {@link Time_Snapshot.DaysOfWeekName} and {@link Time_Snapshot.DaysOfWeekId} translate between.
+	* @param {string} comment The comment carrying the tag.
+	* @param {RegExp} regex The day-of-week regex for the comment's family, page or choice.
+	* @returns {TimeConditional}
+	*/
+	static dayOfWeekToConditional(comment, regex) {
+		const [, dayOfWeek] = regex.exec(comment);
+		const numericDayOfWeek = parseInt(dayOfWeek);
+		const dayOfWeekId = isNaN(numericDayOfWeek) ? Time_Snapshot.DaysOfWeekId(dayOfWeek) : numericDayOfWeek;
+		const timeConditional = new TimeConditional();
+		timeConditional.dayOfWeek = dayOfWeekId;
+		return timeConditional;
+	}
 	static timeRangeToConditional(comment, regex) {
 		const [, startHour, startMinute, endHour, endMinute] = regex.exec(comment);
 		const startTimeRange = [parseInt(startHour), parseInt(startMinute)];
@@ -1814,6 +1878,10 @@ var TimeMapper = class TimeMapper {
 			map: TimeMapper.seasonOfYearToConditional
 		},
 		{
+			key: "DayOfWeek",
+			map: TimeMapper.dayOfWeekToConditional
+		},
+		{
 			key: "TimeRange",
 			map: TimeMapper.timeRangeToConditional
 		},
@@ -1944,7 +2012,7 @@ Game_Event.toTimeConditionals = function(commentCommandList) {
 Game_Event.filterCommentCommandsByEventTimeConditional = function(command) {
 	const [comment] = command.parameters;
 	if (!comment) return false;
-	const { MinutePage, HourPage, DayPage, MonthPage, YearPage, TimeOfDayPage, SeasonOfYearPage, TimeRangePage, MinuteRangePage, HourRangePage, DayRangePage, MonthRangePage, YearRangePage, FullDateRangePage } = J.TIME.RegExp;
+	const { MinutePage, HourPage, DayPage, MonthPage, YearPage, TimeOfDayPage, SeasonOfYearPage, DayOfWeekPage, TimeRangePage, MinuteRangePage, HourRangePage, DayRangePage, MonthRangePage, YearRangePage, FullDateRangePage } = J.TIME.RegExp;
 	return [
 		MinutePage,
 		HourPage,
@@ -1953,6 +2021,7 @@ Game_Event.filterCommentCommandsByEventTimeConditional = function(command) {
 		YearPage,
 		TimeOfDayPage,
 		SeasonOfYearPage,
+		DayOfWeekPage,
 		TimeRangePage,
 		MinuteRangePage,
 		HourRangePage,
@@ -1970,7 +2039,7 @@ Game_Event.filterCommentCommandsByEventTimeConditional = function(command) {
 Game_Event.filterCommentCommandsByChoiceTimeConditional = function(command) {
 	const [comment] = command.parameters;
 	if (!comment) return false;
-	const { MinuteChoice, HourChoice, DayChoice, MonthChoice, YearChoice, TimeOfDayChoice, SeasonOfYearChoice, TimeRangeChoice, MinuteRangeChoice, HourRangeChoice, DayRangeChoice, MonthRangeChoice, YearRangeChoice, FullDateRangeChoice } = J.TIME.RegExp;
+	const { MinuteChoice, HourChoice, DayChoice, MonthChoice, YearChoice, TimeOfDayChoice, SeasonOfYearChoice, DayOfWeekChoice, TimeRangeChoice, MinuteRangeChoice, HourRangeChoice, DayRangeChoice, MonthRangeChoice, YearRangeChoice, FullDateRangeChoice } = J.TIME.RegExp;
 	return [
 		MinuteChoice,
 		HourChoice,
@@ -1979,6 +2048,7 @@ Game_Event.filterCommentCommandsByChoiceTimeConditional = function(command) {
 		YearChoice,
 		TimeOfDayChoice,
 		SeasonOfYearChoice,
+		DayOfWeekChoice,
 		TimeRangeChoice,
 		MinuteRangeChoice,
 		HourRangeChoice,
@@ -2020,7 +2090,7 @@ Game_Event.timeConditionalMet = function(timeConditional) {
 */
 Game_Event._timeConditionalDirectMet = function(timeConditional) {
 	const currentTime = $gameTime.currentTime();
-	const { years, months, days, hours, minutes, seconds, timeOfDay, seasonOfYear } = timeConditional;
+	const { years, months, days, hours, minutes, seconds, timeOfDay, seasonOfYear, dayOfWeek } = timeConditional;
 	if (years !== -1 && years !== currentTime.years) return false;
 	if (months !== -1 && months !== currentTime.months) return false;
 	if (days !== -1 && days !== currentTime.days) return false;
@@ -2029,6 +2099,7 @@ Game_Event._timeConditionalDirectMet = function(timeConditional) {
 	if (seconds !== -1 && seconds !== currentTime.seconds) return false;
 	if (timeOfDay !== -1 && timeOfDay !== currentTime._timeOfDayId) return false;
 	if (seasonOfYear !== -1 && seasonOfYear !== currentTime._seasonOfYearId) return false;
+	if (dayOfWeek !== -1 && dayOfWeek !== currentTime.dayOfWeekId()) return false;
 	return true;
 };
 /**
@@ -2231,9 +2302,21 @@ var Window_Time = class Window_Time extends Window_Base {
 	* Declared for the same reason as {@link Window_Time.RowCount}: the scene sizes the window from
 	* it before any window exists to measure text with, and an extension whose line runs longer has
 	* one number to raise.
+	*
+	* Sized to the longest line the clock can draw, "Wednesday • 12:00 PM • Afternoon": thirty glyphs
+	* of a 24px monospace main font at thirteen pixels apiece, two inline icons at thirty-six, and a
+	* half-size meridiem, which comes to just under four hundred and eighty.
 	* @type {number}
 	*/
-	static ContentWidth = 200;
+	static ContentWidth = 480;
+	/**
+	* What sits between the day, the clock and the part of the day on their shared line.
+	*
+	* The three are peers rather than a sentence, so a dot sets each apart without any of them
+	* reading as a qualifier of the one before it.
+	* @type {string}
+	*/
+	static Separator = " • ";
 	/**
 	* @constructor
 	* @param {Rectangle} rect The shape representing this window.
@@ -2329,10 +2412,11 @@ var Window_Time = class Window_Time extends Window_Base {
 	}
 	/**
 	* Implements {@link #drawContent}.<br/>
-	* Renders the TIME into the window.
+	* Renders the TIME into the window: the day of the week, the clock and the part of the day, all
+	* on one line.
 	*/
 	drawContent() {
-		this.drawTimeAndPhase();
+		this.drawDayTimeAndPhase();
 	}
 	/**
 	* How wide a line of this window's content is.
@@ -2353,13 +2437,18 @@ var Window_Time = class Window_Time extends Window_Base {
 		return this.lineHeight() * row;
 	}
 	/**
-	* Draws the clock and the part of the day it falls in, together.
+	* Draws the day of the week, the clock and the part of the day it falls in, together.
 	*
-	* One line, because they are the same fact at two zoom levels - "00:50" and "Moontide" both
-	* answer when it is, and a reader who wants one is already looking at the other.
+	* One line, because they are the same fact at three zoom levels - "Wednesday", "00:50" and
+	* "Moontide" all answer when it is, and a reader who wants one is already looking at the others.
 	*/
-	drawTimeAndPhase() {
-		const line = `${this.timeText()} ${this.timePhaseText()}`;
+	drawDayTimeAndPhase() {
+		const fragments = [
+			this.dayOfWeekText(),
+			this.timeText(),
+			this.timePhaseText()
+		];
+		const line = fragments.join(Window_Time.Separator);
 		this.drawTextEx(line, 0, this.contentLineY(0), this.contentWidth());
 	}
 	/**
@@ -2385,6 +2474,16 @@ var Window_Time = class Window_Time extends Window_Base {
 	timePhaseText() {
 		const { timeOfDayName, timeOfDayIcon } = this.time;
 		return `\\I[${timeOfDayIcon}]${timeOfDayName}`;
+	}
+	/**
+	* Which day of the week it is, as the text the clock's line opens with.
+	*
+	* Kept apart from the drawing, the way the clock's own fragments are, so anything that wants to
+	* dress the day up has one method to extend rather than a draw call to rebuild.
+	* @returns {string}
+	*/
+	dayOfWeekText() {
+		return this.time.dayOfWeekName;
 	}
 };
 

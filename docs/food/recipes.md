@@ -253,13 +253,13 @@ Tortellini asks for `any paste` and you can fold jam into one.
 
 ### Tier 3 — 5
 
-| # | Name | Tool | Types | 1 | 2 | 3 | 4 | 5 | 6 | Description |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 32 | Citrus Coral | vaporera |  | 2x ancient coral | 2x yuzu | 1x any oil | 1x any herb |  |  | Steamed gently and finished with citrus sharp enough to cut straight through the mineral. The only preparation that makes coral taste deliberate rather than endured. |
-| 33 | Crimson Heat | obliterator |  | 3x crimson tomato | 2x **Pepper Paste** | 1x any oil | 1x any spice |  |  | The darkest tomato on the roster blended into the hottest paste in the kitchen. Nobody has ever described the result as mild and nobody ever will. |
-| 34 | Parmesan Maitake | cocotte |  | 3x maitake mushroom | 2x parmesan | 1x any oil | 1x any herb |  |  | Roasted under a lid until the cheese fuses itself to the ragged edges. This is the dish produced as evidence whenever the mushroom argument restarts. |
-| 35 | Edible Kale | hibachi |  | 4x kale | 2x heat pepper | 1x any oil | 1x any citrus |  |  | Grilled hard over open flame with enough chilli to change its personality outright. People who state confidently that they dislike kale have usually not met this one. |
-| 36 | What the Ground Gave | caidao |  | 3x verdant greens | 2x crimson tomato | 2x **Green Puree** | 1x **Caramelised Onions** | 1x **Toasted Nuts** | 1x fruity oil | Everything finest the ground produced, laid raw across a sweep of its own greens blitzed to a sauce, with onions cooked down to jam and toasted nuts scattered over the top. No heat ever touches the plate, which is exactly why there is nowhere on it to hide. |
+| # | Name | Tool | Types | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Description |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 32 | Citrus Coral | vaporera |  | 2x ancient coral | 2x yuzu | 1x any oil | 1x any herb |  |  |  | Steamed gently and finished with citrus sharp enough to cut straight through the mineral. The only preparation that makes coral taste deliberate rather than endured. |
+| 33 | Crimson Heat | obliterator |  | 3x crimson tomato | 2x **Pepper Paste** | 1x any oil | 1x any spice |  |  |  | The darkest tomato on the roster blended into the hottest paste in the kitchen. Nobody has ever described the result as mild and nobody ever will. |
+| 34 | Parmesan Maitake | cocotte |  | 3x maitake mushroom | 2x parmesan | 1x any oil | 1x any herb |  |  |  | Roasted under a lid until the cheese fuses itself to the ragged edges. This is the dish produced as evidence whenever the mushroom argument restarts. |
+| 35 | Edible Kale | hibachi |  | 4x kale | 2x heat pepper | 1x any oil | 1x any citrus |  |  |  | Grilled hard over open flame with enough chilli to change its personality outright. People who state confidently that they dislike kale have usually not met this one. |
+| 36 | What the Ground Gave | caidao |  | 3x verdant greens | 2x crimson tomato | 2x **Green Puree** | 1x **Caramelised Onions** | 1x **Toasted Nuts** | 1x fruity oil | 3x big ass potato | The absolute peak of all things that come from the ground. Mixed, tossed, blitzed and woven, every single ingredient is prepared to perfection. This dish emphasizes the natural flavors of the ground, supporting you from the inside out. |
 
 ### Tier 4 — 4
 
