@@ -163,37 +163,20 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [x] `treis-003`: the invention crafting unlock (2026-12-18: cut with the lab)
 - [x] `richpoor-003`: its fetch names a blank row, item 524 (2026-12-18: it names What the Ground Gave, item 775, and
       `richpoor-004` to `-010` are cut from 1.0.0)
-- [ ] `cerak-001`: the three sigils placed around Raevula
-- [ ] `cerak-002`: the dig camp and the sigil-script (Map330, Map449)
-- [ ] `cerak-002`: the Red Wand between its two ever-lit torches (Map449)
-- [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache (decided 2026-12-10:
-      the stones open the shrine onto the catacombs, and the cache is an SSR panel down in the catacombs)
 - [ ] `gilbert-002`: the waystation camp map
 - [~] `gilbert-003`: the caravan graves and Gilbert's one line (Map461; the graves are the West Stone's stoneless
       ones, and Gilbert's placement there and his line are still to build)
 - [ ] `gilbert-003`: Naren Imports' stock
 - [ ] `gilbert-004`: the loop trail
-- [ ] `amy-001` and `amy-003`: the map secrets and the deep-entrance mark
 - [x] `silia-002`: the deep-shaft resolution, and the Miner's Charm (2026-12-18: cut with `silia-002` itself. Her
       line is one quest, `silia-001` "Deepe Delivery": her dad is alive at a Deepe rock on 270 Degrees, and the
       Charm is replaced by his Caidao)
 - [x] `nyancy`: the three auditions, every line, the cat accessories and the across-town aftermath
-- [ ] `frederick-002`: the governance outcomes and the town's dialogue after them
-- [ ] `frederick-003`: West Wing housing
-- [ ] `cecil-001`: the sparring minigame
-- [ ] `cecil-002`: the night patrol route
-- [ ] `viktor` and `viskra`: the race, its order tracking, the closure and Viktor's exit
-- [ ] `viskra-004`: the exotics, the stone tablet and her masterwork
 - [x] `mittens`: the tribute tiers, Feline Favor, every line and the shunned aftermath
 - [x] `satoru-002`: his outcome (2026-12-18: a gravestone of ten Deepe Ore above his spot in South Section, white
       flowers beside it, and his name at last)
-- [ ] `silverkayla-003`: the destination and the Promise Ring
-- [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)
-- [ ] `leo`: the new quest before "The Student", finding out what happened to his master, finished by killing Pride
-- [ ] `alice-002`: the Acolyte's Favor
-- [~] `iris-001`: the Monsterpedia showing drop rates and node chances (plugin work)
-- [ ] `iris-003`: the black market's stock
-- [ ] `fortuitus-001`: the chase minigame, the five facts and somewhere to log them
+- [x] `silverkayla-003`: the destination and the Promise Ring (the cliff on Western Way, where the finale hands over
+      the Promised Ring)
 
 ## Side quests and unlocks
 
@@ -432,3 +415,27 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] The SDP boot check that throws on an unassigned subgroup, due at 1.0.0
 - [ ] The six fork unlock quests, one per trunk, each starting at a prop beside its giver
       ([fork quests](quests/fork-quests.md))
+
+The ten townsfolk chains that wait past 1.0.0 (2026-12-18). Their quest-givers are parked on
+`TESTING: Unshipped Quests` (Map563) under Test Oasis, each with a comment saying where it stood, and their regular
+NPCs stay where they were. Their rows stay in `config.quest.json`, masked in the Questopedia, because the validator
+checks every map's quest tags against it:
+
+- [ ] `alice-002`: the Acolyte's Favor
+- [ ] `amy-001` and `amy-003`: the map secrets and the deep-entrance mark
+- [ ] `cecil-001`: the sparring minigame
+- [ ] `cecil-002`: the night patrol route
+- [ ] `cerak-001`: the three sigils placed around Raevula
+- [ ] `cerak-002`: the dig camp and the sigil-script (Map330, Map449)
+- [ ] `cerak-002`: the Red Wand between its two ever-lit torches (Map449)
+- [ ] `cerak-003`: the Graveyard Unit, four stones, the Echoes, the Mother-Sigil and its cache (decided 2026-12-10:
+      the stones open the shrine onto the catacombs, and the cache is an SSR panel down in the catacombs)
+- [ ] `fortuitus-001`: the chase minigame, the five facts and somewhere to log them
+- [ ] `frederick-002`: the governance outcomes and the town's dialogue after them
+- [ ] `frederick-003`: West Wing housing
+- [~] `iris-001`: the Monsterpedia showing drop rates and node chances (plugin work)
+- [ ] `iris-003`: the black market's stock
+- [ ] `leo-002`: the scene that unlocks Leo's Original (its eight gems and recipes are built, locked until then)
+- [ ] `leo`: the new quest before "The Student", finding out what happened to his master, finished by killing Pride
+- [ ] `viktor` and `viskra`: the race, its order tracking, the closure and Viktor's exit
+- [ ] `viskra-004`: the exotics, the stone tablet and her masterwork

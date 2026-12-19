@@ -50,7 +50,7 @@ Well-groomed Girl:
 What others say about her, from another line's scaffold (TODO notes, not shipped lines):
 
 ```
---- Map032 "Main Area" ev16 "quests: cecil" p6 (Cecil's night circuit, TODO only)
+--- Map032 "Main Area" ev16 "quests: cecil" p6 (Cecil's night circuit, TODO only; parked on Map563 as ev3 since 2026-12-18)
 // TODO dialogue: Treis at the pub. The piano man playing to nobody. Lights in Silia's window.
 ```
 

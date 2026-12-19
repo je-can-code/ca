@@ -2,7 +2,8 @@
 
 Prep for one quest sitting with Jeremy: one questline per sitting, his way since 2026-12-04, with Lord Mittens first.
 Nothing below is written dialogue or a built mechanic. Quest doc: [rumor-loving-lady.md](../N-raevula/rumor-loving-lady.md).
-Scaffold: Map335 "North Section" ev16 `quests: amy`. Prepared 2026-12-11.
+Scaffold: Map563 "TESTING: Unshipped Quests" ev2 `quests: amy`, parked there 2026-12-18 from Map335 "North Section"
+ev16 while the chain waits past 1.0.0. Prepared 2026-12-11.
 
 ## 1. The giver
 

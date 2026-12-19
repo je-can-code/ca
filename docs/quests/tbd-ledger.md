@@ -145,12 +145,6 @@
   heirloom is cut.
 - **The expats** (the royal at the pub, the naren knight at the inn) stay as they are, and attend the onsen with him.
 
-## Silver & Kayla (`silverkayla-001`–`003`)
-
-- **002:** the night-grind scene (TIME) and the Jerald-almost-ruins-it beat.
-- **003:** the trip's destination view (doc: "Lakeside? the cliffs?"); the **Promise Ring**
-  accessory (paired-equip bonus OR party morale buff — "scope to taste") is not in DB.
-
 ## Leo (`leo-001`–`002`)
 
 - **002 gates on Nimbus/Pride existing** (ch4 main content) — it's tagged ch4 but cannot be wired

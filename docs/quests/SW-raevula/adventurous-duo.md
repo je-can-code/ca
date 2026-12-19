@@ -37,8 +37,8 @@ Lakeside? the cliffs?). The duo's final job: shadow the trip unseen and quietly 
 Two demigods spend an afternoon secretly bodyguarding a picnic. Nothing goes wrong. That's the point.
 
 #### After effects of "Level 44"
-- Reward: the **Promise Ring** (accessory — minor paired bonus when both equipped-slot conditions met, or a
-  small party-wide morale buff; scope to taste).
+- Reward: the **Promised Ring** (armor 146), handed over at the cliff on Western Way; the database row holds what it
+  does.
 - Their idle dialogue advances to planning the NEXT adventure. Level 60 this time. Kayla can't wait.
 
 ## Fork quests

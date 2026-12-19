@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 35
+                    "size": 832
                   },
                   {
                     "type": "leaf",
@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 615
+                    "size": 35
                   },
                   {
                     "type": "leaf",
@@ -41,22 +41,28 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 548
+                    "size": 165
                   }
                 ],
-                "size": 375
+                "size": 321
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
                     "start",
-                    "map-384"
+                    "map-142",
+                    "map-59",
+                    "map-150",
+                    "map-147",
+                    "map-146",
+                    "map-148",
+                    "map-46"
                   ],
-                  "activeView": "map-384",
+                  "activeView": "map-46",
                   "id": "4"
                 },
-                "size": 1865
+                "size": 1599
               },
               {
                 "type": "branch",
@@ -71,7 +77,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1163
+                    "size": 997
                   },
                   {
                     "type": "leaf",
@@ -89,10 +95,10 @@
                 "size": 0
               }
             ],
-            "size": 1198
+            "size": 1032
           },
-          "width": 2240,
-          "height": 1198,
+          "width": 1920,
+          "height": 1032,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -145,7 +151,12 @@
                 124,
                 12,
                 13,
-                19
+                119,
+                45,
+                343,
+                50,
+                149,
+                146
               ]
             },
             "title": "Maps",
@@ -171,14 +182,68 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-384": {
-            "id": "map-384",
+          "map-142": {
+            "id": "map-142",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 384
+              "mapId": 142
             },
-            "title": "Luxurious Embrace"
+            "title": "Maw of Sadness"
+          },
+          "map-59": {
+            "id": "map-59",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 59
+            },
+            "title": "Offshoot N"
+          },
+          "map-150": {
+            "id": "map-150",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 150
+            },
+            "title": "Offshoot W"
+          },
+          "map-147": {
+            "id": "map-147",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 147
+            },
+            "title": "Escalating Tunnel"
+          },
+          "map-146": {
+            "id": "map-146",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 146
+            },
+            "title": "Right Route"
+          },
+          "map-148": {
+            "id": "map-148",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 148
+            },
+            "title": "Overmined Corner"
+          },
+          "map-46": {
+            "id": "map-46",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 46
+            },
+            "title": "Mansion Entrance"
           },
           "map-properties": {
             "id": "map-properties",
@@ -209,10 +274,10 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "4",
+        "activeGroup": "1",
         "collapsedGroups": {
-          "1": {
-            "height": 832,
+          "2": {
+            "height": 530,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
           },

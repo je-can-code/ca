@@ -2,7 +2,8 @@
 
 Prep for one quest sitting with Jeremy: one questline per sitting, his way since 2026-12-04, with Lord Mittens first.
 Nothing below is written dialogue or a built mechanic. Quest doc: [archaeologist.md](../NE-raevula/archaeologist.md).
-Scaffold: Map020 "Northeast Section" ev53 `quests: cerak`. Prepared 2026-12-11.
+Scaffold: Map563 "TESTING: Unshipped Quests" ev4 `quests: cerak`, parked there 2026-12-18 from Map020
+"Northeast Section" ev53 while the chain waits past 1.0.0. Prepared 2026-12-11.
 
 ## 1. The giver
 
