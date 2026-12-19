@@ -71,7 +71,7 @@ order they like. So its bands overlap on purpose, and they are not rungs.
 | Nimbus ("Heaven") | Negative Peaks, Room of Sacrifice `Map322` |
 | Desolate Graves | the chapter 4 continent |
 | The Subterranean ("Hell") | Pearlsalt Mines and Forlorn Basin, snakerope-gated |
-| Frozen Fortress | RGB Technohypercube |
+| Frozen Fortress | the three technodisks |
 
 **The two technodisk retrievals are the only mandatory beats in chapter 4**: Nimbus and the Subterranean.
 The other areas are optional content the player may skip entirely, which is a constraint on anything

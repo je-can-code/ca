@@ -8,9 +8,9 @@ runs only reach the Crossroads (Map014).
 **Where it stands:** on paper, the chain now runs from New Game into the Frozen Fortress. That is a static check
 (route switches and Skip blocks included), not a played one. All ten main quests (`main-000` to `main-009`) are
 wired: since 2026-12-19, Peak Performance (`main-008`) ends at "need more keys" (Map116 event 5), and The Last Two Disks
-(`main-009`) ends once both disks are in hand. Chapter 4's three hard breaks were fixed on 2026-12-11:
-Gloria and Sloth now hand over their technodisks, the Engine Room's pedestal (Map238 event 10) fuses the three into
-the hypercube, and the Fortress gate (Map116 event 1) opens on it. Chapter 5 is wired end to end behind that gate;
+(`main-009`) ends once both disks are in hand. Chapter 4's three hard breaks are closed: since 2026-12-11 Gloria and
+Sloth hand over their technodisks, and since 2026-12-19 the Fortress gate (Map116 event 1) opens on all three disks
+themselves, the fusion cut (#8). Chapter 5 is wired end to end behind that gate;
 what it lacks is lines. **The first hard break is now the ending:** after Grudj falls nothing happens, and neither the
 final scene nor the credits exist (#17, #18).
 
@@ -38,9 +38,10 @@ final scene nor the credits exist (#17, #18).
 | 8 | 4 | Spacial Flux Engine (Map237/Map238) | The fusion: no pedestal event exists, and nothing supplies the **RGB Technohypercube** (item 174), which the Fortress gate (Map116 ev1 p2) requires | **Hard** | Ours, any lines his |
 | | | | **Fixed 2026-12-11:** Map238 ev10 "fusion pedestal" at (17,8), a stand-in console on the dais across the engine pillar from the difficulty lord. With all three disks it takes 171, 172 and 173 and gives item 174 the way the disks arrive (Chime2, "Pocketed the \Item[174].", +1) after a fusion-scene TODO, then goes inert for good. With fewer it shows one neutral line, "A console with three disk-shaped slots.", which is his to reword. Map116 ev1 p2 opens on item 174 as above | | |
 | | | | **Fixed 2026-12-11:** every disk gate also opens on item 174, so fusing early locks nothing. Map235 ev5, Map260 ev12, Map267 ev28 and Map280 ev1 each gained a copy of their disk page conditioned on the hypercube, placed between the disk page and the opened page so the opened page still wins once its switch is on. No gate takes item 174. Map280 ev1 still opens for neither key: its transfer and switch 137 sit inside his Skip block ("Implement this door and beyond after the bleu disk is put together") | | |
+| | | | **Cut 2026-12-19, his call:** "Then cut the fusion and just make the three disks work." Map238 ev10 is deleted, item 174 is an open row (`=== OPEN`), the four disk gates are back to their own disks, and the Fortress gate opens on all three disks and keeps them, as every disk gate keeps its own. On Map116 ev1 p2 and p3 the Rouge is the page's condition and the Bleu and the Verte are checked inside it; a player short one gets page 1's refusal, copied in word for word. The gate's line is now "The \Item[171], \Item[172] and \Item[173] fit the gate." | | |
 | 9 | 4 | Map116 ev5, ev1 | `side-007`'s last objective ("Unlock the main gate by using the three technodisks") is never progressed, since the gate's page doesn't call it, and its text predates the hypercube | Soft | Ours, text his |
 | | | | **Wired 2026-12-12:** that objective is `main-008`'s last step now, and the gate's "Go in" (Map116 ev1 p2) completes it by name. The way out before the trap leads back to the gate, and a second trip in completes nothing new, since completing a done step is harmless. Its text still predates the hypercube | | |
-| | | | **Retired 2026-12-19:** `main-008` ends at "need more keys" now, so the step is gone from `config.quest.json` and the gate's "Go in" completes nothing. The fusion at the Engine Room and the castle gate get a quest step in a later beat; until then neither has one. The retired step's text, kept for that beat: description "Unlock the main gate by using the three technodisks.", hint "Gather all three technodisks to open the Frozen Fortress's front gate.", active "Seems more keys are needed, so we gotta find em.", completed "Three keys to open one door seems a bit excessive." | | |
+| | | | **Retired 2026-12-19:** `main-008` ends at "need more keys" now, so the step is gone from `config.quest.json` and the gate's "Go in" completes nothing. The castle gate gets a quest step in a later beat, and the fusion none, since it is cut (#8). The retired step's text, kept for that beat: description "Unlock the main gate by using the three technodisks.", hint "Gather all three technodisks to open the Frozen Fortress's front gate.", active "Seems more keys are needed, so we gotta find em.", completed "Three keys to open one door seems a bit excessive." | | |
 | 10 | 4 | Anywhere before ch5 | The Sabre cameo (story-canon: must land before chapter 5) is not built | Soft | His |
 | 11 | 5 | Map116 to Map444 | No main quest for chapter 5 | Soft | His text, our wiring |
 | 12 | 5 | Map443 ev3, ev4, ev5 (Lust) | His scene is a stack of TODO comments: the clown-thing line, the ship, castle and crater flashback, the approach, the post-amble, the elevator remark and thought bubble. The fight runs | Soft | His |
@@ -127,7 +128,7 @@ chapter 5: 5, the ending: 3 (2 hard). Rows 2 and 3 were false positives and stay
 | Cynder | Map246 ev21, ev31, ev41 | switch 96; switch 121 (config) | switch 123, ELE_3 | wired |
 | North to the kingdom | Map240 ev22 | switch 123 | completes `main-006`; Treis's route turns on switch 131, retiring the page and Treis | wired |
 | Onto the kingdom | Map258 ev4 (autorun) | | switch 132, unlocks `main-007` | wired |
-| The Rouge disk and the courtyard gate | Map260 ev12, Map266 ev12, Map272 ev5 | item 171 (or 174) | switches 149, 133 | wired |
+| The Rouge disk and the courtyard gate | Map260 ev12, Map266 ev12, Map272 ev5 | item 171 | switches 149, 133 | wired |
 | Lucian | Map280 ev25, Map284 ev10, ev35 | switch 146 (config) | switch 147, unlocks `main-008` | wired |
 | Into the peaks | Map235 ev5 p2, p3 | item 171 (or 174) | switch 160 | wired |
 | The climb | Map301 ev1, Map306 ev33, ev34, Map317 ev13 | | progress `main-008` | wired |
@@ -153,7 +154,7 @@ over their disks, and the Engine Room fuses them. Seven breaks (#4 to #10), thre
 | Into the Subterranean | Map137 ev18 to Map331 | | one connected island down to Map409; the way in completes `side-011`'s first step (an early visit unlocks it, #6) | wired |
 | Signposting it | Map116 ev5 | | `side-011`'s opening hunch; the whispers are not built | quest-signposted, whispers his (#6) |
 | Sloth | Map409 ev4, ev5 | switch 192 (config) | ev4 completes `descend-to-the-bottom` beside its self switch, after watch and skip meet; the fight; then end-encounter, a TODO, the Bleu disk (item 172) and `defeat-sloth`, which finishes `side-011`; `main-009`'s mines step ticks then if the clouds step is done, or else the moment it is | stand-in scene (#7), disk fixed |
-| The fusion | Map238 ev10 (17,8) | items 171, 172, 173 | takes the three, gives the hypercube (item 174) | wired, stand-in console and line (#8, fixed) |
+| The fusion | | | none: the three disks open the gate themselves | cut 2026-12-19 (#8) |
 | The Greed reveal (optional) | Map556 | thresholds open | the mirror battle exists; its lines are TODO | stand-in, off the chain |
 | The Sabre cameo | | | none exists | broken (#10) |
 
@@ -167,7 +168,7 @@ list, but the dungeon is connected without it.
 
 | Step | Where | Gate | Sets / does | Mark |
 |---|---|---|---|---|
-| The gate | Map116 ev1 p2 | item 174 | to Map411 (TODOs for a threshold line and the last quest); completes no quest step since 2026-12-19 (#9) | wired, reachable since #8's fix |
+| The gate | Map116 ev1 p2, p3 | items 171, 172 and 173, all kept | to Map411 (TODOs for a threshold line and the last quest); completes no quest step since 2026-12-19 (#9) | wired, on the three disks since 2026-12-19 (#8) |
 | The trap, who to follow | Map411 ev2 | | switch 113 (the split), variables 32-40 (lane targets), CE20 | wired, lines TODO (#14) |
 | The dead button | CE25 (parallel on switch 113) | | | wired, beat TODO (#14) |
 | Jerald's tower | Map413 to Map425 | | rafters, crumbling floor (CE36), dead elevator (switch 116 from CE29), Bolt Gallery, Needless Hazards, mini-boss, elevator ride, care package | wired, lines TODO (#14) |

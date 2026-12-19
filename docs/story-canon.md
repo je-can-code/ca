@@ -523,18 +523,20 @@ castle and the throne room; the Subterranean's way in and its final room.
   came here again?" R: "...recipes... I think..." — *when the two guys who joke about loading screens stop
   joking, the player's spine does the rest.*
 
-### The fusion — RGB Technohypercube `LOCKED (mechanism) / OPEN (location)`
+### The fusion — cut: three keys, one door `LOCKED (2026-12-19)`
 
-The **Rouge** (ch3, Fallen Kingdom) + **Bleu** + **Verte** (ch4) technodisks fuse at a pedestal into the
-**RGB Technohypercube** (`Items.json [174]` — relocated 2026-08-11 in the item-table effort that retired the Recipe Journals, then moved again 2026-08-23 with the rest of the technodisks to clear 91-94 for thread and fabric ingredients) — the key to the Frozen Fortress. The pedestal location has
-**no guardian** `LOCKED` — it is just the fusion site. *Where*: **the Spacial Flux Engine facility in
-Raevula** `LOCKED (2026-07-24)` — dual-purpose room: the difficulty-layer modification station AND the
-technodisk fusion pedestal. One high-tech room, two jobs, zero new maps. **The L/R fragments are nixed** `LOCKED (lean)`: the six
-Technofragment items get retired; disks are singular collectibles, and the hypercube is the only fusion.
-(The disks were originally speculative postgame material — promoted to main-story key, and that's fine.)
-Reconcile the Rouge's "bypassed in the story" item description. The old "use three disks" step (moved from
-`side-007` to `main-008` on 2026-12-12) was retired on 2026-12-19, when Peak Performance came to end at "need more
-keys", so the fusion and the gate have no quest step until a later beat gives them one (`main-scenario-walk.md` #9).
+The **Rouge** (ch3, Fallen Kingdom), **Bleu** and **Verte** (ch4) technodisks open the Frozen Fortress themselves: its
+gate (Map116 ev1) takes all three and keeps them, the way every disk gate keeps its own. Until 2026-12-19 they fused at
+a pedestal in the Spacial Flux Engine facility into the **RGB Technohypercube** (`Items.json [174]`), the gate's key.
+Jeremy cut that in his chapter 5 sitting: "Maybe it doesn't need to be fused? Shove three keys into one keyhole and
+voila, technology! I originally made the idea of fusing them because I thought it would be interesting and
+story-related, but... is it?" It wasn't: the pedestal had no guardian and no scene, the Engine Room was picked so the
+fusion needed no new map, and his scenes already sell three keys for one door (Rupert's "two other indentations" at
+"need more keys"). His call: **"Then cut the fusion and just make the three disks work."** The pedestal is gone, item
+174 is an open row (`=== OPEN`), and each disk gate is back to its own disk. **The L/R fragments stay nixed**
+`LOCKED (lean)`: disks are singular collectibles. (The disks were originally speculative postgame material — promoted
+to main-story key, and that's fine.) The gate has no quest step until a later beat gives it one
+(`main-scenario-walk.md` #9).
 
 ### The Greed reveal `LOCKED (reworked 2026-11-23)`
 
@@ -594,7 +596,7 @@ pointedly skip the "review the facts" recap they perform after every *notable* p
 and `design-contract.md` chapter references accordingly — housekeeping.)*
 
 - **The Frozen Fortress** — always name it that; canon has two castles (Lucian's fallen one and this) —
-  opened by the Technohypercube. It is the empty summit castle Skye napped in (never Skye's own; see
+  opened by the three technodisks. It is the empty summit castle Skye napped in (never Skye's own; see
   the timeline and the `Map320` post-boss scene), **paused mid-moment**, still wearing the
   winter of the day it was taken. `PROPOSED (texture)`: its interior is a preserved time-slice — walking in
   is walking into the era it left; the gent's centuries of operation without aging, explained by an address
@@ -1168,13 +1170,14 @@ foreshadowing → **spoken via Sloth, not witnessed**. Gent's level → ~150 bal
 **Resolved 2026-07-24 (second pass):** **THE ENDING** → they finish their vacation in peace and finally eat
 something good — no gods, no Lords. **Regression inheritance** → cut from main scenario; TL reintroduces it
 as post-1.0 patch content (scene drafted). **The fox** → Trainer Lord's pet (post-game stinger drafted).
-**Fusion pedestal** → the Spacial Flux Engine, dual-use. **Wyatt/Lucian** → willing wielders with on-demand
+**Fusion pedestal** → the Spacial Flux Engine, dual-use (cut 2026-12-19: the three disks open the gate themselves;
+see *The fusion — cut*). **Wyatt/Lucian** → willing wielders with on-demand
 humanity. **Lords** → defined (mastery of one's own destiny; title = function); sins are NOT Lords — retire
 their "Lord of X" styling.
 
 **Implementation/housekeeping ledger:** regression-replay encapsulation (if full tier) · Sloth statue fight
-tech · Nimbus + Subterranean + Fortress maps · `side-007` text → hypercube flow · Rouge disk description
-reconcile · stale `walk/`+`design-contract` chapter renumber (7ch → 5ch+postgame) · restore excised
+tech · Nimbus + Subterranean + Fortress maps · ~~`side-007` text → hypercube flow~~ (moot: the fusion is cut,
+2026-12-19) · ~~Rouge disk description reconcile~~ (done: it no longer says "bypassed") · stale `walk/`+`design-contract` chapter renumber (7ch → 5ch+postgame) · restore excised
 elemental names in dialogue (`\N[3-6]` → Earthie/Aqualock/Cynder/Skye) · fix stale enemy IDs
 (`=== TBD Aspect` → Lucian's wrath form; `Emotion` → Gluttonwolf) · retire the six L/R Technofragment
 items (Items 401/402/404/405/407/408) · rewrite Wyatt/Lucian declarations — sins do not get to call

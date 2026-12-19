@@ -58,7 +58,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 
 ## The Frozen Fortress
 
-- [x] The gate opens to the hypercube, and the point of no return is signposted (Map116)
+- [x] The gate opens on the three technodisks, and the point of no return is signposted (Map116)
 - [~] Entry hall: the mundane exchange, the spring trap and the trapdoor (Map411; the trap and trapdoor are wired,
       the exchange's lines are Jeremy's TODO)
 - [x] Who to follow: the moogle-style pick (Map411)
@@ -139,8 +139,11 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
       side quest, the mines step showing once the clouds step is done)
 - [ ] Main quest for chapter 5, its objectives and logs
 - [ ] The teleportal hub reckoning, and the Nimbus and Subterranean doors (Map194)
-- [ ] RGB Technohypercube: the fusion at the Spacial Flux Engine
-- [~] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
+- [x] RGB Technohypercube: the fusion at the Spacial Flux Engine (2026-12-19; cut on his call, "Then cut the fusion and
+      just make the three disks work": the three disks open the gate themselves)
+- [x] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
+      (2026-12-19; moot with the fusion cut: the disks' descriptions name no fusion, the hypercube's row is retired,
+      and the third step went to `main-008` on 2026-12-12, then retired)
 - [ ] The Bleu disk gate: what it opens (Map280)
 - [~] The Greed reveal: its thresholds, Trainer Lord's lounge line, and the mirror battle he throws the duo into
 - [ ] The Sabre cameo, somewhere before chapter 5
