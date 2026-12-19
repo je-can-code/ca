@@ -200,14 +200,11 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [x] `side-009`: Leo's exchange, formulas for each page and the finale on the sixth
 - [ ] `treis-004`: write the Voltage Baton quest and add it to the quest list
 - [ ] Learning with Treis: its event is still a TODO (CE111)
-- [ ] Fork unlock quest: Fucking Oni's forks
-- [ ] Fork unlock quest: "Quicksilver"'s forks
-- [ ] Fork unlock quest: Medick's forks
-- [ ] Fork unlock quest: Strategist's forks
-- [ ] Fork unlock quest: Debilitator's forks
-- [ ] Fork unlock quest: Fate's forks
+- [x] Fork unlocks: all fourteen forks open on their trunk's mastery through `<needsClasses>`, each announced in the
+      dia log (2026-12-18: the six fork unlock quests moved past 1.0.0, After the line)
 - [ ] Transcendent and Omniscient: real stats, learnings, and every equip unslotted
-- [ ] Transcendent and Omniscient: their unlock path
+- [x] Transcendent and Omniscient: their unlock path (2026-12-18: `<needsClasses>`, every other class of theirs
+      mastered)
 - [ ] Transcendent and Omniscient: a couple of preposterous skills, the reward for the endless grind
 - [ ] The hunt board rebuilt around one named enemy for every group
 - [ ] Legendary recipe unlocks placed in the world
@@ -431,3 +428,5 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] Refresh `docs/enemies/main.md`
 - [ ] Walkthrough guide
 - [ ] The SDP boot check that throws on an unassigned subgroup, due at 1.0.0
+- [ ] The six fork unlock quests, one per trunk, each starting at a prop beside its giver
+      ([fork quests](quests/fork-quests.md))

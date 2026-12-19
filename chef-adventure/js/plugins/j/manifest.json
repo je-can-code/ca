@@ -30,7 +30,7 @@
     "base/ext/J-Base-Save.js": "ab9039b8e1f44c99f591225cd01a918c51568e499a15f143e2e0ffd4c6b240b5",
     "ca-mods/J-CA-Mods.js": "4ed6b537ce256f7d800cac83258ffba4217b89cc76f9cd89cad7ae02425f1c81",
     "class/J-Classes.js": "7a93b7825387dcc72f72dd4579d3f6b3369641867d6631341e9673efe43d243a",
-    "class/ext/J-Classes-Aptitude.js": "c9d48e171e4b2115c649b3001ed1d16f0582d4adb381ddeb196d89b9bfbf7bbf",
+    "class/ext/J-Classes-Aptitude.js": "e30ae78317ec8cfaeac002c576fc7eab3133e407d88b3e7760fa2eaf9c487ee9",
     "class/ext/J-Classes-Natural.js": "1bf280439630ded235ba7d7818ec33182684d741b6c375fb5c2efb43482caa2a",
     "cms/core/J-CMS.js": "97ae53cc5c4cd432361b5da83a00c4d245fae0eed3890552fe0ca8623fa3c8b0",
     "cms/ext/J-CMS-Equip.js": "5f887139f6e1f271222b9bca871b7d7b4ba558c132aaff3f35277e50caa28503",
@@ -59,7 +59,7 @@
     "level/ext/J-Level-Sync.js": "c388da2b3d89ce1c295a121427e16dd4daa910e3ae35371a165da9b9171d0ee5",
     "lighting/J-Lighting.js": "7b09a21ea1270c358f21917b08f014d9d915daa4c756fb1294c5ec9055fe401b",
     "lighting/ext/J-Lighting-Time.js": "530b39b7fb7a7cd1c2ac58d5c447b6cf37194cfc7d9a1d439b19858cd2fe7818",
-    "log/J-Log.js": "af3d823d866667b5b961ef2af985ec41e27b91864bcca3ba85b40a4ebfecd6a3",
+    "log/J-Log.js": "3ff473975ffee7081457e54bb08af555c07fb5df130df3d0b053144c8d2b1128",
     "map/J-Map.js": "51976c683da6ca8792b43f43571741228e57594d85d5240b44f9dc024abeb44b",
     "message/J-Message.js": "0b69ef12ff2526c4add3302512ca833c9b9bf965bc7745bdf965e7ee3405aee2",
     "message/ext/J-Message-Bubbles.js": "6361886269f95466aba8e1653abaf035b3d91b9956040ce440195c86f74ff4b3",
@@ -3204,6 +3204,22 @@
         "namedLure"
       ],
       "pattern": "<namedLure>",
+      "flags": "i"
+    },
+    {
+      "label": "J.CLASS.EXT.APT.RegExp.NeedsClasses",
+      "names": [
+        "needsClasses"
+      ],
+      "pattern": "<needsClasses: ?(\\[[\\d, ]+])>",
+      "flags": "i"
+    },
+    {
+      "label": "J.CLASS.EXT.APT.RegExp.PageClassMastered",
+      "names": [
+        "pageClassMasteredCondition"
+      ],
+      "pattern": "<pageClassMasteredCondition: ?\\[(\\d+), ?(\\d+)]>",
       "flags": "i"
     },
     {
@@ -7180,6 +7196,12 @@
         "table": "Skills"
       }
     ],
+    "needsClasses": [
+      {
+        "position": "each",
+        "table": "Classes"
+      }
+    ],
     "noAutoAssignType": [
       {
         "position": "each",
@@ -7342,6 +7364,16 @@
       {
         "position": "each",
         "table": "States"
+      }
+    ],
+    "pageClassMasteredCondition": [
+      {
+        "position": 0,
+        "table": "Actors"
+      },
+      {
+        "position": 1,
+        "table": "Classes"
       }
     ],
     "pageQuestCondition": [
