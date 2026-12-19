@@ -526,7 +526,7 @@ castle and the throne room; the Subterranean's way in and its final room.
 ### The fusion — cut: three keys, one door `LOCKED (2026-12-19)`
 
 The **Rouge** (ch3, Fallen Kingdom), **Bleu** and **Verte** (ch4) technodisks open the Frozen Fortress themselves: its
-gate (Map116 ev1) takes all three and keeps them, the way every disk gate keeps its own. Until 2026-12-19 they fused at
+gate (Map116 ev1) opens on all three and takes none; the duo keep them, as at every disk gate. Until 2026-12-19 they fused at
 a pedestal in the Spacial Flux Engine facility into the **RGB Technohypercube** (`Items.json [174]`), the gate's key.
 Jeremy cut that in his chapter 5 sitting: "Maybe it doesn't need to be fused? Shove three keys into one keyhole and
 voila, technology! I originally made the idea of fusing them because I thought it would be interesting and
