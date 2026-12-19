@@ -136,7 +136,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [x] Chapter 4's opening beat: who points the duo at the two disks (2026-12-19; nobody: a side quest per disk,
       `side-010` and `side-011`, opens at "need more keys" on the duo's own hunch)
 - [x] Main quest for chapter 4, its objectives and logs (2026-12-19; `main-009` "The Last Two Disks", one step per
-      side quest, each ticking itself as its disk is handed over)
+      side quest, the mines step showing once the clouds step is done)
 - [ ] Main quest for chapter 5, its objectives and logs
 - [ ] The teleportal hub reckoning, and the Nimbus and Subterranean doors (Map194)
 - [ ] RGB Technohypercube: the fusion at the Spacial Flux Engine

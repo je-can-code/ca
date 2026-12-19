@@ -460,9 +460,10 @@ gets its own **side quest**, and its first step is the duo's own hunch, so the p
 
 Both open together at "need more keys" (Map116 ev5), where Peak Performance ends. They are Side, not Main: "Having
 multiple active main quests feels odd." The chapter's one main quest, **`main-009` "The Last Two Disks"**, opens at the
-same beat with one step per side quest, since "that tells the player 'this is what you gotta do'", and each step ticks
-itself as its side quest hands over a disk. Every later step rolls over on arrival: the sacrificial chamber, the
-clouds, the castle and the throne room; the Subterranean's way in and its final room.
+same beat with one step per side quest, since "that tells the player 'this is what you gotta do'". As built, the steps
+tick themselves off the side quests one at a time: the mines step shows once the clouds step is done, ticking at once
+if that disk is already in hand. Every later step rolls over on arrival: the sacrificial chamber, the clouds, the
+castle and the throne room; the Subterranean's way in and its final room.
 
 ### Disk 1 — Nimbus (Pride) `LOCKED`
 
@@ -499,12 +500,13 @@ clouds, the castle and the throne room; the Subterranean's way in and its final 
 - **"Hell"**: dive-deeper entrances beneath the Pearlsalt Mines *and* the Forlorn Basin (both glimpsed and
   unreachable in ch1–2; both snakerope-gated now).
 - **Discovery is the duo's own hunch** `LOCKED (2026-12-19)`: `side-011` opens at "need more keys", beside Nimbus's
-  quest, on *"wasn't there some deeper darker holes in the mines?"* (see [The compass](#the-compass--nobody-points-locked-2026-12-19)).
-  That signposts the door and nothing else. Sloth can still be the miners' urban legend, the headless-horseman
-  whisper about the shaft people don't come back from, as optional flavor. **Signpost the door, never the
-  contents** `PROPOSED (principle)`: any whispers (a miner who lost someone, a boarded shaft; optionally Treis's
-  instruments detecting "a massive, dormant junction signature, very deep, not moving") add dread about the
-  *place* and zero information about what's down there. They no longer wait on Nimbus, since both quests open
+  quest, on *"wasn't there some deeper darker holes in the mines?"*
+  (see [The compass](#the-compass--nobody-points-locked-2026-12-19)).
+  That signposts the door and nothing else. Sloth is still the miners' urban legend `LOCKED (intent)` — the
+  headless-horseman whisper about the shaft people don't come back from. **Signpost the door, never the
+  contents** `PROPOSED (principle)`: escalating dread about the *place* (a miner who lost someone, a boarded
+  shaft; optionally Treis's instruments detecting "a massive, dormant junction signature, very deep, not moving")
+  — zero information about what's down there. The whispers no longer rise "after Nimbus", since both quests open
   together.
 - **The Sin of Sloth: the gent's kinswoman, Zeel** (`LOCKED 2026-11-22`: "zeal", the opposite of the sin she was
   turned into) — the Babagen sister who **watched the gent
