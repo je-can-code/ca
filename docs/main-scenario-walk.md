@@ -12,9 +12,8 @@ wired: since 2026-12-19, Peak Performance (`main-008`) ends at "need more keys" 
 (#11). Chapter 4's three hard breaks are closed: since 2026-12-11 Gloria and
 Sloth hand over their technodisks, and since 2026-12-19 the Fortress gate (Map116 event 1) opens on all three disks
 themselves, the fusion cut (#8). Chapter 5 is wired end to end behind that gate;
-what it lacks is lines. **The first hard break is now in chapter 5:** Lust's pre-amble stalls for good on "watch
-story." (#12), though "skip it." plays through. After that, the ending: after Grudj falls nothing happens, and neither
-the final scene nor the credits exist (#17, #18).
+what it lacks is lines. **The first hard break is now the ending:** after Grudj falls nothing happens, and neither the
+final scene nor the credits exist (#17, #18).
 
 ## The breaks, in story order
 
@@ -49,7 +48,8 @@ the final scene nor the credits exist (#17, #18).
 | 11 | 5 | Map116 to Map444 | No main quest for chapter 5 | Soft | His text, our wiring |
 | | | | **Built 2026-12-19, his train sitting:** `main-010` "Frozen in Time" (a renamable name), with the nine steps he passed ("the list seems right"): Open the Frozen Fortress, Explore the fortress, Climb the tower, Defeat Envy, Get the power back on, Defeat Lust, Regroup in the Entry Hall, Open the courtyard, Defeat Grudj. It opens the moment The Last Two Disks completes, at whichever boss drops the last disk, so one main quest is ever active, and every step rolls over on arrival; the chapter 5 table below names each spot, and Grudj's fall finishes it. The logs are the sitting's drafts, awaiting his stamp. **Open, his call:** he wants the tower and the basement as concurrent paths, but J-OMNI-Quests opens one step at a time, in list order, so the HUD shows the tower's steps through Rupert's lane too. "Get the power back on" completes unseen, since the tower's dead elevator needs the lever before "Climb the tower" can finish, and "Defeat Lust" opens when Envy falls, or never if Lust falls first. Every step still completes on its own beat, in any order. Both lanes at once needs a plugin command that opens a named step, called at the trap, in Envy's room and in Lust's room, since a step completed while another is open opens nothing | | |
 | 12 | 5 | Map443 ev3, ev4, ev5 (Lust) | His scene is a stack of TODO comments: the clown-thing line, the ship, castle and crater flashback, the approach, the post-amble, the elevator remark and thought bubble. The fight runs | Soft | His |
-| | | | **Found 2026-12-19, in QA:** on "watch story." the stand-in (ev2) walks down column 40 into the wall at rows 21 to 25 on a route that can't be skipped, so the pre-amble stalls for good and the fight never starts. "Skip it." works, since it places the stand-in directly. Left as it is, his call: the walk could go Through, or take a clear column | **Hard** | His call |
+| | | | **Found 2026-12-19, in QA:** on "watch story." the stand-in (ev2) walks down column 40 into the wall at rows 21 to 25 on a route that can't be skipped, so the pre-amble stalls for good and the fight never starts. "Skip it." works, since it places the stand-in directly | **Hard** | Ours |
+| | | | **Fixed 2026-12-19, his call:** "move events should ALWAYS have 'skip if cannot move'". All twelve move routes on Map443 skip a blocked step now, so on "watch story." the stand-in stops at the wall, at (40,20), and the scene plays on to the fight, where the real Lust takes his own square from the boss config, (40,33) | | |
 | 13 | 5 | Map426 ev3, ev4, ev5 (Envy) | Her scene is TODO comments: "YOUUUUUUU", Jerald's flashbacks (Weird Island, the morph manifestation), the remote at 6/10, the post-amble, the key and the edge. The fight runs | Soft | His |
 | 14 | 5 | Both lanes, Map411, CE25 | About twenty-five lane lines are TODO: the mundane exchange (Map411 ev2), the dead cycle button beat (CE25), the reunion's two duration lines (Map411 ev7), and the lane remarks listed under chapter 5 below. Every one sits in a working event | Soft | His |
 | 15 | 5 | Map430, Map434, Map435; Map439 | The hazard grate does nothing yet (plain floor), and the Cultists' Lair has no demon waves (they wait for the votary rows). Neither blocks: the lair's doors are open | Soft | Ours |
@@ -58,8 +58,8 @@ the final scene nor the credits exist (#17, #18).
 | 18 | End | After the meal | The credits don't exist | **Hard** | Text his, wiring ours |
 
 **Count per chapter:** chapter 1: 1, chapter 2: 0, chapter 3: 0, chapter 4: 7 (3 hard, all three fixed),
-chapter 5: 5 (1 hard, found 2026-12-19 on #12's watch path), the ending: 3 (2 hard). Rows 2 and 3 were false
-positives and stay struck.
+chapter 5: 5 (1 hard, found and fixed 2026-12-19 on #12's watch path), the ending: 3 (2 hard). Rows 2 and 3 were
+false positives and stay struck.
 
 ## How the walk was done
 
@@ -171,8 +171,8 @@ list, but the dungeon is connected without it.
 
 ## Chapter 5: The Frozen Fortress
 
-**Wired end to end behind the gate,** with five breaks (#11 to #15). Its main quest is built (#11), and QA found Lust's
-"watch story." path stalling for good (#12). Most of what's missing is his lines.
+**Wired end to end behind the gate,** with five breaks (#11 to #15). Its main quest is built (#11), and the stall QA
+found on Lust's "watch story." is fixed (#12). Most of what's missing is his lines.
 
 | Step | Where | Gate | Sets / does | Mark |
 |---|---|---|---|---|
@@ -184,7 +184,7 @@ list, but the dungeon is connected without it.
 | Envy | Map426 ev3, ev4, ev5 | switch 196 (config) | ev3 completes `climb-the-tower` beside its self switch, after watch and skip meet; ev4 hands over the Technokey (item 175), which completes `defeat-envy`; switch 180, variable 45 | stand-in scene (#13) |
 | The Fall | Map417 ev1 | | the tumble, the flip to Rupert | wired, monologue TODO (#14) |
 | Rupert's basement | Map429 to Map441 | | slide, the lever (CE29: switch 116, power on, and `get-the-power-back-on`, whichever way the power comes on), goop bridge, hazard field, horde, Cultists' Lair, dome, care package | wired, lines TODO (#14), grate and waves (#15) |
-| Lust | Map443 ev3, ev4, ev5 | switch 194 (config) | ev4 completes `defeat-lust` as its post-amble ends; switch 181; the VERY convenient elevator | stand-in scene, "watch story." stalls (#12) |
+| Lust | Map443 ev3, ev4, ev5 | switch 194 (config) | ev4 completes `defeat-lust` as its post-amble ends; switch 181; the VERY convenient elevator | stand-in scene, "watch story." fixed (#12) |
 | The reunion | Map411 ev7 (autorun) | switches 180, 181 | switch 182, switch 113 off; completes `regroup-in-the-entry-hall`, which opens `open-the-courtyard` | wired, duration lines TODO (#14) |
 | The courtyard doors | Map411 ev12 p2 | switch 116 and item 175 | past the readiness check, completes `open-the-courtyard`, which opens `defeat-grudj`; to Map444 | wired |
 
