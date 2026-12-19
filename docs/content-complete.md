@@ -137,7 +137,9 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
       `side-010` and `side-011`, opens at "need more keys" on the duo's own hunch)
 - [x] Main quest for chapter 4, its objectives and logs (2026-12-19; `main-009` "The Last Two Disks", one step per
       side quest, the mines step showing once the clouds step is done)
-- [ ] Main quest for chapter 5, its objectives and logs
+- [x] Main quest for chapter 5, its objectives and logs (2026-12-19; `main-010` "Frozen in Time", nine steps from the
+      gate to Grudj's fall, opening as the last disk drops; its steps show one at a time, and both lanes at once is
+      his call)
 - [ ] The teleportal hub reckoning, and the Nimbus and Subterranean doors (Map194)
 - [x] RGB Technohypercube: the fusion at the Spacial Flux Engine (2026-12-19; cut on his call, "Then cut the fusion and
       just make the three disks work": the three disks open the gate themselves)

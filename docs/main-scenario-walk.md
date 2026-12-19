@@ -6,9 +6,10 @@ step's event, what gates its page, what it sets, and where it sends the player n
 runs only reach the Crossroads (Map014).
 
 **Where it stands:** on paper, the chain now runs from New Game into the Frozen Fortress. That is a static check
-(route switches and Skip blocks included), not a played one. All ten main quests (`main-000` to `main-009`) are
-wired: since 2026-12-19, Peak Performance (`main-008`) ends at "need more keys" (Map116 event 5), and The Last Two Disks
-(`main-009`) ends once both disks are in hand. Chapter 4's three hard breaks are closed: since 2026-12-11 Gloria and
+(route switches and Skip blocks included), not a played one. All eleven main quests (`main-000` to `main-010`) are
+wired: since 2026-12-19, Peak Performance (`main-008`) ends at "need more keys" (Map116 event 5), The Last Two Disks
+(`main-009`) ends once both disks are in hand, and Frozen in Time (`main-010`) opens there and ends on Grudj's fall
+(#11). Chapter 4's three hard breaks are closed: since 2026-12-11 Gloria and
 Sloth hand over their technodisks, and since 2026-12-19 the Fortress gate (Map116 event 1) opens on all three disks
 themselves, the fusion cut (#8). Chapter 5 is wired end to end behind that gate;
 what it lacks is lines. **The first hard break is now the ending:** after Grudj falls nothing happens, and neither the
@@ -42,9 +43,12 @@ final scene nor the credits exist (#17, #18).
 | 9 | 4 | Map116 ev5, ev1 | `side-007`'s last objective ("Unlock the main gate by using the three technodisks") is never progressed, since the gate's page doesn't call it, and its text predates the hypercube | Soft | Ours, text his |
 | | | | **Wired 2026-12-12:** that objective is `main-008`'s last step now, and the gate's "Go in" (Map116 ev1 p2) completes it by name. The way out before the trap leads back to the gate, and a second trip in completes nothing new, since completing a done step is harmless. Its text still predates the hypercube | | |
 | | | | **Retired 2026-12-19:** `main-008` ends at "need more keys" now, so the step is gone from `config.quest.json` and the gate's "Go in" completes nothing. The castle gate gets a quest step in a later beat, and the fusion none, since it is cut (#8). The retired step's text, kept for that beat: description "Unlock the main gate by using the three technodisks.", hint "Gather all three technodisks to open the Frozen Fortress's front gate.", active "Seems more keys are needed, so we gotta find em.", completed "Three keys to open one door seems a bit excessive." | | |
+| | | | **Picked up 2026-12-19:** the gate's "Go in" completes `main-010`'s first step, "Open the Frozen Fortress.", in place of the "start the last quest here" TODO, and that step's completed log is the retired step's, reused on purpose (#11) | | |
 | 10 | 4 | Anywhere before ch5 | The Sabre cameo (story-canon: must land before chapter 5) is not built | Soft | His |
 | 11 | 5 | Map116 to Map444 | No main quest for chapter 5 | Soft | His text, our wiring |
+| | | | **Built 2026-12-19, his train sitting:** `main-010` "Frozen in Time" (a renamable name), with the nine steps he passed ("the list seems right"): Open the Frozen Fortress, Explore the fortress, Climb the tower, Defeat Envy, Get the power back on, Defeat Lust, Regroup in the Entry Hall, Open the courtyard, Defeat Grudj. It opens the moment The Last Two Disks completes, at whichever boss drops the last disk, so one main quest is ever active, and every step rolls over on arrival; the chapter 5 table below names each spot, and Grudj's fall finishes it. The logs are the sitting's drafts, awaiting his stamp. **Open, his call:** he wants the tower and the basement as concurrent paths, but J-OMNI-Quests opens one step at a time, in list order, so the HUD shows the tower's steps through Rupert's lane too. "Get the power back on" completes unseen, since the tower's dead elevator needs the lever before "Climb the tower" can finish, and "Defeat Lust" opens when Envy falls, or never if Lust falls first. Every step still completes on its own beat, in any order. Both lanes at once needs a plugin command that opens a named step, called at the trap and in Lust's room | | |
 | 12 | 5 | Map443 ev3, ev4, ev5 (Lust) | His scene is a stack of TODO comments: the clown-thing line, the ship, castle and crater flashback, the approach, the post-amble, the elevator remark and thought bubble. The fight runs | Soft | His |
+| | | | **Found 2026-12-19, in QA:** on "watch story." the stand-in (ev2) walks down column 40 into the wall at rows 21 to 25 on a route that can't be skipped, so the pre-amble stalls for good and the fight never starts. "Skip it." works, since it places the stand-in directly. Left as it is, his call: the walk could go Through, or take a clear column | | |
 | 13 | 5 | Map426 ev3, ev4, ev5 (Envy) | Her scene is TODO comments: "YOUUUUUUU", Jerald's flashbacks (Weird Island, the morph manifestation), the remote at 6/10, the post-amble, the key and the edge. The fight runs | Soft | His |
 | 14 | 5 | Both lanes, Map411, CE25 | About twenty-five lane lines are TODO: the mundane exchange (Map411 ev2), the dead cycle button beat (CE25), the reunion's two duration lines (Map411 ev7), and the lane remarks listed under chapter 5 below. Every one sits in a working event | Soft | His |
 | 15 | 5 | Map430, Map434, Map435; Map439 | The hazard grate does nothing yet (plain floor), and the Cultists' Lair has no demon waves (they wait for the votary rows). Neither blocks: the lair's doors are open | Soft | Ours |
@@ -151,10 +155,10 @@ breaks (#4 to #10), three hard, all three closed.
 | "Need more keys" | Map116 ev5 | switch 168 | completes `main-008`, stops tracking it, unlocks `main-009`, `side-010` and `side-011`, tracks `main-009`, switch 169 | wired |
 | The Room of Sacrifice | Map322 ev7 p2, ev11 | switch 171 and Droopy Gelatin (item 241) | ev7 p2 completes `side-010`'s `a-way-up` (once: switch 171 retires the page); the offering completes `identify-the-sacrifice` before switch 231 and the ascent to Map363 | wired |
 | Nimbus, the split, the palace | Map363 to Map379 | | one connected island; the sigils' Jerald is a deliberate stand-in sprite. The only door into the palace grounds from outside (Map370 ev2) completes `explore-nimbus` | wired |
-| Gloria | Map380 ev5, ev6 | switch 190 (config) | ev5 completes `find-the-ruler` beside its self switch, after watch and skip meet; the fight; then end-encounter, a TODO, the Verte disk (item 173) and `defeat-pride`, which finishes `side-010` and ticks `main-009`'s clouds step, and its mines step with it if Sloth fell first | stand-in scene (#5), disk fixed |
+| Gloria | Map380 ev5, ev6 | switch 190 (config) | ev5 completes `find-the-ruler` beside its self switch, after watch and skip meet; the fight; then end-encounter, a TODO, the Verte disk (item 173) and `defeat-pride`, which finishes `side-010` and ticks `main-009`'s clouds step, and its mines step with it if Sloth fell first; `side-010` stops being tracked, and if that was the last disk, `main-009` does too and `main-010` opens, tracked (#11) | stand-in scene (#5), disk fixed |
 | Into the Subterranean | Map137 ev18 to Map331 | | one connected island down to Map409; the way in completes `side-011`'s first step (an early visit unlocks it, #6) | wired |
 | Signposting it | Map116 ev5 | | `side-011`'s opening hunch; the whispers are not built | quest-signposted, whispers his (#6) |
-| Sloth | Map409 ev4, ev5 | switch 192 (config) | ev4 completes `descend-to-the-bottom` beside its self switch, after watch and skip meet; the fight; then end-encounter, a TODO, the Bleu disk (item 172) and `defeat-sloth`, which finishes `side-011`; `main-009`'s mines step ticks then if the clouds step is done, or else the moment it is | stand-in scene (#7), disk fixed |
+| Sloth | Map409 ev4, ev5 | switch 192 (config) | ev4 completes `descend-to-the-bottom` beside its self switch, after watch and skip meet; the fight; then end-encounter, a TODO, the Bleu disk (item 172) and `defeat-sloth`, which finishes `side-011`; `main-009`'s mines step ticks then if the clouds step is done, or else the moment it is; `side-011` stops being tracked, and if that was the last disk, `main-009` does too and `main-010` opens, tracked (#11) | stand-in scene (#7), disk fixed |
 | The fusion | | | none: the three disks open the gate themselves | cut 2026-12-19 (#8) |
 | The Greed reveal (optional) | Map556 | thresholds open | the mirror battle exists; its lines are TODO | stand-in, off the chain |
 | The Sabre cameo | | | none exists | broken (#10) |
@@ -165,20 +169,22 @@ list, but the dungeon is connected without it.
 
 ## Chapter 5: The Frozen Fortress
 
-**Wired end to end behind the gate,** with five breaks (#11 to #15), all soft. Most of what's missing is his lines.
+**Wired end to end behind the gate,** with five breaks (#11 to #15). Its main quest is built (#11), and QA found Lust's
+"watch story." path stalling for good (#12). Most of what's missing is his lines.
 
 | Step | Where | Gate | Sets / does | Mark |
 |---|---|---|---|---|
-| The gate | Map116 ev1 p2, p3 | items 171, 172 and 173, all kept | to Map411 (TODOs for a threshold line and the last quest); completes no quest step since 2026-12-19 (#9) | wired, on the three disks since 2026-12-19 (#8) |
-| The trap, who to follow | Map411 ev2 | | switch 113 (the split), variables 32-40 (lane targets), CE20 | wired, lines TODO (#14) |
+| The main quest | Map380 ev6, Map409 ev5 | the last disk | `main-010` "Frozen in Time" opens, tracked, as The Last Two Disks completes; each step below rolls over on arrival, one at a time in list order | built 2026-12-19 (#11) |
+| The gate | Map116 ev1 p2, p3 | items 171, 172 and 173, all kept | to Map411; p2's "Go in" completes `open-the-frozen-fortress`, and a later trip in completes nothing new | wired, on the three disks since 2026-12-19 (#8) |
+| The trap, who to follow | Map411 ev2 | | completes `explore-the-fortress`, which opens `climb-the-tower`; switch 113 (the split), variables 32-40 (lane targets), CE20 | wired, lines TODO (#14) |
 | The dead button | CE25 (parallel on switch 113) | | | wired, beat TODO (#14) |
 | Jerald's tower | Map413 to Map425 | | rafters, crumbling floor (CE36), dead elevator (switch 116 from CE29), Bolt Gallery, Needless Hazards, mini-boss, elevator ride, care package | wired, lines TODO (#14) |
-| Envy | Map426 ev3, ev4, ev5 | switch 196 (config) | Technokey (item 175); switch 180, variable 45 | stand-in scene (#13) |
+| Envy | Map426 ev3, ev4, ev5 | switch 196 (config) | ev3 completes `climb-the-tower` beside its self switch, after watch and skip meet; ev4 hands over the Technokey (item 175), which completes `defeat-envy`; switch 180, variable 45 | stand-in scene (#13) |
 | The Fall | Map417 ev1 | | the tumble, the flip to Rupert | wired, monologue TODO (#14) |
-| Rupert's basement | Map429 to Map441 | | slide, the lever (CE29: switch 116, power on), goop bridge, hazard field, horde, Cultists' Lair, dome, care package | wired, lines TODO (#14), grate and waves (#15) |
-| Lust | Map443 ev3, ev4, ev5 | switch 194 (config) | switch 181; the VERY convenient elevator | stand-in scene (#12) |
-| The reunion | Map411 ev7 (autorun) | switches 180, 181 | switch 182, switch 113 off | wired, duration lines TODO (#14) |
-| The courtyard doors | Map411 ev12 p2 | switch 116 and item 175 | to Map444 | wired |
+| Rupert's basement | Map429 to Map441 | | slide, the lever (CE29: switch 116, power on, and `get-the-power-back-on`, whichever way the power comes on), goop bridge, hazard field, horde, Cultists' Lair, dome, care package | wired, lines TODO (#14), grate and waves (#15) |
+| Lust | Map443 ev3, ev4, ev5 | switch 194 (config) | ev4 completes `defeat-lust` as its post-amble ends; switch 181; the VERY convenient elevator | stand-in scene, "watch story." stalls (#12) |
+| The reunion | Map411 ev7 (autorun) | switches 180, 181 | switch 182, switch 113 off; completes `regroup-in-the-entry-hall`, which opens `open-the-courtyard` | wired, duration lines TODO (#14) |
+| The courtyard doors | Map411 ev12 p2 | switch 116 and item 175 | past the readiness check, completes `open-the-courtyard`, which opens `defeat-grudj`; to Map444 | wired |
 
 ## The ending
 
@@ -186,7 +192,7 @@ list, but the dungeon is connected without it.
 
 | Step | Where | Gate | Sets / does | Mark |
 |---|---|---|---|---|
-| Grudj | Map444 ev3, ev4 | switch 198 (config) | the fight (scrambler, switch 200); then end-encounter and a TODO | stand-in scene (#16) |
+| Grudj | Map444 ev3, ev4 | switch 198 (config) | the fight (scrambler, switch 200); then end-encounter, a TODO, and `defeat-grudj`, which finishes `main-010` and stops tracking it | stand-in scene (#16) |
 | Out of the courtyard | Map444 ev1 p3 | switch 198 | back to Map411 | wired, leads nowhere |
 | The meal at Nare | | | no map, no event | broken (#17) |
 | The credits | | | none | broken (#18) |

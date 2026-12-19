@@ -3189,6 +3189,40 @@
         "parameters": []
       },
       {
+        "code": 108,
+        "indent": 0,
+        "parameters": [
+          "the power is back on."
+        ]
+      },
+      {
+        "code": 357,
+        "indent": 0,
+        "parameters": [
+          "j/omni/ext/J-OMNI-Quests",
+          "progress-quest",
+          "Progress Quest",
+          {
+            "key": "main-010",
+            "objectiveKey": "get-the-power-back-on"
+          }
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "key = main-010"
+        ]
+      },
+      {
+        "code": 657,
+        "indent": 0,
+        "parameters": [
+          "Objective Key = get-the-power-back-on"
+        ]
+      },
+      {
         "code": 0,
         "indent": 0,
         "parameters": []

@@ -2857,6 +2857,398 @@
       "iconIndex": 0
     },
     {
+      "name": "Frozen in Time",
+      "key": "main-010",
+      "categoryKey": "main",
+      "tagKeys": [
+        "ch5"
+      ],
+      "unknownHint": "",
+      "overview": "All three technodisks are in hand, so that misplaced castle's door is officially out of excuses. Something has kept that place frozen up on the peaks for who knows how long, and somebody went through an awful lot of trouble to put it there. Time to go in, find out who, and make them regret it.",
+      "recommendedLevel": 115,
+      "objectives": [
+        {
+          "key": "open-the-frozen-fortress",
+          "type": "Indiscriminate",
+          "description": "Open the Frozen Fortress.",
+          "logs": {
+            "inactive": "",
+            "active": "Three disks, three holes. Time to see what's behind that door.",
+            "completed": "Three keys to open one door seems a bit excessive.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Open the Frozen Fortress."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "explore-the-fortress",
+          "type": "Indiscriminate",
+          "description": "Explore the fortress.",
+          "logs": {
+            "inactive": "",
+            "active": "It's freezing in here. And weirdly... still.",
+            "completed": "It was a trap. Obviously it was a trap.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Explore the fortress."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "climb-the-tower",
+          "type": "Indiscriminate",
+          "description": "Climb the tower.",
+          "logs": {
+            "inactive": "",
+            "active": "Up the tower. Alone. Great.",
+            "completed": "The top of the tower, and someone's waiting.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Climb the tower."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "defeat-envy",
+          "type": "Indiscriminate",
+          "description": "Defeat Envy.",
+          "logs": {
+            "inactive": "",
+            "active": "Somebody up here is VERY jealous.",
+            "completed": "Envy's down, and the \\Item[175] is ours.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Defeat Envy."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "get-the-power-back-on",
+          "type": "Indiscriminate",
+          "description": "Get the power back on.",
+          "logs": {
+            "inactive": "",
+            "active": "Alone, in the dark. Find the power.",
+            "completed": "Let there be light.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Get the power back on."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "defeat-lust",
+          "type": "Indiscriminate",
+          "description": "Defeat \\Enemy[586].",
+          "logs": {
+            "inactive": "",
+            "active": "Whatever's down here has been waiting a long time.",
+            "completed": "\\Enemy[586] is done. Time to head back up.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Defeat \\Enemy[586]."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "regroup-in-the-entry-hall",
+          "type": "Indiscriminate",
+          "description": "Regroup in the Entry Hall.",
+          "logs": {
+            "inactive": "",
+            "active": "Time to find the other half of the duo.",
+            "completed": "Back together. Took long enough.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Regroup in the Entry Hall."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "open-the-courtyard",
+          "type": "Indiscriminate",
+          "description": "Open the courtyard.",
+          "logs": {
+            "inactive": "",
+            "active": "Power's on, key's in hand. The courtyard's all that's left.",
+            "completed": "Whoever's behind all this is through there.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Open the courtyard."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "defeat-grudj",
+          "type": "Indiscriminate",
+          "description": "Defeat \\Enemy[601].",
+          "logs": {
+            "inactive": "",
+            "active": "So he's the one behind it all.",
+            "completed": "It's finally over. Time to eat.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Defeat \\Enemy[601]."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        }
+      ],
+      "iconIndex": 0
+    },
+    {
       "name": "=== TRAINING QUESTS",
       "key": "neo-9999",
       "categoryKey": "",
