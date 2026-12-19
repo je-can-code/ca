@@ -163,11 +163,13 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [x] `treis-003`: the invention crafting unlock (2026-12-18: cut with the lab)
 - [x] `richpoor-003`: its fetch names a blank row, item 524 (2026-12-18: it names What the Ground Gave, item 775, and
       `richpoor-004` to `-010` are cut from 1.0.0)
-- [ ] `gilbert-002`: the waystation camp map
-- [~] `gilbert-003`: the caravan graves and Gilbert's one line (Map461; the graves are the West Stone's stoneless
-      ones, and Gilbert's placement there and his line are still to build)
-- [ ] `gilbert-003`: Naren Imports' stock
-- [ ] `gilbert-004`: the loop trail
+- [x] `gilbert-002`: the camp map, its arrival and way back, and the hole's destination (2026-12-19: the camp is a
+      placeholder for Jeremy to paint, "The Fourth Exit", `Map564`, plain grass; its arrival and way back are built)
+- [x] `gilbert-003`: the caravan graves and Gilbert's one line (2026-12-19: he stands among the West Stone's stoneless
+      graves, `Map461`, and the line is Jeremy's own)
+- [x] `gilbert-003`: Naren Imports' stock (2026-12-19: cut in his sitting; after `gilbert-003` all eighteen of his
+      accessories, tiers 1-3, join his shelf)
+- [x] `gilbert-004`: the loop trail (2026-12-19: cut with `gilbert-004` itself)
 - [x] `silia-002`: the deep-shaft resolution, and the Miner's Charm (2026-12-18: cut with `silia-002` itself. Her
       line is one quest, `silia-001` "Deepe Delivery": her dad is alive at a Deepe rock on 270 Degrees, and the
       Charm is replaced by his Caidao)
@@ -249,7 +251,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [ ] Seashell Shores: treasure
 - [ ] Desolate Graves: the ghost and the legendary rite (Map478)
 - [x] Desolate Graves: treasure (2026-12-11: Flux Drive: Viridian in the Catacombs' west ossuary and a grave
-      robber's remains in South Graves; the West Stone's caravan waits on `gilbert-003`)
+      robber's remains in South Graves; the West Stone's caravan is `gilbert-003`'s, built 2026-12-19)
 - [ ] Deluge Valley: the three access caves as drain holes, 2-3 maps each (`Map325`-`Map327`)
 
 ## Polish
@@ -349,6 +351,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 - [x] Bera's den: Gore Tract (Map560)
 - [x] Bera's den: The Hoard (Map562)
 - [x] Bera's den: Seat of Carnage (Map561)
+- [ ] Gilbert's camp: The Fourth Exit (Map564)
 
 ## Loose ends
 

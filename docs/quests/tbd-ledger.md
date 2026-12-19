@@ -74,16 +74,18 @@
   apparitions, the Mother-Sigil waking, and WHICH unique Panel cache it holds. Adjacency dialogue
   with Gilbert's chain if both have reached the graves (no hard gate either way).
 
-## Gilbert (`gilbert-001`–`004`)
+## Gilbert (`gilbert-001`–`003`)
 
-- **001:** the hostiles around the crates are Indiscriminate — could become a real Slay if you pick
-  the mine enemy; the crate pile is an interact-prop (your ruling).
-- **002:** the waystation camp map — the doc's implementation note: repurpose the ukelele-gated
-  half's "dead end" tunnel into an exit (the old truncated mine half becomes the caravan route).
-- **003:** the caravan graves site in the Desolate Graves; **Gilbert's one-liner at the graves is
-  reserved for you to author — nobody else**; the stall memento; the "Naren Imports" premium stock
-  list + best-in-game sell rates.
-- **004:** the loop trail route; the "genuine Naren vacation brochure" flavor item (not in DB).
+**Settled in his sitting (2026-12-17 to 12-18) and built (2026-12-19), the camp as a placeholder.** See
+[the temporal merchant](NE-raevula/temporal-merchant.md).
+- **001:** the crates' guards are the monsters already in Overmined Corner, and every objective is Indiscriminate;
+  the crate pile is an interact prop (his ruling). The return pays the Wok.
+- **002:** **the camp is a placeholder:** "The Fourth Exit" (`Map564`), plain grass, for him to paint. The dead-end
+  tunnel is Overmined Corner, whose cave-in is a bomb wall once 002 starts; the hole lands on the camp, its arrival
+  completes `see-where-it-leads`, and the tunnel mouth walks the duo back.
+- **003:** built at the West Stone, and his line there is his own. The memento, the "Naren Imports" stock and the sell
+  rates are cut; after 003 all eighteen of his accessories, tiers 1-3, join his shelf.
+- **004:** cut, with its loop trail and the brochure.
 
 ## Amy (`amy-001`–`003`)
 
