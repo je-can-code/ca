@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v3.0.4 LOG] A log window for viewing on the map.
+ * [v3.0.3 LOG] A log window for viewing on the map.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -146,7 +146,7 @@ J.LOG = {};
 /**
 * The `metadata` associated with this plugin, such as version.
 */
-J.LOG.Metadata = new J_LogPluginMetadata("J-Log", "3.0.4");
+J.LOG.Metadata = new J_LogPluginMetadata("J-Log", "3.0.3");
 /**
 * A collection of all aliased methods for this plugin.
 */
