@@ -83,10 +83,9 @@ courtyard is otherwise preposterous to defeat; one zap of the baton deals it rid
 treats spires and ore, and the baton does little to anyone or anything else. The only tech in the world is what
 Grudj brought with him, so the one tool that speaks his language is built by the other stranded spacefarer.
 
-Still open: whether constructs take extra from it too (Jeremy: "maybe constructs, too?"), and the data, since no enemy
-answers to `tool-overload` yet (the scrambler wants one of the six `=== TBD Tool Target` slots, enemies 35-40, with
-`<strictElements:[28]>` and element 28 at 1000%, the way `@Torch` answers to the wand). The baton's skill (254) also
-carries a 33% chance each to inflict Paralyzed and Stunned on everything it hits, which "does little else" would trim.
+Built: the Scrambler (enemy 602) takes `tool-overload` (element 28) at 11200%, so one zap ends it. Still open:
+whether constructs take extra from it too (Jeremy: "maybe constructs, too?"). The baton's skill (254) also carries a
+33% chance each to inflict Paralyzed and Stunned on everything it hits, which "does little else" would trim.
 
 ### Cut in the sitting (2026-12-17 and 12-18)
 - **The lab trilogy:** the foundation, the lumber and the toolset, their ore and lumber choices, the lab going up on

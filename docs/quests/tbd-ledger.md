@@ -50,8 +50,8 @@
 - **002:** `treis-002` "An Important Subset", three books from the Guard Station's archives in the Fallen Kingdom,
   paid back with the Obliterator.
 - **003:** `treis-003` "Omniwatts", a crafted Mobius Matrix for her, and the Voltage Baton (`Items[124]`) back.
-- **004:** cut. The baton comes out of 003, and its target stays Grudj's scrambler. Whether constructs take extra
-  from it too, and the enemy data behind its zap, are still open in the scientist doc.
+- **004:** cut. The baton comes out of 003, and its target stays Grudj's Scrambler, which already takes its zap.
+  Whether constructs take extra from it too is still open in the scientist doc.
 
 ## Rich & Poor (`richpoor-001`–`003`)
 
