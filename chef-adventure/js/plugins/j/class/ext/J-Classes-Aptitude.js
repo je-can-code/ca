@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.1.0 CLASS-APT] Shows each class's aptitude learnings in the class scene, and can sell them.
+ * [v1.2.0 CLASS-APT] Shows each class's aptitude learnings in the class scene, and can sell them.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -98,7 +98,7 @@ J.CLASS.EXT.APT = {};
 /**
 * The metadata associated with this plugin.
 */
-J.CLASS.EXT.APT.Metadata = new J_ClassAptPluginMetadata("J-Classes-Aptitude", "1.1.0");
+J.CLASS.EXT.APT.Metadata = new J_ClassAptPluginMetadata("J-Classes-Aptitude", "1.2.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
