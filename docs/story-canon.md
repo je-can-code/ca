@@ -447,6 +447,23 @@ waits on, the Outer Cliffs' way down to the Seashell Shores among them. The **Vo
 *invented* by Treis upstairs at the Comfy Bear (`treis-003`). Magic and old from the man who studies old things, tech and new
 from the woman who builds things. Neither gates anything mandatory.
 
+### The compass — nobody points `LOCKED (2026-12-19)`
+
+Nobody in Erocia can point the duo at the last two disks. Jeremy, in his 2026-12-19 train sitting: "Probably no one.
+Why would anyone know? Who knows what the disks are? They are from Grudj's time and place, not Erocia." So each disk
+gets its own **side quest**, and its first step is the duo's own hunch, so the player has an inkling of where to go:
+
+- **`side-010` "A Castle in the Clouds"** (Nimbus): *"We have been all over Erocia, but didn't I spy a castle in the
+  clouds?"*
+- **`side-011` "Deeper, Darker Holes"** (the Subterranean): *"We have been all over Erocia, but wasn't there some
+  deeper darker holes in the mines?"* Its logs go quiet with the tonal pivot.
+
+Both open together at "need more keys" (Map116 ev5), where Peak Performance ends. They are Side, not Main: "Having
+multiple active main quests feels odd." The chapter's one main quest, **`main-009` "The Last Two Disks"**, opens at the
+same beat with one step per side quest, since "that tells the player 'this is what you gotta do'", and each step ticks
+itself as its side quest hands over a disk. Every later step rolls over on arrival: the sacrificial chamber, the
+clouds, the castle and the throne room; the Subterranean's way in and its final room.
+
 ### Disk 1 — Nimbus (Pride) `LOCKED`
 
 > The dungeon itself (look, topology, rosters, the palace, the fight) is specced in
@@ -481,11 +498,14 @@ from the woman who builds things. Neither gates anything mandatory.
 
 - **"Hell"**: dive-deeper entrances beneath the Pearlsalt Mines *and* the Forlorn Basin (both glimpsed and
   unreachable in ch1–2; both snakerope-gated now).
-- **Discovery is folklore, not quest-signposting** `LOCKED (intent)`: Sloth is the miners' urban legend — the
-  headless-horseman whisper about the shaft people don't come back from. **Signpost the door, never the
-  contents** `PROPOSED (principle)`: escalating dread about the *place* (a miner who lost someone, a boarded
-  shaft, whisper density rising after Nimbus; optionally Treis's instruments detecting "a massive, dormant
-  junction signature, very deep, not moving") — zero information about what's down there.
+- **Discovery is the duo's own hunch** `LOCKED (2026-12-19)`: `side-011` opens at "need more keys", beside Nimbus's
+  quest, on *"wasn't there some deeper darker holes in the mines?"* (see [The compass](#the-compass--nobody-points-locked-2026-12-19)).
+  That signposts the door and nothing else. Sloth can still be the miners' urban legend, the headless-horseman
+  whisper about the shaft people don't come back from, as optional flavor. **Signpost the door, never the
+  contents** `PROPOSED (principle)`: any whispers (a miner who lost someone, a boarded shaft; optionally Treis's
+  instruments detecting "a massive, dormant junction signature, very deep, not moving") add dread about the
+  *place* and zero information about what's down there. They no longer wait on Nimbus, since both quests open
+  together.
 - **The Sin of Sloth: the gent's kinswoman, Zeel** (`LOCKED 2026-11-22`: "zeal", the opposite of the sin she was
   turned into) — the Babagen sister who **watched the gent
   forcibly scramble her brother** (see Lust) and fled below. Her junction amplified as she descended, but
@@ -510,8 +530,9 @@ Raevula** `LOCKED (2026-07-24)` — dual-purpose room: the difficulty-layer modi
 technodisk fusion pedestal. One high-tech room, two jobs, zero new maps. **The L/R fragments are nixed** `LOCKED (lean)`: the six
 Technofragment items get retired; disks are singular collectibles, and the hypercube is the only fusion.
 (The disks were originally speculative postgame material — promoted to main-story key, and that's fine.)
-Reconcile the Rouge's "bypassed in the story" item description; update `side-007`'s quest text from
-"use three disks" to the hypercube flow.
+Reconcile the Rouge's "bypassed in the story" item description. The old "use three disks" step (moved from
+`side-007` to `main-008` on 2026-12-12) was retired on 2026-12-19, when Peak Performance came to end at "need more
+keys", so the fusion and the gate have no quest step until a later beat gives them one (`main-scenario-walk.md` #9).
 
 ### The Greed reveal `LOCKED (reworked 2026-11-23)`
 

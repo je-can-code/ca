@@ -2750,21 +2750,35 @@
           },
           "hiddenByDefault": true,
           "isOptional": false
-        },
+        }
+      ],
+      "iconIndex": 0
+    },
+    {
+      "name": "The Last Two Disks",
+      "key": "main-009",
+      "categoryKey": "main",
+      "tagKeys": [
+        "ch4"
+      ],
+      "unknownHint": "",
+      "overview": "The misplaced castle's door has slots for three technodisks, and our fearless protagonists only brought the one. Nobody in Erocia can say where the other two ended up, which is fair, since the disks aren't exactly from around here... but you have been all over this world, and a couple of places do come to mind. Round up both disks, and that door is out of excuses.",
+      "recommendedLevel": 85,
+      "objectives": [
         {
-          "key": "unlock-the-main-gate",
-          "type": "Indiscriminate",
-          "description": "Unlock the main gate by using the three technodisks.",
+          "key": "the-disk-above-the-clouds",
+          "type": "Quest",
+          "description": "Acquire the disk above the clouds.",
           "logs": {
             "inactive": "",
-            "active": "Seems more keys are needed, so we gotta find em.",
-            "completed": "Three keys to open one door seems a bit excessive.",
+            "active": "A disk somewhere above the clouds? Sure, why not.",
+            "completed": "Got the one from above the clouds. Heaven had it all along.",
             "failed": "",
             "missed": ""
           },
           "fulfillment": {
             "indiscriminate": {
-              "hint": "Gather all three technodisks to open the Frozen Fortress's front gate."
+              "hint": ""
             },
             "destination": {
               "mapId": -1,
@@ -2787,7 +2801,53 @@
               "label": ""
             },
             "quest": {
-              "keys": []
+              "keys": [
+                "side-010"
+              ]
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "the-disk-below-the-mines",
+          "type": "Quest",
+          "description": "Acquire the disk below the mines.",
+          "logs": {
+            "inactive": "",
+            "active": "Now for the one below the mines.",
+            "completed": "Got the one from below the mines. That makes all three.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": ""
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": [
+                "side-011"
+              ]
             }
           },
           "hiddenByDefault": true,
@@ -4407,6 +4467,370 @@
           "fulfillment": {
             "indiscriminate": {
               "hint": "Find the last journal page and bring it to Leo."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        }
+      ],
+      "iconIndex": 0
+    },
+    {
+      "name": "A Castle in the Clouds",
+      "key": "side-010",
+      "categoryKey": "side",
+      "tagKeys": [
+        "ch4"
+      ],
+      "unknownHint": "",
+      "overview": "Somewhere along the way, a castle up in the clouds caught someone's eye. A castle where no castle has any business being? If a technodisk is hiding anywhere, that's a pretty good bet. Now to figure out how to get up there.",
+      "recommendedLevel": 85,
+      "objectives": [
+        {
+          "key": "a-way-up",
+          "type": "Indiscriminate",
+          "description": "Find a way up to the castle in the clouds.",
+          "logs": {
+            "inactive": "",
+            "active": "We have been all over Erocia, but didn't I spy a castle in the clouds?",
+            "completed": "All roads up lead to the gross sacrificial chamber. Great.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Find a way up to the castle in the clouds."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "identify-the-sacrifice",
+          "type": "Indiscriminate",
+          "description": "Identify the sacrifice.",
+          "logs": {
+            "inactive": "",
+            "active": "A sacrificial chamber wants a sacrifice. Who could've guessed.",
+            "completed": "Heaven's gate opens for... \\Item[241]. Of course it does.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Identify the sacrifice."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "explore-nimbus",
+          "type": "Indiscriminate",
+          "description": "Explore Nimbus.",
+          "logs": {
+            "inactive": "",
+            "active": "Heaven is a lot fluffier than expected.",
+            "completed": "A castle! Told you I spied one.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Explore Nimbus."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "find-the-ruler",
+          "type": "Indiscriminate",
+          "description": "Find the ruler.",
+          "logs": {
+            "inactive": "",
+            "active": "Somebody's gotta be running this place.",
+            "completed": "Found the throne room, and somebody's on it.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Find the ruler."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "defeat-pride",
+          "type": "Indiscriminate",
+          "description": "Defeat Pride and take her disk.",
+          "logs": {
+            "inactive": "",
+            "active": "Pride comes before the fall. Hers, hopefully.",
+            "completed": "And fall she did. Disk acquired.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Defeat Pride and take her disk."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        }
+      ],
+      "iconIndex": 0
+    },
+    {
+      "name": "Deeper, Darker Holes",
+      "key": "side-011",
+      "categoryKey": "side",
+      "tagKeys": [
+        "ch4"
+      ],
+      "unknownHint": "",
+      "overview": "The mines go deeper than they have any right to, and somewhere below them are holes darker than all the rest. If a disk is down there, it's at the very bottom.",
+      "recommendedLevel": 95,
+      "objectives": [
+        {
+          "key": "the-deeper-darker-holes",
+          "type": "Indiscriminate",
+          "description": "Search the mines for the deeper, darker holes.",
+          "logs": {
+            "inactive": "",
+            "active": "We have been all over Erocia, but wasn't there some deeper darker holes in the mines?",
+            "completed": "Found the deepest, darkest one. Naturally, we're going in.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Search the mines for the deeper, darker holes."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "descend-to-the-bottom",
+          "type": "Indiscriminate",
+          "description": "Descend to the bottom.",
+          "logs": {
+            "inactive": "",
+            "active": "Down. Keep going down.",
+            "completed": "This has to be the bottom.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Descend to the bottom."
+            },
+            "destination": {
+              "mapId": -1,
+              "x1": -1,
+              "x2": -1,
+              "y1": -1,
+              "y2": -1
+            },
+            "fetch": {
+              "type": -1,
+              "id": -1,
+              "amount": -1
+            },
+            "slay": {
+              "id": -1,
+              "amount": -1,
+              "minTier": 0,
+              "mutant": false,
+              "stateIds": [],
+              "label": ""
+            },
+            "quest": {
+              "keys": []
+            }
+          },
+          "hiddenByDefault": true,
+          "isOptional": false
+        },
+        {
+          "key": "defeat-sloth",
+          "type": "Indiscriminate",
+          "description": "Defeat \\Enemy[585] and take her disk.",
+          "logs": {
+            "inactive": "",
+            "active": "It isn't moving. Why isn't it moving?",
+            "completed": "Got the disk. Now let's get the hell out of here.",
+            "failed": "",
+            "missed": ""
+          },
+          "fulfillment": {
+            "indiscriminate": {
+              "hint": "Defeat \\Enemy[585] and take her disk."
             },
             "destination": {
               "mapId": -1,
