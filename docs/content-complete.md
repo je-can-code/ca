@@ -58,7 +58,7 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 
 ## The Frozen Fortress
 
-- [x] The gate opens to the hypercube, and the point of no return is signposted (Map116)
+- [x] The gate opens on the three technodisks, and the point of no return is signposted (Map116)
 - [~] Entry hall: the mundane exchange, the spring trap and the trapdoor (Map411; the trap and trapdoor are wired,
       the exchange's lines are Jeremy's TODO)
 - [x] Who to follow: the moogle-style pick (Map411)
@@ -133,12 +133,19 @@ Rest rooms, arenas, rooms kept empty on purpose and rooms whose fight is listed 
 
 ## Holding the story together
 
-- [ ] Chapter 4's opening beat: who points the duo at the two disks
-- [ ] Main quest for chapter 4, its objectives and logs
-- [ ] Main quest for chapter 5, its objectives and logs
+- [x] Chapter 4's opening beat: who points the duo at the two disks (2026-12-19; nobody: a side quest per disk,
+      `side-010` and `side-011`, opens at "need more keys" on the duo's own hunch)
+- [x] Main quest for chapter 4, its objectives and logs (2026-12-19; `main-009` "The Last Two Disks", one step per
+      side quest, the mines step showing once the clouds step is done)
+- [x] Main quest for chapter 5, its objectives and logs (2026-12-19; `main-010` "Frozen in Time", nine steps from the
+      gate to Grudj's fall, opening as the last disk drops; its steps show one at a time, and both lanes at once is
+      his call)
 - [ ] The teleportal hub reckoning, and the Nimbus and Subterranean doors (Map194)
-- [ ] RGB Technohypercube: the fusion at the Spacial Flux Engine
-- [~] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
+- [x] RGB Technohypercube: the fusion at the Spacial Flux Engine (2026-12-19; cut on his call, "Then cut the fusion and
+      just make the three disks work": the three disks open the gate themselves)
+- [x] `side-007`, the disk and hypercube descriptions read as the hypercube flow, and its third step can be moved
+      (2026-12-19; moot with the fusion cut: the disks' descriptions name no fusion, the hypercube's row is retired,
+      and the third step went to `main-008` on 2026-12-12, then retired)
 - [ ] The Bleu disk gate: what it opens (Map280)
 - [~] The Greed reveal: its thresholds, Trainer Lord's lounge line, and the mirror battle he throws the duo into
 - [ ] The Sabre cameo, somewhere before chapter 5

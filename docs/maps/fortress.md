@@ -10,7 +10,7 @@
 
 The Frozen Fortress is the final dungeon of the main story: band 115-130, with the gent at ~150 in the
 courtyard. It is the empty castle from the summit of the Negative Peaks, paused mid-moment on green land
-beside Lakeside Road, and it opens to the RGB Technohypercube, the fusion of the three technodisks
+beside Lakeside Road, and it opens to the three technodisks
 (the Fallen Kingdom's in chapter 3, Nimbus's and the Subterranean's in chapter 4).
 
 **It is not Skye's castle.** The shipped summit scene (`Map320` "Lord of the Peaks", the post-boss
@@ -30,7 +30,7 @@ courtyard unseals.
 |---|---|
 | `Map116` "Frozen Fortress" | the Lakeside Road **exterior**, 50x35, tileset 12 Outside (VisuStella): event 1 "overly advanced gate", event 5 "story: need more keys", the four elemental NPC events, a save platform. Not the dungeon |
 | A `DUNGEON:` tree node | **none**. Nimbus has `Map122` and the Subterranean has `Map290`; the Fortress has no node and no child maps |
-| `Items[174]` RGB Technohypercube | authored; its description still ends "This is not yet implemented" |
+| `Items[174]` | an open row (`=== OPEN`) since 2026-12-19, when the fusion was cut; the gate takes the three technodisks |
 | Enemies `583-590` | `583` is Gloria per [nimbus.md](nimbus.md), named 2026-11-10. Since the renumber of 2026-11-24 every sin N has its boss at `580 + N` and its votaries at `590 + N`, matching its panel in [the mastery cheatsheet](../sdp/mastery-cheatsheet.md): Envy `584`, Lust `586`, Hunger `587`, Greed's two shades `588-589`, and `590` is Lust's Goop Vent; the gent has no chosen slot. The votary stubs left are `596` (Lust), `597` (Hunger) and `598-599` (Greed) |
 | `ice-cavern_A2` / `_A5` / `_B` | on disk under `img/tilesets/`, referenced by **no** Tilesets row |
 | `SnowForest.png` | the only wintry parallax on disk |
@@ -1002,7 +1002,7 @@ and golems around 130 for Rupert.
     party, the split switch goes off, the follower is shown, and the hall's elevator stays shut for good. With the
     split off,
     the way out (`Map411` e1) and Providence (common event 59) work again, and the gate outside lets them back in
-    without its warning (`Map116` e1's third page, on item 174 and switch 182); the trap stays sprung. Walked in
+    without its warning (`Map116` e1's third page, on switch 182 and the three disks); the trap stays sprung. Walked in
     engine 2026-11-24.
 - [x] Party-cycle disabled from the trap until the reunion, and the sigils as the only way to move
       between lanes. (The reunion turns the split off and puts both men back in the party, and a cycle press swaps
@@ -1012,7 +1012,7 @@ and golems around 130 for Rupert.
 - [ ] Lust's approach scene on proximity thresholds, and his fight (immune while lurching, open on
       the reach, an avoidable grab).
 - [x] The point of no return: signposting at the entry hall, and no teleportal anywhere inside. (Signposted at the
-      gate, `Map116` e1's hypercube page, with "Go in" / "Not yet"; Providence refuses mid-split.) Each choice gets a
+      gate, `Map116` e1's second page, with "Go in" / "Not yet"; Providence refuses mid-split.) Each choice gets a
       scene of Jeremy's (2026-12-14): "Not yet" every time, and "Go in" on the first trip in only, since the hall's
       way out lets them step back out before the trap.
 - [ ] Envy's scene with the chatter stream, the two flashbacks, and her fight.
@@ -1025,4 +1025,5 @@ and golems around 130 for Rupert.
 - [ ] The scrambler machine (cooldown, wind-up, interruptible), Grudj's Meltima as an enemy skill
       with a ten-second cast, his arsenal, the desperation CDR, and the Treis-gated paralysis.
 - [ ] Envy's fight: the stolen remote's four dial settings, the tendrils, the aura, and Grudj's intercom.
-- [ ] `Items[174]`'s description still says "not yet implemented."
+- [x] `Items[174]`'s description still says "not yet implemented." (Moot: the row is open since the fusion was cut,
+      2026-12-19.)

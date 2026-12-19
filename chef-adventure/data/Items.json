@@ -5154,10 +5154,10 @@
   },
   {
     "id": 174,
-    "name": "RGB Technohypercube",
-    "note": "\u003chideFromJabsMenu\u003e",
-    "description": "A cube of fissioned technodisks radiating colors that your eyes can't even perceive.\nYou fused it from all three technodisks in Raevula's Mysterious Facility.",
-    "iconIndex": 1084,
+    "name": "=== OPEN",
+    "note": "",
+    "description": "",
+    "iconIndex": 0,
     "animationId": 0,
     "damage": {
       "critical": false,
@@ -5168,14 +5168,14 @@
     },
     "effects": [],
     "hitType": 0,
-    "occasion": 3,
+    "occasion": 0,
     "repeats": 1,
-    "scope": 0,
+    "scope": 7,
     "speed": 0,
     "successRate": 100,
     "tpGain": 0,
     "consumable": true,
-    "itypeId": 2,
+    "itypeId": 1,
     "price": 0
   },
   {
