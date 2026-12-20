@@ -66,7 +66,12 @@ above it at its row's 8, 4, 2 or 1, and every pool rolls again on every entry. A
 about seven off-tier enemies in the duo's way each visit, half of them T3 to T5 at levels 35 to 120, and in a
 playtest on 2026-12-19 they kept turning up looking like the T1s around them and killing without warning.
 The wet mousse there is a T2 that was pooled only with T3 to T5, so it no longer pools at all. The caves
-under the Raevula tree, the Mines and the Forest of Dreams keep their own odds.
+under the Raevula tree, the Mines and the Forest of Dreams keep their own odds. The three T5s that stood on
+these fields by day moved the same day to areas whose band reaches their level 100: the Dragontrap to the
+pond's east shore on Northeastern Valley (35,48), in the Deluge Valley with its line's Giantraps; the Yokozuna
+to the waterline at the east end of Beachside Paradise (78,25), beside two Ozekis on the Seashell Shores; and
+the Deathmane to the foot of the south grave block on East Stone (13,44), in the Desolate Graves, because
+every other placed Deathmane already stands in the Den of Carnage.
 
 ### Chapter 4 is a parallel set
 
