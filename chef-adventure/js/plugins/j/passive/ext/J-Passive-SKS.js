@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.0.0 PASSIVE-SKS] Gates passive state application by SKS equip state.
+ * [v1.0.1 PASSIVE-SKS] Gates passive state application by SKS equip state.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -45,7 +45,7 @@ J.PASSIVE.EXT.SKS = {};
 /**
 * The metadata associated with this plugin.
 */
-J.PASSIVE.EXT.SKS.Metadata = new JPassiveSks_PluginMetadata("J-Passive-SKS", "1.0.0");
+J.PASSIVE.EXT.SKS.Metadata = new JPassiveSks_PluginMetadata("J-Passive-SKS", "1.0.1");
 /**
 * A collection of all aliased methods for this plugin.
 */
