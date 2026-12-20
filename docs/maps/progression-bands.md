@@ -127,6 +127,8 @@ These are all intentional, and none of them should be "corrected" to fit their b
 | Crossroads | Its second-pass population | The only map in the game with one: enemies level to match the returning player, on sw44 pages that carry no pool. |
 | Volcanis Grotto | Titan 65, Wriggling Caverns `Map244` ev34 | The fence on the lane to Direct Heat, Extended Tunnel and the named pistol. A player walking back after the Fallen Kingdom should be able to stomp it, so it has no pool: a roll could land Atlas. |
 | Fallen Kingdom | Vampire Shade 72 | Gated behind switch 147 ("after the vampire"), the post-Lucian farm spawns. Does not exist during the normal run. |
+| Pearl Salt Mines | Goblin King 100 on E Side, Revenant 100 on Secret Darkness, Absolorc 100 on South Deposit, Yottataur 105 on Maw of Sadness, Balor 100 on Overmined Corner, each from 16:00 to 4:00 | Gated behind switch 192 ("sloth defeated"): they climb up from the Subterranean, which opens off the Mines, once Sloth falls in its 95-110 band. Do not exist until then. |
+| Forest of Dreams | Fungod 100 on Gluttinous Secret by morning, Leafiathan 100 on Nature Looms by afternoon, Fata Morgana 100 on Dreamy Expanse Core by evening | Gated behind switch 190 ("gloria defeated"), so they wait for a party that has beaten Pride in Nimbus's 85-100 band. Do not exist until then. |
 | Fallen Kingdom, Castle Gate | Mercenary 82 | The "deadly guard". |
 | Fallen Kingdom, Entrance | Zaphazard 33 | The odd direction: 16 levels *under* its band. |
 
