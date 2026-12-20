@@ -127,10 +127,26 @@ These are all intentional, and none of them should be "corrected" to fit their b
 | Crossroads | Its second-pass population | The only map in the game with one: enemies level to match the returning player, on sw44 pages that carry no pool. |
 | Volcanis Grotto | Titan 65, Wriggling Caverns `Map244` ev34 | The fence on the lane to Direct Heat, Extended Tunnel and the named pistol. A player walking back after the Fallen Kingdom should be able to stomp it, so it has no pool: a roll could land Atlas. |
 | Fallen Kingdom | Vampire Shade 72 | Gated behind switch 147 ("after the vampire"), the post-Lucian farm spawns. Does not exist during the normal run. |
-| Pearl Salt Mines | Goblin King 100 on E Side, Revenant 100 on Secret Darkness, Absolorc 100 on South Deposit, Yottataur 105 on Maw of Sadness, Balor 100 on Overmined Corner, each from 16:00 to 4:00 | Gated behind switch 192 ("sloth defeated"): they climb up from the Subterranean, which opens off the Mines, once Sloth falls in its 95-110 band. Do not exist until then. |
-| Forest of Dreams | Fungod 100 on Gluttinous Secret by morning, Leafiathan 100 on Nature Looms by afternoon, Fata Morgana 100 on Dreamy Expanse Core by evening | Gated behind switch 190 ("gloria defeated"), so they wait for a party that has beaten Pride in Nimbus's 85-100 band. Do not exist until then. |
 | Fallen Kingdom, Castle Gate | Mercenary 82 | The "deadly guard". |
 | Fallen Kingdom, Entrance | Zaphazard 33 | The odd direction: 16 levels *under* its band. |
+
+### Late power waits for chapter 4
+
+Every T5 spot and every named at level 90 or more in a chapter 1-3 area waits on one of chapter 4's two sins, so
+none of them exists until the party has beaten one and is within reach of them. The pool cap never measures any of
+these, because each is its spot's own enemy or a named spawned outright, so they are gated instead. A T5 keeps its
+spot and its hours, and only its page gains the switch. A named's alert keeps its three pages and only the first
+waits, since the third already needs the named's own "defeated" switch, which nothing flips before the first has
+spawned it.
+
+| Switch | Waiting on it |
+|---|---|
+| 192 "sloth defeated", since the Subterranean opens off the Mines and the Forlorn Basin | In the Pearl Salt Mines, Goblin King on E Side, Revenant on Secret Darkness, Absolorc on South Deposit, Yottataur on Maw of Sadness and Balor on Overmined Corner, with the nameds !Puck on E Side, !Asterion on Maw of Sadness and !Odin's Eye on Overmined Corner. In the Forlorn Basin, Wanyudo on Passage - 2a, and Toadzilla and Dragoola on Passage - 11. |
+| 190 "gloria defeated", the other mandatory chapter 4 beat | In the Forest of Dreams, Fungod on Gluttinous Secret, Leafiathan on Nature Looms and Fata Morgana on Dreamy Expanse Core, with the nameds !Yggdrasil on Nature Looms and !Holy Shiitake on Gluttinous Secret. Dominatrix on Second Layer, Kingpin on Going Under, Molten Souffle on Kadepths, Surtr on Fiery End, Shogun on Guard Office, Jellygeddon on Exit to Castle Jail, Hivemind on Valley View and Wicked Dargin on Field in the Sky. The nameds !Venus on Tons of Grass, !Buzzkill on Valley View, !Bjarki on Bearcat Congregation beside cooking's switch 7, so his bounty waits with him, and !Ghastly Ghosty in the intro's Cave - 3 beside switch 4. |
+| Both | The Singularity 125 outside the Frozen Fortress gate on Lakeside Road, which belongs to the fortress's 115-130. |
+
+The nameds under 90 in chapters 1-3 stay as they are: they sit near their area's band, and six of them are hunt
+bounties.
 
 ---
 
