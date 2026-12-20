@@ -55,8 +55,9 @@ map tree: a folder or map id, plus `from lvN` when two visits to the same maps a
 The gent waits past the Frozen Fortress's Courtyard at about 150.
 
 **A band is what a spot names, not a ceiling on what it can roll.** A spot's `<enemyIds:[...]>` pool can
-land on a higher tier, and that tier brings its own row level with it. T5s stand at their own level on
-one hardcoded spot each, and a named's level is decoupled from its stats.
+land on a higher tier, and that tier brings its own row level with it, as long as that level is no more
+than 10 above the party leader's. T5s stand at their own level on one hardcoded spot each, and a named's
+level is decoupled from its stats.
 
 **Around Raevula, a pool rolls no higher than T2, and only 1 time in 100.** On the eleven field maps around
 the city and on the Crossroads, which together are the whole way from the intro dungeon to the city, every
@@ -72,6 +73,15 @@ pond's east shore on Northeastern Valley (35,48), in the Deluge Valley with its 
 to the waterline at the east end of Beachside Paradise (78,25), beside two Ozekis on the Seashell Shores; and
 the Deathmane to the foot of the south grave block on East Stone (13,44), in the Desolate Graves, because
 every other placed Deathmane already stands in the Den of Carnage.
+
+**Nowhere does a pool roll anyone more than 10 levels above the party leader.** J-ABS measures everyone a
+pool could roll in place of a spot's own enemy against the leader's level plus its `defaultEnemyPoolLevelGap`
+of 10, on every roll, a respawn's included, and holds back anyone above it. The spot's own enemy is never
+measured, so an area built above the party stays exactly as strong as it was built, and a returning party
+meets the higher tiers once it is within reach of them. Around Raevula every T2 is level 15 to 42 against T1s
+of 1 to 10, so at 99 to 1 one still turned up on about one map entry in six, and the Mines and the Forest of
+Dreams rolled T3 to T5 at levels up to 125 in bands of 6 to 12, where a respawn could come back as one. A map
+can set its own gap with `<enemy-pool-level-gap:N>`.
 
 ### Chapter 4 is a parallel set
 
@@ -119,6 +129,24 @@ These are all intentional, and none of them should be "corrected" to fit their b
 | Fallen Kingdom | Vampire Shade 72 | Gated behind switch 147 ("after the vampire"), the post-Lucian farm spawns. Does not exist during the normal run. |
 | Fallen Kingdom, Castle Gate | Mercenary 82 | The "deadly guard". |
 | Fallen Kingdom, Entrance | Zaphazard 33 | The odd direction: 16 levels *under* its band. |
+
+### Late power waits for chapter 4
+
+Every T5 spot and every named at level 90 or more in a chapter 1-3 area waits on one of chapter 4's two sins, so
+none of them exists until the party has beaten one and is within reach of them. The pool cap never measures any of
+these, because each is its spot's own enemy or a named spawned outright, so they are gated instead. A T5 keeps its
+spot and its hours, and only its page gains the switch. A named's alert keeps its three pages and only the first
+waits, since the third already needs the named's own "defeated" switch, which nothing flips before the first has
+spawned it.
+
+| Switch | Waiting on it |
+|---|---|
+| 192 "sloth defeated", since the Subterranean opens off the Mines and the Forlorn Basin | In the Pearl Salt Mines, Goblin King on E Side, Revenant on Secret Darkness, Absolorc on South Deposit, Yottataur on Maw of Sadness and Balor on Overmined Corner, with the nameds !Puck on E Side, !Asterion on Maw of Sadness and !Odin's Eye on Overmined Corner. In the Forlorn Basin, Wanyudo on Passage - 2a, and Toadzilla and Dragoola on Passage - 11. |
+| 190 "gloria defeated", the other mandatory chapter 4 beat | In the Forest of Dreams, Fungod on Gluttinous Secret, Leafiathan on Nature Looms and Fata Morgana on Dreamy Expanse Core, with the nameds !Yggdrasil on Nature Looms and !Holy Shiitake on Gluttinous Secret. Dominatrix on Second Layer, Kingpin on Going Under, Molten Souffle on Kadepths, Surtr on Fiery End, Shogun on Guard Office, Jellygeddon on Exit to Castle Jail, Hivemind on Valley View and Wicked Dargin on Field in the Sky. The nameds !Venus on Tons of Grass, !Buzzkill on Valley View, !Bjarki on Bearcat Congregation beside cooking's switch 7, so his bounty waits with him, and !Ghastly Ghosty in the intro's Cave - 3 beside switch 4. |
+| Both | The Singularity 125 outside the Frozen Fortress gate on Lakeside Road, which belongs to the fortress's 115-130. |
+
+The nameds under 90 in chapters 1-3 stay as they are: they sit near their area's band, and six of them are hunt
+bounties.
 
 ---
 

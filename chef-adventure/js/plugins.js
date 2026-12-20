@@ -104,6 +104,7 @@ var $plugins =
 {"name":"--------------------------","status":false,"description":"----------------------------------------------------------------","parameters":{}},
 {"name":"j/sks/J-SkillSlots","status":true,"description":"[v1.5.1 SKS] A plugin enabling actors to equip skills into dedicated skill slots.","parameters":{"parentConfig":"","menu-switch":"109","equippable-skill-type-ids":"[\"1\",\"3\",\"4\",\"8\"]","default-max-slots":"4","default-max-slot-points":"4","enable-exclusive-mode":"true","slots-only":"true"}},
 {"name":"j/sks/ext/J-SkillSlots-ABS","status":true,"description":"[v1.0.0 SKS-ABS] Makes JABS's combat/dodge/offhand quick menus respect SKS-equipped skills.","parameters":{}},
+{"name":"j/passive/ext/J-Passive-SKS","status":true,"description":"[v1.0.0 PASSIVE-SKS] Gates passive state application by SKS equip state.","parameters":{}},
 {"name":"j/extend/ext/J-Extend-SKS","status":true,"description":"[v1.0.0 EXTEND-SKS] J-SKS integration for J-Extend.","parameters":{}},
 {"name":"--------------------------","status":false,"description":"----------------------------------------------------------------","parameters":{}},
 {"name":"j/regions/J-RegionEffects","status":true,"description":"[v1.3.0 REGIONS] A plugin that controls passage by region ids.","parameters":{"globalAllowRegions":"[]","globalDenyRegions":"[\"10\"]","globalDenyTerrainTags":"[\"1\"]"}},
