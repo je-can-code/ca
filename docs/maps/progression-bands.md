@@ -55,8 +55,9 @@ map tree: a folder or map id, plus `from lvN` when two visits to the same maps a
 The gent waits past the Frozen Fortress's Courtyard at about 150.
 
 **A band is what a spot names, not a ceiling on what it can roll.** A spot's `<enemyIds:[...]>` pool can
-land on a higher tier, and that tier brings its own row level with it. T5s stand at their own level on
-one hardcoded spot each, and a named's level is decoupled from its stats.
+land on a higher tier, and that tier brings its own row level with it, as long as that level is no more
+than 10 above the party leader's. T5s stand at their own level on one hardcoded spot each, and a named's
+level is decoupled from its stats.
 
 **Around Raevula, a pool rolls no higher than T2, and only 1 time in 100.** On the eleven field maps around
 the city and on the Crossroads, which together are the whole way from the intro dungeon to the city, every
@@ -72,6 +73,15 @@ pond's east shore on Northeastern Valley (35,48), in the Deluge Valley with its 
 to the waterline at the east end of Beachside Paradise (78,25), beside two Ozekis on the Seashell Shores; and
 the Deathmane to the foot of the south grave block on East Stone (13,44), in the Desolate Graves, because
 every other placed Deathmane already stands in the Den of Carnage.
+
+**Nowhere does a pool roll anyone more than 10 levels above the party leader.** J-ABS measures everyone a
+pool could roll in place of a spot's own enemy against the leader's level plus its `defaultEnemyPoolLevelGap`
+of 10, on every roll, a respawn's included, and holds back anyone above it. The spot's own enemy is never
+measured, so an area built above the party stays exactly as strong as it was built, and a returning party
+meets the higher tiers once it is within reach of them. Around Raevula every T2 is level 15 to 42 against T1s
+of 1 to 10, so at 99 to 1 one still turned up on about one map entry in six, and the Mines and the Forest of
+Dreams rolled T3 to T5 at levels up to 125 in bands of 6 to 12, where a respawn could come back as one. A map
+can set its own gap with `<enemy-pool-level-gap:N>`.
 
 ### Chapter 4 is a parallel set
 

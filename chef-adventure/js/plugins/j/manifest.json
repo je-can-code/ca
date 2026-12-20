@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "generatedBy": "rmmz-plugins src/build-tools/generate-manifest.js - generated, never edit by hand",
   "files": {
-    "abs/J-ABS.js": "5de5f957a3d835031870f28a910c2a757c6ae8f42211a9b1cd2e5f9fea0a10dd",
+    "abs/J-ABS.js": "21b6eba650cd1232a0ee5b8bd780e35f1ec74dbd97cd6be00fa6947a4a846c2c",
     "abs/ext/J-ABS-AllyAI.js": "df9c91daa066b48d9619f09f3beab8804364934cb976a0d3bde3f5df6f772341",
     "abs/ext/J-ABS-Boss.js": "7ca1ed39e61a47a63d2be3544436dd94094bbfc24b6bf1aa606b085dfc011162",
     "abs/ext/J-ABS-Charge.js": "2d7d5bddab9327c8d47194fba3b241fbba0a280b83fb7e1a6c56011e2c62c1ff",
@@ -1363,6 +1363,14 @@
         "enemyIds"
       ],
       "pattern": "<enemyIds:[ ]?(\\[\\d+(?:,[ ]?\\d+)*])>",
+      "flags": "i"
+    },
+    {
+      "label": "J.ABS.RegExp.EnemyPoolLevelGap",
+      "names": [
+        "enemy-pool-level-gap"
+      ],
+      "pattern": "<enemy-pool-level-gap:[ ]?(\\d+)>",
       "flags": "i"
     },
     {

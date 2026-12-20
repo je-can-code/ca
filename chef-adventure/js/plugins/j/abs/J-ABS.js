@@ -181,6 +181,13 @@
  * @desc The weight a pooled spot gives the enemy actually placed there, whatever that enemy's own weight says.
  * @default 85
  *
+ * @param defaultEnemyPoolLevelGap
+ * @parent enemyDefaultConfigs
+ * @type number
+ * @text Default Enemy Pool Level Gap
+ * @desc How many levels above the party leader a pooled spot may roll someone other than its own enemy.
+ * @default 10
+ *
  * @param defaultConfigs
  * @text WHEN UNASSIGNED
  *
@@ -1033,6 +1040,7 @@ var J_AbsPluginMetadata = class J_AbsPluginMetadata extends PluginMetadata {
 		this.DefaultRespawnParam = this.parsedPluginParameters["defaultRespawnParam"] || String.empty;
 		this.DefaultRespawnAnimationId = Number(this.parsedPluginParameters["defaultRespawnAnimationId"] || 0);
 		this.DefaultEnemyPoolHomeWeight = Number(this.parsedPluginParameters["defaultEnemyPoolHomeWeight"] || 85);
+		this.DefaultEnemyPoolLevelGap = Number(this.parsedPluginParameters["defaultEnemyPoolLevelGap"] || 10);
 	}
 	/**
 	* Maps elemental icon usage from plugin parameters.
@@ -2116,6 +2124,23 @@ J.ABS.RegExp = {
 	* @type {RegExp}
 	*/
 	EnemyWeightOverride: /<enemy-weight-override:[ ]?(\[\d+,[ ]?\d+])>/i,
+	/**
+	* One map's own gap: how many levels above the party leader a pooled spot on this map may roll in
+	* place of its own enemy, replacing the plugin's gap while on this map.
+	*
+	* <pre>
+	* Structure:
+	*  <enemy-pool-level-gap:GAP>
+	*
+	* Example:
+	*  <enemy-pool-level-gap:25>
+	*
+	* Translation:
+	*  On this map, a pooled spot may roll anyone up to 25 levels above the party leader.
+	* </pre>
+	* @type {RegExp}
+	*/
+	EnemyPoolLevelGap: /<enemy-pool-level-gap:[ ]?(\d+)>/i,
 	TeamId: /<teamId:[ ]?(\d+)>/i,
 	/**
 	* The teams this battler pays no mind to when choosing what to fight. A battler on one of them is left
@@ -25614,6 +25639,13 @@ TextManager.perDescription = function() {
 * `defaultEnemyPoolHomeWeight` parameter rather than its note. That is what keeps the odds sensible
 * for a spot above the bottom of a ladder: a tier 3 enemy's note says how rare it is among tier 1s,
 * which would make a spot that deliberately holds one mostly roll something else.
+*
+* Nobody more than a set gap above the party leader's level is drawn in place of the spot's own
+* enemy. A rolled enemy looks much like the spot it lands on, so without the gap a spot among level 5s
+* could turn out to be a level 100 the player has no way to tell apart, on a fresh entry or on a
+* respawn alike. The gap is the `defaultEnemyPoolLevelGap` parameter unless the map's note names its
+* own. The spot's own enemy is never measured, so an area built far above the party stays exactly as
+* strong as it was built, and only the surprise on top of it is held back.
 */
 var JABS_EnemyPool = class {
 	/**
@@ -25637,22 +25669,57 @@ var JABS_EnemyPool = class {
 		return RPGManager.weightedMapChoice(weights, totalWeight) ?? homeId;
 	}
 	/**
-	* Builds the weight of everyone in a pool, leaving out anyone with no page to swap in.
+	* Builds the weight of everyone in a pool, leaving out anyone with no page to swap in, and anyone
+	* other than the spot's own enemy who stands too far above the party leader to be drawn.
 	* @param {number} homeId The enemy the event names with `<enemyId:N>`.
 	* @param {number[]} enemyIds Every enemy the event's `<enemyIds:[...]>` tag names.
 	* @returns {Map<number, number>} Each drawable enemy's id, mapped to its weight.
 	*/
 	static weightsFor(homeId, enemyIds) {
 		const overrides = this.mapOverrides();
+		const levelCap = this.levelCap();
 		const weights = new Map();
 		enemyIds.forEach((enemyId) => {
 			if (enemyId !== homeId && !this.hasPage(enemyId)) {
 				Diagnostics.warn("J-ABS", `enemy pools name enemy [ ${enemyId} ], who has no event on the enemy map.`);
 				return;
 			}
+			if (enemyId !== homeId && this.isAboveLevelCap(enemyId, levelCap)) return;
 			weights.set(enemyId, this.weightOf(enemyId, homeId, overrides));
 		});
 		return weights;
+	}
+	/**
+	* Gets the highest level anyone may be to stand in for a pooled spot's own enemy: the party leader's
+	* level, plus the gap the current map allows. The leader is the battler the player is steering, so
+	* the leader is who the cap protects.
+	* @returns {number} The highest level a rolled enemy may be.
+	*/
+	static levelCap() {
+		const leaderLevel = $gameParty.leader().level;
+		return leaderLevel + this.levelGap();
+	}
+	/**
+	* Gets how many levels above the party leader a pool may reach on the current map. A map's note can
+	* name its own gap, wider for a place meant to be cruel or narrower for one meant to be kind.
+	* @returns {number} The map's own gap when its note names one, otherwise the plugin parameter's.
+	*/
+	static levelGap() {
+		const mapGap = RPGManager.getNumberFromNoteByRegex($dataMap, J.ABS.RegExp.EnemyPoolLevelGap, true);
+		return mapGap ?? J.ABS.Metadata.DefaultEnemyPoolLevelGap;
+	}
+	/**
+	* Determines whether an enemy stands too far above the party to be drawn in place of a pooled spot's
+	* own enemy. An enemy rolled into a spot arrives at its own level, so its own level is what gets
+	* measured. Levels come from J-LevelMaster, and without it no enemy has a level to measure, so
+	* nobody is ever too high.
+	* @param {number} enemyId The enemy being considered for the roll.
+	* @param {number} levelCap The highest level a rolled enemy may be.
+	* @returns {boolean} True if the enemy's level is above the cap, false otherwise.
+	*/
+	static isAboveLevelCap(enemyId, levelCap) {
+		if (!J.LEVEL) return false;
+		return $gameEnemies.enemy(enemyId).level > levelCap;
 	}
 	/**
 	* Resolves one enemy's weight in a pool: the map's opinion wins, then the spot's own enemy counts
