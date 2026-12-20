@@ -58,6 +58,16 @@ The gent waits past the Frozen Fortress's Courtyard at about 150.
 land on a higher tier, and that tier brings its own row level with it. T5s stand at their own level on
 one hardcoded spot each, and a named's level is decoupled from its stats.
 
+**Around Raevula, a pool rolls no higher than T2, and only 1 time in 100.** On the eleven field maps around
+the city and on the Crossroads, which together are the whole way from the intro dungeon to the city, every
+pool keeps only the spot's own T1 and its family's T2, and each map's note weighs the two 99 to 1 with
+`<enemy-weight-override:[ID, WEIGHT]>`. Anywhere else a pool weighs the spot's own enemy at 85 and each tier
+above it at its row's 8, 4, 2 or 1, and every pool rolls again on every entry. At those odds Tons of Grass put
+about seven off-tier enemies in the duo's way each visit, half of them T3 to T5 at levels 35 to 120, and in a
+playtest on 2026-12-19 they kept turning up looking like the T1s around them and killing without warning.
+The wet mousse there is a T2 that was pooled only with T3 to T5, so it no longer pools at all. The caves
+under the Raevula tree, the Mines and the Forest of Dreams keep their own odds.
+
 ### Chapter 4 is a parallel set
 
 Chapter 4 is deliberately wrapperless: the continent opens and the player mounts expeditions in whatever
