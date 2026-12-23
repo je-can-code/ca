@@ -22,7 +22,7 @@
  *
  * @command showHud
  * @text Show HUD
- * @desc Shows the HUD on the map. Run from an event, the party and input frames stay up through its messages until it ends.
+ * @desc Shows the HUD on the map. Run from an event, the whole HUD stays up through that event's messages until it ends.
  *
  * @command hideAllies
  * @text Hide Allies
@@ -838,12 +838,13 @@ var HudInterferenceResolver = class HudInterferenceResolver {
 		return HudInterferenceResolver.steppedAlpha(frame.alpha, targetAlpha);
 	}
 	/**
-	* Whether an event or a message is in the way of the frames that sit along the bottom of the screen.
+	* Whether an event or a message is in the way of the frames that sit where messages open.
 	*
 	* The input frame and the party frame both live along the bottom edge, exactly where a plain message box opens, and
-	* both draw over whatever is beneath them. So they step aside whenever a message is up or the map is running any
-	* event at all. The one exception is an event holding the hud, having shown or hidden it itself- what shows during
-	* that event is entirely its own call.
+	* the food frame stands along the right edge, where a long bubble or a middle box reaches. Every one of them draws
+	* over whatever is beneath it. So they step aside whenever a message is up or the map is running any event at all.
+	* The one exception is an event holding the hud, having shown or hidden it itself- what shows during that event is
+	* entirely its own call.
 	* @returns {boolean}
 	*/
 	static isEventInterfering() {
