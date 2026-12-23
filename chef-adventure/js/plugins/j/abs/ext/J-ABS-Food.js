@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v2.0.0 ABS-FOOD] A JABS extension enabling food group chain states and a dedicated R2 food slot.
+ * [v2.1.0 ABS-FOOD] A JABS extension enabling food group chain states and a dedicated R2 food slot.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -22,6 +22,15 @@
  * @text Equip Food Label
  * @desc The label shown in the JABS quick-menu for the Equip Food command.
  * @default Equip Food
+ *
+ * @command eat-food
+ * @text Eat Food
+ * @desc The party leader eats one of this food from the party's bag, starting its food chain.
+ * @arg itemId
+ * @type item
+ * @text Food
+ * @desc The food to eat. It needs a food tag, and one is spent from the party's bag.
+ * @default 0
  */
 //endregion annotations
 
@@ -85,7 +94,7 @@ J.ABS.EXT.FOOD ||= {};
 /**
 * The metadata associated with this plugin.
 */
-J.ABS.EXT.FOOD.Metadata = new JFood_PluginMetadata("J-ABS-Food", "2.0.0");
+J.ABS.EXT.FOOD.Metadata = new JFood_PluginMetadata("J-ABS-Food", "2.1.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -574,6 +583,21 @@ var JABS_FoodChainResolver = class JABS_FoodChainResolver {
 		}
 	}
 	/**
+	* Feeds the party leader one of the given food from the party's bag.
+	*
+	* This is how a story event has somebody eat on screen. It is the same meal the food slot serves- one
+	* is spent from the bag, its effects reach the whole party, and its chain starts on the leader, food
+	* bar and all- minus the slot's own upkeep. No cooldown starts, and the slot is never cleared when the
+	* last one goes, because this meal never came from the slot.
+	* @param {number} itemId The database id of the food item to eat.
+	*/
+	static feedLeader(itemId) {
+		const leader = $jabsEngine.getPlayer1();
+		const foodItem = $dataItems[itemId];
+		leader.getBattler().consumeItem(foodItem);
+		JABS_FoodChainResolver.resolveEat(itemId, leader);
+	}
+	/**
 	* Applies all food item effects to all party members, explicitly skipping
 	* effect code 21 (Add State) so that chain states are handled separately.
 	*
@@ -817,6 +841,21 @@ JABS_SkillSlotManager.prototype.getEquippedAllySlots = function() {
 	const slots = J.ABS.EXT.FOOD.Aliased.JABS_SkillSlotManager.get("getEquippedAllySlots").call(this);
 	return slots.filter((skillSlot) => skillSlot.key !== JABS_Button.UsableItem);
 };
+
+//#endregion
+//#region src/plugins/abs/ext/food/_metadata/pluginCommands.js
+/**
+* Feeds the party leader one of a food item from the party's bag.
+*
+* This is the seam a story event uses when somebody eats on screen. A Change State cannot stand in for
+* it: a food chain's states only advance when J-ABS applies them, and the food bar only shows a chain the
+* resolver started.
+*/
+PluginManager.registerCommand(J.ABS.EXT.FOOD.Metadata.name, "eat-food", (args) => {
+	const { itemId } = args;
+	const foodItemId = parseInt(itemId, 10);
+	JABS_FoodChainResolver.feedLeader(foodItemId);
+});
 
 //#endregion
 //# sourceMappingURL=J-ABS-Food.js.map

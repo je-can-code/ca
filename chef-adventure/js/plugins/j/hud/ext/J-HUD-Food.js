@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.1.0 HUD-FOOD] A J-HUD extension that displays the current food chain status on screen.
+ * [v1.1.1 HUD-FOOD] A J-HUD extension that displays the current food chain status on screen.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -140,7 +140,7 @@ J.HUD.EXT.FOOD ||= {};
 /**
 * The metadata associated with this plugin.
 */
-J.HUD.EXT.FOOD.Metadata = new JFoodHud_PluginMetadata("J-HUD-Food", "1.1.0");
+J.HUD.EXT.FOOD.Metadata = new JFoodHud_PluginMetadata("J-HUD-Food", "1.1.1");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -167,7 +167,8 @@ J.HUD.EXT.FOOD.Aliased = {
 *      bold + italic. windowHeight is the only limit on how many label rows fit (no cap —
 *      extra phases may clip). The icon and bar never resize.
 *
-* The window hides itself entirely when no food chain is active.
+* The window hides itself entirely when no food chain is active, and whenever the rest of the HUD is
+* hidden, so a cutscene never has a food bar hanging over it.
 */
 var Window_FoodFrame = class Window_FoodFrame extends Window_Base {
 	/**
@@ -287,10 +288,15 @@ var Window_FoodFrame = class Window_FoodFrame extends Window_Base {
 		this.alpha = HudInterferenceResolver.nextFrameAlpha(this);
 	}
 	/**
-	* Refreshes the window contents. Hides the frame when no food chain is running.
+	* Refreshes the window contents. Hides the frame when no food chain is running, or when the HUD itself
+	* is hidden.
 	*/
 	refresh() {
 		this.contents.clear();
+		if (!$hudManager.canShowHud()) {
+			this.hide();
+			return;
+		}
 		const player = $jabsEngine.getPlayer1();
 		if (!player) {
 			this.hide();

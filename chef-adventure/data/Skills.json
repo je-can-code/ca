@@ -2218,7 +2218,7 @@
     "damage": {
       "critical": false,
       "elementId": -1,
-      "formula": "(a.atk*1 + a.luk*5) - (b.def*0.5 + b.luk*0.5)",
+      "formula": "(a.atk*1 + a.luk*6) - (b.def*0.5 + b.luk*0.5)",
       "type": 1,
       "variance": 15
     },
@@ -2237,7 +2237,7 @@
     "requiredWtypeId1": 7,
     "requiredWtypeId2": 0,
     "stypeId": 7,
-    "tpCost": 5
+    "tpCost": 15
   },
   {
     "id": 65,
@@ -14215,15 +14215,15 @@
     "id": 421,
     "name": "Shared Suffering",
     "note": "\u003cactionId:2\u003e\n\u003ccooldown:480\u003e\n\u003cradius:0.5\u003e\n\u003chitbox:circle\u003e\n\u003cdirect\u003e\n\u003cproximity:10\u003e\n\u003ctargeted\u003e",
-    "description": "Their suffering is your gain.\nApplies \\state[103] to a target causing damage to them to heal nearby allies.",
+    "description": "Their suffering is your gain.\nStrikes a target and applies \\state[103], causing damage to them to heal nearby allies.",
     "iconIndex": 3844,
     "animationId": 58,
     "damage": {
-      "critical": false,
-      "elementId": 0,
-      "formula": "0",
-      "type": 0,
-      "variance": 20
+      "critical": true,
+      "elementId": -1,
+      "formula": "((a.mat*3) + (a.mdf*3)) - (b.mdf*1)",
+      "type": 1,
+      "variance": 0
     },
     "effects": [
       {
@@ -18128,16 +18128,16 @@
   {
     "id": 541,
     "name": "Miasma",
-    "note": "\u003cactionId:2\u003e\n\u003ccooldown:360\u003e\n\u003cradius:2\u003e\n\u003chitbox:circle\u003e\n\u003cproximity:10\u003e\n\u003cduration:300\u003e\n\u003cpierce:[9999, 60]\u003e\n\u003ctargeted\u003e",
-    "description": "Your foes resistances are an imbalance of your universe.\nDrop a cloud on the ground that applies \\state[146], reducing ailment resistances.",
+    "note": "\u003cactionId:2\u003e\n\u003ccooldown:360\u003e\n\u003cradius:2\u003e\n\u003chitbox:circle\u003e\n\u003cproximity:10\u003e\n\u003cduration:330\u003e\n\u003cpierce:[9999, 60]\u003e\n\u003ctargeted\u003e",
+    "description": "Your foes' resistances are an imbalance of your universe.\nDrop a lingering cloud on the ground that damages foes and applies \\state[146], reducing ailment resistances.",
     "iconIndex": 3597,
     "animationId": 55,
     "damage": {
-      "critical": false,
-      "elementId": 0,
-      "formula": "0",
-      "type": 0,
-      "variance": 20
+      "critical": true,
+      "elementId": -1,
+      "formula": "(a.mat*3) - (b.mdf*1)",
+      "type": 1,
+      "variance": 0
     },
     "effects": [
       {
@@ -19752,16 +19752,16 @@
   {
     "id": 591,
     "name": "Curry Favor",
-    "note": "\u003cactionId:2\u003e\n\u003ccooldown:1200\u003e\n\u003cradius:0.5\u003e\n\u003cdirectLock\u003e\n\u003cproximity:10\u003e\n\u003ctargeted\u003e",
-    "description": "How fortunate you are to be blessed!\nYou gain two additional rolls on every chance proc.",
+    "note": "\u003cactionId:2\u003e\n\u003ccooldown:360\u003e\n\u003cradius:6\u003e\n\u003cdirectLock\u003e\n\u003cproximity:10\u003e\n\u003ctargeted\u003e",
+    "description": "How fortunate you are to be blessed!\nHeals a target and allies near them, granting two additional rolls on every chance proc.",
     "iconIndex": 3383,
     "animationId": 92,
     "damage": {
-      "critical": false,
-      "elementId": 0,
-      "formula": "0",
-      "type": 0,
-      "variance": 20
+      "critical": true,
+      "elementId": 8,
+      "formula": "(a.mat*3) + (a.luk*6)",
+      "type": 3,
+      "variance": 5
     },
     "effects": [
       {

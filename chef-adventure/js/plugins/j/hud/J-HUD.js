@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v2.4.0 HUD] Provides core functionality for this HUD system.
+ * [v2.5.0 HUD] Provides core functionality for this HUD system.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -18,11 +18,11 @@
  *
  * @command hideHud
  * @text Hide HUD
- * @desc Hides the HUD on the map.
+ * @desc Hides the HUD on the map. Run from an event, the HUD is that event's to show and hide until it ends.
  *
  * @command showHud
  * @text Show HUD
- * @desc Shows the HUD on the map.
+ * @desc Shows the HUD on the map. Run from an event, the party and input frames stay up through its messages until it ends.
  *
  * @command hideAllies
  * @text Hide Allies
@@ -65,7 +65,7 @@ var JHud_PluginMetadata = class extends PluginMetadata {
 */
 globalThis.J ||= {};
 (() => {
-	const requiredBaseVersion = "3.2.0";
+	const requiredBaseVersion = "4.6.0";
 	const hasBaseRequirement = J.BASE.Helpers.satisfies(J.BASE.Metadata.Version, requiredBaseVersion);
 	if (hasBaseRequirement === false) {
 		throw new Error(`Either missing J-Base or has a lower version than the required: ${requiredBaseVersion}`);
@@ -88,27 +88,36 @@ J.HUD.EXT = {};
 * The `metadata` associated with this plugin, such as version.
 * @type {JHud_PluginMetadata}
 */
-J.HUD.Metadata = new JHud_PluginMetadata("J-HUD", "2.4.0");
+J.HUD.Metadata = new JHud_PluginMetadata("J-HUD", "2.5.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
 J.HUD.Aliased = {
+	Game_Map: new Map(),
 	Game_System: new Map(),
 	Scene_Map: new Map(),
 	DataManager: new Map()
 };
 globalThis.$hudManager ??= null;
 /**
-* Plugin command for hiding the hud.
+* Plugin command for hiding the hud.<br/>
+* Run by the map's own event, it also hands that event the hud until it finishes- see
+* {@link HudManager#holdForMapEvent}. A plain function rather than an arrow, because the engine runs every plugin
+* command with the interpreter that executed it bound as `this`, and that is how the hud learns who asked.
 */
-PluginManager.registerCommand(J.HUD.Metadata.name, "hideHud", () => {
+PluginManager.registerCommand(J.HUD.Metadata.name, "hideHud", function() {
 	$hudManager.requestHideHud();
+	$hudManager.holdForMapEvent(this);
 });
 /**
-* Plugin command for showing the hud.
+* Plugin command for showing the hud.<br/>
+* Run by the map's own event, it also hands that event the hud until it finishes- see
+* {@link HudManager#holdForMapEvent}. A plain function rather than an arrow, because the engine runs every plugin
+* command with the interpreter that executed it bound as `this`, and that is how the hud learns who asked.
 */
-PluginManager.registerCommand(J.HUD.Metadata.name, "showHud", () => {
+PluginManager.registerCommand(J.HUD.Metadata.name, "showHud", function() {
 	$hudManager.requestShowHud();
+	$hudManager.holdForMapEvent(this);
 });
 /**
 * Plugin command for hiding allies in the hud.
@@ -134,6 +143,26 @@ PluginManager.registerCommand(J.HUD.Metadata.name, "refreshHud", () => {
 PluginManager.registerCommand(J.HUD.Metadata.name, "refreshImageCache", () => {
 	$hudManager.requestRefreshImageCache();
 });
+
+//#endregion
+//#region src/plugins/hud/core/objects/Game_Map.js
+/**
+* Extends {@link #setupStartingEvent}.<br/>
+* Also takes the hud back from whichever event was holding it.
+*
+* The map only ever goes looking for the next event while its own interpreter is idle- the engine's own interpreter
+* update asks once a run has ended, and the player only sets events off while none is running. So a held event has
+* always finished by the time this is called, and an event this sets up has not run a single command yet. Letting
+* go here is what keeps a hold from carrying into the next event, even one the engine starts in the very same frame
+* the held one ends.
+* @returns {boolean} True if an event was set up to start running, false otherwise.
+*/
+J.HUD.Aliased.Game_Map.set("setupStartingEvent", Game_Map.prototype.setupStartingEvent);
+Game_Map.prototype.setupStartingEvent = function() {
+	const eventStarted = J.HUD.Aliased.Game_Map.get("setupStartingEvent").call(this);
+	$hudManager.releaseEventHold();
+	return eventStarted;
+};
 
 //#endregion
 //#region src/plugins/hud/core/objects/Game_System.js
@@ -221,6 +250,14 @@ var HudManager = class {
 	* @private
 	*/
 	#requestHideHud = false;
+	/**
+	* Whether the event the map is running took the hud over by showing or hiding it itself.<br/>
+	* While it holds the hud, the frames that otherwise step aside for any running event leave what shows entirely to
+	* that event's own Show HUD and Hide HUD. The hold is let go whenever the map's own interpreter goes idle.
+	* @type {boolean}
+	* @private
+	*/
+	#heldByEvent = false;
 	/**
 	* Whether or not we have a request to refresh the hud.
 	* @type {boolean}
@@ -333,6 +370,38 @@ var HudManager = class {
 	*/
 	requestHideHud() {
 		this.#setRequestHideHud(true);
+	}
+	/**
+	* Hands the hud to the event the map is running, if that is who asked.<br/>
+	* Show HUD and Hide HUD call this with the interpreter that ran them. Only the map's own event can hold the hud,
+	* whether it ran the command on its own page or inside a common event it called. A command run by a parallel event
+	* or a parallel common event takes no hold, because nothing ever steps aside for those in the first place.
+	*
+	* The hold is taken right here rather than on the next update. A scene whose very last command is Show HUD can
+	* finish before the next update arrives, and a hold taken after its run has ended would belong to whatever ran
+	* next instead.
+	* @param {Game_Interpreter} interpreter The interpreter that ran the command.
+	*/
+	holdForMapEvent(interpreter) {
+		const mapInterpreter = $gameMap.interpreter();
+		if (!mapInterpreter.ownsInterpreter(interpreter)) return;
+		this.#setHeldByEvent(true);
+	}
+	/**
+	* Lets go of any hold an event had on the hud.<br/>
+	* The map calls this every time it goes looking for the next event to run, which it only ever does while its own
+	* interpreter is idle. A held event has always finished by then, so whatever starts next has to take the hud for
+	* itself- the hold can never carry from one event into another, even one starting in the same frame.
+	*/
+	releaseEventHold() {
+		this.#setHeldByEvent(false);
+	}
+	/**
+	* Whether the event the map is running holds the hud.
+	* @returns {boolean} True while the running event has shown or hidden the hud itself, false otherwise.
+	*/
+	isHeldByEvent() {
+		return this.#heldByEvent;
 	}
 	/**
 	* Issue a request to refresh the hud.
@@ -599,6 +668,14 @@ var HudManager = class {
 	#setRequestHideHud(request) {
 		this.#requestHideHud = request;
 	}
+	/**
+	* Sets whether the event the map is running holds the hud.
+	* @param {boolean} heldByEvent True to hand the hud to the running event, false to take it back.
+	* @private
+	*/
+	#setHeldByEvent(heldByEvent) {
+		this.#heldByEvent = heldByEvent;
+	}
 };
 
 //#endregion
@@ -759,6 +836,19 @@ var HudInterferenceResolver = class HudInterferenceResolver {
 		const interfering = HudInterferenceResolver.isPlayerInterfering(bounds);
 		const targetAlpha = interfering ? HudInterferenceResolver.DimmedAlpha : HudInterferenceResolver.FullAlpha;
 		return HudInterferenceResolver.steppedAlpha(frame.alpha, targetAlpha);
+	}
+	/**
+	* Whether an event or a message is in the way of the frames that sit along the bottom of the screen.
+	*
+	* The input frame and the party frame both live along the bottom edge, exactly where a plain message box opens, and
+	* both draw over whatever is beneath them. So they step aside whenever a message is up or the map is running any
+	* event at all. The one exception is an event holding the hud, having shown or hidden it itself- what shows during
+	* that event is entirely its own call.
+	* @returns {boolean}
+	*/
+	static isEventInterfering() {
+		if ($hudManager.isHeldByEvent()) return false;
+		return $gameMessage.isBusy() || $gameMap.isEventRunning();
 	}
 };
 

@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v4.5.0 BASE] The base class for all J plugins.
+ * [v4.6.0 BASE] The base class for all J plugins.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @help
@@ -1699,7 +1699,7 @@ J.BASE.EXT = {};
 */
 J.BASE.Metadata = {};
 J.BASE.Metadata.Name = "J-Base";
-J.BASE.Metadata.Version = "4.5.0";
+J.BASE.Metadata.Version = "4.6.0";
 /**
 * The actual `plugin parameters` extracted from RMMZ.
 */
@@ -13899,6 +13899,31 @@ Game_Interpreter.prototype.index = function() {
 Game_Interpreter.prototype.setIndex = function(newIndex) {
 	this._index = newIndex;
 };
+/**
+* Gets the interpreter running the common event this one called, if it is running one.<br/>
+* A Call Common Event never runs the common event's commands itself. It hands them to a brand new child interpreter
+* and waits on it, so every command inside the called common event executes on that child rather than here, and
+* the child is dropped the moment it finishes.
+* @returns {Game_Interpreter|null} The child interpreter, or null while no called common event is running.
+*/
+Game_Interpreter.prototype.childInterpreter = function() {
+	return this._childInterpreter;
+};
+/**
+* Whether the given interpreter is this one, or one running a common event this one called- however deeply those
+* calls nest.<br/>
+* This is how a plugin command learns whose run it belongs to. The engine hands every plugin command the interpreter
+* that executed it, and inside a called common event that is a child interpreter knowing nothing of its caller. So
+* the question can only be answered from the top, by walking down the chain of calls.
+* @param {Game_Interpreter} interpreter The interpreter to look for.
+* @returns {boolean}
+*/
+Game_Interpreter.prototype.ownsInterpreter = function(interpreter) {
+	if (this === interpreter) return true;
+	const child = this.childInterpreter();
+	if (child === null) return false;
+	return child.ownsInterpreter(interpreter);
+};
 
 //#endregion
 //#region src/plugins/_base/core/objects/Game_Map.js
@@ -13945,6 +13970,16 @@ Game_Map.prototype.setEventByIndex = function(index, newEvent) {
 */
 Game_Map.prototype.clearEventByIndex = function(index) {
 	this._events[index] = null;
+};
+/**
+* Gets the interpreter that runs the map's own events.<br/>
+* This one interpreter runs whatever the player sets off- an action button, a touch- along with every autorun, and
+* every common event any of those call. It is also the only one {@link Game_Map#isEventRunning} asks about.
+* Parallel events and parallel common events each run on an interpreter of their own, never this one.
+* @returns {Game_Interpreter} The map's own interpreter.
+*/
+Game_Map.prototype.interpreter = function() {
+	return this._interpreter;
 };
 /**
 * Gets the note for the current map.
