@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v4.32.0 ABS] Enables combat to be carried out on the map.
+ * [v4.32.1 ABS] Enables combat to be carried out on the map.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -1442,7 +1442,7 @@ J.ABS.Helpers.loadExternalConfig = (configPath = "data/config.jabs.json") => {
 /**
 * The metadata associated with this plugin.
 */
-J.ABS.Metadata = new J_AbsPluginMetadata("J-ABS", "4.32.0");
+J.ABS.Metadata = new J_AbsPluginMetadata("J-ABS", "4.32.1");
 J.ABS.Helpers.loadExternalConfig();
 /**
 * The various default values across the engine. Often configurable.
@@ -7648,6 +7648,36 @@ var JABS_AiManager = class JABS_AiManager {
 		if (event.isErased()) return;
 		if (!this.isRespawnPending(event)) return;
 		event.erase();
+	}
+	/**
+	* Gives up the respawn wait a defeat filed against its event, when that defeat is what turned the
+	* event to a page carrying another battler.<br/>
+	* A defeat files its wait before its battler has finished dying, and the commands the death runs
+	* can flip the switch that turns the event to its next stage within that same window. A record is
+	* keyed by the event's place in the world alone, so left on file it would hold that next stage off
+	* the map for the whole wait, as though the next stage were the one that fell.
+	* @param {Game_Event} event The event that has just turned to a new page.
+	* @param {JABS_Battler} previousBattler The battler tracked on the page the event left.
+	*/
+	static releaseHandoffRespawn(event, previousBattler) {
+		if (!this.isDefeatHandoff(event, previousBattler)) return;
+		$gameSystem.clearRespawnRecord($gameMap.mapId(), event.eventId());
+	}
+	/**
+	* Determines whether a defeat has just handed its event on to another battler: the battler on the
+	* page being left is still dying, and the page the event turned to carries a battler of its own.<br/>
+	* The dying flag is how a page change tells a defeat's consequence apart from one that happened to a
+	* living battler, since a battler is only ever dying after its defeat has filed whatever wait it
+	* owes. A defeat that turns its event to a page with no battler on it- a corpse, an opened passage-
+	* is not a handoff at all, and its wait stands.
+	* @param {Game_Event} event The event that has just turned to a new page.
+	* @param {JABS_Battler} previousBattler The battler tracked on the page the event left.
+	* @returns {boolean}
+	*/
+	static isDefeatHandoff(event, previousBattler) {
+		if (!previousBattler.isDying()) return false;
+		if (!event.isJabsBattler()) return false;
+		return true;
 	}
 	/**
 	* Converts a collection of followers into allies if possible.
@@ -31771,11 +31801,15 @@ Game_Map.prototype.parseBattlers = function() {
 /**
 * Refreshes a single battler on this map. Only affects existing enemies on the map.
 * This is used almost exclusively with conditional event rendering.
+*
+* A battler whose own defeat turned the event to another battler's page has handed the event on, so
+* the battler on the new page stands up at once rather than waiting out the defeat's respawn.
 * @param {Game_Event} event The event to refresh.
 */
 Game_Map.prototype.refreshOneBattler = function(event) {
 	const currentBattler = JABS_AiManager.getBattlerByUuid(event.getJabsBattlerUuid());
 	if (currentBattler) {
+		JABS_AiManager.releaseHandoffRespawn(event, currentBattler);
 		JABS_AiManager.removeBattler(currentBattler);
 	}
 	const newBattler = JABS_AiManager.convertEventToBattler(event);

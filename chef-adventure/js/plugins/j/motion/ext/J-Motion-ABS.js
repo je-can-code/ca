@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.2.1 MOTION-ABS] Combat-driven motion: state effects, deaths, arrivals and departures.
+ * [v1.2.2 MOTION-ABS] Combat-driven motion: state effects, deaths, arrivals and departures.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -223,7 +223,7 @@ J.MOTION.EXT.ABS = {};
 /**
 * The metadata associated with this plugin.
 */
-J.MOTION.EXT.ABS.Metadata = new J_MOTION_ABS_PluginMetadata("J-Motion-ABS", "1.2.1");
+J.MOTION.EXT.ABS.Metadata = new J_MOTION_ABS_PluginMetadata("J-Motion-ABS", "1.2.2");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -739,6 +739,23 @@ var BattlerMotionCoordinator = class BattlerMotionCoordinator {
 		return duration;
 	}
 	/**
+	* Takes down everything the battler on a page being left was still showing on its event.
+	*
+	* A death collapse and a state's motions are both declared on the event rather than on the battler,
+	* because the event is what has a sprite, and neither lets go of it unprompted. A collapse holds the
+	* corpse in whatever state it reached until the engine takes the event off the map, and a state's
+	* motion runs until the state is removed, which never happens to a battler whose page is already
+	* gone. So when a page change hands the event on instead of erasing it, both go on playing over
+	* whatever the new page draws: the next stage of a crumbling wall held at the bottom of the last
+	* stage's fade, or the hole it leaves behind squashed flat. Whoever the new page brings is a battler
+	* built from scratch, so none of it was ever theirs.
+	* @param {Game_Event} event The event that has just changed page.
+	*/
+	static retirePreviousBattler(event) {
+		CharacterMotionComposer.removeDeclarations(event, BattlerMotionCoordinator.DEATH_SOURCE_KEY);
+		CharacterMotionComposer.removeDeclarationKind(event, "state");
+	}
+	/**
 	* Re-derives the state motions on the character the player is currently driving.
 	*
 	* `$gamePlayer` is a single character that stands in for whichever actor is leading, so a party
@@ -1165,11 +1182,13 @@ Game_Event.prototype.deferPageChange = function(newPageIndex) {
 };
 /**
 * Extends {@link #onPageChanged}.<br/>
-* Also unfolds whatever battler the new page brought onto the map.
+* Also takes down whatever the battler on the page being left was still showing, and unfolds whatever
+* battler the new page brought onto the map.
 */
 J.MOTION.EXT.ABS.Aliased.Game_Event.set("onPageChanged", Game_Event.prototype.onPageChanged);
 Game_Event.prototype.onPageChanged = function(previousPageIndex) {
 	J.MOTION.EXT.ABS.Aliased.Game_Event.get("onPageChanged").call(this, previousPageIndex);
+	BattlerMotionCoordinator.retirePreviousBattler(this);
 	PresenceMotionCoordinator.welcomeArrival(this, previousPageIndex);
 };
 /**

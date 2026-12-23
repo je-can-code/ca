@@ -582,10 +582,13 @@ has three pages, so a named is there for certain until it is first beaten and co
 J-CA-Mods rolls variable 13 "named rng" from 1 to 100 on every map load. Most thresholds are 80, so about one visit
 in five. Switches 301-347 are `named X defeated`, one per subgroup in the order above, Ghost to Sovereign, and each
 named's template turns its own on when it dies. A page that carried a story gate keeps it on all three pages:
-Bjarki's alert (Map18) waits for switch 7, cooking. Two nameds are placed rather than called in. The Ghastly Ghosty in the
-tutorial cave (Map6) has the same three pages behind the tutorial boss's switch. The Disastrophe in the Needless
-Hazards (Map420) is part of that room's puzzle, never respawns (`<noRespawn>`) and flips no switch. The alerts on the
-Nimbus maps (Map367, Map368, Map369, Map376) are still on the older single page with the roll.
+Bjarki's alert (Map18) waits for switch 7, cooking, and the Ghastly Ghosty's in the tutorial cave (Map6) waits for
+switch 4, the intro boss, with no time window. A player coming in from Cave 2 gets the alert at the door, then the
+named-monster tutorial on the one tile into the ghost's room (25,23), then the ghost; one walking back from Cave 4
+passes through the ghost's room first. Its template carries the ghost's Vintage passive and its glow. One named is
+placed rather than called in: the Disastrophe in the Needless Hazards (Map420) is part of that room's puzzle, never
+respawns (`<noRespawn>`) and flips no switch. The alerts on the Nimbus maps (Map367, Map368, Map369, Map376) are
+still on the older single page with the roll.
 
 ### Where each named lives
 
