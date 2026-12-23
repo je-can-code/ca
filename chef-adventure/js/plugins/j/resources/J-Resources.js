@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.2.0 RESOURCES] Extends skill cost/gain system to include HP, MP, and TP.
+ * [v1.3.0 RESOURCES] Extends skill cost/gain system to include HP, MP, and TP.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -74,7 +74,7 @@ J.RESOURCES.EXT ||= {};
 /**
 * The metadata associated with this plugin.
 */
-J.RESOURCES.Metadata = new JResources_PluginMetadata("J-Resources", "1.2.0");
+J.RESOURCES.Metadata = new JResources_PluginMetadata("J-Resources", "1.3.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -307,6 +307,26 @@ var ResourceCostManager = class ResourceCostManager {
 		const gains = (flatGain + calculatedPercentGain + formulaGains) * battler.rec;
 		return gains;
 	}
+};
+
+//#endregion
+//#region src/plugins/resources/core/objects/Game_Action.js
+/**
+* Overwrites {@link #applyItemUserEffect}.<br/>
+* Pays the user the full TP its skill or item grants on use.
+*
+* The engine scales this gain by the user's {@link Game_BattlerBase#tcr}, the parameter it calls the TP
+* Charge Rate. This plugin makes that parameter a price instead: it scales what skills cost in TP (see
+* {@link Game_BattlerBase#skillTpCost}), the same way MCR scales what they cost in MP. A price has no say
+* in what a battler earns, so gear that makes skills cheaper never also shrinks the TP they give back.
+*
+* Overwritten rather than aliased because the original body is that one gain with the rate folded in, so
+* calling it as well would pay the gain twice.
+* @param {Game_Battler} _target The battler the action landed on, unused because the gain is the user's.
+*/
+Game_Action.prototype.applyItemUserEffect = function(_target) {
+	const { tpGain } = this.item();
+	this.subject().gainSilentTp(tpGain);
 };
 
 //#endregion
@@ -566,6 +586,19 @@ Game_Battler.prototype.gainMpFromResource = function(amount) {
 Game_Battler.prototype.gainTpFromResource = function(amount) {
 	this.gainTp(amount);
 };
+/**
+* Overwrites {@link #chargeTpByDamage}.<br/>
+* Taking damage never charges TP, for actors and enemies alike.
+*
+* The engine pays a battler TP for every hit it takes, scaled by how much of its max HP the hit was worth,
+* which turns TP into a rage meter that fills by getting hurt. Here TP is earned by acting instead, from
+* what skills give back and from regeneration, so a hit taken pays nothing. Anything meant to reward being
+* hit opts in through tags, like J-Resources-ABS's when-hit gains.
+*
+* Overwritten rather than aliased because the original body is nothing but that payout.
+* @param {number} _damageRate The share of max HP the hit took, unused because no hit pays TP at any size.
+*/
+Game_Battler.prototype.chargeTpByDamage = function(_damageRate) {};
 
 //#endregion
 //#region src/plugins/resources/core/objects/Game_Actor.js

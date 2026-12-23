@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.4.0 HUD-PARTY] A HUD frame that displays your party's data.
+ * [v1.5.0 HUD-PARTY] A HUD frame that displays your party's data.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -44,7 +44,7 @@ globalThis.J ||= {};
 	if (hasBaseRequirement === false) {
 		throw new Error(`Either missing J-Base or has a lower version than the required: ${requiredBaseVersion}`);
 	}
-	const requiredHudVersion = "2.0.0";
+	const requiredHudVersion = "2.5.0";
 	const hasHudRequirement = J.BASE.Helpers.satisfies(J.HUD.Metadata.version.version(), requiredHudVersion);
 	if (hasHudRequirement === false) {
 		throw new Error(`Either missing J-HUD or has a lower version than the required: ${requiredHudVersion}`);
@@ -58,7 +58,7 @@ J.HUD.EXT.PARTY = {};
 * The `metadata` associated with this plugin, such as version.
 * @type {JHudParty_PluginMetadata}
 */
-J.HUD.EXT.PARTY.Metadata = new JHudParty_PluginMetadata("J-HUD-PartyFrame", "1.4.0");
+J.HUD.EXT.PARTY.Metadata = new JHudParty_PluginMetadata("J-HUD-PartyFrame", "1.5.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -406,10 +406,12 @@ var Window_PartyFrame = class Window_PartyFrame extends Window_Base {
 		this.alpha = HudInterferenceResolver.nextFrameAlpha(this);
 	}
 	/**
-	* Close and open the window based on whether or not the message window is up.
+	* Close and open the window based on whether an event or a message is in the way of it.<br/>
+	* What counts as in the way, including an event that holds the hud, is decided by
+	* {@link HudInterferenceResolver.isEventInterfering}.
 	*/
 	handleMessageWindowInterference() {
-		if ($gameMessage.isBusy() || $gameMap.isEventRunning()) {
+		if (HudInterferenceResolver.isEventInterfering()) {
 			if (!this.isClosed()) {
 				this.hideSprites();
 				this.close();

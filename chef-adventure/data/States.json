@@ -4981,7 +4981,7 @@
   {
     "id": 163,
     "name": "Curry Favor",
-    "note": "\u003cstateDuration:900\u003e\n\u003cluckyRolls:[2]\u003e",
+    "note": "\u003cstateDuration:600\u003e\n\u003cluckyRolls:[2]\u003e",
     "description": "",
     "iconIndex": 3383,
     "traits": [],

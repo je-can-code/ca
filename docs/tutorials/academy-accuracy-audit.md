@@ -268,8 +268,8 @@ weapon two paragraphs earlier and the two statements read as contradicting each 
 `a.atk*1 + a.agi*1.5`). Javelin flies 8 tiles (`<proximity:8>`) and returns to hand (`<freeCombo>`, 51 ⇄ 52).
 Warstaff's chance to stun is real — attack-state trait, state 8 at 5%.
 
-**Guns.** TP in place of ammo (Lead Appetizer 5, Zap 5, Shock 30) — map 81 q3 correct. Bullets narrow
-(`<radius:0.3>`). Pistols Luck-heavy but Power still counts (`a.atk*1 + a.luk*5`). Taser zaps need no aiming
+**Guns.** TP in place of ammo (Lead Appetizer 15, Zap 5, Shock 30) — map 81 q3 correct. Bullets narrow
+(`<radius:0.3>`). Pistols Luck-heavy but Power still counts (`a.atk*1 + a.luk*6`). Taser zaps need no aiming
 (`<direct>`), the follow-up does (Shock is not direct), and zaps recurse for as long as TP lasts
 (`<combo:[73]>` onto itself). Tasers favour Sorcery over Luck (`a.mat*2.5 + a.luk*1`).
 

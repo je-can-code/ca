@@ -19,7 +19,7 @@
                       "activeView": "map-tree",
                       "id": "1"
                     },
-                    "size": 832
+                    "size": 35
                   },
                   {
                     "type": "leaf",
@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 35
+                    "size": 530
                   },
                   {
                     "type": "leaf",
@@ -41,7 +41,7 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 165
+                    "size": 467
                   }
                 ],
                 "size": 321
@@ -57,9 +57,10 @@
                     "map-147",
                     "map-146",
                     "map-148",
-                    "map-46"
+                    "map-46",
+                    "map-358"
                   ],
-                  "activeView": "map-46",
+                  "activeView": "map-358",
                   "id": "4"
                 },
                 "size": 1599
@@ -151,12 +152,11 @@
                 124,
                 12,
                 13,
-                119,
-                45,
                 343,
                 50,
                 149,
-                146
+                146,
+                19
               ]
             },
             "title": "Maps",
@@ -245,6 +245,15 @@
             },
             "title": "Mansion Entrance"
           },
+          "map-358": {
+            "id": "map-358",
+            "contentComponent": "map",
+            "tabComponent": "props.defaultTabComponent",
+            "params": {
+              "mapId": 358
+            },
+            "title": "Bathroom"
+          },
           "map-properties": {
             "id": "map-properties",
             "contentComponent": "map-properties",
@@ -274,10 +283,10 @@
             "minimumWidth": 300
           }
         },
-        "activeGroup": "1",
+        "activeGroup": "4",
         "collapsedGroups": {
-          "2": {
-            "height": 530,
+          "1": {
+            "height": 832,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
           },
