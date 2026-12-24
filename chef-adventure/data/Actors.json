@@ -4,7 +4,7 @@
     "id": 1,
     "name": "Jerald",
     "note": "\u003cdefaultAi:vanguard\u003e\n\u003cbaseSlots:[5 + Math.floor(a.level/10)]\u003e\n\u003chrgBuffPlus:[1 + (a.level*0.5)]\u003e\n\u003cmrgBuffPlus:[0.5 + (a.level*0.15)]\u003e\n\u003ctrgBuffPlus:[0.1 + (a.level*0.1)]\u003e\n\u003cpassive:[250]\u003e\n\u003csight:5\u003e\n\u003cpursuit:15\u003e\n\u003cignoreTeams:[3]\u003e",
-    "battlerName": "chara_je",
+    "battlerName": "",
     "traits": [
       {
         "code": 11,
@@ -53,7 +53,7 @@
     "id": 2,
     "name": "Rupert",
     "note": "\u003cdefaultAi:wizard\u003e\n\u003cbaseSlots:[5 + Math.floor(a.level/10)]\u003e\n\u003chrgBuffPlus:[0.5 + (a.level*0.25)]\u003e\n\u003cmrgBuffPlus:[1 + (a.level*0.25)]\u003e\n\u003ctrgBuffPlus:[0.1 + (a.level*0.05)]\u003e\n\u003cpassive:[250]\u003e\n\u003csight:5\u003e\n\u003cpursuit:15\u003e\n\u003cignoreTeams:[3]\u003e",
-    "battlerName": "chara_rp",
+    "battlerName": "",
     "traits": [
       {
         "code": 11,

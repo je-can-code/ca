@@ -30,7 +30,7 @@ pass.
 | `chef-adventure/` | The MZ project itself — `data/`, `img/`, `audio/`, `js/`, `save/` |
 | `chef-adventure/data/` | The database JSON. This is the real content: `Enemies.json`, `Skills.json`, `States.json`, `Classes.json`, `System.json`, plus `config.*.json` for plugin data |
 | `chef-adventure/js/plugins/j/` | **Generated** — build output from `rmmz-plugins` via `bun run copy:to-ca`. Never edit; fix it upstream and re-copy |
-| `chef-adventure/js/plugins/` (everything else) | Vendored third-party plugins — `casper/`, `kame/`, `others/`, `vs/`, and the separator files. These have **no upstream in `rmmz-plugins`**; if one needs a change, it happens here |
+| `chef-adventure/js/plugins/` (everything else) | Vendored third-party plugins — `others/`, `vs/`, and the separator files. These have **no upstream in `rmmz-plugins`**; if one needs a change, it happens here. Plugins and assets the game never used live outside the repo in `../ca-attic/`, at the same relative paths, with a `manifest.json` saying why each left |
 | `docs/` | Design documentation, and it is extensive |
 | `tools/` | Read-only CLIs over the shipped data. Repo root, **not** inside `chef-adventure/` — that directory is the nw.js project that ships |
 
