@@ -92,16 +92,16 @@
     }
   ],
   "battleBgm": {
-    "name": "_SO3_Battle1",
+    "name": "",
     "pan": 0,
     "pitch": 100,
     "volume": 100
   },
   "battleSystem": 1,
-  "battleback1Name": "DirtCave",
-  "battleback2Name": "DirtCave",
+  "battleback1Name": "",
+  "battleback2Name": "",
   "battlerHue": 0,
-  "battlerName": "Succubus",
+  "battlerName": "",
   "boat": {
     "bgm": {
       "name": "",
@@ -944,7 +944,7 @@
   "title1Name": "Night",
   "title2Name": "",
   "titleBgm": {
-    "name": "",
+    "name": "_CrisisCore-'Under the Apple Tree'",
     "pan": 0,
     "pitch": 100,
     "volume": 100
