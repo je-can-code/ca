@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.1.0 HUD-QUEST] A HUD frame that displays quest objective information.
+ * [v1.1.1 HUD-QUEST] A HUD frame that displays quest objective information.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -64,7 +64,7 @@ J.HUD.EXT.QUEST ||= {};
 * The metadata associated with this plugin.
 * @type {J_HUD_Quest_PluginMetadata}
 */
-J.HUD.EXT.QUEST.Metadata = new J_HUD_Quest_PluginMetadata("J-HUD-QuestFrame", "1.1.0");
+J.HUD.EXT.QUEST.Metadata = new J_HUD_Quest_PluginMetadata("J-HUD-QuestFrame", "1.1.1");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -335,11 +335,18 @@ Scene_Map.prototype.createAllWindows = function() {
 };
 /**
 * Creates the quest frame window and adds it to tracking.
+*
+* The frame goes in just beneath the message window rather than on top of everything. The message window
+* is the first window the message system creates, so the scroll text, the gold, the name box, the choices,
+* the number input and the event item all sit above it too- a quest is worth keeping in view, but never
+* at the cost of reading what is being said.
 */
 Scene_Map.prototype.createQuestFrameWindow = function() {
 	const window = this.buildQuestFrameWindow();
 	this.setQuestFrameWindow(window);
-	this.addWindow(window);
+	const windowLayer = this.windowLayer();
+	const messageWindowIndex = windowLayer.getChildIndex(this.messageWindow());
+	windowLayer.addChildAt(window, messageWindowIndex);
 };
 /**
 * Sets up and defines the quest frame window.

@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.3.1 MESSAGE-BUBBLES] A J-Message extension that floats messages above whoever is speaking.
+ * [v1.3.2 MESSAGE-BUBBLES] A J-Message extension that floats messages above whoever is speaking.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -70,7 +70,7 @@ J.MESSAGE.EXT.BUBBLES = {};
 /**
 * The metadata associated with this plugin.
 */
-J.MESSAGE.EXT.BUBBLES.Metadata = new J_MessageBubblesPluginMetadata("J-Message-Bubbles", "1.3.1");
+J.MESSAGE.EXT.BUBBLES.Metadata = new J_MessageBubblesPluginMetadata("J-Message-Bubbles", "1.3.2");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -2590,6 +2590,23 @@ Window_Message.prototype.bubbleSprite = function() {
 */
 Window_Message.prototype.isFloatingMessage = function() {
 	return this.bubbleTarget() !== null;
+};
+/**
+* Extends {@link #isSizingMessageToText}.<br/>
+* Also counts the reveal of a floating message, which fills a bubble sized from that message's own
+* measured text.
+*
+* The bubble is measured before the message reveals, and the measured glyphs are what the bubble left
+* hanging afterward is drawn from, so the reveal has to line its lines up exactly the way the
+* measuring did: within the message's widest line. Within the window would not even be the same
+* width, because the first line is placed before the window has been resized to the bubble.
+* @param {RPG_TextState} textState The text state in question.
+* @returns {boolean}
+*/
+J.MESSAGE.EXT.BUBBLES.Aliased.Window_Message.set("isSizingMessageToText", Window_Message.prototype.isSizingMessageToText);
+Window_Message.prototype.isSizingMessageToText = function(textState) {
+	if (this.isFloatingMessage() === true) return true;
+	return J.MESSAGE.EXT.BUBBLES.Aliased.Window_Message.get("isSizingMessageToText").call(this, textState);
 };
 /**
 * The Position value meaning a bubble should hang under its speaker rather than over them.

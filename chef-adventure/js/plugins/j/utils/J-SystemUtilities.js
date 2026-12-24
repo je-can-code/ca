@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.1.4 UTILS] Various system utilities.
+ * [v1.2.0 UTILS] Various system utilities.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -80,13 +80,14 @@ J.UTILS = {};
 /**
 * The metadata associated with this plugin, such as name and version.
 */
-J.UTILS.Metadata = new J_UtilsPluginMetadata("J-SystemUtilities", "1.1.4");
+J.UTILS.Metadata = new J_UtilsPluginMetadata("J-SystemUtilities", "1.2.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
 J.UTILS.Aliased = {
 	DataManager: new Map(),
 	Game_Actor: new Map(),
+	Game_Player: new Map(),
 	Game_Temp: new Map(),
 	Input: new Map(),
 	Scene_Base: new Map(),
@@ -315,7 +316,137 @@ Game_Party.prototype.removeInvalidItemsFromParty = function() {
 };
 
 //#endregion
+//#region src/plugins/utils/core/services/PlaytestStart.js
+/**
+* Reads the tile a playtest was launched from, which is how the editor's "Playtest from here" starts the
+* party somewhere other than System.json's start.
+*
+* The editor launches the game with the very argument a plain playtest gets, and appends the tile to it as
+* three more options, named after System.json's own fields:
+*
+* <pre>
+*   test&startMapId=476&startX=17&startY=20
+* </pre>
+*
+* RPG Maker reads its launch options out of one string split on `&`- the query string in a browser, or the
+* first argument after the game folder under NW.js- and this reads them the same way, from the same places,
+* in the same order. An option here means just what `test` means to the engine.
+*
+* Nothing here ever writes System.json. A requested tile stands in for System.json's start in memory alone,
+* and only for the run it was launched with.
+*/
+var PlaytestStart = class PlaytestStart {
+	/**
+	* Gets whether this run is a playtest launched from a chosen tile.
+	*
+	* Only a playtest honors one, and only with all three options present and well-formed; anything less is a
+	* normal start from System.json's own position. Whether this is a playtest is read from the launch options
+	* themselves, the very signal {@link Game_Temp#isPlaytest} is built from, because two of the three places
+	* that ask run at boot- before any {@link Game_Temp} exists to answer them.
+	* @returns {boolean}
+	*/
+	static isRequested() {
+		if (Utils.isOptionValid("test") === false) return false;
+		const mapId = PlaytestStart.optionValue("startMapId");
+		const x = PlaytestStart.optionValue("startX");
+		const y = PlaytestStart.optionValue("startY");
+		if (PlaytestStart.isWholeNumberAtLeast(mapId, 1) === false) return false;
+		if (PlaytestStart.isWholeNumberAtLeast(x, 0) === false) return false;
+		return PlaytestStart.isWholeNumberAtLeast(y, 0);
+	}
+	/**
+	* Gets the map a playtest asked to start on.
+	*
+	* Only meaningful once {@link PlaytestStart.isRequested} has said there is one. Without that, an absent
+	* option reads as zero, which is System.json's own way of saying no start map is set.
+	* @returns {number}
+	*/
+	static startMapId() {
+		return Number(PlaytestStart.optionValue("startMapId"));
+	}
+	/**
+	* Gets the x tile a playtest asked to start on.
+	*
+	* Only meaningful once {@link PlaytestStart.isRequested} has said there is one.
+	* @returns {number}
+	*/
+	static startX() {
+		return Number(PlaytestStart.optionValue("startX"));
+	}
+	/**
+	* Gets the y tile a playtest asked to start on.
+	*
+	* Only meaningful once {@link PlaytestStart.isRequested} has said there is one.
+	* @returns {number}
+	*/
+	static startY() {
+		return Number(PlaytestStart.optionValue("startY"));
+	}
+	/**
+	* Gets the value of one `name=value` launch option, looked up the way RPG Maker looks up its own.
+	*
+	* The query string first and the first launch argument second, which is exactly the order
+	* {@link Utils.isOptionValid} checks them in.
+	* @param {string} name The option's name, without its equals sign.
+	* @returns {string} The option's value, or an empty string when it was not given.
+	*/
+	static optionValue(name) {
+		const query = location.search.slice(1);
+		const fromQuery = PlaytestStart.valueIn(query, name);
+		if (fromQuery !== String.empty) return fromQuery;
+		if (Utils.isNwjs() === false) return String.empty;
+		if (nw.App.argv.length === 0) return String.empty;
+		return PlaytestStart.valueIn(nw.App.argv[0], name);
+	}
+	/**
+	* Gets the value of one `name=value` option out of an RPG Maker option string.
+	* @param {string} optionString Every option, joined by `&`, the way RPG Maker carries them.
+	* @param {string} name The option's name, without its equals sign.
+	* @returns {string} The option's value, or an empty string when the string does not carry it.
+	*/
+	static valueIn(optionString, name) {
+		const prefix = `${name}=`;
+		const option = optionString.split("&").find((piece) => piece.startsWith(prefix));
+		if (option === undefined) return String.empty;
+		return option.slice(prefix.length);
+	}
+	/**
+	* Gets whether some text spells a whole number no smaller than a given minimum.
+	*
+	* Only the plain spelling of a number counts: no plus sign, no leading zero, no decimal point, no exponent
+	* and no surrounding space. That is exactly the text that survives a trip to a number and back unchanged,
+	* so the round trip is the test. A negative number spells itself plainly enough, and is turned away by the
+	* minimum instead. Anything the launcher could have meant some other way is malformed, and a malformed
+	* option means a normal start.
+	* @param {string} text The text to judge.
+	* @param {number} minimum The smallest number the text may spell.
+	* @returns {boolean}
+	*/
+	static isWholeNumberAtLeast(text, minimum) {
+		const value = Number(text);
+		if (String(value) !== text) return false;
+		if (Number.isInteger(value) === false) return false;
+		return value >= minimum;
+	}
+};
+
+//#endregion
 //#region src/plugins/utils/core/objects/Game_Player.js
+/**
+* Extends {@link #setupForNewGame}.<br/>
+* Also starts a playtest launched from a chosen tile on that tile instead.
+*
+* The engine reserves the transfer to System.json's start, and a requested tile replaces that reservation with
+* one made exactly the same way- facing down, with no fade- so the party arrives just as though System.json had
+* named the tile itself. Every new game passes through here, from the title or straight from boot alike, so
+* every new game in that playtest starts on the tile.
+*/
+J.UTILS.Aliased.Game_Player.set("setupForNewGame", Game_Player.prototype.setupForNewGame);
+Game_Player.prototype.setupForNewGame = function() {
+	J.UTILS.Aliased.Game_Player.get("setupForNewGame").call(this);
+	if (PlaytestStart.isRequested() === false) return;
+	this.reserveTransfer(PlaytestStart.startMapId(), PlaytestStart.startX(), PlaytestStart.startY(), 2, 0);
+};
 /**
 * Now you can retrieve the player's battler from the player.
 * This is synonymous with {@link Game_Party.leader}.<br>
@@ -432,16 +563,31 @@ Scene_Base.prototype.toggleVolume = function() {
 * Extends `startNormalGame()` to accommodate plugin parameters.
 * If the "auto-newgame" parameter is true, then we skip straight into a new game,
 * bypassing the title screen altogether.
+*
+* A playtest launched from a chosen tile skips the title the same way, whatever the parameter says: starting
+* "from here" means starting there, and a title screen in between would only stand in the way of it.
 */
 J.UTILS.Aliased.Scene_Boot.set("startNormalGame", Scene_Boot.prototype.startNormalGame);
 Scene_Boot.prototype.startNormalGame = function() {
-	if (J.UTILS.Metadata.autostartNewgame) {
+	if (J.UTILS.Metadata.autostartNewgame || PlaytestStart.isRequested()) {
 		this.checkPlayerLocation();
 		DataManager.setupNewGame();
 		SceneManager.goto(Scene_Map);
 	} else {
 		J.UTILS.Aliased.Scene_Boot.get("startNormalGame").call(this);
 	}
+};
+/**
+* Extends {@link #checkPlayerLocation}.<br/>
+* Also lets a playtest launched from a chosen tile start without a start position in System.json.
+*
+* The engine refuses to start a new game while System.json names no start map. A requested tile is a start
+* position in its own right, so with one in hand there is nothing to refuse.
+*/
+J.UTILS.Aliased.Scene_Boot.set("checkPlayerLocation", Scene_Boot.prototype.checkPlayerLocation);
+Scene_Boot.prototype.checkPlayerLocation = function() {
+	if (PlaytestStart.isRequested()) return;
+	J.UTILS.Aliased.Scene_Boot.get("checkPlayerLocation").call(this);
 };
 /**
 * Extends {@link #start}.<br/>

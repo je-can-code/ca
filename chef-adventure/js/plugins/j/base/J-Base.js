@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v4.6.0 BASE] The base class for all J plugins.
+ * [v4.7.0 BASE] The base class for all J plugins.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @help
@@ -1699,7 +1699,7 @@ J.BASE.EXT = {};
 */
 J.BASE.Metadata = {};
 J.BASE.Metadata.Name = "J-Base";
-J.BASE.Metadata.Version = "4.6.0";
+J.BASE.Metadata.Version = "4.7.0";
 /**
 * The actual `plugin parameters` extracted from RMMZ.
 */
@@ -2103,6 +2103,7 @@ J.BASE.Aliased = {
 	Spriteset_Map: new Map(),
 	Window_Base: new Map(),
 	Window_Command: new Map(),
+	Window_ScrollText: new Map(),
 	Window_Selectable: new Map()
 };
 /**
@@ -14676,6 +14677,20 @@ Scene_Map.prototype.start = function() {
 Scene_Map.prototype.createButtons = function() {};
 
 //#endregion
+//#region src/plugins/_base/core/scenes/Scene_Message.js
+/**
+* Gets the window this scene shows its messages in.
+*
+* It is the first window the message system creates: the scroll text, the gold, the name box, the
+* choices, the number input and the event item all come after it. So anything that has to draw beneath
+* every one of them can anchor on this window, and go in just below it.
+* @returns {Window_Message} The messageWindow.
+*/
+Scene_Message.prototype.messageWindow = function() {
+	return this._messageWindow;
+};
+
+//#endregion
 //#region src/plugins/_base/core/scenes/Scene_Menu.js
 /**
 * Gets the window listing the top-level menu commands.
@@ -19463,6 +19478,62 @@ Window_SkillType.prototype.actor = function() {
 */
 Window_Status.prototype.actor = function() {
 	return this._actor;
+};
+
+//#endregion
+//#region src/plugins/_base/core/windows/Window_ScrollText.js
+/**
+* Gets the tallest contents bitmap this window will allocate for one message.
+*
+* The engine draws scrolling text into a bitmap no taller than this, and cuts the text into blocks of
+* this height less the window's own, redrawing once per block as the text climbs the screen.
+* @returns {number} The maxBitmapHeight.
+*/
+Window_ScrollText.prototype.maxBitmapHeight = function() {
+	return this._maxBitmapHeight;
+};
+/**
+* Sets the tallest contents bitmap this window will allocate for one message.
+* @param {number} maxBitmapHeight The new maxBitmapHeight.
+*/
+Window_ScrollText.prototype.setMaxBitmapHeight = function(maxBitmapHeight) {
+	this._maxBitmapHeight = maxBitmapHeight;
+};
+/**
+* The smallest bitmap budget this window can scroll its text correctly with.
+*
+* Every message starts one whole window below the top, so the scroll position begins at the window's
+* height, negated, and the engine places everything it draws by that position modulo the block height.
+* The modulo only lands where it should while the block is taller than the window. Once it is not, the
+* very first draw lands a block below the top of a bitmap that is only as tall as the text, and nothing
+* of the message is ever seen- which, against the engine's own fixed budget of 2048, is every message in
+* a window 1024 or more pixels tall. A block equal to the window fails too, since the modulo of a number
+* by itself is zero.
+*
+* Twice the window and one pixel more is the least that keeps the block taller than the window.
+* @returns {number}
+*/
+Window_ScrollText.prototype.minimumMaxBitmapHeight = function() {
+	return this.height * 2 + 1;
+};
+/**
+* Extends {@link #updatePlacement}.<br/>
+* Also grows the bitmap budget to fit the window just placed.
+*
+* Placement is the moment this window takes on its height, and {@link #startMessage} cuts the text into
+* blocks from the budget immediately afterward, so this is the one point where the budget can follow the
+* window it serves. It only ever grows: wherever the engine's own budget already works it is kept exactly,
+* so a screen short enough to scroll correctly without this scrolls exactly as it did.
+*
+* The ceiling that remains is the graphics card's. A long message's bitmap is as tall as the budget, and a
+* texture taller than the card's maximum texture size cannot be drawn at all, so a window more than half
+* that tall still shows nothing for text longer than that maximum.
+*/
+J.BASE.Aliased.Window_ScrollText.set("updatePlacement", Window_ScrollText.prototype.updatePlacement);
+Window_ScrollText.prototype.updatePlacement = function() {
+	J.BASE.Aliased.Window_ScrollText.get("updatePlacement").call(this);
+	const budget = Math.max(this.maxBitmapHeight(), this.minimumMaxBitmapHeight());
+	this.setMaxBitmapHeight(budget);
 };
 
 //#endregion

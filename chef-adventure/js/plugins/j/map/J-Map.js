@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v2.0.0 MAP] Renders a passability-driven minimap on the screen.
+ * [v2.0.1 MAP] Renders a passability-driven minimap on the screen.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -141,7 +141,7 @@ J.MAP.EXT ||= {};
 /**
 * The metadata associated with this plugin.
 */
-J.MAP.Metadata = new J_MAP__PluginMetadata("J-Map", "2.0.0");
+J.MAP.Metadata = new J_MAP__PluginMetadata("J-Map", "2.0.1");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -2150,6 +2150,10 @@ Scene_Map.prototype.createAllWindows = function() {
 };
 /**
 * Creates and attaches the minimap to the scene.
+*
+* The minimap joins the scene just beneath its window layer: above the spriteset, and so above the map and
+* its pictures, but under every window. A message box opening in the corner the minimap holds draws over
+* it rather than being drawn over.
 */
 Scene_Map.prototype.createMiniMap = function() {
 	this.setMiniMap(new Sprite_MiniMap());
@@ -2158,7 +2162,8 @@ Scene_Map.prototype.createMiniMap = function() {
 		shouldBeVisible = false;
 	}
 	this.getMiniMap().visible = shouldBeVisible;
-	this.addChild(this.getMiniMap());
+	const windowLayerIndex = this.getChildIndex(this.windowLayer());
+	this.addChildAt(this.getMiniMap(), windowLayerIndex);
 };
 /**
 * Gets the minimap sprite.
