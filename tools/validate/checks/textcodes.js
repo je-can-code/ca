@@ -23,6 +23,8 @@
  * - **bubble targets** (`\pop`): `self`, `player`, an actor, a follower, a map event or a point. An
  *   event target is checked against the map the line runs on; for a common event, against every map
  *   whose events call it, directly or through another common event
+ * - **line alignments** (`\align`): `left`, `center` or `right`, the only words J-Message lines a line
+ *   up by
  * - **a code nothing reads** is reported, because MZ draws it literally, backslash and all
  *
  * Which codes exist and what each one names is the engine's and the plugins' knowledge, and it is
@@ -479,6 +481,24 @@ const judgeBubbleTarget = (project, argument, source) =>
 };
 
 /**
+ * The words J-Message lines a line up by.
+ * @type {string[]}
+ */
+const ALIGNMENTS = [ 'left', 'center', 'right' ];
+
+/**
+ * Judges a line alignment against the three words J-Message reads, in any case but never padded: its
+ * reader matches the bracket exactly, so `\align[ center ]` lines nothing up either. Any other word
+ * moves nothing, and the game draws its bracket as typed.
+ * @param {object} project The loaded project.
+ * @param {string} argument The bracketed argument.
+ * @returns {string[]}
+ */
+const judgeAlignment = (project, argument) => ALIGNMENTS.includes(argument.toLowerCase())
+  ? []
+  : [ `"${argument}", which is not an alignment (left, center or right)` ];
+
+/**
  * Every text code the game reads, by lower-cased name, and how to judge its argument. Every reader -
  * the engine's `obtainEscapeCode` and each plugin's `replace(/\\name\[…]/gi)` - ignores case.
  * @type {Map<string, (project: object, argument: string, source: object) => string[]>}
@@ -508,6 +528,9 @@ const VOCABULARY = new Map([
   [ 'equiptype', table('EquipTypes') ],
   [ 'sdp', table('SdpPanels') ],
   [ 'param', judgeParameter ],
+
+  // J-Message's line alignment.
+  [ 'align', judgeAlignment ],
 
   // the extensions: J-Omni-Quests, J-Weather, J-Time.
   [ 'quest', table('Quests') ],

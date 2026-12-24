@@ -2,7 +2,7 @@
 /*:
  * @target MZ
  * @plugindesc
- * [v1.0.0 WEATHER-TIME] A sky that changes with the clock, forecast a year ahead.
+ * [v1.1.0 WEATHER-TIME] A sky that changes with the clock, forecast a year ahead.
  * @author JE
  * @url https://github.com/je-can-code/rmmz-plugins
  * @base J-Base
@@ -1155,13 +1155,13 @@ globalThis.J ||= {};
 	if (hasBaseRequirement === false) {
 		throw new Error(`Either missing J-Base or has a lower version than the required: ${requiredBaseVersion}`);
 	}
-	const requiredWeatherVersion = "1.0.0";
+	const requiredWeatherVersion = "1.1.0";
 	const weatherVersion = J.WEATHER.Metadata.version.version();
 	const hasWeatherRequirement = J.BASE.Helpers.satisfies(weatherVersion, requiredWeatherVersion);
 	if (hasWeatherRequirement === false) {
 		throw new Error(`Either missing J-Weather or has a lower version than the required: ${requiredWeatherVersion}`);
 	}
-	const requiredTimeVersion = "1.0.0";
+	const requiredTimeVersion = "2.1.0";
 	const timeVersion = J.TIME.Metadata.version.version();
 	const hasTimeRequirement = J.BASE.Helpers.satisfies(timeVersion, requiredTimeVersion);
 	if (hasTimeRequirement === false) {
@@ -1175,7 +1175,7 @@ J.WEATHER.EXT.TIME = {};
 /**
 * The metadata associated with this plugin.
 */
-J.WEATHER.EXT.TIME.Metadata = new J_WEATHER_TIME_PluginMetadata("J-Weather-Time", "1.0.0");
+J.WEATHER.EXT.TIME.Metadata = new J_WEATHER_TIME_PluginMetadata("J-Weather-Time", "1.1.0");
 /**
 * A collection of all aliased methods for this plugin.
 */
@@ -1201,13 +1201,14 @@ J.WEATHER.EXT.TIME.RegExp = {};
 *  <climate:dreaming>
 *
 * Translation:
-*  This place answers the sky through the `dreaming` table rather than following it directly.
+*  This place's own look answers the sky through the `dreaming` table, rather than holding steady.
 * </pre>
 *
 * Named rather than described, for the same reason `<weather:>` is: the table lives in
 * `config.weather.json` where retuning it is a data edit. A climate only bends a look the map
 * already authored with `<weather:>` - see `MapWeatherResolver.resolve`, which consults the
-* intensity resolver on that branch alone.
+* intensity resolver on that branch alone - and a strength the map names with
+* `<weatherIntensity:>` outranks it.
 * @type {RegExp}
 */
 J.WEATHER.EXT.TIME.RegExp.Climate = /<climate:[ ]?([a-zA-Z][a-zA-Z0-9_-]*)>/i;
@@ -1369,6 +1370,10 @@ var ForecastWhen = class ForecastWhen {
 * foggiest when the sky is at its *clearest*, and no amount of tuning the sky itself expresses
 * that, because it is a statement about one particular place.
 *
+* A map's own look holds a steady strength - the one it names, or the middle rung - so a climate is
+* also the only way for an authored look to rise and fall with the sky at all. A strength the map
+* names outright still outranks one: naming it is the more specific thing to have said.
+*
 * That is also why a climate keys on the sky's **type** and not merely its strength. Clearness is a
 * condition, not an amount - and an earlier design that mapped strength alone produced the exact
 * opposite of the intent, turning a blazing cathedral of godrays into the forest's lightest fog.
@@ -1385,29 +1390,31 @@ var ClimateCurves = class ClimateCurves {
 	* the strength resolver on that branch alone, so a `<climate:>` tag on an untagged map does
 	* nothing at all. That is the intended shape: a place with a climate is a place with a
 	* character, and the climate says how the sky argues with it.
-	* @param {{suppressed: boolean, preset: ?string, hasSky: boolean, climate: ?string}} declaration
-	* What the map said.
+	* @param {{suppressed: boolean, preset: ?string, intensity: ?string, hasSky: boolean, climate: ?string}}
+	* declaration What the map said.
 	* @param {?{preset: string, intensity: string, type: string}} sky What the sky is doing.
-	* @param {string} skyIntensity The strength the core resolver arrived at.
+	* @param {string} authoredIntensity The strength the core resolver settled on for the map's own look.
 	* @returns {string} One of {@link WeatherPresets.Intensities}.
 	*/
-	static apply(declaration, sky, skyIntensity) {
-		if (declaration.hasSky === false) return skyIntensity;
-		if (sky === null) return skyIntensity;
+	static apply(declaration, sky, authoredIntensity) {
+		if (declaration.intensity !== null) return authoredIntensity;
+		if (declaration.hasSky === false) return authoredIntensity;
+		if (sky === null) return authoredIntensity;
 		const climate = ClimateCurves.climateFor(declaration.climate);
-		if (climate === null) return skyIntensity;
+		if (climate === null) return authoredIntensity;
 		const byType = ClimateCurves.lookUp(climate.byType, sky.type);
 		if (byType !== null) return byType;
-		const byIntensity = ClimateCurves.lookUp(climate.byIntensity, skyIntensity);
+		const byIntensity = ClimateCurves.lookUp(climate.byIntensity, sky.intensity);
 		if (byIntensity !== null) return byIntensity;
-		return ClimateCurves.fallbackOf(climate, skyIntensity);
+		return ClimateCurves.fallbackOf(climate, sky.intensity);
 	}
 	/**
 	* The table a named climate answers the sky by.
 	*
 	* An unknown name is a content error rather than a contract violation - an author mistyped a tag
-	* the regex was perfectly happy to match - so it is reported and the place simply follows the
-	* sky. That is a visible and diagnosable outcome rather than a crash mid-playthrough.
+	* the regex was perfectly happy to match - so it is reported and the place simply holds the
+	* strength it would have had with no climate at all. That is a visible and diagnosable outcome
+	* rather than a crash mid-playthrough.
 	* @param {?string} climateName The name off the map's note, or null when it named none.
 	* @returns {?object} The climate's table, or null when there is none to apply.
 	*/
@@ -1439,7 +1446,7 @@ var ClimateCurves = class ClimateCurves {
 	* Falls through to the sky's own strength rather than to some neutral rung, because a climate
 	* that listed four conditions and omitted a fifth most likely has no opinion about the fifth.
 	* @param {object} climate The climate being applied.
-	* @param {string} skyIntensity The strength the core resolver arrived at.
+	* @param {string} skyIntensity The strength the sky itself is at.
 	* @returns {string}
 	*/
 	static fallbackOf(climate, skyIntensity) {
@@ -1466,16 +1473,16 @@ MapWeatherResolver.declarationFor = function(dataMap) {
 };
 /**
 * Extends {@link MapWeatherResolver.intensityFor}.<br/>
-* Also bends the sky's strength through whatever climate the place has.
+* Also lets a place with a climate answer the sky rather than hold its steady strength.
 *
 * Aliasing the static rather than reaching into `resolve` keeps the whole of this extension's
-* opinion in one place: core decides what strength the sky implies, and this decides what one
-* particular place makes of that.
+* opinion in one place: core decides the steady strength a map's own look holds, and this decides
+* whether one particular place answers the sky instead.
 */
 J.WEATHER.EXT.TIME.Aliased.MapWeatherResolver.set("intensityFor", MapWeatherResolver.intensityFor);
 MapWeatherResolver.intensityFor = function(declaration, sky) {
-	const skyIntensity = J.WEATHER.EXT.TIME.Aliased.MapWeatherResolver.get("intensityFor").call(this, declaration, sky);
-	return ClimateCurves.apply(declaration, sky, skyIntensity);
+	const authoredIntensity = J.WEATHER.EXT.TIME.Aliased.MapWeatherResolver.get("intensityFor").call(this, declaration, sky);
+	return ClimateCurves.apply(declaration, sky, authoredIntensity);
 };
 
 //#endregion

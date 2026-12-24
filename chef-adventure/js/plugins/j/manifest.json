@@ -26,7 +26,7 @@
     "abs/ext/J-ABS-Tools.js": "5a819669d69987bc7440d2e47cef9364d120ba8f7b791785035f61f7dac7c141",
     "apt/J-Aptitude-Typed.js": "15e08073d7a31268cf53a870a33d7d0566bc9221b5f14d7f5291a4a22a33d8d4",
     "apt/J-Aptitude.js": "bb766a790d4aa75c331a4065d8f42b52d58b5d632228a6d12b65c6f937c98b02",
-    "base/J-Base.js": "c37e5d1de1ef25b9cbbfc3732b6abeca184a06ca2185c561df56052782488b77",
+    "base/J-Base.js": "3cbc99d2f8f92c6f7cbdc13e058e5902db447fcc3f4ddda6cb5b3d16df475606",
     "base/ext/J-Base-Save.js": "ab9039b8e1f44c99f591225cd01a918c51568e499a15f143e2e0ffd4c6b240b5",
     "ca-mods/J-CA-Mods.js": "4ed6b537ce256f7d800cac83258ffba4217b89cc76f9cd89cad7ae02425f1c81",
     "class/J-Classes.js": "7a93b7825387dcc72f72dd4579d3f6b3369641867d6631341e9673efe43d243a",
@@ -49,7 +49,7 @@
     "hud/ext/J-HUD-Food.js": "252137992e0f61dd48188dbdc7529929ef67cb8c340ed63a99a93f5de74184c3",
     "hud/ext/J-HUD-InputFrame.js": "be03e65639143c2e7c6e67377ec1e9fa4fa93aac6544a328d29fef59fc608832",
     "hud/ext/J-HUD-PartyFrame.js": "f655347aff3b8f1d49c3a44ddba421f2bdf7b84393e65a8ff737de7abffca6d5",
-    "hud/ext/J-HUD-QuestFrame.js": "483dbea2773d0ec1c35ed412c69c6312c21162647fe6d117fa7c784b6fdf2bac",
+    "hud/ext/J-HUD-QuestFrame.js": "6ef7bf7d9396e18d88ea6d9e1467d75510d3fa64a89ef45d09d877e9aa6911af",
     "hud/ext/J-HUD-TargetFrame.js": "240a142219c40023787f266e2e9c649f856a13ac41c7823296c88da4d659e05c",
     "jafting/J-JAFTING.js": "2bfaf14f90904ff83c69b7afbfc5a2e5739fc4001232d220696791b2e742ead1",
     "jafting/ext/J-JAFTING-Creation.js": "399f9ce6cfb92637497cdcc91c7bae3a3eb79b79f6bfbdcf2aa11079f1574845",
@@ -60,9 +60,9 @@
     "lighting/J-Lighting.js": "7b09a21ea1270c358f21917b08f014d9d915daa4c756fb1294c5ec9055fe401b",
     "lighting/ext/J-Lighting-Time.js": "530b39b7fb7a7cd1c2ac58d5c447b6cf37194cfc7d9a1d439b19858cd2fe7818",
     "log/J-Log.js": "3ff473975ffee7081457e54bb08af555c07fb5df130df3d0b053144c8d2b1128",
-    "map/J-Map.js": "51976c683da6ca8792b43f43571741228e57594d85d5240b44f9dc024abeb44b",
-    "message/J-Message.js": "0b69ef12ff2526c4add3302512ca833c9b9bf965bc7745bdf965e7ee3405aee2",
-    "message/ext/J-Message-Bubbles.js": "6361886269f95466aba8e1653abaf035b3d91b9956040ce440195c86f74ff4b3",
+    "map/J-Map.js": "2de5b94b1aaebe74fc0d383a9fa07f6a3f95af09d1013f792b7d21d8a5d1b372",
+    "message/J-Message.js": "fbc29a70a18f0229ff90760c6b412eae768d774bfaff5b4a301e38f2bb53908c",
+    "message/ext/J-Message-Bubbles.js": "442c7fcccd8ed017e1d077bcbb3b6d4bc1aa8c77d850f0e354599e8c84f73004",
     "message/ext/J-Message-Chatter.js": "3d80da18bde496e5be651487d50214b59dfc97c0a1c9e3309581ff2d7498ce8b",
     "motion/J-Motion.js": "ac522f49898fed08dde023e5f1f68cbc344ae82cc4b818f42d72ae69cdc9f2c7",
     "motion/ext/J-Motion-ABS.js": "223322f804232e605eab1c75ee0f50d8d2541eddd0d25ad11c9e15630cae4e1f",
@@ -96,9 +96,9 @@
     "sks/J-SkillSlots.js": "bab81ef9ef0cd717ca18355cf18d3d97479cf3fd15b16b83822efd30cad64e55",
     "sks/ext/J-SkillSlots-ABS.js": "56c496777478fd0100cee1f2bf6ddbce8a38d6656ea05dfb0b05582f32678576",
     "time/J-TIME.js": "3d67e4c1a0e88e487e8083e88e26331c40bd3c3b1ca7741b168d8cb552aaa76a",
-    "utils/J-SystemUtilities.js": "18213b8caea79280c01c1a105c40cfc986dd7f044c8a0fd817530622fbacc0ec",
-    "weather/J-Weather.js": "43366c72142c13c02697bdbc3873e2c6ae24362458d4bc9a4ef7b0e922fb1044",
-    "weather/ext/J-Weather-Time.js": "0063c75273ec2d402763fee9c1993123e22e699b558dbd7266c96f15ca144937"
+    "utils/J-SystemUtilities.js": "aee06aeb21e81c7ac5b5622fc206bf0bd2a3ab2cf28877c6675601d88a1ef544",
+    "weather/J-Weather.js": "194da8222675552ca22068e6a30284f3009e08ec58189bb4a4a4386eaaa73ddc",
+    "weather/ext/J-Weather-Time.js": "795410c116e8efd3703bf1e8b46cc92f81cb623bd93f4c7b1210b8f0bb11ba45"
   },
   "notetags": [
     {
@@ -6871,6 +6871,14 @@
         "weather"
       ],
       "pattern": "<weather:[ ]?([a-zA-Z][a-zA-Z0-9_-]*)>",
+      "flags": "i"
+    },
+    {
+      "label": "J.WEATHER.RegExp.WeatherIntensity",
+      "names": [
+        "weatherIntensity"
+      ],
+      "pattern": "<weatherIntensity:[ ]?(light|moderate|heavy)>",
       "flags": "i"
     }
   ],
