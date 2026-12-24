@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 1216
+                    "size": 962
                   },
                   {
                     "type": "leaf",
@@ -44,7 +44,7 @@
                     "size": 35
                   }
                 ],
-                "size": 389
+                "size": 321
               },
               {
                 "type": "leaf",
@@ -54,13 +54,12 @@
                     "map-476",
                     "map-477",
                     "map-479",
-                    "map-480",
-                    "map-444"
+                    "map-480"
                   ],
-                  "activeView": "map-480",
+                  "activeView": "map-476",
                   "id": "4"
                 },
-                "size": 1939
+                "size": 1063
               },
               {
                 "type": "branch",
@@ -75,7 +74,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 1251
+                    "size": 997
                   },
                   {
                     "type": "leaf",
@@ -90,13 +89,13 @@
                     "size": 35
                   }
                 ],
-                "size": 0
+                "size": 536
               }
             ],
-            "size": 1286
+            "size": 1032
           },
-          "width": 2328,
-          "height": 1286,
+          "width": 1920,
+          "height": 1032,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -220,15 +219,6 @@
             },
             "title": "Protagonist's Respite"
           },
-          "map-444": {
-            "id": "map-444",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 444
-            },
-            "title": "The Courtyard"
-          },
           "map-properties": {
             "id": "map-properties",
             "contentComponent": "map-properties",
@@ -274,20 +264,6 @@
             "height": 546,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
-          }
-        },
-        "collapsedSides": {
-          "right": {
-            "5": {
-              "width": 536,
-              "minimumWidth": 300,
-              "maximumWidth": 9007199254740991
-            },
-            "6": {
-              "width": 536,
-              "minimumWidth": 300,
-              "maximumWidth": 9007199254740991
-            }
           }
         }
       }

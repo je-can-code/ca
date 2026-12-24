@@ -97,8 +97,8 @@
     "sks/ext/J-SkillSlots-ABS.js": "56c496777478fd0100cee1f2bf6ddbce8a38d6656ea05dfb0b05582f32678576",
     "time/J-TIME.js": "3d67e4c1a0e88e487e8083e88e26331c40bd3c3b1ca7741b168d8cb552aaa76a",
     "utils/J-SystemUtilities.js": "aee06aeb21e81c7ac5b5622fc206bf0bd2a3ab2cf28877c6675601d88a1ef544",
-    "weather/J-Weather.js": "43366c72142c13c02697bdbc3873e2c6ae24362458d4bc9a4ef7b0e922fb1044",
-    "weather/ext/J-Weather-Time.js": "0063c75273ec2d402763fee9c1993123e22e699b558dbd7266c96f15ca144937"
+    "weather/J-Weather.js": "194da8222675552ca22068e6a30284f3009e08ec58189bb4a4a4386eaaa73ddc",
+    "weather/ext/J-Weather-Time.js": "795410c116e8efd3703bf1e8b46cc92f81cb623bd93f4c7b1210b8f0bb11ba45"
   },
   "notetags": [
     {
@@ -6871,6 +6871,14 @@
         "weather"
       ],
       "pattern": "<weather:[ ]?([a-zA-Z][a-zA-Z0-9_-]*)>",
+      "flags": "i"
+    },
+    {
+      "label": "J.WEATHER.RegExp.WeatherIntensity",
+      "names": [
+        "weatherIntensity"
+      ],
+      "pattern": "<weatherIntensity:[ ]?(light|moderate|heavy)>",
       "flags": "i"
     }
   ],
