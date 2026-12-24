@@ -30,7 +30,7 @@
                       "activeView": "palette",
                       "id": "2"
                     },
-                    "size": 530
+                    "size": 1216
                   },
                   {
                     "type": "leaf",
@@ -41,29 +41,26 @@
                       "activeView": "layers",
                       "id": "3"
                     },
-                    "size": 467
+                    "size": 35
                   }
                 ],
-                "size": 321
+                "size": 389
               },
               {
                 "type": "leaf",
                 "data": {
                   "views": [
                     "start",
-                    "map-142",
-                    "map-59",
-                    "map-150",
-                    "map-147",
-                    "map-146",
-                    "map-148",
-                    "map-46",
-                    "map-358"
+                    "map-476",
+                    "map-477",
+                    "map-479",
+                    "map-480",
+                    "map-444"
                   ],
-                  "activeView": "map-358",
+                  "activeView": "map-480",
                   "id": "4"
                 },
-                "size": 1599
+                "size": 1939
               },
               {
                 "type": "branch",
@@ -78,7 +75,7 @@
                       "activeView": "map-properties",
                       "id": "5"
                     },
-                    "size": 997
+                    "size": 1251
                   },
                   {
                     "type": "leaf",
@@ -96,10 +93,10 @@
                 "size": 0
               }
             ],
-            "size": 1032
+            "size": 1286
           },
-          "width": 1920,
-          "height": 1032,
+          "width": 2328,
+          "height": 1286,
           "orientation": "HORIZONTAL"
         },
         "panels": {
@@ -135,28 +132,33 @@
                 560,
                 463,
                 469,
-                471,
                 473,
                 475,
                 442,
                 428,
                 437,
-                213,
-                239,
                 255,
                 40,
                 335,
                 36,
                 123,
                 20,
-                124,
                 12,
-                13,
                 343,
                 50,
                 149,
                 146,
-                19
+                472,
+                470,
+                85,
+                93,
+                98,
+                183,
+                95,
+                471,
+                84,
+                118,
+                410
               ]
             },
             "title": "Maps",
@@ -182,77 +184,50 @@
             "tabComponent": "props.defaultTabComponent",
             "title": "Start"
           },
-          "map-142": {
-            "id": "map-142",
+          "map-476": {
+            "id": "map-476",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 142
+              "mapId": 476
             },
-            "title": "Maw of Sadness"
+            "title": "Solace in Ice"
           },
-          "map-59": {
-            "id": "map-59",
+          "map-477": {
+            "id": "map-477",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 59
+              "mapId": 477
             },
-            "title": "Offshoot N"
+            "title": "Lobby of Wonders"
           },
-          "map-150": {
-            "id": "map-150",
+          "map-479": {
+            "id": "map-479",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 150
+              "mapId": 479
             },
-            "title": "Offshoot W"
+            "title": "Eggplant Path"
           },
-          "map-147": {
-            "id": "map-147",
+          "map-480": {
+            "id": "map-480",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 147
+              "mapId": 480
             },
-            "title": "Escalating Tunnel"
+            "title": "Protagonist's Respite"
           },
-          "map-146": {
-            "id": "map-146",
+          "map-444": {
+            "id": "map-444",
             "contentComponent": "map",
             "tabComponent": "props.defaultTabComponent",
             "params": {
-              "mapId": 146
+              "mapId": 444
             },
-            "title": "Right Route"
-          },
-          "map-148": {
-            "id": "map-148",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 148
-            },
-            "title": "Overmined Corner"
-          },
-          "map-46": {
-            "id": "map-46",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 46
-            },
-            "title": "Mansion Entrance"
-          },
-          "map-358": {
-            "id": "map-358",
-            "contentComponent": "map",
-            "tabComponent": "props.defaultTabComponent",
-            "params": {
-              "mapId": 358
-            },
-            "title": "Bathroom"
+            "title": "The Courtyard"
           },
           "map-properties": {
             "id": "map-properties",
@@ -286,7 +261,12 @@
         "activeGroup": "4",
         "collapsedGroups": {
           "1": {
-            "height": 832,
+            "height": 1216,
+            "minimumHeight": 100,
+            "maximumHeight": 9007199254740991
+          },
+          "3": {
+            "height": 100,
             "minimumHeight": 100,
             "maximumHeight": 9007199254740991
           },
