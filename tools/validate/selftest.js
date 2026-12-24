@@ -1041,6 +1041,18 @@ const buildControls = project =>
       expect: [ '\\C[32] names colour 32, which is outside the windowskin palette' ],
     },
     {
+      label: 'a line aligned by a word J-Message does not read, \\align[middle]',
+      check: checkTextCodes,
+      planted: speak('\\align[middle]THE END'),
+      expect: [ '\\align[middle] names "middle", which is not an alignment' ],
+    },
+    {
+      label: 'the same line centered, \\align[center]',
+      check: checkTextCodes,
+      planted: speak('\\align[center]THE END'),
+      expect: null,
+    },
+    {
       label: `a script spreading its values into a call (Map #${gateMapId} event #${gateEvent.id})`,
       check: checkScripts,
       planted: runScript('$gameParty.updateVariableWithCraftedCountByCategories(9, ...categories);'),

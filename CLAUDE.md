@@ -170,7 +170,7 @@ takes well under a second. Run it after any bulk edit to the data, and before co
 | plugin drift | `js/plugins/j/` holds a file the rmmz-plugins build did not produce, or one it changed |
 | notetags | a tag names a row that is blank or missing, or matches no pattern any J plugin declares |
 | config references | a `config.*.json` names a blank or missing row in an MZ table |
-| text codes | a `\Code[arg]` in text the game draws names a blank, missing or placeholder row, an icon the sheet does not paint, a colour off the palette, a bubble target no event answers to, or is a code nothing reads |
+| text codes | a `\Code[arg]` in text the game draws names a blank, missing or placeholder row, an icon the sheet does not paint, a colour off the palette, a bubble target no event answers to, an alignment other than left, center or right, or is a code nothing reads |
 | scripts | an event script spreads arguments into a call (`f(...values)`), which no J plugin method can take: rmmz-plugins has no rest parameters |
 | sprites | an event page, a move route's Change Image, Change Actor Images, Change Vehicle Image, an actor or a vehicle names a character sprite with no file of exactly that name in `img/characters`. Case counts: Windows and macOS forgive a wrong case, Linux stops the game with "Failed to load" |
 | start position | `System.json` starts a new game anywhere but the real start, Map 4 "Cave - 1 - START" at (8, 11). A branch may point at a test map; main may not |
