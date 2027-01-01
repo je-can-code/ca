@@ -170,5 +170,4 @@ princess of the 1995 lore, and the game's only transactionless NPC. See story-ca
 - **Melissa and Angela in CA** — no. `LOCKED (2026-07-31)`
 - **Was "the turn" a single session?** — No. A years-long drift.
 - **Does `jragyn = dragon` stay in canon?** — Yes. `LOCKED (2026-07-31)`
-- **Was Robert local or online?** — Local. West Seattle, blocks away. (He now lives in Puyallup; Jeremy is in
-  Northgate. They are no longer in regular contact.)
+- **Was Robert local or online?** — Local. West Seattle, blocks away.
